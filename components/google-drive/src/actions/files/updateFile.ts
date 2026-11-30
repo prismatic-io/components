@@ -2,6 +2,7 @@ import { Readable } from "node:stream";
 import { action, outputSchema, util } from "@prismatic-io/spectral";
 import mime from "mime-types";
 import { createClient } from "../../client";
+import { SHARED_DRIVE_PARAMS } from "../../constants";
 import { updateFileInputs } from "../../inputs";
 import { updateFileOutputSchema } from "../../outputSchemas";
 import { updateFileExamplePayload } from "../../examplePayloads";
@@ -9,31 +10,27 @@ import { updateFileExamplePayload } from "../../examplePayloads";
 export const updateFile = action({
   display: {
     label: "Update File",
-    description: "Updates a file's content by file id",
+    description: "Updates a file's name, content, or both by ID.",
   },
   performSafety: "notAllowed",
   perform: async (_context, params) => {
-    const { fileId } = params;
-    const fileName = util.types.toString(params.fileName);
-    const fields = util.types.toString(params.fields);
-    const { data: fileData } = util.types.toData(params.fileContent);
+    const { fileId, fileName, fileContent, fields } = params;
 
-    const mimeType = mime.lookup(fileName) || undefined;
+    const mimeType = (fileName && mime.lookup(fileName)) || undefined;
 
     const drive = createClient(params.connection);
+
+    const media = fileContent ? { mimeType, body: Readable.from(fileContent.data) } : undefined;
 
     const { data } = await drive.files.update({
       fileId,
       requestBody: {
-        name: fileName,
-        mimeType,
+        ...(fileName ? { name: fileName } : {}),
+        ...(media && mimeType ? { mimeType } : {}),
       },
-      media: {
-        mimeType,
-        body: Readable.from(fileData),
-      },
+      media,
       fields,
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
 
     return {

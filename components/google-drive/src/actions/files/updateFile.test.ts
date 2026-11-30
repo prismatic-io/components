@@ -1,6 +1,7 @@
 import nock from "nock";
 import { createConnection, invoke } from "@prismatic-io/spectral/testing";
 import { connection as connectionDefinition } from "../../connections";
+import { updateFileInputs } from "../../inputs";
 import { updateFile } from "./updateFile";
 
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
@@ -27,7 +28,7 @@ describe("updateFile", () => {
     const { result } = await invoke(updateFile, {
       connection,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
-      fileContent: "name,value\na,2",
+      fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
       fileName: "report.csv",
       fields: undefined,
     });
@@ -37,6 +38,121 @@ describe("updateFile", () => {
       name: "report.csv",
       mimeType: "text/csv",
     });
+  });
+
+  test("leaves fields out of the query when it is omitted", async () => {
+    nock(DRIVE)
+      .patch("/upload/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms")
+      .query({ uploadType: "multipart", supportsAllDrives: "true" })
+      .reply(200, { name: "report.csv" });
+
+    const { result } = await invoke(updateFile, {
+      connection,
+      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
+      fileName: "report.csv",
+      fields: undefined,
+    });
+
+    expect(result.data).toEqual({ name: "report.csv" });
+  });
+
+  test("leaves the name out of the body when it is omitted, so the file keeps its name", async () => {
+    nock(DRIVE)
+      .patch(
+        "/upload/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+        (body: string) => !body.includes('"name"'),
+      )
+      .query(true)
+      .reply(200, { name: "report.csv" });
+
+    const { result } = await invoke(updateFile, {
+      connection,
+      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
+      fileName: undefined,
+      fields: undefined,
+    });
+
+    expect(result.data).toEqual({ name: "report.csv" });
+  });
+
+  test.each([
+    ["empty", ""],
+    ["omitted", undefined],
+    ["null", null],
+  ])("updates only the metadata when the file content is %s, so the content is kept", async (_label, fileContent) => {
+    nock(DRIVE)
+      .patch(
+        "/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+        (body: Record<string, unknown>) => body.name === "renamed.csv",
+      )
+      .query(true)
+      .reply(200, { name: "renamed.csv" });
+
+    const { result } = await invoke(updateFile, {
+      connection,
+      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      fileContent: updateFileInputs.fileContent.clean(fileContent),
+      fileName: "renamed.csv",
+      fields: undefined,
+    });
+
+    expect(result.data).toEqual({ name: "renamed.csv" });
+  });
+
+  test("uploads an empty buffer as empty content instead of updating only the metadata", async () => {
+    const scope = nock(DRIVE)
+      .patch("/upload/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms")
+      .query({ uploadType: "multipart", supportsAllDrives: "true" })
+      .reply(200, { name: "report.csv", size: "0" });
+
+    const { result } = await invoke(updateFile, {
+      connection,
+      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      fileContent: updateFileInputs.fileContent.clean(Buffer.alloc(0)),
+      fileName: undefined,
+      fields: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+    expect(result.data).toEqual({ name: "report.csv", size: "0" });
+  });
+
+  test("renames without content and leaves the MIME type as it is", async () => {
+    nock(DRIVE)
+      .patch("/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms", {
+        name: "report.pdf",
+      })
+      .query({ supportsAllDrives: "true" })
+      .reply(200, { name: "report.pdf", mimeType: "text/csv" });
+
+    const { result } = await invoke(updateFile, {
+      connection,
+      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      fileContent: undefined,
+      fileName: "report.pdf",
+      fields: undefined,
+    });
+
+    expect(result.data).toEqual({ name: "report.pdf", mimeType: "text/csv" });
+  });
+
+  test("sends an empty metadata update when every optional input is omitted", async () => {
+    nock(DRIVE)
+      .patch("/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms", {})
+      .query({ supportsAllDrives: "true" })
+      .reply(200, { name: "report.csv" });
+
+    const { result } = await invoke(updateFile, {
+      connection,
+      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      fileContent: undefined,
+      fileName: undefined,
+      fields: undefined,
+    });
+
+    expect(result.data).toEqual({ name: "report.csv" });
   });
 
   test("surfaces an API error", async () => {
@@ -49,7 +165,7 @@ describe("updateFile", () => {
       invoke(updateFile, {
         connection,
         fileId: "missing-file",
-        fileContent: undefined,
+        fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
         fileName: "report.csv",
         fields: undefined,
       }),

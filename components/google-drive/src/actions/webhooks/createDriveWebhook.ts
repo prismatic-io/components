@@ -1,10 +1,11 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { v4 as uuid_v4 } from "uuid";
 import { createClient } from "../../client";
-import { WEBHOOK_CHANNEL_TYPE } from "../../constants";
+import { SHARED_DRIVE_PARAMS, WEBHOOK_CHANNEL_TYPE } from "../../constants";
 import { createDriveWebhookInputs } from "../../inputs";
 import { createDriveWebhookOutputSchema } from "../../outputSchemas";
 import { createDriveWebhookExamplePayload } from "../../examplePayloads";
+import { isMyDrive } from "../../util";
 
 export const createDriveWebhook = action({
   display: {
@@ -19,19 +20,20 @@ export const createDriveWebhook = action({
   performSafety: "notAllowed",
   perform: async (_context, params) => {
     const client = createClient(params.connection);
+    const driveId = isMyDrive(params.driveId) ? undefined : params.driveId;
     const startPageTokenResponse = await client.changes.getStartPageToken({
-      driveId: params.driveId,
-      supportsAllDrives: true,
+      driveId,
+      ...SHARED_DRIVE_PARAMS,
     });
     const { data } = await client.changes.watch({
-      driveId: params.driveId,
+      driveId,
       requestBody: {
         id: uuid_v4(),
         type: WEBHOOK_CHANNEL_TYPE,
         address: params.endpoint,
         expiration: params.expiration,
       },
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
       pageToken: startPageTokenResponse.data.startPageToken,
     });
     return { data };

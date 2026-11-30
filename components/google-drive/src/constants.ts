@@ -8,6 +8,8 @@ export const FOLDER_MIME_TYPE = "application/vnd.google-apps.folder";
 
 export const FOLDER_QUERY = `mimeType='${FOLDER_MIME_TYPE}'`;
 
+export const SHARED_DRIVE_PARAMS = { supportsAllDrives: true } as const;
+
 export const DRIVES_PAGE_SIZE = 100;
 
 export const CHANGES_PAGE_SIZE = 1000;

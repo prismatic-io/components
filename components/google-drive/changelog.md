@@ -1,5 +1,16 @@
 ## Changelog
 
+### 2026-11-30
+
+Updated the component to handle empty inputs and shared-drive files correctly:
+- Fixed **Copy File** failing with a file-not-found error when **Folder ID** was left empty; an empty **Folder ID** or **File Name** is no longer sent
+- Updated **Create File** and **Create Folder** to leave the parent folder out of the request when **Parent Folder ID** is empty
+- Updated **Update File** to update only the metadata when **File Content** is empty, keep the file's name when **File Name** is empty, and leave the MIME type alone on a rename
+- Updated **Move File**, **Get File**, and **List File's Export Types** to resolve files that live in shared drives
+- Updated **Create Webhook for Drive** to watch the user's own changes when **Drive ID** is set to My Drive, instead of sending that value as a drive ID
+- Updated **Raw Request** to fail with a connection error when the connection has no access token, instead of sending a request with an invalid token
+- Added output schemas to the **Copy File**, **Create Folder**, **Move File**, and **List File's Export Types** actions for improved field mapping during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

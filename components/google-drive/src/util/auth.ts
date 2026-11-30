@@ -3,7 +3,7 @@ import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
 import type { Auth } from "googleapis";
 
 export const getToken = (connection: Connection): string => {
-  const { access_token: token } = connection.token;
+  const token = connection.token?.access_token;
   if (!token) {
     throw new ConnectionError(connection, "Did not receive a valid token.");
   }

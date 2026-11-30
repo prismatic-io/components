@@ -32,10 +32,10 @@ describe("createClient", () => {
     expect(() => createClient(tokenless)).toThrow(ConnectionError);
   });
 
-  test("throws a TypeError when the connection carries no token object", () => {
+  test("throws a ConnectionError when the connection carries no token object", () => {
     const untokened = { key: "oauth2", configVarKey: "", fields: {} } as unknown as Connection;
 
-    expect(() => createClient(untokened)).toThrow(TypeError);
+    expect(() => createClient(untokened)).toThrow(ConnectionError);
   });
 });
 
@@ -52,5 +52,17 @@ describe("createActivityClient", () => {
 
     expect(data).toEqual({ activities: [] });
     expect(scope.isDone()).toBe(true);
+  });
+
+  test("throws a ConnectionError when the token carries no access token", () => {
+    const tokenless = createConnection(connectionDefinition, {}, {});
+
+    expect(() => createActivityClient(tokenless)).toThrow(ConnectionError);
+  });
+
+  test("throws a ConnectionError when the connection carries no token object", () => {
+    const untokened = { key: "oauth2", configVarKey: "", fields: {} } as unknown as Connection;
+
+    expect(() => createActivityClient(untokened)).toThrow(ConnectionError);
   });
 });

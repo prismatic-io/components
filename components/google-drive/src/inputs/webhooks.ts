@@ -1,4 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
+import { MY_DRIVE } from "../constants";
 import { connection, driveId } from "./common";
 
 export const webhookExpirationInput = input({
@@ -54,7 +55,10 @@ const channelResourceId = input({
 
 export const createDriveWebhookInputs = {
   connection,
-  driveId,
+  driveId: {
+    ...driveId,
+    comments: `The ID of the shared drive to watch for changes. Leave empty, or enter '${MY_DRIVE}', to watch the user's own changes instead.`,
+  },
   endpoint: webhookEndpointInput,
   expiration: webhookExpirationInput,
 };

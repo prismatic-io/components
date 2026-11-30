@@ -1,6 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { SHARED_DRIVE_PARAMS } from "../../constants";
 import { listExportTypesInputs } from "../../inputs";
+import { listExportTypesOutputSchema } from "../../outputSchemas";
 import { listExportTypesExamplePayload } from "../../examplePayloads";
 
 export const listExportTypes = action({
@@ -15,6 +17,7 @@ export const listExportTypes = action({
     const fileData = await drive.files.get({
       fileId,
       fields: "*",
+      ...SHARED_DRIVE_PARAMS,
     });
     const exportTypes = Object.keys(fileData.data?.exportLinks ?? {});
 
@@ -28,6 +31,10 @@ export const listExportTypes = action({
     };
   },
   inputs: listExportTypesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listExportTypesOutputSchema,
+  }),
   examplePayload: listExportTypesExamplePayload,
 });
 

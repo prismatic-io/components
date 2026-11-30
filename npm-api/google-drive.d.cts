@@ -1,12 +1,8 @@
 import { TriggerPayload } from "@prismatic-io/spectral";
 import { drive_v3, driveactivity_v2 } from "googleapis";
-
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/changes.d.ts
 interface ListChangesResponse {
   kind?: string | null;
   newStartPageToken?: string | null;
@@ -33,16 +29,12 @@ interface ChangesPaginationState extends Record<string, unknown> {
   pageToken: string;
   backfill?: BackfillCursor;
 }
-//#endregion
-//#region src/types/driveActivity.d.ts
 interface ActivityPaginationState extends Record<string, unknown> {
   ancestorIndex: number;
   windowStart: string;
   cycleEnd: string;
   pageToken?: string;
 }
-//#endregion
-//#region src/triggers/pollChangesTrigger.d.ts
 interface PollRound {
   data: ListChangesResponse | drive_v3.Schema$ChangeList;
   cursor?: string;
@@ -61,8 +53,6 @@ interface PollResult {
   instanceState?: Record<string, unknown>;
   polledNoChanges: boolean;
 }
-//#endregion
-//#region src/triggers/driveActivityPollingTrigger.d.ts
 interface ActivityResult {
   payload: Omit<TriggerPayload, "body" | "paginationState"> & {
     body: {
@@ -74,8 +64,6 @@ interface ActivityResult {
   instanceState?: Record<string, unknown>;
   polledNoChanges: boolean;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-drive";
   documentationUrl: "https://prismatic.io/docs/components/google-drive/";
@@ -340,11 +328,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       driveId: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
         placeholder: string;
-        comments: string;
         clean: (value: unknown) => string | undefined;
         example: string;
         dataSource: string;
@@ -723,16 +711,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
-      folderId: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: false;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => string | undefined;
-        dataSource: string;
-      };
       fileContent: {
         label: string;
         placeholder: string;
@@ -740,6 +718,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         example: string;
         comments: string;
+        clean: (value: unknown) => import("@prismatic-io/spectral").DataPayload;
       };
       fileName: {
         required: boolean;
@@ -749,6 +728,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         example: string;
         comments: string;
+      };
+      folderId: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: false;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+        dataSource: string;
       };
       fields: {
         label: string;
@@ -896,19 +885,20 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       fileContent: {
         required: boolean;
+        clean: (value: unknown) => ReturnType<(value: unknown) => import("@prismatic-io/spectral").DataPayload> | undefined;
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         example: string;
-        comments: string;
       };
       fileName: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: false;
         example: string;
-        comments: string;
         clean: (value: unknown) => string | undefined;
       };
       fields: {

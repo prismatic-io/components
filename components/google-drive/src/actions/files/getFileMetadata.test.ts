@@ -9,10 +9,10 @@ const DRIVE = "https://www.googleapis.com";
 describe("getFileMetadata", () => {
   afterEach(() => nock.cleanAll());
 
-  test("returns the file's metadata", async () => {
+  test("returns the file's metadata, reaching shared drives", async () => {
     nock(DRIVE)
       .get("/drive/v3/files/1t_RTuXpBgBEEC1TfZILWJJSBr2gilSFTyhDO_6RwSBs")
-      .query(true)
+      .query({ fields: "id,name,mimeType,thumbnailLink", supportsAllDrives: "true" })
       .reply(200, {
         id: "1t_RTuXpBgBEEC1TfZILWJJSBr2gilSFTyhDO_6RwSBs",
         name: "Fountain AX <> ADP WFN Marketplace Mapping",

@@ -1,10 +1,12 @@
 import { Readable } from "node:stream";
-import { action, outputSchema, util } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import mime from "mime-types";
 import { createClient } from "../../client";
+import { SHARED_DRIVE_PARAMS } from "../../constants";
 import { createFileInputs } from "../../inputs";
 import { createFileOutputSchema } from "../../outputSchemas";
 import { createFileExamplePayload } from "../../examplePayloads";
+import { getParentsField } from "../../util";
 
 export const createFile = action({
   display: {
@@ -14,8 +16,8 @@ export const createFile = action({
   performSafety: "notAllowed",
   perform: async (_context, params) => {
     const { fileName, folderId } = params;
-    const fields = util.types.toString(params.fields);
-    const { data: fileData } = util.types.toData(params.fileContent);
+    const { fields } = params;
+    const { data: fileData } = params.fileContent;
 
     const mimeType = mime.lookup(fileName) || undefined;
 
@@ -24,7 +26,7 @@ export const createFile = action({
     const { data } = await drive.files.create({
       requestBody: {
         name: fileName,
-        parents: [folderId],
+        ...getParentsField(folderId),
         mimeType,
       },
       media: {
@@ -32,7 +34,7 @@ export const createFile = action({
         body: Readable.from(fileData),
       },
       fields,
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
 
     return {

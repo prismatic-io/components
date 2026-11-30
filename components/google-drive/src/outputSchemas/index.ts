@@ -2,12 +2,16 @@ export { getAboutOutputSchema, getCurrentUserOutputSchema } from "./about";
 export { listChangesOutputSchema } from "./changes";
 export { queryDriveActivityOutputSchema } from "./driveActivity";
 export {
+  copyFileOutputSchema,
   createFileOutputSchema,
+  createFolderOutputSchema,
   deleteFileOutputSchema,
   emptyTrashOutputSchema,
   getFileMetadataOutputSchema,
+  listExportTypesOutputSchema,
   listFilesOutputSchema,
   listFoldersOutputSchema,
+  moveFileOutputSchema,
   searchFilesOutputSchema,
   searchFoldersOutputSchema,
   updateFileOutputSchema,

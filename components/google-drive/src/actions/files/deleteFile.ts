@@ -1,5 +1,6 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { SHARED_DRIVE_PARAMS } from "../../constants";
 import { deleteFileInputs } from "../../inputs";
 import { deleteFileOutputSchema } from "../../outputSchemas";
 import { deleteFileExamplePayload } from "../../examplePayloads";
@@ -15,7 +16,7 @@ export const deleteFile = action({
     const { data } = await drive.files.delete({
       fileId,
       fields,
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
 
     return {

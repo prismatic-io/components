@@ -1,6 +1,9 @@
-import { action, util } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { SHARED_DRIVE_PARAMS } from "../../constants";
 import { copyFileInputs } from "../../inputs";
+import { copyFileOutputSchema } from "../../outputSchemas";
+import { getParentsField } from "../../util";
 import { copyFileExamplePayload } from "../../examplePayloads";
 
 export const copyFile = action({
@@ -14,10 +17,10 @@ export const copyFile = action({
     const { data } = await drive.files.copy({
       fileId,
       requestBody: {
-        name: util.types.toString(fileName),
-        parents: [util.types.toString(folderId)],
+        ...(fileName ? { name: fileName } : {}),
+        ...getParentsField(folderId),
       },
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
 
     return {
@@ -25,6 +28,10 @@ export const copyFile = action({
     };
   },
   inputs: copyFileInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: copyFileOutputSchema,
+  }),
   examplePerform: async (_context, { fileName }): Promise<{ data: unknown }> => ({
     data: {
       ...copyFileExamplePayload.data,

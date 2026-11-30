@@ -2,12 +2,14 @@ import { MY_DRIVE } from "./constants";
 import {
   ancestorName,
   consolidationStrategy,
+  createFileInputs,
   createFileWebhookInputs,
   deleteWebhookInputs,
   driveId,
   exportType,
   fetchAll,
   fields,
+  fileContent,
   fileId,
   fileName,
   filesContainingSearchQuery,
@@ -17,11 +19,13 @@ import {
   itemName,
   lookBackDate,
   metadataFields,
+  moveFileInputs,
   pageSize,
   pageToken,
   query,
   searchQuery,
   triggerEvents,
+  updateFileInputs,
   webhookEndpointInput,
   webhookExpirationInput,
 } from "./inputs";
@@ -53,6 +57,11 @@ describe("inputs delegating straight to util.types (spectral behavior, covered t
     );
     expect(deleteWebhookInputs.resourceId.clean("ret08u3rv24htgh289g")).toBe("ret08u3rv24htgh289g");
   });
+
+  test("the required overrides of folderId and fileName stringify their value", () => {
+    expect(moveFileInputs.folderId.clean("1xYz2AbC3DeF4GhI5JkL")).toBe("1xYz2AbC3DeF4GhI5JkL");
+    expect(createFileInputs.fileName.clean("report.csv")).toBe("report.csv");
+  });
 });
 
 describe("inputs delegating to cleanStringInput", () => {
@@ -71,6 +80,36 @@ describe("inputs delegating to cleanStringInput", () => {
     expect(searchQuery.clean("")).toBeUndefined();
     expect(pageToken.clean("lslTXFcbLQKkb0vP")).toBe("lslTXFcbLQKkb0vP");
     expect(pageToken.clean(undefined)).toBeUndefined();
+  });
+});
+
+describe("fileContent", () => {
+  test("converts the value to a buffer for Create File", () => {
+    const { data } = fileContent.clean("name,value\na,1");
+    expect(data.toString()).toBe("name,value\na,1");
+  });
+
+  test("collapses an empty value to undefined on Update File, and converts any other", () => {
+    expect(updateFileInputs.fileContent.clean("")).toBeUndefined();
+    expect(updateFileInputs.fileContent.clean(undefined)).toBeUndefined();
+    expect(updateFileInputs.fileContent.clean("name,value\na,2")?.data.toString()).toBe(
+      "name,value\na,2",
+    );
+  });
+
+  test("collapses null to undefined on Update File", () => {
+    expect(updateFileInputs.fileContent.clean(null)).toBeUndefined();
+  });
+
+  test("rejects a non-content value on Update File instead of treating it as omitted", () => {
+    expect(() => updateFileInputs.fileContent.clean(0)).toThrow("cannot be converted to a Buffer");
+    expect(() => updateFileInputs.fileContent.clean(false)).toThrow(
+      "cannot be converted to a Buffer",
+    );
+  });
+
+  test("keeps an empty buffer as content on Update File, so an empty file uploads as empty", () => {
+    expect(updateFileInputs.fileContent.clean(Buffer.alloc(0))?.data.length).toBe(0);
   });
 });
 

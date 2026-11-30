@@ -1,5 +1,5 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
-import { cleanStringInput } from "../util";
+import { cleanOptionalDataInput, cleanStringInput } from "../util";
 import {
   connection,
   driveId,
@@ -41,6 +41,7 @@ export const fileContent = input({
   example: "My Example File Contents",
   comments:
     "The binary or text body of the file. Images, videos, text, and PDF files can be stored in Google Drive.",
+  clean: util.types.toData,
 });
 
 export const exportType = input({
@@ -49,7 +50,7 @@ export const exportType = input({
   required: false,
   placeholder: "Enter MIME type",
   comments:
-    "The MIME type to export the file as. If not compatible, the first available export type will be used. Only required for non-binary files.",
+    "The MIME type to export the file as. Required for Google Workspace files (Docs, Sheets, Slides), which can only be downloaded by export, and must be one of the file's available export types (see List File's Export Types). Ignored for other files.",
   example: "application/pdf",
   clean: cleanStringInput,
 });
@@ -84,9 +85,9 @@ export const copyFileInputs = { connection, fileId, fileName, folderId };
 
 export const createFileInputs = {
   connection,
-  folderId: { ...folderId, label: "Parent Folder ID" },
   fileContent,
   fileName: { ...fileName, required: true, clean: util.types.toString },
+  folderId: { ...folderId, label: "Parent Folder ID" },
   fields,
 };
 
@@ -126,7 +127,17 @@ export const searchFilesInputs = {
 export const updateFileInputs = {
   connection,
   fileId,
-  fileContent: { ...fileContent, required: false },
-  fileName,
+  fileContent: {
+    ...fileContent,
+    required: false,
+    clean: cleanOptionalDataInput,
+    comments:
+      "The new binary or text body of the file. Leave empty to keep the current content and update only the file's metadata.",
+  },
+  fileName: {
+    ...fileName,
+    comments:
+      "The new name of the file, including its extension. Leave empty to keep the current name.",
+  },
   fields,
 };

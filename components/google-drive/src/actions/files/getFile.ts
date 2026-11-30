@@ -1,6 +1,6 @@
 import { action } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
-import { FOLDER_MIME_TYPE, STAGGER_EVERY_N_CHUNKS } from "../../constants";
+import { FOLDER_MIME_TYPE, SHARED_DRIVE_PARAMS, STAGGER_EVERY_N_CHUNKS } from "../../constants";
 import { getFileInputs } from "../../inputs";
 import { streamToBuffer } from "../../util";
 import { getFileExamplePayload } from "../../examplePayloads";
@@ -19,7 +19,7 @@ export const getFile = action({
     const { data: metadata } = await drive.files.get({
       fileId,
       fields: "mimeType,exportLinks,size,name",
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
 
     const fileSize = Number.parseInt(metadata.size || "0", 10);
@@ -82,6 +82,7 @@ export const getFile = action({
           {
             fileId,
             alt: "media",
+            ...SHARED_DRIVE_PARAMS,
           },
           {
             responseType: "stream",

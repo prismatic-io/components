@@ -28,6 +28,41 @@ describe("copyFile", () => {
     });
   });
 
+  test("sends the name and parent folder when both are given", async () => {
+    nock(DRIVE)
+      .post("/drive/v3/files/source-file/copy", {
+        name: "copy.xlsx",
+        parents: ["target-folder"],
+      })
+      .query({ supportsAllDrives: "true" })
+      .reply(200, { name: "copy.xlsx" });
+
+    const { result } = await invoke(copyFile, {
+      connection,
+      fileId: "source-file",
+      fileName: "copy.xlsx",
+      folderId: "target-folder",
+    });
+
+    expect(result.data).toEqual({ name: "copy.xlsx" });
+  });
+
+  test("leaves the name and parent folder out of the body when they are omitted", async () => {
+    nock(DRIVE)
+      .post("/drive/v3/files/source-file/copy", {})
+      .query({ supportsAllDrives: "true" })
+      .reply(200, { name: "source.xlsx" });
+
+    const { result } = await invoke(copyFile, {
+      connection,
+      fileId: "source-file",
+      fileName: undefined,
+      folderId: undefined,
+    });
+
+    expect(result.data).toEqual({ name: "source.xlsx" });
+  });
+
   test("surfaces an API error", async () => {
     nock(DRIVE)
       .post("/drive/v3/files/missing-file/copy")
@@ -39,7 +74,7 @@ describe("copyFile", () => {
         connection,
         fileId: "missing-file",
         fileName: "copy.xlsx",
-        folderId: undefined,
+        folderId: "target-folder",
       }),
     ).rejects.toThrow();
   });

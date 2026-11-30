@@ -1,5 +1,6 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { SHARED_DRIVE_PARAMS } from "../../constants";
 import { getFileMetadataInputs } from "../../inputs";
 import { getFileMetadataOutputSchema } from "../../outputSchemas";
 import { getFileMetadataExamplePayload } from "../../examplePayloads";
@@ -16,7 +17,7 @@ export const getFileMetadata = action({
     const { data } = await drive.files.get({
       fileId,
       fields: metadataFields,
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
 
     return {

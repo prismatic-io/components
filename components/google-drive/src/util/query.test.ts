@@ -1,4 +1,25 @@
-import { escapeDriveQueryValue } from "./query";
+import { MY_DRIVE } from "../constants";
+import { escapeDriveQueryValue, getParentsField, isMyDrive } from "./query";
+
+describe("isMyDrive", () => {
+  test("recognizes only the My Drive sentinel", () => {
+    expect(isMyDrive(MY_DRIVE)).toBe(true);
+    expect(isMyDrive("0AAvGyortvuqEXAMPLE")).toBe(false);
+    expect(isMyDrive("")).toBe(false);
+    expect(isMyDrive(undefined)).toBe(false);
+  });
+});
+
+describe("getParentsField", () => {
+  test("wraps a folder ID as the only parent", () => {
+    expect(getParentsField("folder-id")).toEqual({ parents: ["folder-id"] });
+  });
+
+  test("returns no parents key when the folder ID is omitted", () => {
+    expect(getParentsField(undefined)).toEqual({});
+    expect(getParentsField("")).toEqual({});
+  });
+});
 
 const QUOTE = String.fromCharCode(39);
 const BACKSLASH = String.fromCharCode(92);

@@ -2,6 +2,7 @@ import { action, util } from "@prismatic-io/spectral";
 import { handleErrors, sendRawRequest } from "@prismatic-io/spectral/http";
 import { rawRequestInputs } from "../../inputs";
 import { rawRequestExamplePayload } from "../../examplePayloads";
+import { getToken } from "../../util";
 
 const rawRequest = action({
   display: {
@@ -11,12 +12,13 @@ const rawRequest = action({
   inputs: rawRequestInputs,
   performSafety: "notAllowed",
   perform: async (context, { connection, ...requestParams }) => {
+    const token = getToken(connection);
     try {
       const { data } = await sendRawRequest(
         "https://www.googleapis.com/drive/v3",
         { ...requestParams, debugRequest: context.debug.enabled },
         {
-          Authorization: `Bearer ${connection?.token?.access_token}`,
+          Authorization: `Bearer ${token}`,
         },
       );
       return { data };

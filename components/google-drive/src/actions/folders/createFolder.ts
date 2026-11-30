@@ -1,7 +1,9 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
-import { FOLDER_MIME_TYPE } from "../../constants";
+import { FOLDER_MIME_TYPE, SHARED_DRIVE_PARAMS } from "../../constants";
 import { createFolderInputs } from "../../inputs";
+import { createFolderOutputSchema } from "../../outputSchemas";
+import { getParentsField } from "../../util";
 import { createFolderExamplePayload } from "../../examplePayloads";
 
 export const createFolder = action({
@@ -16,10 +18,10 @@ export const createFolder = action({
     const { data } = await drive.files.create({
       requestBody: {
         name: folderName,
-        parents: [parentFolderId],
+        ...getParentsField(parentFolderId),
         mimeType: FOLDER_MIME_TYPE,
       },
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
 
     return {
@@ -27,6 +29,10 @@ export const createFolder = action({
     };
   },
   inputs: createFolderInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: createFolderOutputSchema,
+  }),
 
   examplePerform: async (_context, { folderName }): Promise<{ data: unknown }> => ({
     data: {

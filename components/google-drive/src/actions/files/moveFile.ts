@@ -1,6 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { SHARED_DRIVE_PARAMS } from "../../constants";
 import { moveFileInputs } from "../../inputs";
+import { moveFileOutputSchema } from "../../outputSchemas";
 import { moveFileExamplePayload } from "../../examplePayloads";
 
 export const moveFile = action({
@@ -11,21 +13,26 @@ export const moveFile = action({
   performSafety: "notAllowed",
   perform: async (_context, { connection, fileId, folderId }) => {
     const drive = createClient(connection);
-    const file = await drive.files.get({
+    const { data: file } = await drive.files.get({
       fileId,
       fields: "parents",
+      ...SHARED_DRIVE_PARAMS,
     });
-    const previousParents = file.data.parents.join(",");
+    const previousParents = (file.parents ?? []).join(",");
     const { data } = await drive.files.update({
       fileId,
       addParents: folderId,
-      removeParents: previousParents,
-      supportsAllDrives: true,
+      ...(previousParents ? { removeParents: previousParents } : {}),
+      ...SHARED_DRIVE_PARAMS,
     });
 
     return { data };
   },
   inputs: moveFileInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: moveFileOutputSchema,
+  }),
   examplePerform: async (): Promise<{ data: unknown }> => moveFileExamplePayload,
   examplePayload: moveFileExamplePayload,
 });

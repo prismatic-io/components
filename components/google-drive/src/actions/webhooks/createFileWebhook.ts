@@ -1,7 +1,7 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { v4 as uuid_v4 } from "uuid";
 import { createClient } from "../../client";
-import { WEBHOOK_CHANNEL_TYPE } from "../../constants";
+import { SHARED_DRIVE_PARAMS, WEBHOOK_CHANNEL_TYPE } from "../../constants";
 import { createFileWebhookInputs } from "../../inputs";
 import { createFileWebhookOutputSchema } from "../../outputSchemas";
 import { createFileWebhookExamplePayload } from "../../examplePayloads";
@@ -27,7 +27,7 @@ export const createFileWebhook = action({
         address: params.endpoint,
         expiration: params.expiration,
       },
-      supportsAllDrives: true,
+      ...SHARED_DRIVE_PARAMS,
     });
     return { data };
   },

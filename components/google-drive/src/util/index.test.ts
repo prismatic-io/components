@@ -81,6 +81,10 @@ describe("getToken", () => {
   test("throws a ConnectionError when the access token is absent", () => {
     expect(() => getToken(createConnection(connectionDefinition, {}, {}))).toThrow(ConnectionError);
   });
+
+  test("throws a ConnectionError when the connection carries no token object", () => {
+    expect(() => getToken({ ...connection, token: undefined })).toThrow(ConnectionError);
+  });
 });
 
 describe("getOauth", () => {

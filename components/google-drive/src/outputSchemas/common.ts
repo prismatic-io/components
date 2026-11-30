@@ -277,6 +277,9 @@ export const fileSchema = {
         canEnableInheritedPermissions: { type: "boolean" },
         canModifyEditorContentRestriction: { type: "boolean" },
         canModifyOwnerContentRestriction: { type: "boolean" },
+        canChangeItemDownloadRestriction: { type: "boolean" },
+        canStartApproval: { type: "boolean" },
+        canAccessViaGenAi: { type: "boolean" },
         canMoveTeamDriveItem: { type: "boolean" },
         canReadTeamDrive: { type: "boolean" },
       },
@@ -342,6 +345,34 @@ export const fileSchema = {
       required: [],
     },
     contentRestrictions: { type: "array", items: contentRestrictionSchema },
+    downloadRestrictions: {
+      type: "object",
+      properties: {
+        itemDownloadRestriction: downloadRestrictionSchema,
+        effectiveDownloadRestrictionWithContext: downloadRestrictionSchema,
+      },
+      required: [],
+    },
+    clientEncryptionDetails: {
+      type: "object",
+      properties: {
+        encryptionState: { type: "string" },
+        decryptionMetadata: {
+          type: "object",
+          properties: {
+            wrappedKey: { type: "string" },
+            kaclsId: { type: "string" },
+            kaclsName: { type: "string" },
+            aes256GcmChunkSize: { type: "string" },
+            jwt: { type: "string" },
+            keyFormat: { type: "string" },
+            encryptionResourceKeyHash: { type: "string" },
+          },
+          required: [],
+        },
+      },
+      required: [],
+    },
     resourceKey: { type: "string" },
     linkShareMetadata: {
       type: "object",

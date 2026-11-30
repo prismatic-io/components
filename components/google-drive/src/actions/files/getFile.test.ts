@@ -22,6 +22,25 @@ describe("getFile", () => {
     expect(Buffer.from(result.data as Uint8Array).toString()).toBe("hello");
   });
 
+  test("downloads the content with shared-drive support", async () => {
+    nock(DRIVE)
+      .get("/drive/v3/files/shared-file")
+      .query({ fields: "mimeType,exportLinks,size,name", supportsAllDrives: "true" })
+      .reply(200, { mimeType: "text/plain", size: "5", name: "a.txt" });
+    nock(DRIVE)
+      .get("/drive/v3/files/shared-file")
+      .query({ alt: "media", supportsAllDrives: "true" })
+      .reply(200, "hello");
+
+    const { result } = await invoke(getFile, {
+      connection,
+      fileId: "shared-file",
+      exportType: undefined,
+    });
+
+    expect(Buffer.from(result.data as Uint8Array).toString()).toBe("hello");
+  });
+
   test("returns an empty buffer with no error when metadata reports no size", async () => {
     nock(DRIVE)
       .get("/drive/v3/files/empty")

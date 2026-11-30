@@ -1,11 +1,16 @@
 import { util } from "@prismatic-io/spectral";
-import { MY_DRIVE } from "../constants";
+import { isMyDrive } from "./query";
 
 export const cleanStringInput = (value: unknown): string | undefined =>
   value ? util.types.toString(value) : undefined;
 
 export const cleanIntegerInput = (value: unknown): number | undefined =>
   value === undefined || value === null || value === "" ? undefined : util.types.toInt(value);
+
+export const cleanOptionalDataInput = (
+  value: unknown,
+): ReturnType<typeof util.types.toData> | undefined =>
+  value === undefined || value === null || value === "" ? undefined : util.types.toData(value);
 
 export const cleanArrayInput = (value: unknown): string[] => {
   if (Array.isArray(value)) {
@@ -16,7 +21,7 @@ export const cleanArrayInput = (value: unknown): string[] => {
 
 export const cleanItemInput = (value: unknown): string | undefined => {
   const string = cleanStringInput(value);
-  if (value === MY_DRIVE) {
+  if (isMyDrive(value)) {
     return undefined;
   }
   if (string) {

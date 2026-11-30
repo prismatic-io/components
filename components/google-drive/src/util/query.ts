@@ -1,5 +1,7 @@
 import { MY_DRIVE } from "../constants";
 
+export const isMyDrive = (driveId: unknown): boolean => driveId === MY_DRIVE;
+
 export const getDriveQueryParams = (
   driveId: string,
 ):
@@ -15,7 +17,7 @@ export const getDriveQueryParams = (
       includeItemsFromAllDrives: boolean;
       corpora: string;
     } => {
-  if (driveId === MY_DRIVE) {
+  if (isMyDrive(driveId)) {
     return {
       supportsAllDrives: false,
       includeItemsFromAllDrives: false,
@@ -29,6 +31,9 @@ export const getDriveQueryParams = (
     corpora: driveId ? "drive" : undefined,
   };
 };
+
+export const getParentsField = (folderId: string | undefined): { parents?: string[] } =>
+  folderId ? { parents: [folderId] } : {};
 
 export const buildActivityFilter = (windowStart: string, triggerEvents: string[]): string => {
   const timeClause = `time > "${windowStart}"`;

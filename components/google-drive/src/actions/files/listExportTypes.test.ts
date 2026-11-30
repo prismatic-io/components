@@ -31,6 +31,17 @@ describe("listExportTypes", () => {
     ]);
   });
 
+  test("reads the file with shared-drive support", async () => {
+    nock(DRIVE)
+      .get("/drive/v3/files/shared-doc")
+      .query({ fields: "*", supportsAllDrives: "true" })
+      .reply(200, { exportLinks: { "application/pdf": "https://example.com/pdf" } });
+
+    const { result } = await invoke(listExportTypes, { connection, fileId: "shared-doc" });
+
+    expect(result.data).toEqual(["application/pdf"]);
+  });
+
   test("returns an empty array and logs a warning when the file has no export links", async () => {
     nock(DRIVE).get("/drive/v3/files/binary-file").query(true).reply(200, {});
 

@@ -409,9 +409,9 @@
   },
   "google-drive": {
     "name": "@prismatic-io/components-google-drive",
-    "version": "0.1.1",
-    "build": "02067feb457a3a13d7acfe42ae7f4b967e740a202f6116de524286a7646e24c1",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "f499f540d962e131208a9974d65feb909ec9d21a1fe26e4b5d75e6534429244e",
+    "spectral": "^10.39.3"
   },
   "google-gemini": {
     "name": "@prismatic-io/components-google-gemini",

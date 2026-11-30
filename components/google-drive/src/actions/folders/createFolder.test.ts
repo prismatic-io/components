@@ -24,6 +24,43 @@ describe("createFolder", () => {
     expect(result.data).toEqual({ name: "Pictures", description: "example" });
   });
 
+  test("sends the parent folder when one is given", async () => {
+    nock(DRIVE)
+      .post("/drive/v3/files", {
+        name: "Pictures",
+        parents: ["parent-folder"],
+        mimeType: "application/vnd.google-apps.folder",
+      })
+      .query({ supportsAllDrives: "true" })
+      .reply(200, { name: "Pictures" });
+
+    const { result } = await invoke(createFolder, {
+      connection,
+      folderName: "Pictures",
+      parentFolderId: "parent-folder",
+    });
+
+    expect(result.data).toEqual({ name: "Pictures" });
+  });
+
+  test("leaves the parent folder out of the body when it is omitted", async () => {
+    nock(DRIVE)
+      .post("/drive/v3/files", {
+        name: "Pictures",
+        mimeType: "application/vnd.google-apps.folder",
+      })
+      .query({ supportsAllDrives: "true" })
+      .reply(200, { name: "Pictures" });
+
+    const { result } = await invoke(createFolder, {
+      connection,
+      folderName: "Pictures",
+      parentFolderId: undefined,
+    });
+
+    expect(result.data).toEqual({ name: "Pictures" });
+  });
+
   test("surfaces an API error", async () => {
     nock(DRIVE)
       .post("/drive/v3/files")

@@ -34,4 +34,55 @@ describe("rawRequest", () => {
 
     expect(result.data).toEqual({ kind: "drive#fileList" });
   });
+
+  test("rejects a connection with no access token before sending anything", async () => {
+    const scope = nock(DRIVE).get("/drive/v3/files").reply(200, {});
+
+    await expect(
+      invoke(rawRequest, {
+        connection: createConnection(connectionDefinition, {}, {}),
+        url: "/files",
+        method: "GET",
+        data: undefined,
+        formData: undefined,
+        fileData: undefined,
+        fileDataFileNames: undefined,
+        queryParams: undefined,
+        headers: undefined,
+        responseType: "json",
+        timeout: undefined,
+        retryDelayMS: undefined,
+        retryAllErrors: undefined,
+        maxRetries: undefined,
+        useExponentialBackoff: undefined,
+      }),
+    ).rejects.toThrow("Did not receive a valid token.");
+    expect(scope.isDone()).toBe(false);
+  });
+
+  test("rejects a connection with no token object at all before sending anything", async () => {
+    const scope = nock(DRIVE).get("/drive/v3/files").reply(200, {});
+    const untokened = { ...connection, token: undefined };
+
+    await expect(
+      invoke(rawRequest, {
+        connection: untokened,
+        url: "/files",
+        method: "GET",
+        data: undefined,
+        formData: undefined,
+        fileData: undefined,
+        fileDataFileNames: undefined,
+        queryParams: undefined,
+        headers: undefined,
+        responseType: "json",
+        timeout: undefined,
+        retryDelayMS: undefined,
+        retryAllErrors: undefined,
+        maxRetries: undefined,
+        useExponentialBackoff: undefined,
+      }),
+    ).rejects.toThrow("Did not receive a valid token.");
+    expect(scope.isDone()).toBe(false);
+  });
 });
