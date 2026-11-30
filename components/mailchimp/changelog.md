@@ -1,5 +1,21 @@
 ## Changelog
 
+### 2026-11-30
+
+Fixed debug logs exposing the connection credential and several request defects, and improved action configuration:
+
+- Fixed debug mode logging the API key or OAuth access token in plain text; debug logs now redact the credential and also cover the webhook actions and the **List Events Webhook** trigger
+- Fixed **Update Member** failing because its request was sent to a malformed member path
+- Fixed **Update Webhook** being rejected by Mailchimp when the webhook URL was left unchanged
+- Fixed **List Events Webhook** keeping its previous events and sources after a redeploy with a different selection; the existing webhook is now updated in place
+- Updated the **OAuth 2.0** connection to report a clear error when the access token is missing or Mailchimp returns no data center for the account
+- Added the **Select Cart Line Item** data source to **Get Cart Line Item** and **Delete Cart Line Item** for choosing a line item from a dropdown, and updated **Select Order Line Item** to return an empty list until an order is selected
+- Updated the delete and archive actions (**Delete List**, **Delete Member**, **Archive Member**, **Delete Customer**, **Delete Product**, **Delete Order**, **Delete Order Line Item**, **Delete Cart**, **Delete Cart Line Item**, and **Delete Webhook**) to return a record confirming the deletion with the deleted ID instead of an empty response
+- Updated **Add Customer** and **Update Customer** to group their address inputs into **Address**
+- Updated the list actions (**Get Lists Info**, **List Account Orders**, **List Campaigns**, **List Cart Line Items**, **List Carts**, **List Customers**, **List Members**, **List Order Line Items**, **List Orders**, **List Products**) to group **Result Count** and **Offset** into **Pagination** as number inputs; **Fetch All** stays a top-level toggle
+- Added inline action calling support to 42 actions for improved example output during configuration
+- Added output schemas to 41 actions for improved field mapping during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

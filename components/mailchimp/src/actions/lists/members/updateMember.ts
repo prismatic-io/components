@@ -1,25 +1,20 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { updateMemberOutputSchema } from "../../../outputSchemas";
+import { updateMemberExamplePayload } from "../../../examplePayloads";
 import { createClient } from "../../../client";
-import {
-  listId,
-  subscriberHash,
-  email,
-  language,
-  status,
-  emailType,
-  mergeFields,
-  interests,
-  vip,
-  connectionInput,
-  skipMerged,
-  marketingPermissionsArray,
-} from "../../../inputs";
+import { updateMemberInputs } from "../../../inputs";
 
 export const updateMember = action({
   display: {
     label: "Update Member",
     description: "Update a specific member in a given list",
   },
+  examplePayload: updateMemberExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: updateMemberOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
     let marketingPermissions = [];
@@ -31,8 +26,7 @@ export const updateMember = action({
       }
     }
     const { data } = await client.patch(
-      `/lists/${params.listId}/members/
-        ${params.subscriberHash}`,
+      `/lists/${params.listId}/members/${encodeURIComponent(params.subscriberHash)}`,
       {
         ...(params.email && { email_address: params.email }),
         ...(params.emailType && { email_type: params.emailType }),
@@ -55,20 +49,8 @@ export const updateMember = action({
     );
     return { data };
   },
-  inputs: {
-    skipMerged,
-    listId,
-    subscriberHash,
-    email: { ...email, required: false },
-    language: { ...language, required: false },
-    status: { ...status, required: false },
-    emailType,
-    mergeFields,
-    interests,
-    vip,
-    marketingPermissionsArray,
-    connection: connectionInput,
-  },
+  examplePerform: async () => updateMemberExamplePayload,
+  inputs: updateMemberInputs,
 });
 
 export default updateMember;

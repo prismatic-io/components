@@ -1,5 +1,6 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
-import { connectionInput, listId } from "../inputs";
+import { selectWebhookInputs } from "../inputs";
+import { selectWebhookExamplePayload } from "../examplePayloads";
 import type { MailchimpWebhook } from "../types";
 import { listWebhooks } from "../utils/webhooks";
 
@@ -9,10 +10,7 @@ export const selectWebhook = dataSource({
     description:
       "Select a webhook configured for a specific Mailchimp list/audience.",
   },
-  inputs: {
-    connection: connectionInput,
-    listId: { ...listId, dataSource: undefined },
-  },
+  inputs: selectWebhookInputs,
   perform: async (_context, { connection, listId }) => {
     const webhooks = await listWebhooks(connection, listId);
 
@@ -26,14 +24,7 @@ export const selectWebhook = dataSource({
     return { result };
   },
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [
-      {
-        label: "https://example.com/webhook",
-        key: "f4c8b5d2e3",
-      },
-    ],
-  },
+  examplePayload: selectWebhookExamplePayload,
 });
 
 export default selectWebhook;

@@ -1,23 +1,21 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { connectionInput, storeId } from "../inputs";
+import { selectCustomerExamplePayload } from "../examplePayloads";
+import { selectCustomerInputs } from "../inputs";
 import type { MailchimpCustomer } from "../types";
 import { paginatedRequest } from "../utils/pagination";
 
 export const selectCustomer = dataSource({
   display: {
     label: "Select Customer",
-    description: "Select a Mailchimp e-commerce customer",
+    description: "Select a Mailchimp e-commerce customer.",
   },
-  inputs: {
-    connection: connectionInput,
-    storeId: { ...storeId, required: true, dataSource: undefined },
-  },
+  inputs: selectCustomerInputs,
   perform: async (_context, { connection, storeId }) => {
     const client = await createClient(connection);
     const { data } = await paginatedRequest<MailchimpCustomer>({
       client,
-      endpoint: `/ecommerce/stores/${storeId}/customers`,
+      endpoint: `/ecommerce/stores/${encodeURIComponent(storeId)}/customers`,
       dataKey: "customers",
       fetchAll: true,
     });
@@ -31,6 +29,7 @@ export const selectCustomer = dataSource({
     return { result };
   },
   dataSourceType: "picklist",
+  examplePayload: selectCustomerExamplePayload,
 });
 
 export default selectCustomer;

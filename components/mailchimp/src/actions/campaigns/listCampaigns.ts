@@ -1,6 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { listCampaignsOutputSchema } from "../../outputSchemas";
+import { listCampaignsExamplePayload } from "../../examplePayloads";
 import { createClient } from "../../client";
-import { connectionInput, count, offset, fetchAll } from "../../inputs";
+import { listCampaignsInputs } from "../../inputs";
 import { paginatedRequest } from "../../utils/pagination";
 
 export const listCampaigns = action({
@@ -8,6 +10,12 @@ export const listCampaigns = action({
     label: "List Campaigns",
     description: "Get all campaigns in an account",
   },
+  examplePayload: listCampaignsExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listCampaignsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
 
@@ -16,11 +24,12 @@ export const listCampaigns = action({
       endpoint: "/campaigns",
       dataKey: "campaigns",
       fetchAll: params.fetchAll,
-      count: params.count,
-      offset: params.offset,
+      count: params.pagination?.count,
+      offset: params.pagination?.offset,
     });
   },
-  inputs: { count, offset, fetchAll, connection: connectionInput },
+  examplePerform: async () => listCampaignsExamplePayload,
+  inputs: listCampaignsInputs,
 });
 
 export default listCampaigns;

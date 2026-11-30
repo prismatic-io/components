@@ -1,4 +1,3 @@
-//#region src/types.d.ts
 interface WebhookEvents {
   subscribe: boolean;
   unsubscribe: boolean;
@@ -19,13 +18,9 @@ interface MailchimpWebhook {
   sources: WebhookSources;
   list_id: string;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "mailchimp";
   public: true;
@@ -120,6 +115,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
         success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -245,1807 +241,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
-    }>;
-    listCampaigns: import("@prismatic-io/spectral").ActionDefinition<{
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    sendCampaign: import("@prismatic-io/spectral").ActionDefinition<{
-      campaignId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getMember: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      subscriberHash: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    deleteMember: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      subscriberHash: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    updateMember: import("@prismatic-io/spectral").ActionDefinition<{
-      skipMerged: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      subscriberHash: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      email: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      language: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      status: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      emailType: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      mergeFields: {
-        label: string;
-        type: "string";
-        collection: "keyvaluelist";
-        required: false;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (values: unknown) => Record<string, unknown>;
-      };
-      interests: {
-        label: string;
-        type: "string";
-        collection: "keyvaluelist";
-        required: false;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (values: unknown) => Record<string, unknown>;
-      };
-      vip: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      marketingPermissionsArray: {
-        label: string;
-        type: "code";
-        language: "json";
-        required: false;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    archiveMember: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      subscriberHash: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listMembers: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    addMember: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      email: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      language: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      status: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      emailType: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      mergeFields: {
-        label: string;
-        type: "string";
-        collection: "keyvaluelist";
-        required: false;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (values: unknown) => Record<string, unknown>;
-      };
-      tags: {
-        label: string;
-        type: "string";
-        collection: "valuelist";
-        required: false;
-        comments: string;
-        example: string;
-        placeholder: string;
-      };
-      interests: {
-        label: string;
-        type: "string";
-        collection: "keyvaluelist";
-        required: false;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (values: unknown) => Record<string, unknown>;
-      };
-      vip: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    deleteList: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getListsInfo: import("@prismatic-io/spectral").ActionDefinition<{
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    addList: import("@prismatic-io/spectral").ActionDefinition<{
-      company: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address1: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address2: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      city: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      state: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      postalCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      phone: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      country: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      name: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      fromEmail: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      fromName: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      subject: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      language: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      marketingPermissions: {
-        required: false;
-        label: string;
-        type: "boolean";
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      emailTypeOption: {
-        label: string;
-        type: "boolean";
-        required: true;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      permissionReminder: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getList: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    updateList: import("@prismatic-io/spectral").ActionDefinition<{
-      listId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      company: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address1: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address2: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      city: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      state: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      postalCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      phone: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      country: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      name: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      fromEmail: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      fromName: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      subject: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      language: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      marketingPermissions: {
-        required: false;
-        label: string;
-        type: "boolean";
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      emailTypeOption: {
-        label: string;
-        type: "boolean";
-        required: true;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      permissionReminder: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listStores: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getProductInfo: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      productId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getStore: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    addCustomer: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      customerId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      email: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      optInStatus: {
-        label: string;
-        type: "boolean";
-        required: true;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      company: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      firstName: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      lastName: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address1: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address2: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      city: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      countryCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      provinceCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      postalCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      province: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      country: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    deleteCustomer: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      customerId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    updateCustomer: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      customerId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      optInStatus: {
-        label: string;
-        type: "boolean";
-        required: true;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      company: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      firstName: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      lastName: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address1: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      address2: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      city: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      province: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      provinceCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      postalCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      country: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      countryCode: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listCustomers: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    getCustomerInfo: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      customerId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listProducts: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    deleteProduct: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      productId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listOrders: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    deleteOrder: import("@prismatic-io/spectral").ActionDefinition<{
-      orderId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getOrderInfo: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      orderId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listAccountOrders: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    deleteOrderLineItem: import("@prismatic-io/spectral").ActionDefinition<{
-      orderId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      lineId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getOrderLineItem: import("@prismatic-io/spectral").ActionDefinition<{
-      orderId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      lineId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listOrderLineItems: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      orderId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    deleteCart: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      cartId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listCarts: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
-    }>;
-    getCart: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      cartId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    deleteCartLineItem: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      cartId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      lineId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    getCartLineItem: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      cartId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      lineId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    listCartLineItem: import("@prismatic-io/spectral").ActionDefinition<{
-      storeId: {
-        required: true;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      cartId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        dataSource: string;
-      };
-      count: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      offset: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        default: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: Record<string, unknown>;
     }>;
     rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
       url: {
@@ -2184,6 +379,1980 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
+    addMember: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      email: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      status: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      language: {
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      emailType: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      mergeFields: {
+        label: string;
+        type: "string";
+        collection: "keyvaluelist";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (values: unknown) => Record<string, unknown>;
+      };
+      tags: {
+        label: string;
+        type: "string";
+        collection: "valuelist";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (values: unknown) => string[];
+      };
+      interests: {
+        label: string;
+        type: "string";
+        collection: "keyvaluelist";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (values: unknown) => Record<string, unknown>;
+      };
+      vip: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    archiveMember: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      subscriberHash: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    deleteMember: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      subscriberHash: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getMember: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      subscriberHash: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listMembers: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    updateMember: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      subscriberHash: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      email: {
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      language: {
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      status: {
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      emailType: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      mergeFields: {
+        label: string;
+        type: "string";
+        collection: "keyvaluelist";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (values: unknown) => Record<string, unknown>;
+      };
+      interests: {
+        label: string;
+        type: "string";
+        collection: "keyvaluelist";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (values: unknown) => Record<string, unknown>;
+      };
+      vip: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      marketingPermissionsArray: {
+        label: string;
+        type: "code";
+        language: "json";
+        required: false;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      skipMerged: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    addList: import("@prismatic-io/spectral").ActionDefinition<{
+      name: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      permissionReminder: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      emailTypeOption: {
+        label: string;
+        type: "boolean";
+        required: true;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      fromName: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fromEmail: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      subject: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      language: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      company: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      address1: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      address2: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      city: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      state: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      postalCode: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      country: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      phone: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      marketingPermissions: {
+        required: boolean;
+        label: string;
+        type: "boolean";
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    deleteList: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getList: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    getListsInfo: import("@prismatic-io/spectral").ActionDefinition<{
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    updateList: import("@prismatic-io/spectral").ActionDefinition<{
+      listId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      name: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      permissionReminder: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      emailTypeOption: {
+        label: string;
+        type: "boolean";
+        required: true;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      fromName: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fromEmail: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      subject: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      language: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      company: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      address1: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      address2: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      city: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      state: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      postalCode: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      country: {
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+      };
+      phone: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      marketingPermissions: {
+        required: boolean;
+        label: string;
+        type: "boolean";
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    getStore: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listStores: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    deleteProduct: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      productId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getProductInfo: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      productId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listProducts: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    deleteOrder: import("@prismatic-io/spectral").ActionDefinition<{
+      orderId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getOrderInfo: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      orderId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listAccountOrders: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    listOrders: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    deleteOrderLineItem: import("@prismatic-io/spectral").ActionDefinition<{
+      orderId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      lineId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getOrderLineItem: import("@prismatic-io/spectral").ActionDefinition<{
+      orderId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      lineId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listOrderLineItems: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      orderId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    addCustomer: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      customerId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      email: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      optInStatus: {
+        label: string;
+        type: "boolean";
+        required: true;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      company: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      firstName: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      lastName: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      address: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          address1: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          address2: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          city: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          province: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          provinceCode: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          postalCode: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          country: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          countryCode: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    deleteCustomer: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      customerId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getCustomerInfo: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      customerId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listCustomers: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    updateCustomer: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      customerId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      optInStatus: {
+        label: string;
+        type: "boolean";
+        required: true;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      company: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      firstName: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      lastName: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      address: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          address1: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          address2: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          city: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          province: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          provinceCode: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          postalCode: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          country: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          countryCode: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    deleteCart: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      cartId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getCart: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      cartId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listCarts: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    deleteCartLineItem: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      cartId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      lineId: {
+        dataSource: string;
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    getCartLineItem: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      cartId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      lineId: {
+        dataSource: string;
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listCartLineItem: import("@prismatic-io/spectral").ActionDefinition<{
+      storeId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      cartId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    listCampaigns: import("@prismatic-io/spectral").ActionDefinition<{
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          count: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          offset: {
+            label: string;
+            type: "number";
+            required: false;
+            placeholder: string;
+            example: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: Record<string, unknown>;
+    }>;
+    sendCampaign: import("@prismatic-io/spectral").ActionDefinition<{
+      campaignId: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        dataSource: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
   };
   connections: (import("@prismatic-io/spectral").KeyedConnection<{
     oauth2Type: import("@prismatic-io/spectral").OAuth2Type.AuthorizationCode;
@@ -2240,8 +2409,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       debugRequest: {
         label: string;
-        comments: string;
         type: "boolean";
+        required: false;
+        shown: false;
+        comments: string;
         default: string;
       };
     };
@@ -2263,8 +2434,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       debugRequest: {
         label: string;
-        comments: string;
         type: "boolean";
+        required: false;
+        shown: false;
+        comments: string;
         default: string;
       };
     };
@@ -2302,7 +2475,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       storeId: {
-        required: true;
+        required: boolean;
         dataSource: any;
         label: string;
         type: "string";
@@ -2320,7 +2493,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       storeId: {
-        required: true;
+        required: boolean;
         dataSource: any;
         label: string;
         type: "string";
@@ -2356,7 +2529,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       storeId: {
-        required: true;
+        required: boolean;
         dataSource: any;
         label: string;
         type: "string";
@@ -2374,7 +2547,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       storeId: {
-        required: true;
+        required: boolean;
         dataSource: any;
         label: string;
         type: "string";
@@ -2391,6 +2564,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown) => string | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
     selectCart: import("@prismatic-io/spectral").DataSourceDefinition<{
@@ -2401,10 +2575,38 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       storeId: {
-        required: true;
+        required: boolean;
         dataSource: any;
         label: string;
         type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
+    selectCartLineItem: import("@prismatic-io/spectral").DataSourceDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      storeId: {
+        required: boolean;
+        dataSource: any;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      cartId: {
+        dataSource: any;
+        label: string;
+        type: "string";
+        required: true;
         placeholder: string;
         example: string;
         comments: string;

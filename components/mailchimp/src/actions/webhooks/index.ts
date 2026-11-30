@@ -1,8 +1,8 @@
-import addWebhook from "./add";
-import deleteWebhook from "./delete";
-import getWebhook from "./get";
-import listWebhooks from "./list";
-import updateWebhook from "./update";
+import addWebhook from "./addWebhook";
+import deleteWebhook from "./deleteWebhook";
+import getWebhook from "./getWebhook";
+import listWebhooks from "./listWebhooks";
+import updateWebhook from "./updateWebhook";
 
 export default {
   addWebhook,

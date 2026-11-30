@@ -1,6 +1,7 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { connectionInput, storeId, orderId } from "../inputs";
+import { selectOrderLineItemInputs } from "../inputs";
+import { selectOrderLineItemExamplePayload } from "../examplePayloads";
 import type { MailchimpOrderLineItem } from "../types";
 import { paginatedRequest } from "../utils/pagination";
 
@@ -10,16 +11,15 @@ export const selectOrderLineItem = dataSource({
     description:
       "Select a line item from an order in a Mailchimp e-commerce store.",
   },
-  inputs: {
-    connection: connectionInput,
-    storeId: { ...storeId, required: true, dataSource: undefined },
-    orderId: { ...orderId, dataSource: undefined },
-  },
+  inputs: selectOrderLineItemInputs,
   perform: async (_context, { connection, storeId, orderId }) => {
+    if (!orderId) {
+      return { result: [] };
+    }
     const client = await createClient(connection);
     const { data } = await paginatedRequest<MailchimpOrderLineItem>({
       client,
-      endpoint: `/ecommerce/stores/${storeId}/orders/${orderId}/lines`,
+      endpoint: `/ecommerce/stores/${encodeURIComponent(storeId)}/orders/${encodeURIComponent(orderId)}/lines`,
       dataKey: "lines",
       fetchAll: true,
     });
@@ -37,14 +37,7 @@ export const selectOrderLineItem = dataSource({
     return { result };
   },
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [
-      {
-        label: "T-Shirt - Size L Blue",
-        key: "line_abc123",
-      },
-    ],
-  },
+  examplePayload: selectOrderLineItemExamplePayload,
 });
 
 export default selectOrderLineItem;

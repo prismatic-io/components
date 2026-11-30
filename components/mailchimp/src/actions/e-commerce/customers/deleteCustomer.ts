@@ -1,24 +1,35 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { deleteCustomerOutputSchema } from "../../../outputSchemas";
+import { deleteCustomerExamplePayload } from "../../../examplePayloads";
 import { createClient } from "../../../client";
-import { storeId, customerId, connectionInput } from "./../../../inputs";
+import { deleteCustomerInputs } from "./../../../inputs";
 
 export const deleteCustomer = action({
   display: {
     label: "Delete Customer",
     description: "Delete a customer from a store",
   },
+  examplePayload: deleteCustomerExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: deleteCustomerOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
-    const { data } = await client.delete(
-      `/ecommerce/stores/${params.storeId}/customers/${params.customerId}`,
+    await client.delete(
+      `/ecommerce/stores/${encodeURIComponent(params.storeId)}/customers/${encodeURIComponent(params.customerId)}`,
     );
-    return { data };
+    return {
+      data: {
+        success: true,
+        id: params.customerId,
+        message: "Customer deleted successfully",
+      },
+    };
   },
-  inputs: {
-    storeId: { ...storeId, required: true },
-    customerId: { ...customerId, required: true },
-    connection: connectionInput,
-  },
+  examplePerform: async () => deleteCustomerExamplePayload,
+  inputs: deleteCustomerInputs,
 });
 
 export default deleteCustomer;

@@ -1,13 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { listAccountOrdersOutputSchema } from "../../../outputSchemas";
+import { listAccountOrdersExamplePayload } from "../../../examplePayloads";
 import { createClient } from "../../../client";
-import { connectionInput, count, offset, fetchAll } from "../../../inputs";
+import { listAccountOrdersInputs } from "../../../inputs";
 import { paginatedRequest } from "../../../utils/pagination";
 
-export const getProductInfo = action({
+export const listAccountOrders = action({
   display: {
     label: "List Account Orders",
     description: "Get information about an account's orders",
   },
+  examplePayload: listAccountOrdersExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listAccountOrdersOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
 
@@ -16,11 +24,12 @@ export const getProductInfo = action({
       endpoint: "/ecommerce/orders",
       dataKey: "orders",
       fetchAll: params.fetchAll,
-      count: params.count,
-      offset: params.offset,
+      count: params.pagination?.count,
+      offset: params.pagination?.offset,
     });
   },
-  inputs: { connection: connectionInput, count, offset, fetchAll },
+  examplePerform: async () => listAccountOrdersExamplePayload,
+  inputs: listAccountOrdersInputs,
 });
 
-export default getProductInfo;
+export default listAccountOrders;

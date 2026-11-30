@@ -1,23 +1,20 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { addMemberOutputSchema } from "../../../outputSchemas";
+import { addMemberExamplePayload } from "../../../examplePayloads";
 import { createClient } from "../../../client";
-import {
-  listId,
-  email,
-  language,
-  status,
-  emailType,
-  mergeFields,
-  tags,
-  interests,
-  vip,
-  connectionInput,
-} from "../../../inputs";
+import { addMemberInputs } from "../../../inputs";
 
 export const addMember = action({
   display: {
     label: "Add Member",
     description: "Add a new member to a list",
   },
+  examplePayload: addMemberExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: addMemberOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
     const { data } = await client.post(`/lists/${params.listId}/members`, {
@@ -36,18 +33,8 @@ export const addMember = action({
     });
     return { data };
   },
-  inputs: {
-    listId,
-    email,
-    language: { ...language, required: false },
-    status,
-    emailType,
-    mergeFields,
-    tags,
-    interests,
-    vip,
-    connection: connectionInput,
-  },
+  examplePerform: async () => addMemberExamplePayload,
+  inputs: addMemberInputs,
 });
 
 export default addMember;

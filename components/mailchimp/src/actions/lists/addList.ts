@@ -1,30 +1,20 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { addListOutputSchema } from "../../outputSchemas";
+import { addListExamplePayload } from "../../examplePayloads";
 import { createClient } from "../../client";
-import {
-  company,
-  address1,
-  address2,
-  city,
-  country,
-  name,
-  phone,
-  postalCode,
-  fromEmail,
-  fromName,
-  subject,
-  language,
-  marketingPermissions,
-  emailTypeOption,
-  permissionReminder,
-  state,
-  connectionInput,
-} from "../../inputs";
+import { addListInputs } from "../../inputs";
 
 export const addList = action({
   display: {
     label: "Add List",
-    description: "Create a new list in your Mailchimp account",
+    description: "Create a new list in the Mailchimp account.",
   },
+  examplePayload: addListExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: addListOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
     const { data } = await client.post("/lists", {
@@ -51,25 +41,8 @@ export const addList = action({
     });
     return { data };
   },
-  inputs: {
-    company: { ...company, required: false },
-    address1: { ...address1, required: true },
-    address2,
-    city: { ...city, required: true },
-    state,
-    postalCode,
-    phone,
-    country: { ...country, required: true },
-    name,
-    fromEmail,
-    fromName,
-    subject,
-    language,
-    marketingPermissions: { ...marketingPermissions, required: false },
-    emailTypeOption,
-    permissionReminder,
-    connection: connectionInput,
-  },
+  examplePerform: async () => addListExamplePayload,
+  inputs: addListInputs,
 });
 
 export default addList;

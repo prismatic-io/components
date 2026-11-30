@@ -7,6 +7,7 @@ import selectMember from "./selectMember";
 import selectOrder from "./selectOrder";
 import selectOrderLineItem from "./selectOrderLineItem";
 import selectCart from "./selectCart";
+import selectCartLineItem from "./selectCartLineItem";
 import selectWebhook from "./selectWebhook";
 
 export default {
@@ -19,5 +20,6 @@ export default {
   selectOrder,
   selectOrderLineItem,
   selectCart,
+  selectCartLineItem,
   selectWebhook,
 };

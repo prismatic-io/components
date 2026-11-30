@@ -1,6 +1,10 @@
-import { createClient as createHttpClient } from "@prismatic-io/spectral/http";
+import {
+  createClient as createHttpClient,
+  type HttpClient,
+} from "@prismatic-io/spectral/http";
 import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
 import { mailchimpConnection, mailchimpOAuthConnection } from "./connections";
+import { OAUTH_METADATA_URL } from "./constants";
 
 interface ParsedConnection {
   baseUrl: string;
@@ -22,14 +26,27 @@ export const parseConnection = async (
   }
 
   if (connection.key === mailchimpOAuthConnection.key) {
-    apiKey = util.types.toString(connection.token.access_token);
+    apiKey = util.types.toString(connection.token?.access_token);
+    if (!apiKey) {
+      throw new ConnectionError(
+        connection,
+        "OAuth access token is missing. Reconnect the connection.",
+      );
+    }
     const client = createHttpClient({
-      baseUrl: "https://login.mailchimp.com/oauth2/metadata",
+      baseUrl: OAUTH_METADATA_URL,
+      responseType: "json",
     });
     const { data } = await client.get("", {
       headers: { Authorization: `OAuth ${apiKey}` },
     });
-    dc = data.dc;
+    if (!data?.dc) {
+      throw new ConnectionError(
+        connection,
+        "Mailchimp OAuth metadata returned no data center (dc).",
+      );
+    }
+    dc = util.types.toString(data.dc);
   }
 
   return Promise.resolve({
@@ -38,7 +55,10 @@ export const parseConnection = async (
   });
 };
 
-export const createClient = async (connection: Connection, debug?: boolean) => {
+export const createClient = async (
+  connection: Connection,
+  debug = false,
+): Promise<HttpClient> => {
   const { baseUrl, basicAuth } = await parseConnection(connection);
   const client = createHttpClient({
     baseUrl,
@@ -47,17 +67,8 @@ export const createClient = async (connection: Connection, debug?: boolean) => {
       Accept: "application/json",
     },
     responseType: "json",
+    debug,
   });
-  if (debug) {
-    client.interceptors.response.use((response) => {
-      console.log(response.data);
-      return response;
-    });
-    client.interceptors.request.use((request) => {
-      console.log(JSON.stringify(request));
-      return request;
-    });
-  }
 
   return client;
 };

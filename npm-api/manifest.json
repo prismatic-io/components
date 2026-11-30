@@ -523,9 +523,9 @@
   },
   "mailchimp": {
     "name": "@prismatic-io/components-mailchimp",
-    "version": "0.1.2",
-    "build": "cf7dc8030f64ad8750f0cc1945360a778274d0eb5d4d321ec1cc256d7239db58",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "40088539c8862d0442f084b9115ac3c51e0865e87a33ca94d690b124d284fd07",
+    "spectral": "^10.39.3"
   },
   "marketo": {
     "name": "@prismatic-io/components-marketo",

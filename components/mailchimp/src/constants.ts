@@ -16,3 +16,5 @@ export const WEBHOOK_SOURCES_MODEL = [
   { label: "Admin", value: "admin" },
   { label: "API", value: "api" },
 ];
+
+export const OAUTH_METADATA_URL = "https://login.mailchimp.com/oauth2/metadata";

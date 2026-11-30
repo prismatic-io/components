@@ -1,24 +1,28 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { getOrderInfoOutputSchema } from "../../../outputSchemas";
+import { getOrderInfoExamplePayload } from "../../../examplePayloads";
 import { createClient } from "../../../client";
-import { orderId, storeId, connectionInput } from "./../../../inputs";
+import { getOrderInfoInputs } from "./../../../inputs";
 
 export const getOrderInfo = action({
   display: {
     label: "Get Order",
     description: "Get information about a specific order",
   },
+  examplePayload: getOrderInfoExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: getOrderInfoOutputSchema,
+  }),
+  performSafety: "safe",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
     const { data } = await client.get(
-      `/ecommerce/stores/${params.storeId}/orders/${params.orderId}`,
+      `/ecommerce/stores/${encodeURIComponent(params.storeId)}/orders/${encodeURIComponent(params.orderId)}`,
     );
     return { data };
   },
-  inputs: {
-    storeId: { ...storeId, required: true },
-    orderId: { ...orderId, required: true },
-    connection: connectionInput,
-  },
+  inputs: getOrderInfoInputs,
 });
 
 export default getOrderInfo;

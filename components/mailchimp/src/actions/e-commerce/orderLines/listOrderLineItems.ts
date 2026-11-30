@@ -1,13 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { listOrderLineItemsOutputSchema } from "../../../outputSchemas";
+import { listOrderLineItemsExamplePayload } from "../../../examplePayloads";
 import { createClient } from "../../../client";
-import {
-  storeId,
-  orderId,
-  offset,
-  count,
-  fetchAll,
-  connectionInput,
-} from "../../../inputs";
+import { listOrderLineItemsInputs } from "../../../inputs";
 import { paginatedRequest } from "../../../utils/pagination";
 
 export const listOrderLineItems = action({
@@ -15,26 +10,26 @@ export const listOrderLineItems = action({
     label: "List Order Line Items",
     description: "List Order Line items",
   },
+  examplePayload: listOrderLineItemsExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listOrderLineItemsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
 
     return paginatedRequest({
       client,
-      endpoint: `/ecommerce/stores/${params.storeId}/orders/${params.orderId}/lines`,
+      endpoint: `/ecommerce/stores/${encodeURIComponent(params.storeId)}/orders/${encodeURIComponent(params.orderId)}/lines`,
       dataKey: "lines",
       fetchAll: params.fetchAll,
-      count: params.count,
-      offset: params.offset,
+      count: params.pagination?.count,
+      offset: params.pagination?.offset,
     });
   },
-  inputs: {
-    storeId: { ...storeId, required: true },
-    orderId: { ...orderId, required: true },
-    count,
-    offset,
-    fetchAll,
-    connection: connectionInput,
-  },
+  examplePerform: async () => listOrderLineItemsExamplePayload,
+  inputs: listOrderLineItemsInputs,
 });
 
 export default listOrderLineItems;

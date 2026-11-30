@@ -1,31 +1,20 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { updateListOutputSchema } from "../../outputSchemas";
+import { updateListExamplePayload } from "../../examplePayloads";
 import { createClient } from "../../client";
-import {
-  listId,
-  company,
-  address1,
-  address2,
-  city,
-  country,
-  phone,
-  name,
-  state,
-  fromEmail,
-  fromName,
-  subject,
-  language,
-  marketingPermissions,
-  emailTypeOption,
-  postalCode,
-  permissionReminder,
-  connectionInput,
-} from "../../inputs";
+import { updateListInputs } from "../../inputs";
 
 export const updateList = action({
   display: {
     label: "Update List",
     description: "Update the information or metadata of a list",
   },
+  examplePayload: updateListExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: updateListOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
     const { data } = await client.patch(`/lists/${params.listId}`, {
@@ -52,26 +41,8 @@ export const updateList = action({
     });
     return { data };
   },
-  inputs: {
-    listId,
-    company: { ...company, required: false },
-    address1: { ...address1, required: true },
-    address2,
-    city: { ...city, required: true },
-    state,
-    postalCode,
-    phone,
-    country: { ...country, required: true },
-    name,
-    fromEmail,
-    fromName,
-    subject,
-    language,
-    marketingPermissions: { ...marketingPermissions, required: false },
-    emailTypeOption,
-    permissionReminder,
-    connection: connectionInput,
-  },
+  examplePerform: async () => updateListExamplePayload,
+  inputs: updateListInputs,
 });
 
 export default updateList;

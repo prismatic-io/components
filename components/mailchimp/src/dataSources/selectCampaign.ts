@@ -1,17 +1,16 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { connectionInput } from "../inputs";
+import { selectCampaignExamplePayload } from "../examplePayloads";
+import { selectCampaignInputs } from "../inputs";
 import type { MailchimpCampaign } from "../types";
 import { paginatedRequest } from "../utils/pagination";
 
 export const selectCampaign = dataSource({
   display: {
     label: "Select Campaign",
-    description: "Select a Mailchimp campaign",
+    description: "Select a Mailchimp campaign.",
   },
-  inputs: {
-    connection: connectionInput,
-  },
+  inputs: selectCampaignInputs,
   perform: async (_context, { connection }) => {
     const client = await createClient(connection);
     const { data } = await paginatedRequest<MailchimpCampaign>({
@@ -30,6 +29,7 @@ export const selectCampaign = dataSource({
     return { result };
   },
   dataSourceType: "picklist",
+  examplePayload: selectCampaignExamplePayload,
 });
 
 export default selectCampaign;

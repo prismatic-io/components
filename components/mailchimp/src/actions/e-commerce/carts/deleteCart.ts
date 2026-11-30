@@ -1,24 +1,35 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { deleteCartOutputSchema } from "../../../outputSchemas";
+import { deleteCartExamplePayload } from "../../../examplePayloads";
 import { createClient } from "../../../client";
-import { storeId, cartId, connectionInput } from "../../../inputs";
+import { deleteCartInputs } from "../../../inputs";
 
 export const deleteCart = action({
   display: {
     label: "Delete Cart",
     description: "Delete a specific cart",
   },
+  examplePayload: deleteCartExamplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: deleteCartOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = await createClient(params.connection, context.debug.enabled);
-    const { data } = await client.delete(
-      `/ecommerce/stores/${params.storeId}/carts/${params.cartId}`,
+    await client.delete(
+      `/ecommerce/stores/${encodeURIComponent(params.storeId)}/carts/${encodeURIComponent(params.cartId)}`,
     );
-    return { data };
+    return {
+      data: {
+        success: true,
+        id: params.cartId,
+        message: "Cart deleted successfully",
+      },
+    };
   },
-  inputs: {
-    storeId: { ...storeId, required: true },
-    cartId,
-    connection: connectionInput,
-  },
+  examplePerform: async () => deleteCartExamplePayload,
+  inputs: deleteCartInputs,
 });
 
 export default deleteCart;
