@@ -56,8 +56,12 @@ const bodyInput = input({
 const attendeesDataInput = input({
   label: "Attendees Data Collection",
   type: "data",
-  example:
-    "[{ emailAddress: { address: 'john.doe@example.com', name: 'John Doe' }, type: 'required' }]",
+  required: false,
+  example: JSON.stringify(
+    [{ emailAddress: { address: "john.doe@example.com", name: "John Doe" }, type: "required" }],
+    null,
+    2,
+  ),
   placeholder: "Output data from previous step",
   comments:
     "A reference to data structures representing attendees. Merged with Attendees if both are specified.",
@@ -69,6 +73,7 @@ const attendeesInput = input({
     value: "Type",
   },
   type: "string",
+  required: false,
   collection: "keyvaluelist",
   model: [
     { label: "Required", value: "required" },
@@ -115,7 +120,7 @@ const updateEventBodyInput = { ...bodyInput, required: false, clean: cleanString
 const updateEventDetailsInput = structuredObjectInput({
   label: "Event Details",
   required: false,
-  comments: "Subject, body, and location shown for the event.",
+  comments: "Subject, body, and location.",
   inputs: {
     locationName: updateEventLocationNameInput,
     subject: updateEventSubjectInput,
@@ -139,7 +144,11 @@ export const createEventInputs = {
   startTimezone: startTimezoneInput,
   end: endInput,
   endTimezone: endTimezoneInput,
-  calendarId: eventCalendarIdInput,
+  calendarId: {
+    ...eventCalendarIdInput,
+    comments:
+      "The unique identifier of the calendar to create the event in. Creates the event in the default calendar if unspecified.",
+  },
   attendeesData: attendeesDataInput,
   attendees: attendeesInput,
 };

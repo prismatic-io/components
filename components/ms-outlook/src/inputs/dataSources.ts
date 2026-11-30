@@ -1,5 +1,11 @@
-import { connectionInput, eventIdInput, folderIdInput } from "./common";
-import { filterInput, messageIdInput, searchInput } from "./messages";
+import {
+  connectionInput,
+  eventIdInput,
+  filterInput,
+  folderIdInput,
+  messageIdInput,
+  searchInput,
+} from "./common";
 
 export const selectCalendarInputs = {
   connection: connectionInput,

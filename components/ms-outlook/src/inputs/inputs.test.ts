@@ -1,8 +1,15 @@
 import { RENEWAL_EXPIRATION_MINUTES } from "../constants";
-import { getScheduleInputs, listCalendarsInputs } from "./calendars";
-import { createEventInputs, updateEventInputs } from "./events";
-import { sendMessageInputs } from "./messages";
+import { getScheduleInputs, listCalendarsInputs, updateCalendarInputs } from "./calendars";
+import {
+  cancelEventInputs,
+  createEventInputs,
+  listEventsInputs,
+  updateEventInputs,
+} from "./events";
+import { listMailFoldersInputs } from "./mailFolders";
+import { listMessagesInputs, sendMessageInputs } from "./messages";
 import { createMailFolderSubscriptionInputs, createSubscriptionInputs } from "./subscriptions";
+import { pollChangesInputs } from "./triggers";
 
 const NOW = new Date("2026-11-11T12:00:00.000Z");
 
@@ -162,6 +169,19 @@ describe("bodyContentType.clean", () => {
   });
 });
 
+describe("sendMessage.body.clean", () => {
+  const clean = sendMessageInputs.body.clean;
+
+  test("passes a non-blank body through as a string", () => {
+    expect(clean("<p>Hello</p>")).toBe("<p>Hello</p>");
+  });
+
+  test("returns undefined for a blank body", () => {
+    expect(clean("")).toBeUndefined();
+    expect(clean(undefined)).toBeUndefined();
+  });
+});
+
 describe.each([
   ["attachments", sendMessageInputs.attachments.clean, "Attachments"],
   ["dynamicAttachments", sendMessageInputs.dynamicAttachments.clean, "Dynamic Attachments"],
@@ -233,5 +253,36 @@ describe("to.clean (required)", () => {
     expect(() => clean(undefined)).toThrow(message);
     expect(() => clean([""])).toThrow(message);
     expect(() => clean([" , "])).toThrow(message);
+  });
+});
+
+describe.each([
+  ["listMessages.folderId", listMessagesInputs.folderId.clean],
+  ["listMessages.search", listMessagesInputs.search.clean],
+  ["listMessages.filter", listMessagesInputs.filter.clean],
+  ["updateCalendar.name", updateCalendarInputs.name.clean],
+  ["listEvents.calendarId", listEventsInputs.calendarId.clean],
+  ["createEvent.calendarId", createEventInputs.calendarId.clean],
+  ["cancelEvent.comment", cancelEventInputs.comment.clean],
+  [
+    "updateEvent.eventDetails.locationName",
+    updateEventInputs.eventDetails.inputs.locationName.clean,
+  ],
+  ["updateEvent.eventDetails.subject", updateEventInputs.eventDetails.inputs.subject.clean],
+  ["updateEvent.eventDetails.body", updateEventInputs.eventDetails.inputs.body.clean],
+  ["updateEvent.schedule.start", updateEventInputs.schedule.inputs.start.clean],
+  ["updateEvent.schedule.startTimezone", updateEventInputs.schedule.inputs.startTimezone.clean],
+  ["updateEvent.schedule.end", updateEventInputs.schedule.inputs.end.clean],
+  ["updateEvent.schedule.endTimezone", updateEventInputs.schedule.inputs.endTimezone.clean],
+  ["listMailFolders.parentFolderId", listMailFoldersInputs.parentFolderId.clean],
+  ["pollChanges.pollFolderId", pollChangesInputs.pollFolderId.clean],
+])("%s.clean (optional string)", (_name, clean) => {
+  test("passes a value through as a string", () => {
+    expect(clean("AAMkAGI2TGuLAAA=")).toBe("AAMkAGI2TGuLAAA=");
+  });
+
+  test("returns undefined for an empty value", () => {
+    expect(clean("")).toBeUndefined();
+    expect(clean(undefined)).toBeUndefined();
   });
 });

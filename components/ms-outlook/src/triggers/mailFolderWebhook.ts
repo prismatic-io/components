@@ -1,5 +1,5 @@
 import { trigger } from "@prismatic-io/spectral";
-import { createSubscriptionTrigger, deleteSubscriptionTrigger, getBase64FromUrl } from "ms-utils";
+import { deleteSubscriptionTrigger, getBase64FromUrl, replaceSubscriptionOnDeploy } from "ms-utils";
 import { createClient } from "../client";
 import { mailFolderWebhookExamplePayload } from "../examplePayloads";
 import { mailFolderWebhookInputs } from "../inputs";
@@ -21,33 +21,19 @@ export const mailFolderWebhook = trigger({
   webhookLifecycleHandlers: {
     create: async (
       context,
-      { allowDuplicates, connection, expirationDateTime, folderId, changeTypes },
+      { connection, expirationDateTime, folderId, changeTypes, notificationSecret },
     ) => {
       const client = createClient(connection, context.debug.enabled);
       const resource = computeResourceBasedOnConnection(
         connection,
         folderId ? `me/mailFolders/${folderId}/messages` : "me/messages",
       );
-      const flowKey = getBase64FromUrl(context.webhookUrls[context.flow.name]);
-      const subscription = await createSubscriptionTrigger(
+      const { crossFlowState } = await replaceSubscriptionOnDeploy(
         client,
-        {
-          resource,
-          changeType: changeTypes,
-          expirationDateTime,
-          allowDuplicates,
-        },
+        { resource, changeType: changeTypes, expirationDateTime, clientState: notificationSecret },
         context,
       );
-
-      if (subscription?.id) {
-        context.logger.info(`Storing subscription ID ${subscription.id} for scheduled renewals`);
-        context.crossFlowState[flowKey] = subscription.id;
-      }
-
-      context.logger.info(
-        `Created mail webhook subscription for flow ${context.flow.name} (${context.flow.id})`,
-      );
+      return { crossFlowState };
     },
     delete: async (context, params) => {
       const client = createClient(params.connection, context.debug.enabled);

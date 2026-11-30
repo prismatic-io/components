@@ -232,16 +232,16 @@ describe("keyset polling", () => {
 
   test("follows the page link inside the execution while a full page shares one timestamp", async () => {
     store = { lastPolledAt: cursorTs(0) };
-    const tied = Array.from({ length: 100 }, (_, i) => modifiedAt(`t${i}`, 1));
+    const tied = Array.from({ length: 50 }, (_, i) => modifiedAt(`t${i}`, 1));
     get
       .mockResolvedValueOnce(page(tied, "https://graph/tied-2"))
-      .mockResolvedValueOnce(page([modifiedAt("t100", 1), modifiedAt("u", 2)]));
+      .mockResolvedValueOnce(page([modifiedAt("t50", 1), modifiedAt("u", 2)]));
 
     const result = await run(undefined, {}, true);
 
     expect(get).toHaveBeenCalledTimes(2);
     expect(get.mock.calls[1][0]).toBe("https://graph/tied-2");
-    expect(delivered(result)).toHaveLength(102);
+    expect(delivered(result)).toHaveLength(52);
     expect(store).toEqual({
       watermark: cursorTs(2),
       boundaryIds: ["u"],
@@ -367,7 +367,7 @@ describe("keyset polling", () => {
     await run(undefined, { lookBackDate: cursorTs(0) }, true);
 
     expect(get).toHaveBeenCalledTimes(1);
-    expect(get.mock.calls[0][1].params.$top).toBe(100);
+    expect(get.mock.calls[0][1].params.$top).toBe(50);
     expect(get.mock.calls[0][1].params.$orderby).toBe("lastModifiedDateTime");
   });
 

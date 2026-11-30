@@ -14,8 +14,7 @@ const _getMicrosoftCertificateCredentialsConnection = ({
     key,
     display: {
       label: "Certificate Credentials",
-      description:
-        "Authenticates actions in all Microsoft's Graph API services.",
+      description: "Authenticates requests to Microsoft Graph API services.",
     },
     inputs: templateConnectionInputs(
       {
@@ -28,7 +27,7 @@ const _getMicrosoftCertificateCredentialsConnection = ({
           required: true,
           shown: true,
           comments:
-            "The base URL for the Microsoft Graph API. Depending on your cloud environment, you can choose the correct one [here](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).",
+            "The base URL for the Microsoft Graph API, which depends on the cloud environment. See [Microsoft Graph service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).",
         },
         entraIdEndpoint: {
           label: "Microsoft Entra ID Endpoint",
@@ -36,7 +35,7 @@ const _getMicrosoftCertificateCredentialsConnection = ({
           required: true,
           shown: true,
           comments:
-            "The Microsoft Entra ID endpoint for the Microsoft Graph API. You can find this in the Azure portal or [here](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints).",
+            "The Microsoft Entra ID endpoint for the Microsoft Graph API. Find it in the Azure portal or in [app registration and token service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints).",
           example: "https://login.microsoftonline.com",
           default: "https://login.microsoftonline.com",
           placeholder: "https://login.microsoftonline.com",
@@ -48,9 +47,9 @@ const _getMicrosoftCertificateCredentialsConnection = ({
           shown: true,
           comments:
             comments?.tenantId ||
-            "The tenant ID or name for the Microsoft Graph API. This is the ID or name of the tenant that you are connecting to.",
+            "The ID or name of the Microsoft Entra tenant to connect to.",
           example: "11111111-2222-3333-4444-555555555555",
-          placeholder: "Enter your tenant ID or name",
+          placeholder: "Enter tenant ID or name",
         },
         clientId: {
           label: "Client ID",
@@ -59,7 +58,7 @@ const _getMicrosoftCertificateCredentialsConnection = ({
           required: true,
           shown: true,
           comments:
-            comments?.clientId || "Client Id of your Azure application.",
+            comments?.clientId || "The client ID of the Azure application.",
           example: "11111111-2222-3333-4444-555555555555",
         },
         certificate: {
@@ -67,7 +66,7 @@ const _getMicrosoftCertificateCredentialsConnection = ({
           type: "text",
           required: true,
           shown: true,
-          comments: "Your X.509 private certificate.",
+          comments: "The X.509 private certificate.",
         },
         certificateThumbprint: {
           label: "Certificate Thumbprint",

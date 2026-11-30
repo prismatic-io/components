@@ -12,13 +12,13 @@ import {
   CLIENT_CREDENTIALS_USER_ID,
   clientCredentialsConnection,
   delegatedConnection,
+  FLOW_NAME,
   GRAPH_HOST,
+  NOTIFICATION_URL,
 } from "../../testHelpers";
 import { createEventSubscription } from "./createEventSubscription";
 import { createMailFolderSubscription } from "./createMailFolderSubscription";
 
-const NOTIFICATION_URL = "https://hooks.example.com/trigger/abc";
-const FLOW_NAME = "Outlook Flow";
 const USER = `users/${CLIENT_CREDENTIALS_USER_ID}`;
 
 const connections = [

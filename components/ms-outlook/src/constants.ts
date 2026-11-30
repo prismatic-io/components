@@ -32,6 +32,8 @@ export const TRIGGER_BATCH_SIZE = 50;
 
 export const POLL_PAGE_SIZE = 100;
 
+export const MAX_BATCHED_PAGE_SIZE = 50;
+
 export const POLL_UNBATCHED_MAX_PAGES = 10;
 
 export const WATERMARK_SKEW_MARGIN_MS = 60_000;

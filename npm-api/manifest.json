@@ -583,8 +583,8 @@
   },
   "ms-entra-id": {
     "name": "@prismatic-io/components-ms-entra-id",
-    "version": "0.2.2",
-    "build": "93b5dd810637b2c1255694e3c36c14413be8cd04b89857a9b46326b283bd1cbf",
+    "version": "0.2.3",
+    "build": "f068b60d741bb1196ed7902ac1ffe508fe413b20afff4ee180cd2e19bc9ca808",
     "spectral": "^10.39.2"
   },
   "ms-excel": {
@@ -595,8 +595,8 @@
   },
   "ms-graph-api": {
     "name": "@prismatic-io/components-ms-graph-api",
-    "version": "0.1.2",
-    "build": "8cb076baca037258ecf468544dfced71c79587e6625a80ea327cb4a229d9b125",
+    "version": "0.1.3",
+    "build": "86e8286da5d5334ef767892d49f115d68e5865e7846da80d56dd7cd9fb1f424d",
     "spectral": "^10.39.1"
   },
   "ms-intune": {
@@ -613,14 +613,14 @@
   },
   "ms-outlook": {
     "name": "@prismatic-io/components-ms-outlook",
-    "version": "0.5.2",
-    "build": "ad6b682096bf5cb599700e70fa68a4cb59ea2d59396d4b782193d579bfae49d5",
+    "version": "0.6.0",
+    "build": "4fdeb4a63d95bc0099c8e93f26e2ee18d0bc1a951f84dc0dbedf58c279c70b65",
     "spectral": "^10.39.1"
   },
   "ms-planner": {
     "name": "@prismatic-io/components-ms-planner",
-    "version": "0.3.1",
-    "build": "014483e3aee92ff8e896780744f18682cc08a4ad3bd2a321ed0d75f30521a21d",
+    "version": "0.3.2",
+    "build": "120674032686a02cda6565900bca063d1e996d0a6de401fb91c64323df98394c",
     "spectral": "^10.39.1"
   },
   "ms-power-bi": {
@@ -637,8 +637,8 @@
   },
   "ms-sharepoint": {
     "name": "@prismatic-io/components-ms-sharepoint",
-    "version": "0.5.0",
-    "build": "19508382eca5f6e7a9570003170864d5d03eba59355455a038ff61efec0c7002",
+    "version": "0.5.1",
+    "build": "3ee742efe42465b6b8f451c3b6a209a429e678dc667db82ea71d8727e7c57cbb",
     "spectral": "^10.39.3"
   },
   "ms-sql-server": {

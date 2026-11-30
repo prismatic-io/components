@@ -78,7 +78,7 @@ export const listMailFoldersExamplePayload = {
 
 export const createMailFolderExamplePayload = {
   data: {
-    id: "AQMkADYAAAIBDAAAAA==",
+    id: "AAMkADYRAAAZg1yUAAA=",
     displayName: "Project Files",
     parentFolderId: "AQMkADYAAAIBCAAAAA==",
     childFolderCount: 0,

@@ -18,8 +18,7 @@ export const _getMicrosoftOAuth2AuthorizationCodeConnection = ({
     key,
     display: {
       label: "OAuth 2.0 Authorization Code",
-      description:
-        "Authenticates actions in all Microsoft's Graph API services.",
+      description: "Authenticates requests to Microsoft Graph API services.",
     },
     oauth2Type: OAuth2Type.AuthorizationCode,
     inputs: templateConnectionInputs(
@@ -34,7 +33,7 @@ export const _getMicrosoftOAuth2AuthorizationCodeConnection = ({
           shown: true,
           comments:
             comments?.baseUrl ||
-            "The base URL for the Microsoft Graph API. Depending on your cloud environment, you can choose the correct one [here](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).",
+            "The base URL for the Microsoft Graph API, which depends on the cloud environment. See [Microsoft Graph service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).",
         },
         tenantUrl: {
           label: "Tenant URL",
@@ -43,7 +42,7 @@ export const _getMicrosoftOAuth2AuthorizationCodeConnection = ({
           shown: true,
           comments:
             comments?.tenantUrl ||
-            "The tenant URL for the Microsoft Graph API. This is the URL of the tenant that you are connecting to. You can find this in the Azure portal or [here](https://learn.microsoft.com/en-us/entra/identity-platform/authentication-national-cloud#microsoft-entra-authentication-endpoints).",
+            "The URL of the Microsoft Entra tenant to connect to. Find it in the Azure portal or in [Microsoft Entra authentication endpoints](https://learn.microsoft.com/en-us/entra/identity-platform/authentication-national-cloud#microsoft-entra-authentication-endpoints).",
           example: "login.microsoftonline.com/common",
           default: "login.microsoftonline.com/common",
           placeholder: "login.microsoftonline.com/common",
@@ -66,7 +65,7 @@ export const _getMicrosoftOAuth2AuthorizationCodeConnection = ({
           required: true,
           shown: true,
           comments:
-            comments?.clientId || "Client Id of your Azure application.",
+            comments?.clientId || "The client ID of the Azure application.",
           example: "11111111-2222-3333-4444-555555555555",
         },
         clientSecret: {
@@ -77,7 +76,7 @@ export const _getMicrosoftOAuth2AuthorizationCodeConnection = ({
           shown: true,
           comments:
             comments?.clientSecret ||
-            "Client Secret generated under 'Certificates & Secrets' in your Azure application.",
+            "The client secret generated under 'Certificates & Secrets' in the Azure application.",
           example: "11111111-2222-3333-4444-555555555555",
         },
         extraParameters: {

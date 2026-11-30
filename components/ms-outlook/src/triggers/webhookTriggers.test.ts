@@ -4,12 +4,14 @@ import {
   CLIENT_CREDENTIALS_USER_ID,
   clientCredentialsConnection,
   delegatedConnection,
+  FLOW_NAME,
   GRAPH_HOST,
+  NOTIFICATION_URL,
 } from "../testHelpers";
 import { mailFolderWebhook } from "./mailFolderWebhook";
 import { webhookLifecycle } from "./webhookLifecycle";
 
-const FLOW_NAME = "Outlook Flow";
+const FLOW_KEY = "abc";
 
 const connections = [
   ["delegated", delegatedConnection, "me"],
@@ -17,17 +19,26 @@ const connections = [
 ] as const;
 
 const expectSubscription = () => {
-  const sent: { resource?: string } = {};
+  const sent: { resource?: string; clientState?: string } = {};
   nock(GRAPH_HOST)
     .post("/v1.0/subscriptions", (body) => Object.assign(sent, body) !== undefined)
-    .reply(201, { id: "subscription-id" });
+    .reply(201, { id: "subscription-id", notificationUrl: NOTIFICATION_URL })
+    .get("/v1.0/subscriptions")
+    .reply(200, {
+      value: [
+        { id: "previous-id", notificationUrl: NOTIFICATION_URL },
+        { id: "subscription-id", notificationUrl: NOTIFICATION_URL },
+      ],
+    })
+    .delete("/v1.0/subscriptions/previous-id")
+    .reply(204);
   return sent;
 };
 
 const deployContext = (): ActionContext =>
   ({
     flow: { id: "flow-id", name: FLOW_NAME },
-    webhookUrls: { [FLOW_NAME]: "https://hooks.example.com/trigger/abc" },
+    webhookUrls: { [FLOW_NAME]: NOTIFICATION_URL },
     debug: { enabled: false },
     logger: { info: () => undefined, warn: () => undefined },
     crossFlowState: {},
@@ -41,13 +52,17 @@ describe.each(connections)("deploying with a %s connection", (_label, connection
   test("the Calendar Event Webhook subscribes to the mailbox's events", async () => {
     const sent = expectSubscription();
 
-    await webhookLifecycle.webhookLifecycleHandlers?.create?.(deployContext(), {
+    const result = await webhookLifecycle.webhookLifecycleHandlers?.create?.(deployContext(), {
       connection: connection() as Connection,
-      allowDuplicates: true,
+      allowDuplicates: false,
       expirationDateTime: "",
     } as never);
 
     expect(sent.resource).toBe(`${owner}/events`);
+    expect(nock.isDone()).toBe(true);
+    expect(result).toEqual({
+      crossFlowState: { [FLOW_KEY]: "subscription-id", [`${FLOW_KEY}:undeleted`]: "" },
+    });
   });
 
   test.each([
@@ -56,14 +71,49 @@ describe.each(connections)("deploying with a %s connection", (_label, connection
   ])("the Mail Message Webhook with folder %s subscribes to %s", async (folderId, path) => {
     const sent = expectSubscription();
 
-    await mailFolderWebhook.webhookLifecycleHandlers?.create?.(deployContext(), {
+    const result = await mailFolderWebhook.webhookLifecycleHandlers?.create?.(deployContext(), {
       connection: connection() as Connection,
-      allowDuplicates: true,
+      allowDuplicates: false,
       expirationDateTime: "",
       folderId,
       changeTypes: ["created"],
     } as never);
 
     expect(sent.resource).toBe(`${owner}/${path}`);
+    expect(nock.isDone()).toBe(true);
+    expect(result).toEqual({
+      crossFlowState: { [FLOW_KEY]: "subscription-id", [`${FLOW_KEY}:undeleted`]: "" },
+    });
+  });
+});
+
+describe.each([
+  ["Calendar Event Webhook", webhookLifecycle, {}],
+  ["Mail Message Webhook", mailFolderWebhook, { changeTypes: ["created"] }],
+] as const)("the %s Notification Secret", (_label, trigger, extraParams) => {
+  test("is sent to Graph as clientState", async () => {
+    const sent = expectSubscription();
+
+    await trigger.webhookLifecycleHandlers?.create?.(deployContext(), {
+      connection: delegatedConnection() as Connection,
+      expirationDateTime: "",
+      notificationSecret: "s3cret-value",
+      ...extraParams,
+    } as never);
+
+    expect(sent.clientState).toBe("s3cret-value");
+  });
+
+  test("is left out when blank", async () => {
+    const sent = expectSubscription();
+
+    await trigger.webhookLifecycleHandlers?.create?.(deployContext(), {
+      connection: delegatedConnection() as Connection,
+      expirationDateTime: "",
+      notificationSecret: undefined,
+      ...extraParams,
+    } as never);
+
+    expect(sent.clientState).toBeUndefined();
   });
 });

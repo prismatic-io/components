@@ -1,4 +1,3 @@
-//#region node_modules/@microsoft/microsoft-graph-types/microsoft-graph.d.ts
 type NullableOption<T> = T | null;
 type DayOfWeek = "sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday";
 type LocationType = "default" | "conferenceRoom" | "homeAddress" | "businessAddress" | "geoCoordinates" | "streetAddress" | "hotel" | "restaurant" | "localBusiness" | "postalAddress";
@@ -39,7 +38,8 @@ interface Calendar extends Entity {
    * true if the user has the permission to share the calendar, false otherwise. Only the user who created the calendar can
    * share it.
    */
-  canShare?: NullableOption<boolean>; // true if the user can read calendar items that have been marked private, false otherwise.
+  canShare?: NullableOption<boolean>;
+  // true if the user can read calendar items that have been marked private, false otherwise.
   canViewPrivateItems?: NullableOption<boolean>;
   /**
    * Identifies the version of the calendar object. Every time the calendar is changed, changeKey changes as well. This
@@ -61,25 +61,33 @@ interface Calendar extends Entity {
    * representing the red, green, or blue components of the color in the RGB color space. If the user has never explicitly
    * set a color for the calendar, this property is empty. Read-only.
    */
-  hexColor?: NullableOption<string>; // true if this is the default calendar where new events are created by default, false otherwise.
-  isDefaultCalendar?: NullableOption<boolean>; // Indicates whether this user calendar can be deleted from the user mailbox.
+  hexColor?: NullableOption<string>;
+  // true if this is the default calendar where new events are created by default, false otherwise.
+  isDefaultCalendar?: NullableOption<boolean>;
+  // Indicates whether this user calendar can be deleted from the user mailbox.
   isRemovable?: NullableOption<boolean>;
   /**
    * Indicates whether this user calendar supports tracking of meeting responses. Only meeting invites sent from users'
    * primary calendars support tracking of meeting responses.
    */
-  isTallyingResponses?: NullableOption<boolean>; // The calendar name.
+  isTallyingResponses?: NullableOption<boolean>;
+  // The calendar name.
   name?: NullableOption<string>;
   /**
    * If set, this represents the user who created or added the calendar. For a calendar that the user created or added, the
    * owner property is set to the user. For a calendar shared with the user, the owner property is set to the person who
    * shared that calendar with the user.
    */
-  owner?: NullableOption<EmailAddress>; // The permissions of the users with whom the calendar is shared.
-  calendarPermissions?: NullableOption<CalendarPermission[]>; // The calendar view for the calendar. Navigation property. Read-only.
-  calendarView?: NullableOption<Event[]>; // The events in the calendar. Navigation property. Read-only.
-  events?: NullableOption<Event[]>; // The collection of multi-value extended properties defined for the calendar. Read-only. Nullable.
-  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>; // The collection of single-value extended properties defined for the calendar. Read-only. Nullable.
+  owner?: NullableOption<EmailAddress>;
+  // The permissions of the users with whom the calendar is shared.
+  calendarPermissions?: NullableOption<CalendarPermission[]>;
+  // The calendar view for the calendar. Navigation property. Read-only.
+  calendarView?: NullableOption<Event[]>;
+  // The events in the calendar. Navigation property. Read-only.
+  events?: NullableOption<Event[]>;
+  // The collection of multi-value extended properties defined for the calendar. Read-only. Nullable.
+  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>;
+  // The collection of single-value extended properties defined for the calendar. Read-only. Nullable.
   singleValueExtendedProperties?: NullableOption<SingleValueLegacyExtendedProperty[]>;
 }
 interface OutlookItem extends Entity {
@@ -106,11 +114,16 @@ interface Event extends OutlookItem {
    * true if the meeting organizer allows invitees to propose a new time when responding; otherwise, false. Optional.
    * Default is true.
    */
-  allowNewTimeProposals?: NullableOption<boolean>; // The collection of attendees for the event.
-  attendees?: NullableOption<Attendee[]>; // The body of the message associated with the event. It can be in HTML or text format.
-  body?: NullableOption<ItemBody>; // The preview of the message associated with the event. It is in text format.
-  bodyPreview?: NullableOption<string>; // The date, time, and time zone that the event ends. By default, the end time is in UTC.
-  end?: NullableOption<DateTimeTimeZone>; // Set to true if the event has attachments.
+  allowNewTimeProposals?: NullableOption<boolean>;
+  // The collection of attendees for the event.
+  attendees?: NullableOption<Attendee[]>;
+  // The body of the message associated with the event. It can be in HTML or text format.
+  body?: NullableOption<ItemBody>;
+  // The preview of the message associated with the event. It is in text format.
+  bodyPreview?: NullableOption<string>;
+  // The date, time, and time zone that the event ends. By default, the end time is in UTC.
+  end?: NullableOption<DateTimeTimeZone>;
+  // Set to true if the event has attachments.
   hasAttachments?: NullableOption<boolean>;
   /**
    * When set to true, each attendee only sees themselves in the meeting request and meeting Tracking list. Default is
@@ -154,44 +167,63 @@ interface Event extends OutlookItem {
    * The collection of FileAttachment, ItemAttachment, and referenceAttachment attachments for the event. Navigation
    * property. Read-only. Nullable.
    */
-  attachments?: NullableOption<Attachment[]>; // The calendar that contains the event. Navigation property. Read-only.
-  calendar?: NullableOption<Calendar>; // The collection of open extensions defined for the event. Nullable.
+  attachments?: NullableOption<Attachment[]>;
+  // The calendar that contains the event. Navigation property. Read-only.
+  calendar?: NullableOption<Calendar>;
+  // The collection of open extensions defined for the event. Nullable.
   extensions?: NullableOption<Extension[]>;
   /**
    * The occurrences of a recurring series, if the event is a series master. This property includes occurrences that are
    * part of the recurrence pattern, and exceptions that have been modified, but does not include occurrences that have been
    * cancelled from the series. Navigation property. Read-only. Nullable.
    */
-  instances?: NullableOption<Event[]>; // The collection of multi-value extended properties defined for the event. Read-only. Nullable.
-  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>; // The collection of single-value extended properties defined for the event. Read-only. Nullable.
+  instances?: NullableOption<Event[]>;
+  // The collection of multi-value extended properties defined for the event. Read-only. Nullable.
+  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>;
+  // The collection of single-value extended properties defined for the event. Read-only. Nullable.
   singleValueExtendedProperties?: NullableOption<SingleValueLegacyExtendedProperty[]>;
 }
 interface MailFolder extends Entity {
   // The number of immediate child mailFolders in the current mailFolder.
-  childFolderCount?: NullableOption<number>; // The mailFolder's display name.
+  childFolderCount?: NullableOption<number>;
+  // The mailFolder's display name.
   displayName?: NullableOption<string>;
   /**
    * Indicates whether the mailFolder is hidden. This property can be set only when creating the folder. Find more
    * information in Hidden mail folders.
    */
-  isHidden?: NullableOption<boolean>; // The unique identifier for the mailFolder's parent mailFolder.
-  parentFolderId?: NullableOption<string>; // The number of items in the mailFolder.
-  totalItemCount?: NullableOption<number>; // The number of items in the mailFolder marked as unread.
-  unreadItemCount?: NullableOption<number>; // The collection of child folders in the mailFolder.
-  childFolders?: NullableOption<MailFolder[]>; // The collection of rules that apply to the user's Inbox folder.
-  messageRules?: NullableOption<MessageRule[]>; // The collection of messages in the mailFolder.
-  messages?: NullableOption<Message[]>; // The collection of multi-value extended properties defined for the mailFolder. Read-only. Nullable.
-  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>; // The collection of single-value extended properties defined for the mailFolder. Read-only. Nullable.
+  isHidden?: NullableOption<boolean>;
+  // The unique identifier for the mailFolder's parent mailFolder.
+  parentFolderId?: NullableOption<string>;
+  // The number of items in the mailFolder.
+  totalItemCount?: NullableOption<number>;
+  // The number of items in the mailFolder marked as unread.
+  unreadItemCount?: NullableOption<number>;
+  // The collection of child folders in the mailFolder.
+  childFolders?: NullableOption<MailFolder[]>;
+  // The collection of rules that apply to the user's Inbox folder.
+  messageRules?: NullableOption<MessageRule[]>;
+  // The collection of messages in the mailFolder.
+  messages?: NullableOption<Message[]>;
+  // The collection of multi-value extended properties defined for the mailFolder. Read-only. Nullable.
+  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>;
+  // The collection of single-value extended properties defined for the mailFolder. Read-only. Nullable.
   singleValueExtendedProperties?: NullableOption<SingleValueLegacyExtendedProperty[]>;
 }
 interface Message extends OutlookItem {
   // The Bcc: recipients for the message.
-  bccRecipients?: NullableOption<Recipient[]>; // The body of the message. It can be in HTML or text format. Find out about safe HTML in a message body.
-  body?: NullableOption<ItemBody>; // The first 255 characters of the message body. It is in text format.
-  bodyPreview?: NullableOption<string>; // The Cc: recipients for the message.
-  ccRecipients?: NullableOption<Recipient[]>; // The ID of the conversation the email belongs to.
-  conversationId?: NullableOption<string>; // Indicates the position of the message within the conversation.
-  conversationIndex?: NullableOption<string>; // The flag value that indicates the status, start date, due date, or completion date for the message.
+  bccRecipients?: NullableOption<Recipient[]>;
+  // The body of the message. It can be in HTML or text format. Find out about safe HTML in a message body.
+  body?: NullableOption<ItemBody>;
+  // The first 255 characters of the message body. It is in text format.
+  bodyPreview?: NullableOption<string>;
+  // The Cc: recipients for the message.
+  ccRecipients?: NullableOption<Recipient[]>;
+  // The ID of the conversation the email belongs to.
+  conversationId?: NullableOption<string>;
+  // Indicates the position of the message within the conversation.
+  conversationIndex?: NullableOption<string>;
+  // The flag value that indicates the status, start date, due date, or completion date for the message.
   flag?: NullableOption<FollowupFlag>;
   /**
    * The owner of the mailbox from which the message is sent. In most cases, this value is the same as the sender property,
@@ -221,10 +253,14 @@ interface Message extends OutlookItem {
   subject?: NullableOption<string>;
   toRecipients?: NullableOption<Recipient[]>;
   uniqueBody?: NullableOption<ItemBody>;
-  webLink?: NullableOption<string>; // The fileAttachment and itemAttachment attachments for the message.
-  attachments?: NullableOption<Attachment[]>; // The collection of open extensions defined for the message. Nullable.
-  extensions?: NullableOption<Extension[]>; // The collection of multi-value extended properties defined for the message. Nullable.
-  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>; // The collection of single-value extended properties defined for the message. Nullable.
+  webLink?: NullableOption<string>;
+  // The fileAttachment and itemAttachment attachments for the message.
+  attachments?: NullableOption<Attachment[]>;
+  // The collection of open extensions defined for the message. Nullable.
+  extensions?: NullableOption<Extension[]>;
+  // The collection of multi-value extended properties defined for the message. Nullable.
+  multiValueExtendedProperties?: NullableOption<MultiValueLegacyExtendedProperty[]>;
+  // The collection of single-value extended properties defined for the message. Nullable.
   singleValueExtendedProperties?: NullableOption<SingleValueLegacyExtendedProperty[]>;
 }
 // tslint:disable-next-line: no-empty-interface
@@ -258,14 +294,16 @@ interface Subscription extends Entity {
    * Optional. A base64-encoded representation of a certificate with a public key used to encrypt resource data in change
    * notifications. Optional but required when includeResourceData is true.
    */
-  encryptionCertificate?: NullableOption<string>; // Optional. A custom app-provided identifier to help identify the certificate needed to decrypt resource data.
+  encryptionCertificate?: NullableOption<string>;
+  // Optional. A custom app-provided identifier to help identify the certificate needed to decrypt resource data.
   encryptionCertificateId?: NullableOption<string>;
   /**
    * Required. Specifies the date and time when the webhook subscription expires. The time is in UTC, and can be an amount
    * of time from subscription creation that varies for the resource subscribed to. For the maximum supported subscription
    * length of time, see the table below.
    */
-  expirationDateTime?: string; // Optional. When set to true, change notifications include resource data (such as content of a chat message).
+  expirationDateTime?: string;
+  // Optional. When set to true, change notifications include resource data (such as content of a chat message).
   includeResourceData?: NullableOption<boolean>;
   /**
    * Optional. Specifies the latest version of Transport Layer Security (TLS) that the notification endpoint, specified by
@@ -309,14 +347,17 @@ interface Subscription extends Entity {
 }
 interface Attachment extends Entity {
   // The MIME type.
-  contentType?: NullableOption<string>; // true if the attachment is an inline attachment; otherwise, false.
+  contentType?: NullableOption<string>;
+  // true if the attachment is an inline attachment; otherwise, false.
   isInline?: boolean;
   /**
    * The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example,
    * midnight UTC on Jan 1, 2014 is 2014-01-01T00:00:00Z
    */
-  lastModifiedDateTime?: NullableOption<string>; // The attachment's file name.
-  name?: NullableOption<string>; // The length of the attachment in bytes.
+  lastModifiedDateTime?: NullableOption<string>;
+  // The attachment's file name.
+  name?: NullableOption<string>;
+  // The length of the attachment in bytes.
   size?: number;
 }
 interface CalendarPermission extends Entity {
@@ -329,14 +370,16 @@ interface CalendarPermission extends Entity {
    * Represents a sharee or delegate who has access to the calendar. For the 'My Organization' sharee, the address property
    * is null. Read-only.
    */
-  emailAddress?: NullableOption<EmailAddress>; // True if the user in context (sharee or delegate) is inside the same organization as the calendar owner.
+  emailAddress?: NullableOption<EmailAddress>;
+  // True if the user in context (sharee or delegate) is inside the same organization as the calendar owner.
   isInsideOrganization?: NullableOption<boolean>;
   /**
    * True if the user can be removed from the list of sharees or delegates for the specified calendar, false otherwise. The
    * 'My organization' user determines the permissions other people within your organization have to the given calendar. You
    * cannot remove 'My organization' as a sharee to a calendar.
    */
-  isRemovable?: NullableOption<boolean>; // Current permission level of the calendar sharee or delegate.
+  isRemovable?: NullableOption<boolean>;
+  // Current permission level of the calendar sharee or delegate.
   role?: NullableOption<CalendarRoleType>;
 }
 interface MultiValueLegacyExtendedProperty extends Entity {
@@ -349,13 +392,20 @@ interface SingleValueLegacyExtendedProperty extends Entity {
 }
 interface MessageRule extends Entity {
   // Actions to be taken on a message when the corresponding conditions are fulfilled.
-  actions?: NullableOption<MessageRuleActions>; // Conditions that when fulfilled, will trigger the corresponding actions for that rule.
-  conditions?: NullableOption<MessageRulePredicates>; // The display name of the rule.
-  displayName?: NullableOption<string>; // Exception conditions for the rule.
-  exceptions?: NullableOption<MessageRulePredicates>; // Indicates whether the rule is in an error condition. Read-only.
-  hasError?: NullableOption<boolean>; // Indicates whether the rule is enabled to be applied to messages.
-  isEnabled?: NullableOption<boolean>; // Indicates if the rule is read-only and cannot be modified or deleted by the rules REST API.
-  isReadOnly?: NullableOption<boolean>; // Indicates the order in which the rule is executed, among other rules.
+  actions?: NullableOption<MessageRuleActions>;
+  // Conditions that when fulfilled, will trigger the corresponding actions for that rule.
+  conditions?: NullableOption<MessageRulePredicates>;
+  // The display name of the rule.
+  displayName?: NullableOption<string>;
+  // Exception conditions for the rule.
+  exceptions?: NullableOption<MessageRulePredicates>;
+  // Indicates whether the rule is in an error condition. Read-only.
+  hasError?: NullableOption<boolean>;
+  // Indicates whether the rule is enabled to be applied to messages.
+  isEnabled?: NullableOption<boolean>;
+  // Indicates if the rule is read-only and cannot be modified or deleted by the rules REST API.
+  isReadOnly?: NullableOption<boolean>;
+  // Indicates the order in which the rule is executed, among other rules.
   sequence?: NullableOption<number>;
 }
 interface MailSearchFolder extends MailFolder {
@@ -366,13 +416,16 @@ interface MailSearchFolder extends MailFolder {
    * done to include child folders in the hierarchy of each folder explicitly specified in sourceFolderIds. false means a
    * shallow search of only each of the folders explicitly specified in sourceFolderIds.
    */
-  includeNestedFolders?: NullableOption<boolean>; // Indicates whether a search folder is editable using REST APIs.
-  isSupported?: NullableOption<boolean>; // The mailbox folders that should be mined.
+  includeNestedFolders?: NullableOption<boolean>;
+  // Indicates whether a search folder is editable using REST APIs.
+  isSupported?: NullableOption<boolean>;
+  // The mailbox folders that should be mined.
   sourceFolderIds?: NullableOption<string[]>;
 }
 interface EmailAddress {
   // The email address of the person or entity.
-  address?: NullableOption<string>; // The display name of the person or entity.
+  address?: NullableOption<string>;
+  // The display name of the person or entity.
   name?: NullableOption<string>;
 }
 interface Recipient {
@@ -384,30 +437,41 @@ interface DateTimeTimeZone {
    * A single point of time in a combined date and time representation ({date}T{time}; for example,
    * 2017-08-29T04:00:00.0000000).
    */
-  dateTime?: string; // Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values.
+  dateTime?: string;
+  // Represents a time zone, for example, 'Pacific Standard Time'. See below for more possible values.
   timeZone?: NullableOption<string>;
 }
 interface Location {
   // The street address of the location.
-  address?: NullableOption<PhysicalAddress>; // The geographic coordinates and elevation of the location.
-  coordinates?: NullableOption<OutlookGeoCoordinates>; // The name associated with the location.
-  displayName?: NullableOption<string>; // Optional email address of the location.
+  address?: NullableOption<PhysicalAddress>;
+  // The geographic coordinates and elevation of the location.
+  coordinates?: NullableOption<OutlookGeoCoordinates>;
+  // The name associated with the location.
+  displayName?: NullableOption<string>;
+  // Optional email address of the location.
   locationEmailAddress?: NullableOption<string>;
   /**
    * The type of location. The possible values are: default, conferenceRoom, homeAddress, businessAddress,geoCoordinates,
    * streetAddress, hotel, restaurant, localBusiness, postalAddress. Read-only.
    */
-  locationType?: NullableOption<LocationType>; // Optional URI representing the location.
-  locationUri?: NullableOption<string>; // For internal use only.
-  uniqueId?: NullableOption<string>; // For internal use only.
+  locationType?: NullableOption<LocationType>;
+  // Optional URI representing the location.
+  locationUri?: NullableOption<string>;
+  // For internal use only.
+  uniqueId?: NullableOption<string>;
+  // For internal use only.
   uniqueIdType?: NullableOption<LocationUniqueIdType>;
 }
 interface PhysicalAddress {
   // The city.
-  city?: NullableOption<string>; // The country or region. It's a free-format string value, for example, 'United States'.
-  countryOrRegion?: NullableOption<string>; // The postal code.
-  postalCode?: NullableOption<string>; // The state.
-  state?: NullableOption<string>; // The street.
+  city?: NullableOption<string>;
+  // The country or region. It's a free-format string value, for example, 'United States'.
+  countryOrRegion?: NullableOption<string>;
+  // The postal code.
+  postalCode?: NullableOption<string>;
+  // The state.
+  state?: NullableOption<string>;
+  // The street.
   street?: NullableOption<string>;
 }
 interface OutlookGeoCoordinates {
@@ -415,14 +479,19 @@ interface OutlookGeoCoordinates {
    * The accuracy of the latitude and longitude. As an example, the accuracy can be measured in meters, such as the latitude
    * and longitude are accurate to within 50 meters.
    */
-  accuracy?: NullableOption<number>; // The altitude of the location.
-  altitude?: NullableOption<number>; // The accuracy of the altitude.
-  altitudeAccuracy?: NullableOption<number>; // The latitude of the location.
-  latitude?: NullableOption<number>; // The longitude of the location.
+  accuracy?: NullableOption<number>;
+  // The altitude of the location.
+  altitude?: NullableOption<number>;
+  // The accuracy of the altitude.
+  altitudeAccuracy?: NullableOption<number>;
+  // The latitude of the location.
+  latitude?: NullableOption<number>;
+  // The longitude of the location.
   longitude?: NullableOption<number>;
 }
 interface Phone {
-  language?: NullableOption<string>; // The phone number.
+  language?: NullableOption<string>;
+  // The phone number.
   number?: NullableOption<string>;
   region?: NullableOption<string>;
   /**
@@ -433,13 +502,15 @@ interface Phone {
 }
 interface TimeSlot {
   // The date, time, and time zone that a period ends.
-  end?: DateTimeTimeZone; // The date, time, and time zone that a period begins.
+  end?: DateTimeTimeZone;
+  // The date, time, and time zone that a period begins.
   start?: DateTimeTimeZone;
 }
 // tslint:disable-next-line: interface-name
 interface ItemBody {
   // The content of the item.
-  content?: NullableOption<string>; // The type of the content. Possible values are text and html.
+  content?: NullableOption<string>;
+  // The type of the content. Possible values are text and html.
   contentType?: NullableOption<BodyType>;
 }
 interface AttendeeBase extends Recipient {
@@ -454,7 +525,8 @@ interface Attendee extends AttendeeBase {
    * An alternate date/time proposed by the attendee for a meeting request to start and end. If the attendee hasn't proposed
    * another time, then this property is not included in a response of a GET event.
    */
-  proposedNewTime?: NullableOption<TimeSlot>; // The attendee's response (none, accepted, declined, etc.) for the event and date-time that the response was sent.
+  proposedNewTime?: NullableOption<TimeSlot>;
+  // The attendee's response (none, accepted, declined, etc.) for the event and date-time that the response was sent.
   status?: NullableOption<ResponseStatus>;
 }
 interface ResponseStatus {
@@ -488,40 +560,57 @@ interface FollowupFlag {
    * The date and time that the follow up is to be finished. Note: To set the due date, you must also specify the
    * startDateTime; otherwise, you will get a 400 Bad Request response.
    */
-  dueDateTime?: NullableOption<DateTimeTimeZone>; // The status for follow-up for an item. Possible values are notFlagged, complete, and flagged.
-  flagStatus?: NullableOption<FollowupFlagStatus>; // The date and time that the follow-up is to begin.
+  dueDateTime?: NullableOption<DateTimeTimeZone>;
+  // The status for follow-up for an item. Possible values are notFlagged, complete, and flagged.
+  flagStatus?: NullableOption<FollowupFlagStatus>;
+  // The date and time that the follow-up is to begin.
   startDateTime?: NullableOption<DateTimeTimeZone>;
 }
 interface FreeBusyError {
   // Describes the error.
-  message?: NullableOption<string>; // The response code from querying for the availability of the user, distribution list, or resource.
+  message?: NullableOption<string>;
+  // The response code from querying for the availability of the user, distribution list, or resource.
   responseCode?: NullableOption<string>;
 }
 // tslint:disable-next-line: interface-name
 interface InternetMessageHeader {
   // Represents the key in a key-value pair.
-  name?: NullableOption<string>; // The value in a key-value pair.
+  name?: NullableOption<string>;
+  // The value in a key-value pair.
   value?: NullableOption<string>;
 }
 interface WorkingHours {
   // The days of the week on which the user works.
-  daysOfWeek?: NullableOption<DayOfWeek[]>; // The time of the day that the user stops working.
-  endTime?: NullableOption<string>; // The time of the day that the user starts working.
-  startTime?: NullableOption<string>; // The time zone to which the working hours apply.
+  daysOfWeek?: NullableOption<DayOfWeek[]>;
+  // The time of the day that the user stops working.
+  endTime?: NullableOption<string>;
+  // The time of the day that the user starts working.
+  startTime?: NullableOption<string>;
+  // The time zone to which the working hours apply.
   timeZone?: NullableOption<TimeZoneBase>;
 }
 interface MessageRuleActions {
   // A list of categories to be assigned to a message.
-  assignCategories?: NullableOption<string[]>; // The ID of a folder that a message is to be copied to.
-  copyToFolder?: NullableOption<string>; // Indicates whether a message should be moved to the Deleted Items folder.
-  delete?: NullableOption<boolean>; // The email addresses of the recipients to which a message should be forwarded as an attachment.
-  forwardAsAttachmentTo?: NullableOption<Recipient[]>; // The email addresses of the recipients to which a message should be forwarded.
-  forwardTo?: NullableOption<Recipient[]>; // Indicates whether a message should be marked as read.
-  markAsRead?: NullableOption<boolean>; // Sets the importance of the message, which can be: low, normal, high.
-  markImportance?: NullableOption<Importance>; // The ID of the folder that a message will be moved to.
-  moveToFolder?: NullableOption<string>; // Indicates whether a message should be permanently deleted and not saved to the Deleted Items folder.
-  permanentDelete?: NullableOption<boolean>; // The email addresses to which a message should be redirected.
-  redirectTo?: NullableOption<Recipient[]>; // Indicates whether subsequent rules should be evaluated.
+  assignCategories?: NullableOption<string[]>;
+  // The ID of a folder that a message is to be copied to.
+  copyToFolder?: NullableOption<string>;
+  // Indicates whether a message should be moved to the Deleted Items folder.
+  delete?: NullableOption<boolean>;
+  // The email addresses of the recipients to which a message should be forwarded as an attachment.
+  forwardAsAttachmentTo?: NullableOption<Recipient[]>;
+  // The email addresses of the recipients to which a message should be forwarded.
+  forwardTo?: NullableOption<Recipient[]>;
+  // Indicates whether a message should be marked as read.
+  markAsRead?: NullableOption<boolean>;
+  // Sets the importance of the message, which can be: low, normal, high.
+  markImportance?: NullableOption<Importance>;
+  // The ID of the folder that a message will be moved to.
+  moveToFolder?: NullableOption<string>;
+  // Indicates whether a message should be permanently deleted and not saved to the Deleted Items folder.
+  permanentDelete?: NullableOption<boolean>;
+  // The email addresses to which a message should be redirected.
+  redirectTo?: NullableOption<Recipient[]>;
+  // Indicates whether subsequent rules should be evaluated.
   stopProcessingRules?: NullableOption<boolean>;
 }
 interface MessageRulePredicates {
@@ -539,8 +628,10 @@ interface MessageRulePredicates {
    * Represents the categories that an incoming message should be labeled with in order for the condition or exception to
    * apply.
    */
-  categories?: NullableOption<string[]>; // Represents the specific sender email addresses of an incoming message in order for the condition or exception to apply.
-  fromAddresses?: NullableOption<Recipient[]>; // Indicates whether an incoming message must have attachments in order for the condition or exception to apply.
+  categories?: NullableOption<string[]>;
+  // Represents the specific sender email addresses of an incoming message in order for the condition or exception to apply.
+  fromAddresses?: NullableOption<Recipient[]>;
+  // Indicates whether an incoming message must have attachments in order for the condition or exception to apply.
   hasAttachments?: NullableOption<boolean>;
   /**
    * Represents the strings that appear in the headers of an incoming message in order for the condition or exception to
@@ -551,21 +642,31 @@ interface MessageRulePredicates {
    * The importance that is stamped on an incoming message in order for the condition or exception to apply: low, normal,
    * high.
    */
-  importance?: NullableOption<Importance>; // Indicates whether an incoming message must be an approval request in order for the condition or exception to apply.
-  isApprovalRequest?: NullableOption<boolean>; // Indicates whether an incoming message must be automatically forwarded in order for the condition or exception to apply.
-  isAutomaticForward?: NullableOption<boolean>; // Indicates whether an incoming message must be an auto reply in order for the condition or exception to apply.
-  isAutomaticReply?: NullableOption<boolean>; // Indicates whether an incoming message must be encrypted in order for the condition or exception to apply.
-  isEncrypted?: NullableOption<boolean>; // Indicates whether an incoming message must be a meeting request in order for the condition or exception to apply.
-  isMeetingRequest?: NullableOption<boolean>; // Indicates whether an incoming message must be a meeting response in order for the condition or exception to apply.
-  isMeetingResponse?: NullableOption<boolean>; // Indicates whether an incoming message must be a non-delivery report in order for the condition or exception to apply.
+  importance?: NullableOption<Importance>;
+  // Indicates whether an incoming message must be an approval request in order for the condition or exception to apply.
+  isApprovalRequest?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be automatically forwarded in order for the condition or exception to apply.
+  isAutomaticForward?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be an auto reply in order for the condition or exception to apply.
+  isAutomaticReply?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be encrypted in order for the condition or exception to apply.
+  isEncrypted?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be a meeting request in order for the condition or exception to apply.
+  isMeetingRequest?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be a meeting response in order for the condition or exception to apply.
+  isMeetingResponse?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be a non-delivery report in order for the condition or exception to apply.
   isNonDeliveryReport?: NullableOption<boolean>;
   /**
    * Indicates whether an incoming message must be permission controlled (RMS-protected) in order for the condition or
    * exception to apply.
    */
-  isPermissionControlled?: NullableOption<boolean>; // Indicates whether an incoming message must be a read receipt in order for the condition or exception to apply.
-  isReadReceipt?: NullableOption<boolean>; // Indicates whether an incoming message must be S/MIME-signed in order for the condition or exception to apply.
-  isSigned?: NullableOption<boolean>; // Indicates whether an incoming message must be a voice mail in order for the condition or exception to apply.
+  isPermissionControlled?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be a read receipt in order for the condition or exception to apply.
+  isReadReceipt?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be S/MIME-signed in order for the condition or exception to apply.
+  isSigned?: NullableOption<boolean>;
+  // Indicates whether an incoming message must be a voice mail in order for the condition or exception to apply.
   isVoicemail?: NullableOption<boolean>;
   /**
    * Represents the flag-for-action value that appears on an incoming message in order for the condition or exception to
@@ -631,7 +732,8 @@ interface MessageRulePredicates {
 }
 interface SizeRange {
   // The maximum size (in kilobytes) that an incoming message must have in order for a condition or exception to apply.
-  maximumSize?: NullableOption<number>; // The minimum size (in kilobytes) that an incoming message must have in order for a condition or exception to apply.
+  maximumSize?: NullableOption<number>;
+  // The minimum size (in kilobytes) that an incoming message must have in order for a condition or exception to apply.
   minimumSize?: NullableOption<number>;
 }
 interface OnlineMeetingInfo {
@@ -641,10 +743,14 @@ interface OnlineMeetingInfo {
    * The external link that launches the online meeting. This is a URL that clients will launch into a browser and will
    * redirect the user to join the meeting.
    */
-  joinUrl?: NullableOption<string>; // All of the phone numbers associated with this conference.
-  phones?: NullableOption<Phone[]>; // The pre-formatted quickdial for this call.
-  quickDial?: NullableOption<string>; // The toll free numbers that can be used to join the conference.
-  tollFreeNumbers?: NullableOption<string[]>; // The toll number that can be used to join the conference.
+  joinUrl?: NullableOption<string>;
+  // All of the phone numbers associated with this conference.
+  phones?: NullableOption<Phone[]>;
+  // The pre-formatted quickdial for this call.
+  quickDial?: NullableOption<string>;
+  // The toll free numbers that can be used to join the conference.
+  tollFreeNumbers?: NullableOption<string[]>;
+  // The toll number that can be used to join the conference.
   tollNumber?: NullableOption<string>;
 }
 interface PatternedRecurrence {
@@ -652,7 +758,8 @@ interface PatternedRecurrence {
    * The frequency of an event. For access reviews: Do not specify this property for a one-time access review. Only
    * interval, dayOfMonth, and type (weekly, absoluteMonthly) properties of recurrencePattern are supported.
    */
-  pattern?: NullableOption<RecurrencePattern>; // The duration of an event.
+  pattern?: NullableOption<RecurrencePattern>;
+  // The duration of an event.
   range?: NullableOption<RecurrenceRange>;
 }
 interface RecurrencePattern {
@@ -680,7 +787,8 @@ interface RecurrencePattern {
    * The number of units between occurrences, where units can be in days, weeks, months, or years, depending on the type.
    * Required.
    */
-  interval?: number; // The month in which the event occurs. This is a number from 1 to 12.
+  interval?: number;
+  // The month in which the event occurs. This is a number from 1 to 12.
   month?: number;
   /**
    * The recurrence pattern type: daily, weekly, absoluteMonthly, relativeMonthly, absoluteYearly, relativeYearly. Required.
@@ -693,15 +801,18 @@ interface RecurrenceRange {
    * The date to stop applying the recurrence pattern. Depending on the recurrence pattern of the event, the last occurrence
    * of the meeting may not be this date. Required if type is endDate.
    */
-  endDate?: NullableOption<string>; // The number of times to repeat the event. Required and must be positive if type is numbered.
-  numberOfOccurrences?: number; // Time zone for the startDate and endDate properties. Optional. If not specified, the time zone of the event is used.
+  endDate?: NullableOption<string>;
+  // The number of times to repeat the event. Required and must be positive if type is numbered.
+  numberOfOccurrences?: number;
+  // Time zone for the startDate and endDate properties. Optional. If not specified, the time zone of the event is used.
   recurrenceTimeZone?: NullableOption<string>;
   /**
    * The date to start applying the recurrence pattern. The first occurrence of the meeting may be this date or later,
    * depending on the recurrence pattern of the event. Must be the same value as the start property of the recurring event.
    * Required.
    */
-  startDate?: NullableOption<string>; // The recurrence range. The possible values are: endDate, noEnd, numbered. Required.
+  startDate?: NullableOption<string>;
+  // The recurrence range. The possible values are: endDate, noEnd, numbered. Required.
   type?: NullableOption<RecurrenceRangeType>;
 }
 interface ScheduleInformation {
@@ -710,9 +821,12 @@ interface ScheduleInformation {
    * Availability during each time slot is indicated with: 0= free, 1= tentative, 2= busy, 3= out of office, 4= working
    * elsewhere.
    */
-  availabilityView?: NullableOption<string>; // Error information from attempting to get the availability of the user, distribution list, or resource.
-  error?: NullableOption<FreeBusyError>; // An SMTP address of the user, distribution list, or resource, identifying an instance of scheduleInformation.
-  scheduleId?: NullableOption<string>; // Contains the items that describe the availability of the user or resource.
+  availabilityView?: NullableOption<string>;
+  // Error information from attempting to get the availability of the user, distribution list, or resource.
+  error?: NullableOption<FreeBusyError>;
+  // An SMTP address of the user, distribution list, or resource, identifying an instance of scheduleInformation.
+  scheduleId?: NullableOption<string>;
+  // Contains the items that describe the availability of the user or resource.
   scheduleItems?: NullableOption<ScheduleItem[]>;
   /**
    * The days of the week and hours in a specific time zone that the user works. These are set as part of the user's
@@ -722,30 +836,28 @@ interface ScheduleInformation {
 }
 interface ScheduleItem {
   // The date, time, and time zone that the corresponding event ends.
-  end?: NullableOption<DateTimeTimeZone>; // The sensitivity of the corresponding event. True if the event is marked private, false otherwise. Optional.
-  isPrivate?: NullableOption<boolean>; // The location where the corresponding event is held or attended from. Optional.
-  location?: NullableOption<string>; // The date, time, and time zone that the corresponding event starts.
+  end?: NullableOption<DateTimeTimeZone>;
+  // The sensitivity of the corresponding event. True if the event is marked private, false otherwise. Optional.
+  isPrivate?: NullableOption<boolean>;
+  // The location where the corresponding event is held or attended from. Optional.
+  location?: NullableOption<string>;
+  // The date, time, and time zone that the corresponding event starts.
   start?: NullableOption<DateTimeTimeZone>;
   /**
    * The availability status of the user or resource during the corresponding event. The possible values are: free,
    * tentative, busy, oof, workingElsewhere, unknown.
    */
-  status?: NullableOption<FreeBusyStatus>; // The corresponding event's subject line. Optional.
+  status?: NullableOption<FreeBusyStatus>;
+  // The corresponding event's subject line. Optional.
   subject?: NullableOption<string>;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/attachments.d.ts
 interface AttachmentDownload {
   data: Buffer;
   contentType: string;
 }
-//#endregion
-//#region src/types/odata.d.ts
 interface ODataAttrs {
   "@odata.id"?: string;
   "@odata.etag"?: string;
@@ -757,8 +869,6 @@ interface PaginatedResponse<T> {
   value: T[];
   "@odata.nextLink"?: string;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-outlook";
   public: true;
@@ -1291,7 +1401,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "string";
         required: false;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1299,6 +1409,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       attachments: {
         label: string;
         type: "string";
+        required: false;
         collection: "keyvaluelist";
         comments: string;
         example: string;
@@ -1308,6 +1419,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       dynamicAttachments: {
         label: string;
         type: "data";
+        required: false;
         comments: string;
         placeholder: string;
         example: string;
@@ -1576,11 +1688,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       calendarId: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
         dataSource: string;
-        comments: string;
         example: string;
         placeholder: string;
         clean: (value: unknown) => string | undefined;
@@ -1588,6 +1700,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       attendeesData: {
         label: string;
         type: "data";
+        required: false;
         example: string;
         placeholder: string;
         comments: string;
@@ -1598,6 +1711,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           value: string;
         };
         type: "string";
+        required: false;
         collection: "keyvaluelist";
         model: {
           label: string;
@@ -1995,7 +2109,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       availabilityViewInterval: {
         label: string;
-        type: "string";
+        type: "number";
         required: false;
         example: string;
         default: string;
@@ -2146,13 +2260,22 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         clean: (rawValue: unknown) => string;
       };
+      notificationSecret: {
+        label: string;
+        type: "password";
+        required: false;
+        example: string;
+        placeholder: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
       allowDuplicates: {
+        comments: string;
         label: string;
         type: "boolean";
         required: false;
         default: string;
         example: string;
-        comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, {
@@ -2198,13 +2321,22 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         clean: (rawValue: unknown) => string;
       };
+      notificationSecret: {
+        label: string;
+        type: "password";
+        required: false;
+        example: string;
+        placeholder: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
       allowDuplicates: {
+        comments: string;
         label: string;
         type: "boolean";
         required: false;
         default: string;
         example: string;
-        comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       skipMessageFetch: {

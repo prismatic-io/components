@@ -1,5 +1,5 @@
 import type { Connection } from "@prismatic-io/spectral";
-import { ConnectionError } from "@prismatic-io/spectral";
+import { ConnectionError, util } from "@prismatic-io/spectral";
 import connections, { oauthClientCredentials } from "../connections";
 
 export const validateConnection = (connection: Connection): boolean => {
@@ -7,6 +7,17 @@ export const validateConnection = (connection: Connection): boolean => {
     throw new ConnectionError(connection, `Invalid connection: ${connection.key}`);
   }
   return true;
+};
+
+export const requireAccessToken = (connection: Connection): string => {
+  const token = util.types.toString(connection.token?.access_token);
+  if (token === "") {
+    throw new ConnectionError(
+      connection,
+      "The connection has no access token. Reconnect the Outlook connection and try again.",
+    );
+  }
+  return token;
 };
 
 export const computeEndpointBasedOnConnection = (

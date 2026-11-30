@@ -146,16 +146,6 @@ export const allowDuplicatesInput = input({
   clean: util.types.toBool,
 });
 
-export const notificationUrlInput = input({
-  label: "Notification URL",
-  type: "string",
-  required: true,
-  comments: "The URL where notification events will be sent.",
-  example: "https://example.com/webhook",
-  placeholder: "Enter notification URL",
-  clean: util.types.toString,
-});
-
 export const expirationDateTimeInput = input({
   label: "Expiration Date/Time",
   type: "string",
@@ -167,13 +157,35 @@ export const expirationDateTimeInput = input({
   clean: cleanExpirationDateTime,
 });
 
-export const subscriptionIdInput = input({
-  label: "Subscription ID",
+export const messageIdInput = input({
+  label: "Message ID",
   type: "string",
   required: true,
-  comments: "The unique identifier of the webhook subscription.",
-  example: "e9d5b726-4478-4412-bfba-268530484566",
-  placeholder: "Select a subscription",
-  dataSource: "selectSubscription",
   clean: util.types.toString,
+  dataSource: "selectMessage",
+  comments: "The unique identifier of the email message.",
+  example: "AAMkAGUAAAwTW09AAA=",
+  placeholder: "Enter Message ID",
+});
+
+export const searchInput = input({
+  label: "Search",
+  type: "string",
+  required: false,
+  comments:
+    "The search query to filter messages. Cannot be used together with Filter. Refer to the [Microsoft Graph search parameter documentation](https://learn.microsoft.com/en-us/graph/search-query-parameter) for query syntax.",
+  example: "subject:meeting",
+  placeholder: "Enter search query",
+  clean: cleanStringInput,
+});
+
+export const filterInput = input({
+  label: "Filter",
+  type: "string",
+  required: false,
+  comments:
+    "The OData filter expression to apply to the messages. Cannot be used together with Search. Refer to the [Microsoft Graph filter parameter documentation](https://learn.microsoft.com/en-us/graph/filter-query-parameter) for filter syntax.",
+  example: "from/emailAddress/address eq 'user@example.com'",
+  placeholder: "Enter filter expression",
+  clean: cleanStringInput,
 });

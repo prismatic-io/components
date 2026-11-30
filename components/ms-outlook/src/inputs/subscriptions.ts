@@ -5,9 +5,28 @@ import {
   connectionInput,
   expirationDateTimeInput,
   fetchAllInput,
-  notificationUrlInput,
-  subscriptionIdInput,
 } from "./common";
+
+const notificationUrlInput = input({
+  label: "Notification URL",
+  type: "string",
+  required: true,
+  comments: "The URL where notification events will be sent.",
+  example: "https://example.com/webhook",
+  placeholder: "Enter notification URL",
+  clean: util.types.toString,
+});
+
+const subscriptionIdInput = input({
+  label: "Subscription ID",
+  type: "string",
+  required: true,
+  comments: "The unique identifier of the webhook subscription.",
+  example: "e9d5b726-4478-4412-bfba-268530484566",
+  placeholder: "Select a subscription",
+  dataSource: "selectSubscription",
+  clean: util.types.toString,
+});
 
 const showInstanceWebhooksInput = input({
   label: "Show Instance Webhooks",

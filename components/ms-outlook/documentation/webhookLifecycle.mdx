@@ -3,7 +3,7 @@ The Calendar Event Webhook trigger can manage [Microsoft Graph webhook subscript
 #### How It Works
 
 When the trigger is used in a flow:
-- **On Instance Deploy**: The trigger automatically creates a webhook subscription in Microsoft Graph for calendar events (`me/events`) with the `updated` change type. The subscription points to the instance's unique webhook URL. If the **Allow Duplicates** option is set to `false` and a matching subscription already exists, the trigger reuses the existing subscription instead of creating a new one.
+- **On Instance Deploy**: The trigger automatically creates a webhook subscription in Microsoft Graph for calendar events (`me/events`, or `users/{userId}/events` with the client credentials connection) with the `updated` change type. The subscription points to the instance's unique webhook URL. On a redeploy, it creates a new subscription from the current inputs and connection, then removes the previous one, so a changed **Expiration Date/Time** or connection takes effect. If Microsoft Graph refuses to delete the previous subscription, for example because it belongs to another account than the new connection, both subscriptions deliver notifications until the old one is deleted: the trigger retries the delete on every later deploy and when the instance is deleted, and Microsoft Graph removes the old subscription when it expires.
 - **On Instance Deletion**: The trigger automatically removes the webhook subscription from Microsoft Graph, ensuring no orphaned subscriptions remain.
 - **On Scheduled Execution**: The trigger can renew the subscription before it expires, enabling continuous monitoring beyond Microsoft Graph's maximum subscription duration of approximately 7 days.
 
@@ -18,7 +18,8 @@ This trigger routes incoming requests to different branches based on their type:
 
 - **Connection**: OAuth 2.0 connection for authenticating with Microsoft Graph
 - **Expiration Date/Time**: When the subscription should expire (ISO 8601 format). Defaults to approximately 7 days from creation.
-- **Allow Duplicates**: When set to `true`, allows multiple webhook subscriptions for the same endpoint. When `false`, reuses existing subscriptions to prevent duplication.
+- **Notification Secret**: Optional. Microsoft Graph returns it with every notification as `clientState`. When set, a notification carrying a different value is discarded and logged as a warning. Takes effect on the next deploy.
+- **Allow Duplicates**: Has no effect on this trigger: each deploy replaces the flow's subscription. Kept so existing integrations continue to work.
 
 #### Supported Events
 
@@ -39,7 +40,7 @@ This approach ensures uninterrupted calendar monitoring without manual intervent
 
 #### Important Notes
 
-- **Resource Monitored**: This trigger specifically monitors `me/events` (calendar events for the authenticated user)
+- **Resource Monitored**: This trigger monitors `me/events` (calendar events for the authenticated user), or `users/{userId}/events` with the client credentials connection
 - **Change Type**: Only the `updated` change type is configured, which captures creates, updates, and deletes
 
 #### Returned Data

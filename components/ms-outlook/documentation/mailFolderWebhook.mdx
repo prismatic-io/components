@@ -3,7 +3,7 @@ The Mail Message Webhook trigger can manage [Microsoft Graph webhook subscriptio
 #### How It Works
 
 When the trigger is used in a flow:
-- **On Instance Deploy**: The trigger automatically creates a webhook subscription in Microsoft Graph for mail messages. The subscription points to the instance's unique webhook URL. If the **Allow Duplicates** option is set to `false` and a matching subscription already exists, the trigger reuses the existing subscription instead of creating a new one.
+- **On Instance Deploy**: The trigger automatically creates a webhook subscription in Microsoft Graph for mail messages. The subscription points to the instance's unique webhook URL. On a redeploy, it creates a new subscription from the current inputs and connection, then removes the previous one, so a changed **Mail Change Types**, **Folder ID**, **Expiration Date/Time**, or connection takes effect. If Microsoft Graph refuses to delete the previous subscription, for example because it belongs to another account than the new connection, both subscriptions deliver notifications until the old one is deleted: the trigger retries the delete on every later deploy and when the instance is deleted, and Microsoft Graph removes the old subscription when it expires.
 - **On Instance Deletion**: The trigger automatically removes the webhook subscription from Microsoft Graph, ensuring no orphaned subscriptions remain.
 - **On Scheduled Execution**: The trigger can renew the subscription before it expires, enabling continuous monitoring beyond Microsoft Graph's maximum subscription duration of approximately 7 days.
 
@@ -20,7 +20,8 @@ This trigger routes incoming requests to different branches based on their type:
 - **Mail Change Types**: Types of changes to monitor. Select one or more: `created`, `updated`, `deleted`.
 - **Folder ID**: Specific mail folder to monitor. Leave empty to monitor the entire mailbox (`me/messages`)
 - **Expiration Date/Time**: When the subscription should expire (ISO 8601 format). Defaults to approximately 7 days from creation, which is the maximum allowed by Microsoft Graph
-- **Allow Duplicates**: When set to `true`, allows multiple webhook subscriptions for the same endpoint. When `false`, reuses existing subscriptions to prevent duplication
+- **Notification Secret**: Optional. Microsoft Graph returns it with every notification as `clientState`. When set, a notification carrying a different value is discarded and logged as a warning. Takes effect on the next deploy
+- **Allow Duplicates**: Has no effect on this trigger: each deploy replaces the flow's subscription. Kept so existing integrations continue to work
 - **Skip Message Fetch**: When set to `true`, returns each notification without fetching the full message. Defaults to `false`, which adds the message to each notification as `messageData`
 
 #### Scheduled Renewal
@@ -35,7 +36,7 @@ This approach ensures uninterrupted mail monitoring without manual intervention.
 
 #### Important Notes
 
-- **Resource Monitored**: Monitors `me/messages` (or `me/mailFolders/{folderId}/messages` when a folder is specified)
+- **Resource Monitored**: Monitors `me/messages` (or `me/mailFolders/{folderId}/messages` when a folder is specified). With the client credentials connection, `me/` becomes `users/{userId}/`.
 - **Change Types**: Unlike the Calendar Event Webhook, this trigger allows selecting specific change types to reduce unnecessary notifications.
 - **Response Time**: Microsoft Graph treats a notification as delivered only when the endpoint answers within 3 seconds, and retries any notification that takes longer, so one message can start more than one execution. Graph also delays or drops notifications for an endpoint that answers slowly too often ([webhook delivery](https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks)). Fetching each message adds to the response time. Turning on **Skip Message Fetch** removes that fetch, and the notification then carries only the message ID in `resourceData.id`. To read the message in the same shape as `messageData`, add a **Raw Request** step with `GET /me/messages/{id}`, or `GET /users/{userId}/messages/{id}` with the client credentials connection. The **Get Mail Message** action returns the parsed MIME message, which has a different shape. Retries can still occur for other reasons, so flows that must not process a message twice should check the message ID.
 

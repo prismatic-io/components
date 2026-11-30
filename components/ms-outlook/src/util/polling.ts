@@ -14,6 +14,7 @@ import type {
 } from "../types";
 import { createClient } from "../client";
 import {
+  MAX_BATCHED_PAGE_SIZE,
   MESSAGES_DEFAULT_ORDERBY,
   POLL_PAGE_SIZE,
   POLL_UNBATCHED_MAX_PAGES,
@@ -98,7 +99,7 @@ const fetchMessagesWindow = async (
 };
 
 const pollWindowBounds = (batching: boolean): { pageSize: number; maxPages: number } => ({
-  pageSize: POLL_PAGE_SIZE,
+  pageSize: batching ? MAX_BATCHED_PAGE_SIZE : POLL_PAGE_SIZE,
   maxPages: batching ? 1 : POLL_UNBATCHED_MAX_PAGES,
 });
 

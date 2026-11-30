@@ -5,18 +5,52 @@ import type { ODataAttrs, PaginatedResponse } from "../types";
 export const listMessagesExamplePayload = {
   data: {
     "@odata.context":
-      "https://graph.microsoft.com/v1.0/$metadata#users('bb8775a4-4d8c-42cf-a1d4-4d58c2bb668f')/messages(sender,subject)",
+      "https://graph.microsoft.com/v1.0/$metadata#users('bb8775a4-4d8c-42cf-a1d4-4d58c2bb668f')/messages",
     value: [
       {
         "@odata.etag": 'W/"CQAAABYAAADHcgC8Hl9tRZ/hc1wEUs1TAAAwR4Hg"',
         id: "AAMkAGUAAAwTW09AAA=",
+        createdDateTime: "2026-10-19T14:30:02Z",
+        lastModifiedDateTime: "2026-10-19T14:30:05Z",
+        changeKey: "CQAAABYAAADHcgC8Hl9tRZ/hc1wEUs1TAAAwR4Hg",
+        categories: [],
+        receivedDateTime: "2026-10-19T14:30:02Z",
+        sentDateTime: "2026-10-19T14:30:00Z",
+        hasAttachments: false,
+        internetMessageId: "<PH0PR11MB4966A1B2C3D4E5F6@PH0PR11MB4966.namprd11.prod.outlook.com>",
         subject: "You have late tasks!",
+        bodyPreview: "You have 2 late tasks in the Q4 Launch plan.",
+        importance: "normal",
+        parentFolderId: "AQMkADYAAAIBDAAAAA==",
+        conversationId: "AAQkAGUAAAwTW09AQAAAAAAAAA=",
+        isDeliveryReceiptRequested: false,
+        isReadReceiptRequested: false,
+        isRead: false,
+        isDraft: false,
+        webLink:
+          "https://outlook.office365.com/owa/?ItemID=AAMkAGUAAAwTW09AAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+        inferenceClassification: "focused",
+        body: {
+          contentType: "html",
+          content: "<html><body><p>You have 2 late tasks in the Q4 Launch plan.</p></body></html>",
+        },
         sender: {
           emailAddress: {
             name: "Microsoft Planner",
             address: "noreply@Planner.Office365.com",
           },
         },
+        from: {
+          emailAddress: {
+            name: "Microsoft Planner",
+            address: "noreply@Planner.Office365.com",
+          },
+        },
+        toRecipients: [{ emailAddress: { name: "John Doe", address: "john.doe@example.com" } }],
+        ccRecipients: [],
+        bccRecipients: [],
+        replyTo: [],
+        flag: { flagStatus: "notFlagged" },
       },
     ],
   } as PaginatedResponse<Message & ODataAttrs>,

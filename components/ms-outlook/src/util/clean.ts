@@ -10,7 +10,7 @@ export const cleanStringInput = (value: unknown): string | undefined =>
 export const cleanNumberInput = (value: unknown): number | undefined =>
   value === undefined || value === null || value === "" ? undefined : util.types.toNumber(value);
 
-export const filterFalsyValuesFromArray = (array: unknown[]): unknown[] => {
+const filterFalsyValuesFromArray = (array: unknown[]): unknown[] => {
   return array.filter((value) => !isEmpty(value));
 };
 

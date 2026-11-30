@@ -1,6 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
-import { connectionInput, eventIdInput } from "./common";
-import { messageIdInput } from "./messages";
+import { connectionInput, eventIdInput, messageIdInput } from "./common";
 
 const attachmentIdInput = input({
   label: "Attachment ID",

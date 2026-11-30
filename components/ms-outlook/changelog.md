@@ -1,5 +1,15 @@
 ## Changelog
 
+### 2026-11-30
+
+Updated the **Mail Message Webhook**, **Calendar Event Webhook**, and **New and Updated Messages** triggers, the **Get Schedule Availability** action, and connection error handling:
+
+- Updated the **Mail Message Webhook** and **Calendar Event Webhook** triggers to replace their Microsoft Graph subscription on each deploy, so changed trigger inputs or a changed connection take effect instead of the previous subscription being reused; **Allow Duplicates** no longer has an effect on these triggers
+- Added the optional **Notification Secret** input to the **Mail Message Webhook** and **Calendar Event Webhook** triggers; Microsoft Graph returns it with each notification, and a notification carrying a different value is discarded and logged as a warning
+- Updated the **New and Updated Messages** trigger to request smaller pages when batching is enabled, keeping each batched round under the platform's payload size limit
+- Updated the **Availability View Interval** input on **Get Schedule Availability** to a number field
+- Updated the actions (other than **Raw Request**), triggers, and data sources to fail with a clear error asking to reconnect when the connection has no access token, instead of sending an unauthenticated request to Microsoft Graph
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

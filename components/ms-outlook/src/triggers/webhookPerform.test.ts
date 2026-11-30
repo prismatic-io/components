@@ -169,6 +169,61 @@ describe("mailFolderWebhook notification", () => {
   });
 });
 
+describe("Notification Secret", () => {
+  test.each([
+    ["no secret is set", undefined],
+    ["the secret matches", "secretClientValue"],
+  ])("delivers without a warning when %s", async (_case, notificationSecret) => {
+    const { payload, notification } = messageNotification("created");
+
+    const { result, loggerMock } = await invokeTrigger(mailFolderWebhook, {}, payload, {
+      connection: delegatedConnection(),
+      skipMessageFetch: true,
+      notificationSecret,
+    } as never);
+
+    expect(loggerMock.warn).not.toHaveBeenCalled();
+    expect(result?.branch).toBe("Notification");
+    expect(result?.payload.body.data).toEqual({ value: [notification] });
+  });
+
+  test("discards a notification with a different secret, warns, and fetches nothing", async () => {
+    const { payload } = messageNotification("created");
+
+    const { result, loggerMock } = await invokeTrigger(mailFolderWebhook, {}, payload, {
+      connection: delegatedConnection(),
+      skipMessageFetch: false,
+      notificationSecret: "a-different-secret",
+    } as never);
+
+    expect(loggerMock.warn).toHaveBeenCalledWith(
+      "Notification Secret mismatch: discarded 1 webhook notification(s).",
+    );
+    expect(result?.branch).toBe("Notification");
+    expect(result?.payload.body.data).toEqual({ value: [] });
+  });
+
+  test("keeps only the matching notifications in a mixed request", async () => {
+    const { payload, notification } = messageNotification("created");
+    const forged = { ...notification, clientState: "forged" };
+    const mixed = {
+      ...payload,
+      body: { ...payload.body, data: { value: [notification, forged] } },
+    };
+
+    const { result, loggerMock } = await invokeTrigger(mailFolderWebhook, {}, mixed, {
+      connection: delegatedConnection(),
+      skipMessageFetch: true,
+      notificationSecret: "secretClientValue",
+    } as never);
+
+    expect(loggerMock.warn).toHaveBeenCalledWith(
+      "Notification Secret mismatch: discarded 1 webhook notification(s).",
+    );
+    expect(result?.payload.body.data).toEqual({ value: [notification] });
+  });
+});
+
 describe("notification without a resource id", () => {
   test("fetches nothing rather than reading the whole collection", async () => {
     const { payload, notification } = messageNotification("created");

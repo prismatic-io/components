@@ -46,7 +46,7 @@ const calendarColorInput = input({
 
 const availabilityViewIntervalInput = input({
   label: "Availability View Interval",
-  type: "string",
+  type: "number",
   required: false,
   example: "60",
   default: "30",

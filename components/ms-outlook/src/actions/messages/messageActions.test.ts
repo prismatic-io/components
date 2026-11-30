@@ -74,6 +74,23 @@ describe("sendMessage", () => {
     expect(result).toEqual({ data: null });
   });
 
+  test("omits the body content when Message Body is blank", async () => {
+    const scope = nock(GRAPH_HOST)
+      .post("/v1.0/me/sendMail", (requestBody) => {
+        expect(requestBody.message.body).toEqual({ contentType: "html" });
+        return true;
+      })
+      .reply(202);
+
+    await harness.action("sendMessage", {
+      connection: delegatedConnection(),
+      ...messageInput,
+      body: "",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("rejects when Graph returns an error", async () => {
     nock(GRAPH_HOST).post("/v1.0/me/sendMail").reply(400, GRAPH_ERROR);
 

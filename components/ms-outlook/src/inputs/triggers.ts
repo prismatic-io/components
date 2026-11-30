@@ -19,12 +19,28 @@ const skipMessageFetchInput = input({
   clean: util.types.toBool,
 });
 
+const notificationSecretInput = input({
+  label: "Notification Secret",
+  type: "password",
+  required: false,
+  example: "f3b5c1d2-7a8e-4b6f-9c0d-1e2f3a4b5c6d",
+  placeholder: "Enter a secret value",
+  comments:
+    "A secret Microsoft Graph returns with every notification as clientState (up to 128 characters). When set, a notification carrying a different value is discarded and logged as a warning. Leave empty to subscribe without one. Takes effect on the next deploy.",
+  clean: cleanStringInput,
+});
+
 export const webhookInputs = {};
 
 export const webhookLifecycleInputs = {
   connection: connectionInput,
   expirationDateTime: expirationDateTimeInput,
-  allowDuplicates: allowDuplicatesInput,
+  notificationSecret: notificationSecretInput,
+  allowDuplicates: {
+    ...allowDuplicatesInput,
+    comments:
+      "Has no effect on this trigger: each deploy replaces the flow's subscription with one built from the current inputs. Kept so existing integrations continue to work.",
+  },
 };
 
 export const mailFolderWebhookInputs = {
@@ -36,7 +52,12 @@ export const mailFolderWebhookInputs = {
       "The unique identifier of the mail folder to monitor for changes. Leave empty to monitor the entire mailbox.",
   },
   expirationDateTime: expirationDateTimeInput,
-  allowDuplicates: allowDuplicatesInput,
+  notificationSecret: notificationSecretInput,
+  allowDuplicates: {
+    ...allowDuplicatesInput,
+    comments:
+      "Has no effect on this trigger: each deploy replaces the flow's subscription with one built from the current inputs. Kept so existing integrations continue to work.",
+  },
   skipMessageFetch: skipMessageFetchInput,
 };
 

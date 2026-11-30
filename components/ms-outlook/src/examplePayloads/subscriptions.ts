@@ -96,10 +96,10 @@ export const webhookExamplePayload = {
             subscriptionId: "e9d5b726-4478-4412-bfba-268530484566",
             subscriptionExpirationDateTime: "2024-12-31T23:59:59.999Z",
             changeType: "updated",
-            resource: "Users/{user-id}/Events/{event-id}",
+            resource: "Users/bb8775a4-4d8c-42cf-a1d4-4d58c2bb668f/Events/AAMkAGIAAAoZDOFAAA=",
             resourceData: {
               "@odata.type": "#Microsoft.Graph.Event",
-              "@odata.id": "Users/{user-id}/Events/{event-id}",
+              "@odata.id": "Users/bb8775a4-4d8c-42cf-a1d4-4d58c2bb668f/Events/AAMkAGIAAAoZDOFAAA=",
               "@odata.etag": 'W/"CQAAABYAAADHcgC8Hl9tRZ/hc1wEUs1TAAAwR4Hg"',
               id: "AAMkAGIAAAoZDOFAAA=",
             },

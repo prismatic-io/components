@@ -1,5 +1,5 @@
 import { trigger } from "@prismatic-io/spectral";
-import { createSubscriptionTrigger, deleteSubscriptionTrigger, getBase64FromUrl } from "ms-utils";
+import { deleteSubscriptionTrigger, getBase64FromUrl, replaceSubscriptionOnDeploy } from "ms-utils";
 import { createClient } from "../client";
 import { webhookLifecycleExamplePayload } from "../examplePayloads";
 import { webhookLifecycleInputs } from "../inputs";
@@ -19,28 +19,19 @@ export const webhookLifecycle = trigger({
   perform: createWebhookPerformFN("event"),
   examplePayload: webhookLifecycleExamplePayload,
   webhookLifecycleHandlers: {
-    create: async (context, { allowDuplicates, connection, expirationDateTime }) => {
+    create: async (context, { connection, expirationDateTime, notificationSecret }) => {
       const client = createClient(connection, context.debug.enabled);
-      const flowKey = getBase64FromUrl(context.webhookUrls[context.flow.name]);
-      const subscription = await createSubscriptionTrigger(
+      const { crossFlowState } = await replaceSubscriptionOnDeploy(
         client,
         {
           resource: computeResourceBasedOnConnection(connection, "me/events"),
           changeType: "updated",
           expirationDateTime,
-          allowDuplicates,
+          clientState: notificationSecret,
         },
         context,
       );
-
-      if (subscription?.id) {
-        context.logger.info(`Storing subscription ID ${subscription.id} for scheduled renewals`);
-        context.crossFlowState[flowKey] = subscription.id;
-      }
-
-      context.logger.info(
-        `Created webhook subscription for flow ${context.flow.name} (${context.flow.id})`,
-      );
+      return { crossFlowState };
     },
     delete: async (context, params) => {
       const client = createClient(params.connection, context.debug.enabled);

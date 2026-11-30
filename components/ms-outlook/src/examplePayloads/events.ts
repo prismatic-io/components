@@ -6,11 +6,42 @@ import { getCalendarEventExamplePayload } from "./calendars";
 export const listEventsExamplePayload = {
   data: {
     "@odata.context":
-      "https://graph.microsoft.com/v1.0/$metadata#users('cd209b0b-3f83-4c35-82d2-d88a61820480')/events(subject,body,bodyPreview,organizer,attendees,start,end,location)",
+      "https://graph.microsoft.com/v1.0/$metadata#users('cd209b0b-3f83-4c35-82d2-d88a61820480')/events",
     value: [
       {
         "@odata.etag": 'W/"ZlnW4RIAV06KYYwlrfNZvQAAKGWwbw=="',
         id: "AAMkAGIAAAoZDOFAAA=",
+        createdDateTime: "2017-04-15T03:00:50.7579581Z",
+        lastModifiedDateTime: "2017-04-15T03:00:51.245372Z",
+        changeKey: "ZlnW4RIAV06KYYwlrfNZvQAAKGWwbw==",
+        categories: [],
+        originalStartTimeZone: "Pacific Standard Time",
+        originalEndTimeZone: "Pacific Standard Time",
+        iCalUId:
+          "040000008200E00074C5B7101A82E00800000000DA2B357D94D9DC01000000000000000010000000EBE1B3A6C0E3E64A8C0C8F4B1E3F0A2E",
+        reminderMinutesBeforeStart: 15,
+        isReminderOn: true,
+        hasAttachments: false,
+        importance: "normal",
+        sensitivity: "normal",
+        isAllDay: false,
+        isCancelled: false,
+        isOrganizer: false,
+        responseRequested: true,
+        seriesMasterId: null,
+        showAs: "busy",
+        type: "singleInstance",
+        webLink:
+          "https://outlook.office365.com/owa/?itemid=AAMkAGIAAAoZDOFAAA%3D&exvsurl=1&path=/calendar/item",
+        onlineMeetingUrl: null,
+        isOnlineMeeting: false,
+        onlineMeetingProvider: "unknown",
+        allowNewTimeProposals: true,
+        isDraft: false,
+        hideAttendees: false,
+        recurrence: null,
+        onlineMeeting: null,
+        responseStatus: { response: "notResponded", time: "0001-01-01T00:00:00Z" },
         subject: "Orientation ",
         bodyPreview: "Please join us for the team orientation. Bring any questions you may have.",
         body: {
@@ -74,70 +105,14 @@ export const listEventsExamplePayload = {
   } as PaginatedResponse<Event & ODataAttrs>,
 };
 
-export const createEventExamplePayload = {
-  data: {
-    id: "AAMkAGViNDU7zAAAAA7zAAAZe6CkAAA=",
-    subject: "Let's go for lunch",
-    body: {
-      contentType: "html",
-      content: "Does noon work for you?",
-    },
-    start: {
-      dateTime: "2017-04-15T12:00:00",
-      timeZone: "Pacific Standard Time",
-    },
-    end: {
-      dateTime: "2017-04-15T14:00:00",
-      timeZone: "Pacific Standard Time",
-    },
-    location: {
-      displayName: "Conference Room A",
-    },
-    attendees: [
-      {
-        emailAddress: {
-          address: "john.doe@example.com",
-          name: "John Doe",
-        },
-        type: "required",
-      },
-    ],
-    allowNewTimeProposals: true,
-    transactionId: "7E163156-7762-4BEB-A1C6-729EA81755A7",
-  } as Event,
-};
+export const createEventExamplePayload = getCalendarEventExamplePayload;
 
 export const updateEventExamplePayload = {
   data: {
-    id: "AAMkAGViNDU7zAAAAA7zAAAZe6CkAAA=",
-    subject: "Let's go for lunch",
-    body: {
-      contentType: "html",
-      content: "Does noon work for you?",
-    },
-    start: {
-      dateTime: "2017-04-15T12:00:00",
-      timeZone: "Pacific Standard Time",
-    },
-    end: {
-      dateTime: "2017-04-15T14:00:00",
-      timeZone: "Pacific Standard Time",
-    },
-    location: {
-      displayName: "Conference Room A",
-    },
-    attendees: [
-      {
-        emailAddress: {
-          address: "john.doe@example.com",
-          name: "John Doe",
-        },
-        type: "required",
-      },
-    ],
-    allowNewTimeProposals: true,
-    transactionId: "7E163156-7762-4BEB-A1C6-729EA81755A7",
-  } as Event,
+    ...getCalendarEventExamplePayload.data,
+    subject: "Quarterly planning review (rescheduled)",
+    lastModifiedDateTime: "2026-10-15T09:12:44.1022817Z",
+  },
 };
 
 export const deleteEventExamplePayload = {

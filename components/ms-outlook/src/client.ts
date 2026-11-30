@@ -1,20 +1,21 @@
 import { type Connection, util } from "@prismatic-io/spectral";
 import { createClient as createHttpClient, type HttpClient } from "@prismatic-io/spectral/http";
-import { validateConnection } from "./util";
+import { requireAccessToken, validateConnection } from "./util";
 
 export const BASE_URL = "https://graph.microsoft.com";
 
-export const createClient = (connection: Connection, debug: boolean): HttpClient => {
+export const createClient = (connection: Connection, debug = false): HttpClient => {
   validateConnection(connection);
 
   const baseUrl = `${util.types.toString(connection.fields.baseUrl) || BASE_URL}/v1.0`;
 
-  const token = util.types.toString(connection.token?.access_token);
+  const token = requireAccessToken(connection);
+
   const client = createHttpClient({
     baseUrl,
     headers: {
       Authorization: `Bearer ${token}`,
-      Accepts: "application/json",
+      Accept: "application/json",
       "Content-type": "application/json",
     },
     debug,
