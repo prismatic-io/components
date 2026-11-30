@@ -1,5 +1,18 @@
 ## Changelog
 
+### 2026-11-30
+
+Fixed file paths, search text, and user IDs that contain special characters, and updated the **Drive Subscription** trigger and several actions:
+- Fixed the **Search Drive** action failing or returning the wrong results when the search text contains a single quote (`'`), `#`, `?`, or `%`
+- Fixed the **Get Item by Path**, **Download File**, **Upload File**, **Move File**, **Update File**, and **List Items In Directory** actions and the **List Files in Directory** and **List Folders from Source** data sources failing or addressing the wrong item when a file or folder path contains `#` or `%`; paths that are already percent-encoded still work
+- Fixed the **Search Users** and **List Drives By User** actions failing for a user ID that contains `#`, such as a guest user principal name with `#EXT#`
+- Fixed the **Drive Subscription** trigger keeping its previous Microsoft Graph subscription on redeploy, so updated **Resource**, **Change Type**, and **Client State** values did not take effect; a redeploy now replaces the subscription
+- Updated the **Drive Subscription** trigger to discard change notifications whose **Client State** does not match the configured value, instead of logging a warning and delivering them
+- Updated the **List Shared** action label to **List Shared (Deprecated)** because Microsoft Graph stops returning data from its endpoint after November 2026, after which the action returns an empty list rather than an error; the **List Files Shared With Me (Deprecation Notice)** action no longer recommends it
+- Updated the **Delete File** and **Delete Subscription** actions to return a record with `success`, `id`, and `message` instead of an empty response
+- Added the **Include Full Response** input to the **Raw Request** action for returning the response status and headers alongside the body
+- Added output schemas to the **Delete File** and **Delete Subscription** actions for improved field mapping during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

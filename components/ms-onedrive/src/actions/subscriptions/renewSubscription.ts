@@ -1,7 +1,11 @@
-import { action, outputSchema } from "@prismatic-io/spectral";
+import { action, outputSchema, util } from "@prismatic-io/spectral";
 import { renewSubscriptionFN } from "ms-utils";
 import { getOneDriveClient } from "../../client";
-import { MINUTES_PER_DAY, RENEWAL_EXPIRATION_MINUTES } from "../../constants";
+import {
+  DEFAULT_SUBSCRIPTION_DAYS,
+  MINUTES_PER_DAY,
+  RENEWAL_EXPIRATION_MINUTES,
+} from "../../constants";
 import { renewSubscriptionExamplePayload } from "../../examplePayloads";
 import { renewSubscriptionInputs } from "../../inputs";
 import { renewSubscriptionOutputSchema } from "../../outputSchemas";
@@ -22,7 +26,8 @@ export const renewSubscription = action({
     const subscription = await renewSubscriptionFN(
       client,
       subscriptionId,
-      expirationDays * MINUTES_PER_DAY,
+      util.types.toNumber(expirationDays, DEFAULT_SUBSCRIPTION_DAYS) *
+        MINUTES_PER_DAY,
       RENEWAL_EXPIRATION_MINUTES,
     );
     return { data: subscription };

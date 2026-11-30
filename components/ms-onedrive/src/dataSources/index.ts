@@ -1,7 +1,7 @@
-import { listDrives } from "./listDrives";
+import { listDrivesDataSource } from "./listDrivesDataSource";
 import { listFilesInDirectory } from "./listFilesInDirectory";
 import { listFolders } from "./listFolders";
-import { listGroups } from "./listGroups";
+import { listGroupsDataSource } from "./listGroupsDataSource";
 import { listUsers } from "./listUsers";
 import { selectDriveItem } from "./selectDriveItem";
 import { selectDrivesFromSites } from "./selectDrivesFromSites";
@@ -11,10 +11,10 @@ import { selectSites } from "./selectSites";
 import { selectSubscription } from "./selectSubscription";
 
 export default {
-  listDrives,
+  listDrives: listDrivesDataSource,
   listFolders,
   listFilesInDirectory,
-  listGroups,
+  listGroups: listGroupsDataSource,
   listUsers,
   selectDriveItem,
   selectDrivesFromSites,

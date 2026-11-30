@@ -11,13 +11,16 @@ export const rawRequest = action({
     description: "Send raw HTTP request to Microsoft SharePoint.",
   },
   performSafety: "notAllowed",
-  perform: async ({ debug: { enabled: debug } }, { connection, ...httpClientInputs }) => {
+  perform: async (
+    { debug: { enabled: debug } },
+    { connection, includeFullResponse, ...httpClientInputs },
+  ) => {
     const baseUrl = graphBaseUrl(connection);
     const token = await getAccessToken(connection);
     const headers = {
       Authorization: `Bearer ${token}`,
     };
-    const { data } = await sendRawRequest(
+    const response = await sendRawRequest(
       baseUrl,
       {
         ...httpClientInputs,
@@ -25,7 +28,11 @@ export const rawRequest = action({
       },
       headers,
     );
-    return { data };
+    if (includeFullResponse) {
+      const { data, status, headers: responseHeaders } = response;
+      return { data: { data, status, headers: responseHeaders } };
+    }
+    return { data: response.data };
   },
   inputs: rawRequestInputs,
   examplePayload: rawRequestExamplePayload,

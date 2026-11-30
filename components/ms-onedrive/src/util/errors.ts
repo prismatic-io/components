@@ -1,5 +1,5 @@
 import type { AxiosResponse } from "axios";
-import type { OneDriveError } from "./types";
+import type { OneDriveError } from "../types";
 
 export const handleErrors = async <T extends AxiosResponse>(
   response: Promise<T>,

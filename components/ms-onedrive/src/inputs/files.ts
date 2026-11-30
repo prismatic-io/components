@@ -48,7 +48,7 @@ const path = input({
   example: "/myfiles/myfile.txt",
   placeholder: "Enter file or folder path",
   comments:
-    "The path to the desired SharePoint resource. The root directory does not need to be included.",
+    "The destination folder path, starting with a forward slash (/). The /drive/root: prefix does not need to be included.",
   clean: toTrimmedString,
 });
 

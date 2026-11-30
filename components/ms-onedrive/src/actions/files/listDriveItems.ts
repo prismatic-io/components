@@ -4,7 +4,7 @@ import { getOneDriveClient } from "../../client";
 import { listDriveItemsExamplePayload } from "../../examplePayloads";
 import { listDriveItemsInputs } from "../../inputs";
 import { listDriveItemsOutputSchema } from "../../outputSchemas";
-import { resolvePagination } from "../../util";
+import { resolvePagination, rootChildrenPath } from "../../util";
 
 export const listDriveItems = action({
   display: {
@@ -15,10 +15,7 @@ export const listDriveItems = action({
   performSafety: "notAllowed",
   perform: async (context, { connection, dir, fetchAll, ...paging }) => {
     const client = getOneDriveClient(connection, context.debug.enabled);
-    const path =
-      dir === "/"
-        ? "/me/drive/root/children"
-        : `/me/drive/root:${dir}:/children`;
+    const path = rootChildrenPath(dir);
     return await paginateResults<
       (typeof listDriveItemsExamplePayload)["data"]["value"][number]
     >({

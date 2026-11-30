@@ -7,7 +7,7 @@ import {
   checkDebug,
   handleDropboxError,
   pathBasename,
-  validatePath,
+  validateWritePathOrId,
 } from "../../util";
 
 export const deleteObject = action({
@@ -24,7 +24,7 @@ export const deleteObject = action({
       },
       context,
     );
-    validatePath(path);
+    validateWritePathOrId(path);
     const dbx = createAuthorizedClient(dropboxConnection);
     try {
       const result = await dbx.filesDeleteV2({

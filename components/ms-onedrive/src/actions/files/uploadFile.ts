@@ -1,10 +1,10 @@
 import { Readable } from "node:stream";
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { getOneDriveClient } from "../../client";
-import { handleErrors } from "../../errors";
 import { uploadFileExamplePayload } from "../../examplePayloads";
 import { uploadFileInputs } from "../../inputs";
 import { uploadFileOutputSchema } from "../../outputSchemas";
+import { handleErrors, rootItemPath } from "../../util";
 
 export const uploadFile = action({
   display: {
@@ -23,7 +23,7 @@ export const uploadFile = action({
 
     return {
       data: await handleErrors(
-        client.put(`/me/drive/root:${fileName}:/content`, Readable.from(data)),
+        client.put(`${rootItemPath(fileName)}:/content`, Readable.from(data)),
       ),
     };
   },

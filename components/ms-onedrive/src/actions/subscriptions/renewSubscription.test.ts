@@ -44,6 +44,24 @@ describe("renewSubscription", () => {
     expect(result).toEqual({ data: { id: "sub-1" } });
   });
 
+  test.each([
+    ["omitted", undefined],
+    ["given as a string", "3"],
+  ])("renews for 3 days when Expiration Days is %s (raw CNI input)", async (_case, expirationDays) => {
+    patchMock.mockResolvedValue({ data: { id: "sub-1" } });
+    const threeDaysOut = new Date(NOW.getTime() + 3 * MS_PER_DAY).toISOString();
+
+    await renewSubscription.perform(context, {
+      oneDriveConnection,
+      subscriptionId: "sub-1",
+      expirationDays,
+    } as never);
+
+    expect(patchMock).toHaveBeenCalledWith("/subscriptions/sub-1", {
+      expirationDateTime: threeDaysOut,
+    });
+  });
+
   test("caps the renewal 10 minutes under the Graph maximum for drive resources", async () => {
     patchMock.mockResolvedValue({ data: { id: "sub-1" } });
     const driveCeiling = new Date(

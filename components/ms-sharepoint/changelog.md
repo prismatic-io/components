@@ -1,5 +1,15 @@
 ## Changelog
 
+### 2026-11-30
+
+Fixed special-character searches, added the **Search Items by Drive** action, and updated item path handling, **Raw Request**, and **List Shared Documents**:
+- Fixed the **Search Items** action failing when **Query** contains a single quote, `?`, `#`, or `%`; a **Query** entered percent-encoded is now decoded once before searching
+- Added the **Search Items by Drive** action, which searches every drive in a site and returns each drive's ID and name with its matching items
+- Updated the **Check Item Exists** action to encode each segment of **Item Path**, so names containing `?`, `#`, or `%` resolve, and to ignore leading, trailing, and doubled slashes
+- Updated the **Upload File** action to encode **File Name**, so names containing `?`, `#`, or `%` upload under the name entered
+- Added an **Include Full Response** input to the **Raw Request** action that also returns the response status and headers, with the response body under `data.data`
+- Updated the **List Shared Documents** action label to **List Shared Documents (Deprecated)**, since Microsoft Graph stops returning data for it after November 2026; after that it returns an empty list rather than an error
+
 ### 2026-11-20
 
 Fixed the **Drive Subscription** and **Site Item Changes** triggers, and updated the **Delete Subscription** result and connection validation:

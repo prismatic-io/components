@@ -35,3 +35,9 @@ export interface DriveDeltaResponse extends DriveResponse {
 export interface DriveDeltaPageResponse extends DriveResponse {
   "@odata.deltaLink"?: string;
 }
+
+export interface DriveSearchResult {
+  driveId: string;
+  driveName: string;
+  items: unknown[];
+}

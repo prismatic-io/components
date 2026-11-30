@@ -96,6 +96,16 @@ export const searchItemsExamplePayload = {
   },
 };
 
+export const searchItemsByDriveExamplePayload = {
+  data: [
+    {
+      driveId: "b!j4hEbINY8E6lQtIagCz-pgZdLe2S4UdAr6al1_JbNBjiyKTRbzt6TZ4cXyuKDWxD",
+      driveName: "Documents",
+      items: searchItemsExamplePayload.data.Documents,
+    },
+  ],
+};
+
 export const checkItemExistsExamplePayload = {
   data: {
     exists: true,

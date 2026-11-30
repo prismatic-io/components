@@ -1,8 +1,8 @@
 import { action } from "@prismatic-io/spectral";
 import { getOneDriveClient } from "../../client";
-import { handleErrors } from "../../errors";
 import { downloadFileExamplePayload } from "../../examplePayloads";
 import { downloadFileInputs } from "../../inputs";
+import { handleErrors, rootItemPath } from "../../util";
 
 export const downloadFile = action({
   display: {
@@ -19,14 +19,12 @@ export const downloadFile = action({
     );
 
     const metadata = await handleErrors(
-      client.get<{ file: { mimeType: string } }>(
-        `/me/drive/root:${fileLocation}`,
-      ),
+      client.get<{ file: { mimeType: string } }>(rootItemPath(fileLocation)),
     );
 
     const data = Buffer.from(
       await handleErrors(
-        client.get(`/me/drive/root:${fileLocation}:/content`, {
+        client.get(`${rootItemPath(fileLocation)}:/content`, {
           responseType: "arraybuffer",
         }),
       ),

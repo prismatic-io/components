@@ -1,4 +1,4 @@
-import { DEFAULT_SUBSCRIPTION_DAYS, MAX_SUBSCRIPTION_DAYS } from "../constants";
+import { MAX_SUBSCRIPTION_DAYS } from "../constants";
 import {
   cleanExpirationDays,
   cleanKeyValueList,
@@ -43,9 +43,9 @@ describe("cleanKeyValueList", () => {
 });
 
 describe("cleanExpirationDays", () => {
-  test("defaults a blank value to the documented default", () => {
-    expect(cleanExpirationDays("")).toBe(DEFAULT_SUBSCRIPTION_DAYS);
-    expect(cleanExpirationDays(undefined)).toBe(DEFAULT_SUBSCRIPTION_DAYS);
+  test("returns undefined for a blank value so the action applies the default", () => {
+    expect(cleanExpirationDays("")).toBeUndefined();
+    expect(cleanExpirationDays(undefined)).toBeUndefined();
   });
 
   test("keeps a number of days within range, fractions included", () => {
@@ -58,9 +58,9 @@ describe("cleanExpirationDays", () => {
     expect(cleanExpirationDays("45")).toBe(MAX_SUBSCRIPTION_DAYS);
   });
 
-  test("defaults non-positive values as before", () => {
-    expect(cleanExpirationDays("0")).toBe(DEFAULT_SUBSCRIPTION_DAYS);
-    expect(cleanExpirationDays("-2")).toBe(DEFAULT_SUBSCRIPTION_DAYS);
+  test("returns undefined for non-positive values so the action applies the default", () => {
+    expect(cleanExpirationDays("0")).toBeUndefined();
+    expect(cleanExpirationDays("-2")).toBeUndefined();
   });
 
   test("rejects a non-numeric value, as it always has", () => {

@@ -4,7 +4,7 @@ import { getOneDriveClient } from "../../client";
 import { listDrivesByUserExamplePayload } from "../../examplePayloads";
 import { listDrivesByUserInputs } from "../../inputs";
 import { listDrivesByUserOutputSchema } from "../../outputSchemas";
-import { resolvePagination } from "../../util";
+import { resolvePagination, userPath } from "../../util";
 
 export const listDrivesByUser = action({
   display: {
@@ -18,7 +18,7 @@ export const listDrivesByUser = action({
       (typeof listDrivesByUserExamplePayload)["data"]["value"][number]
     >({
       client,
-      endpoint: `/users/${userId}/drives`,
+      endpoint: `${userPath(userId)}/drives`,
       fetchAll,
       ...resolvePagination(paging),
     });

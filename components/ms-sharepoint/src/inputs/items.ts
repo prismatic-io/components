@@ -48,6 +48,8 @@ export const searchItemsInputs = {
   },
 };
 
+export const searchItemsByDriveInputs = searchItemsInputs;
+
 export const checkItemExistsInputs = {
   connection,
   siteId: {

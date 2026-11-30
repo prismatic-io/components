@@ -177,6 +177,22 @@ describe("listDrivesByUser", () => {
     expect(result).toEqual(listDrivesByUserExamplePayload);
   });
 
+  test("encodes a guest user principal name", async () => {
+    const scope = nock(BASE_URL)
+      .get("/users/jane_contoso.com%23EXT%23%40tenant.onmicrosoft.com/drives")
+      .query(pageQuery)
+      .reply(200, listDrivesByUserExamplePayload.data);
+
+    await invoke(listDrivesByUser, {
+      connection,
+      userId: "jane_contoso.com#EXT#@tenant.onmicrosoft.com",
+      fetchAll: false,
+      pagination,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("rejects on an API error", async () => {
     nock(BASE_URL)
       .get(`/users/${USER_ID}/drives`)

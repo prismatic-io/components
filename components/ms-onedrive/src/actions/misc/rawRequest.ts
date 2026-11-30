@@ -12,15 +12,22 @@ export const rawRequest = action({
   },
   inputs: rawRequestInputs,
   performSafety: "notAllowed",
-  perform: async (context, { connection, ...rawRequestInputs }) => {
+  perform: async (
+    context,
+    { connection, includeFullResponse, ...rawRequestInputs },
+  ) => {
     validateConnection(connection);
     const headers = getAuthHeaders(connection);
-    const { data } = await sendRawRequest(
+    const response = await sendRawRequest(
       BASE_URL,
       { ...rawRequestInputs, debugRequest: context.debug.enabled },
       headers,
     );
-    return { data };
+    if (includeFullResponse) {
+      const { data, status, headers: responseHeaders } = response;
+      return { data: { data, status, headers: responseHeaders } };
+    }
+    return { data: response.data };
   },
   examplePayload: rawRequestExamplePayload,
 });

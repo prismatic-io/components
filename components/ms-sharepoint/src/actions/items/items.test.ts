@@ -6,11 +6,13 @@ import {
   checkItemExistsExamplePayload,
   listDrivesExamplePayload,
   listItemsExamplePayload,
+  searchItemsByDriveExamplePayload,
   searchItemsExamplePayload,
 } from "../../examplePayloads";
 import { checkItemExists } from "./checkItemExists";
 import { listItems } from "./listItems";
 import { searchItems } from "./searchItems";
+import { searchItemsByDrive } from "./searchItemsByDrive";
 
 const GRAPH = "https://graph.microsoft.com";
 const connection = createConnection(
@@ -112,7 +114,136 @@ describe("searchItems", () => {
   });
 });
 
+describe("searchItems quoting", () => {
+  const [documentsDrive] = listDrivesExamplePayload.data.value;
+  const top = { $top: String(DEFAULT_PAGE_SIZE) };
+
+  test.each([
+    ["O'Brien", "'O''Brien'"],
+    ["Q1?draft", "'Q1%3Fdraft'"],
+    ["a#b", "'a%23b'"],
+  ])("sends %s as an escaped OData literal", async (query, literal) => {
+    nock(GRAPH)
+      .get(`/v1.0/sites/${SITE_ID}/drives`)
+      .query({ $select: "id,name", ...top })
+      .reply(200, { value: [documentsDrive] });
+    const search = nock(GRAPH)
+      .get(`/v1.0/drives/${documentsDrive.id}/root/search(q=${literal})`)
+      .query(top)
+      .reply(200, { value: [{ id: "1", name: `Notes ${query}.docx` }] });
+
+    const { result } = await invoke(searchItems, { connection, siteId: SITE_ID, query });
+
+    expect(search.isDone()).toBe(true);
+    expect(result).toEqual({
+      data: { [documentsDrive.name]: [{ id: "1", name: `Notes ${query}.docx` }] },
+    });
+  });
+
+  test("keeps the matches of a query typed percent-encoded", async () => {
+    nock(GRAPH)
+      .get(`/v1.0/sites/${SITE_ID}/drives`)
+      .query({ $select: "id,name", ...top })
+      .reply(200, { value: [documentsDrive] });
+    nock(GRAPH)
+      .get(`/v1.0/drives/${documentsDrive.id}/root/search(q='Q1%3Fdraft')`)
+      .query(top)
+      .reply(200, { value: [{ id: "1", name: "Q1?draft.docx" }] });
+
+    const { result } = await invoke(searchItems, {
+      connection,
+      siteId: SITE_ID,
+      query: "Q1%3Fdraft",
+    });
+
+    expect(result).toEqual({
+      data: { [documentsDrive.name]: [{ id: "1", name: "Q1?draft.docx" }] },
+    });
+  });
+});
+
+describe("searchItemsByDrive", () => {
+  const [documentsDrive, siteAssetsDrive] = listDrivesExamplePayload.data.value;
+  const top = { $top: String(DEFAULT_PAGE_SIZE) };
+
+  test("returns each drive with matches, keyed by drive ID and name", async () => {
+    nock(GRAPH)
+      .get(`/v1.0/sites/${SITE_ID}/drives`)
+      .query({ $select: "id,name", ...top })
+      .reply(200, listDrivesExamplePayload.data);
+    nock(GRAPH)
+      .get(`/v1.0/drives/${documentsDrive.id}/root/search(q='project')`)
+      .query(top)
+      .reply(200, { value: searchItemsExamplePayload.data.Documents });
+    nock(GRAPH)
+      .get(`/v1.0/drives/${siteAssetsDrive.id}/root/search(q='project')`)
+      .query(top)
+      .reply(200, { value: [] });
+
+    const { result } = await invoke(searchItemsByDrive, {
+      connection,
+      siteId: SITE_ID,
+      query: "project",
+    });
+
+    expect(result).toEqual(searchItemsByDriveExamplePayload);
+  });
+
+  test("sends a query with reserved characters as an escaped OData literal", async () => {
+    nock(GRAPH)
+      .get(`/v1.0/sites/${SITE_ID}/drives`)
+      .query({ $select: "id,name", ...top })
+      .reply(200, { value: [documentsDrive] });
+    const search = nock(GRAPH)
+      .get(`/v1.0/drives/${documentsDrive.id}/root/search(q='O''Brien%20%231%3F')`)
+      .query(top)
+      .reply(200, { value: [] });
+
+    const { result } = await invoke(searchItemsByDrive, {
+      connection,
+      siteId: SITE_ID,
+      query: "O'Brien #1?",
+    });
+
+    expect(search.isDone()).toBe(true);
+    expect(result).toEqual({ data: [] });
+  });
+
+  test("names the drive whose search failed", async () => {
+    nock(GRAPH)
+      .get(`/v1.0/sites/${SITE_ID}/drives`)
+      .query({ $select: "id,name", ...top })
+      .reply(200, { value: [documentsDrive] });
+    nock(GRAPH)
+      .get(`/v1.0/drives/${documentsDrive.id}/root/search(q='project')`)
+      .query(top)
+      .reply(500, serverError);
+
+    await expect(
+      invoke(searchItemsByDrive, { connection, siteId: SITE_ID, query: "project" }),
+    ).rejects.toThrow(
+      `Search failed for drive "${documentsDrive.name}" (id: ${documentsDrive.id})`,
+    );
+  });
+});
+
 describe("checkItemExists", () => {
+  test("encodes each segment of a path with reserved characters", async () => {
+    const scope = nock(GRAPH)
+      .get(`/v1.0/sites/${SITE_ID}/drives/${DRIVE_ID}/root:/O'Brien%20%231/draft%3F.docx`)
+      .reply(200, checkItemExistsExamplePayload.data.item);
+
+    const { result } = await invoke(checkItemExists, {
+      connection,
+      siteId: SITE_ID,
+      driveId: DRIVE_ID,
+      itemPath: "O'Brien #1/draft?.docx",
+    });
+
+    expect(scope.isDone()).toBe(true);
+    expect(result.data).toMatchObject({ exists: true });
+  });
+
   const itemUrl = `/v1.0/sites/${SITE_ID}/drives/${DRIVE_ID}/root:/${encodeURIComponent(ITEM_PATH)}`;
 
   test("reports an existing item with its metadata", async () => {

@@ -1,5 +1,5 @@
 import type { DropboxEntry } from "../types";
-import { validatePath } from "./paths";
+import { validateWritePathOrId } from "./paths";
 
 export const getEntries = (
   filePaths?: string[],
@@ -7,7 +7,7 @@ export const getEntries = (
 ): Array<{ path: string }> => {
   let entries = Array.isArray(filePaths)
     ? filePaths.map((path) => {
-        validatePath(path);
+        validateWritePathOrId(path);
         return { path };
       })
     : [];
@@ -15,7 +15,7 @@ export const getEntries = (
   if (dynamicPaths && Array.isArray(dynamicPaths)) {
     entries = entries.concat(
       dynamicPaths.map((path) => {
-        validatePath(path);
+        validateWritePathOrId(path);
         return { path };
       }),
     );

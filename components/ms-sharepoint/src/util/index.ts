@@ -9,3 +9,5 @@ export * from "./parents";
 export * from "./polling";
 export * from "./sites";
 export * from "./subscriptions";
+export * from "./paths";
+export * from "./search";

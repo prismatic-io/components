@@ -283,9 +283,9 @@
   },
   "dropbox": {
     "name": "@prismatic-io/components-dropbox",
-    "version": "0.4.1",
-    "build": "c5fe6e1e3ff8ab84fb9e3e28504dc7fde92567e8d00a9cda9633f7029dcaca45",
-    "spectral": "^10.39.1"
+    "version": "0.5.0",
+    "build": "f4927fe61199877019c3d3a6d8be265fa0ca561052d73096523d52f5f0cb609d",
+    "spectral": "^10.39.3"
   },
   "duro-plm": {
     "name": "@prismatic-io/components-duro-plm",
@@ -607,9 +607,9 @@
   },
   "ms-onedrive": {
     "name": "@prismatic-io/components-ms-onedrive",
-    "version": "0.2.2",
-    "build": "af40cde9c10c69b22fca7b39692b43b8e09e6c2b2cadf629701803f3c04cdd60",
-    "spectral": "^10.39.1"
+    "version": "0.3.0",
+    "build": "3597fd2ac2048921b22078f44803db983598f85be692f50cdadc9d4e084de5bd",
+    "spectral": "^10.39.3"
   },
   "ms-outlook": {
     "name": "@prismatic-io/components-ms-outlook",
@@ -637,8 +637,8 @@
   },
   "ms-sharepoint": {
     "name": "@prismatic-io/components-ms-sharepoint",
-    "version": "0.5.1",
-    "build": "3ee742efe42465b6b8f451c3b6a209a429e678dc667db82ea71d8727e7c57cbb",
+    "version": "0.6.0",
+    "build": "eb02ef2a6894c6b93691abd952ab6e0c3135e2366ad5c7fa91ad5ee62a192e04",
     "spectral": "^10.39.3"
   },
   "ms-sql-server": {

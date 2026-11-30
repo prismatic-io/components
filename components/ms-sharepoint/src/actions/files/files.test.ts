@@ -116,6 +116,23 @@ describe("uploadFile", () => {
     expect(result).toEqual(uploadFileExamplePayload);
   });
 
+  test("encodes a file name with reserved characters as one segment", async () => {
+    const scope = nock(GRAPH)
+      .put(`/v1.0/drives/${DRIVE_ID}/items/${FOLDER_ID}:/O'Brien%20%231%3F%25.csv:/content`)
+      .reply(201, uploadFileExamplePayload.data);
+
+    await invoke(uploadFile, {
+      connection,
+      siteId: undefined,
+      driveId: DRIVE_ID,
+      fileName: "O'Brien #1?%.csv",
+      fileData: fileBytes,
+      folderId: FOLDER_ID,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("rejects when the caller cannot write to the drive", async () => {
     nock(GRAPH)
       .put(`/v1.0/drives/${DRIVE_ID}/items/${FOLDER_ID}:/${encodeURIComponent(FILE_NAME)}:/content`)

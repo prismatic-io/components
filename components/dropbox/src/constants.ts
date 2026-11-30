@@ -24,6 +24,11 @@ export const MISSING_PATHS_ERROR_MESSAGE =
 
 export const BOTH_ENTRY_FILTER = "all";
 
+export const READ_PATH =
+  /^(?:\/[\s\S]*|id:.*|rev:[0-9a-f]{9,}|ns:\d+(?:\/.*)?)$/;
+export const WRITE_PATH_OR_ID = /^(?:\/[\s\S]*|id:.*|ns:\d+(?:\/.*)?)$/;
+export const WRITE_PATH = /^(?:\/[\s\S]*|ns:\d+(?:\/.*)?)$/;
+
 export const LIST_CHANGES_CURSOR_STATE_KEY_PREFIX =
   "dropbox-list-changes-cursor";
 

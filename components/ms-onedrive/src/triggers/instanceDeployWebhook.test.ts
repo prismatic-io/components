@@ -123,6 +123,7 @@ const expectedCreateBody = (expirationDateTime: string) => ({
 });
 
 type PerformResult = {
+  payload: { body: { data: unknown } };
   branch: string;
   response?: { statusCode: number; contentType: string; body?: string };
   crossFlowState?: Record<string, unknown>;
@@ -224,13 +225,52 @@ describe("URL validation and change notifications", () => {
     expect(patchMock).not.toHaveBeenCalled();
   });
 
-  test("warns when the notification's clientState does not match", async () => {
+  test("discards a notification whose clientState does not match", async () => {
     const { result, ctx } = await run(notificationPayload("someone-else"));
 
     expect(result.branch).toBe(TriggerBranches.Notification);
+    expect(result.payload.body.data).toEqual({ value: [] });
     expect(ctx.logger.warn).toHaveBeenCalledWith(
-      "ClientState mismatch in webhook notification. Expected: [REDACTED], Received: [REDACTED]",
+      "Discarded 1 webhook notification(s) whose Client State did not match.",
     );
+  });
+
+  test("keeps the matching notifications of a mixed batch", async () => {
+    const matching = {
+      subscriptionId: "sub-1",
+      clientState: "secret",
+      changeType: "updated",
+      resource: "me/drive/root",
+    };
+    const forged = { ...matching, clientState: "someone-else" };
+
+    const { result } = await run(
+      payloadWith({ body: { data: { value: [forged, matching] } } }),
+    );
+
+    expect(result.payload.body.data).toEqual({ value: [matching] });
+  });
+
+  test("keeps every notification when no Client State is configured", async () => {
+    const payload = notificationPayload("anything");
+    const result = await instanceDeployWebhook.perform(
+      makeCtx() as never,
+      payload as never,
+      { ...params, clientState: undefined } as never,
+    );
+
+    expect(result.payload).toBe(payload);
+  });
+
+  test("keeps every notification on a test run", async () => {
+    const payload = notificationPayload("my-client-state-token");
+    const result = await instanceDeployWebhook.perform(
+      { ...makeCtx(), isSimulatedTestExecution: true } as never,
+      payload as never,
+      params as never,
+    );
+
+    expect(result.payload).toBe(payload);
   });
 });
 
@@ -403,9 +443,7 @@ describe("lifecycle notifications", () => {
     expect(result.crossFlowState).toBeUndefined();
     expect(result.branch).toBe(TriggerBranches.LifecycleEvent);
     expect(result.response?.statusCode).toBe(202);
-    expect(ctx.logger.warn).toHaveBeenCalledWith(
-      "ClientState mismatch in webhook notification. Expected: [REDACTED], Received: [REDACTED]",
-    );
+    expect(ctx.logger.info).not.toHaveBeenCalled();
   });
 
   test("builds no Graph client for a notice it only acknowledges", async () => {
@@ -435,23 +473,131 @@ describe("webhook lifecycle handlers", () => {
       "/subscriptions",
       expectedCreateBody("2026-11-16T12:00:00.000Z"),
     );
-    expect(result).toEqual({ crossFlowState: { [FLOW_KEY]: "created-id" } });
+    expect(deleteMock).not.toHaveBeenCalled();
+    expect(result).toEqual({
+      crossFlowState: {
+        [FLOW_KEY]: "created-id",
+        [`${FLOW_KEY}:undeleted`]: "",
+      },
+    });
   });
 
-  test("create reuses a subscription already on the flow URL and stores its id", async () => {
+  test("create replaces a subscription already on the flow URL, so a redeploy picks up changed inputs", async () => {
     getMock.mockResolvedValue({
       data: { value: [subscription("existing-id")] },
     });
+    postMock.mockResolvedValue({ data: subscription("created-id") });
+    deleteMock.mockResolvedValue({ data: {} });
 
     const result = await instanceDeployWebhook.webhookLifecycleHandlers?.create(
-      makeCtx() as never,
+      makeCtx({ [FLOW_KEY]: "existing-id" }) as never,
       params as never,
     );
 
-    expect(postMock).not.toHaveBeenCalled();
+    expect(postMock).toHaveBeenCalledWith(
+      "/subscriptions",
+      expectedCreateBody("2026-11-16T12:00:00.000Z"),
+    );
+    expect(deleteMock).toHaveBeenCalledWith("/subscriptions/existing-id");
     expect(result).toEqual({
-      crossFlowState: { [FLOW_KEY]: "existing-id" },
+      crossFlowState: {
+        [FLOW_KEY]: "created-id",
+        [`${FLOW_KEY}:undeleted`]: "",
+      },
     });
+  });
+
+  test("create also deletes the stored subscription when the new connection does not list it", async () => {
+    getMock.mockResolvedValue({ data: { value: [] } });
+    postMock.mockResolvedValue({ data: subscription("created-id") });
+    deleteMock.mockResolvedValue({ data: {} });
+
+    const result = await instanceDeployWebhook.webhookLifecycleHandlers?.create(
+      makeCtx({
+        [FLOW_KEY]: "old-connection-id",
+        [`${FLOW_KEY}:undeleted`]: "left-over-id",
+      }) as never,
+      params as never,
+    );
+
+    expect(deleteMock).toHaveBeenCalledWith("/subscriptions/old-connection-id");
+    expect(deleteMock).toHaveBeenCalledWith("/subscriptions/left-over-id");
+    expect(result).toEqual({
+      crossFlowState: {
+        [FLOW_KEY]: "created-id",
+        [`${FLOW_KEY}:undeleted`]: "",
+      },
+    });
+  });
+
+  test("create drops a stored subscription that is already gone without a warning", async () => {
+    getMock.mockResolvedValue({ data: { value: [] } });
+    postMock.mockResolvedValue({ data: subscription("created-id") });
+    deleteMock.mockRejectedValue(
+      new Error("Request failed with status code 404"),
+    );
+
+    const ctx = makeCtx({ [FLOW_KEY]: "gone-id" });
+    const result = await instanceDeployWebhook.webhookLifecycleHandlers?.create(
+      ctx as never,
+      params as never,
+    );
+
+    expect(ctx.logger.warn).not.toHaveBeenCalled();
+    expect(result).toEqual({
+      crossFlowState: {
+        [FLOW_KEY]: "created-id",
+        [`${FLOW_KEY}:undeleted`]: "",
+      },
+    });
+  });
+
+  test("create still stores the new subscription when listing the previous ones fails", async () => {
+    postMock.mockResolvedValue({ data: subscription("created-id") });
+    getMock.mockRejectedValue(new Error("Request failed with status code 429"));
+    deleteMock.mockRejectedValue(
+      new Error("Request failed with status code 429"),
+    );
+
+    const ctx = makeCtx({ [FLOW_KEY]: "existing-id" });
+    const result = await instanceDeployWebhook.webhookLifecycleHandlers?.create(
+      ctx as never,
+      params as never,
+    );
+
+    expect(result).toEqual({
+      crossFlowState: {
+        [FLOW_KEY]: "created-id",
+        [`${FLOW_KEY}:undeleted`]: "existing-id",
+      },
+    });
+    expect(ctx.logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining("Could not list Graph subscriptions"),
+    );
+  });
+
+  test("create keeps a previous subscription it could not delete for the instance delete", async () => {
+    getMock.mockResolvedValue({
+      data: { value: [subscription("existing-id")] },
+    });
+    postMock.mockResolvedValue({ data: subscription("created-id") });
+    deleteMock.mockRejectedValue(new Error("Graph is down"));
+
+    const ctx = makeCtx();
+    const result = await instanceDeployWebhook.webhookLifecycleHandlers?.create(
+      ctx as never,
+      params as never,
+    );
+
+    expect(result).toEqual({
+      crossFlowState: {
+        [FLOW_KEY]: "created-id",
+        [`${FLOW_KEY}:undeleted`]: "existing-id",
+      },
+    });
+    expect(ctx.logger.warn).toHaveBeenCalledWith(
+      "Could not delete the previous Graph subscription existing-id; the instance delete retries it.",
+    );
   });
 
   test("delete removes the flow's subscriptions and clears the stored id", async () => {

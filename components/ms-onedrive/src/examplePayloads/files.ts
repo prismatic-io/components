@@ -119,7 +119,11 @@ export const moveFileExamplePayload = {
 };
 
 export const deleteFileExamplePayload = {
-  data: {},
+  data: {
+    success: true,
+    id: "01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+    message: "File deleted successfully",
+  },
 };
 
 export const downloadFileExamplePayload = {

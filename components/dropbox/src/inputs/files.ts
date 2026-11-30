@@ -27,7 +27,7 @@ export const fromPath = input({
   type: "string",
   required: true,
   comments:
-    "The location of a source file within a Dropbox share. Include a leading /.",
+    "The source file or folder. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix).",
   example: "/path/to/source/file.txt",
   clean: util.types.toString,
   dataSource: "listFolders",
@@ -39,7 +39,7 @@ export const toPath = input({
   type: "string",
   required: true,
   comments:
-    "The location of a destination file within a Dropbox share. Include a leading /.",
+    "The destination file or folder. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix).",
   example: "/path/to/destination/file.txt",
   clean: util.types.toString,
   dataSource: "listFolders",
@@ -62,7 +62,7 @@ export const filePaths = input({
   type: "string",
   collection: "valuelist",
   comments:
-    "The paths of the files to act on. Each path must include a leading /. Supply this input, Dynamic Paths, or both.",
+    "The paths of the files to act on. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, Dynamic Paths, or both.",
   example: "/path/to/source/file.txt",
   required: false,
   clean: cleanPathArray,
@@ -123,7 +123,7 @@ export const dynamicPaths = input({
   type: "data",
   required: false,
   comments:
-    "A list of file paths referenced from a previous step, each with a leading /. Supply this input, File Paths, or both.",
+    "A list of file paths referenced from a previous step. Each entry accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix). Supply this input, File Paths, or both.",
   example: `["/path/to/file", "/path/to/another/file"]`,
   clean: cleanPathArray,
 });
@@ -226,12 +226,20 @@ export const copyObjectInputs = {
 
 export const deleteObjectInputs = {
   dropboxConnection: connectionInput,
-  path,
+  path: {
+    ...path,
+    comments:
+      "The file or folder to delete. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix).",
+  },
 };
 
 export const downloadFileInputs = {
   dropboxConnection: connectionInput,
-  path,
+  path: {
+    ...path,
+    comments:
+      "The file to download. Accepts a path with a leading / or a Dropbox file ID (id:, rev:, or ns: prefix).",
+  },
   download_as_zip,
 };
 
@@ -331,6 +339,10 @@ export const unlockFileInputs = {
 
 export const uploadFileInputs = {
   dropboxConnection: connectionInput,
-  path,
+  path: {
+    ...path,
+    comments:
+      "The destination path for the uploaded file. Accepts a path with a leading / or a Dropbox file ID (id: or ns: prefix).",
+  },
   fileContents,
 };

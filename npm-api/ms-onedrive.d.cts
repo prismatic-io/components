@@ -1,10 +1,7 @@
-//#region src/types/inputs.d.ts
 interface ParentRef {
   id: string;
   label?: string;
 }
-//#endregion
-//#region src/types/subscriptions.d.ts
 interface Subscription {
   id: string;
   notificationUrl: string;
@@ -12,8 +9,6 @@ interface Subscription {
   changeType: string;
   [key: string]: unknown;
 }
-//#endregion
-//#region ../../packages/ms-utils/dist/connections/index.d.ts
 declare enum ConnectionKeys {
   SharedOauth = "oauth",
   SharepointTemplatedOauth = "sharepointTemplatedOauth",
@@ -21,8 +16,6 @@ declare enum ConnectionKeys {
   OauthClientCredentials = "oauthClientCredentials",
   CertificateCredentials = "certificateCredentials"
 }
-//#endregion
-//#region ../../packages/ms-utils/dist/interfaces/Subscriptions.d.ts
 interface GraphSubscription {
   id?: string;
   resource: string;
@@ -33,13 +26,9 @@ interface GraphSubscription {
   latestSupportedTlsVersion?: string;
   creatorId?: string;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-onedrive";
   public: true;
@@ -289,7 +278,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
     }>;
     deleteSubscriptions: import("@prismatic-io/spectral").ActionDefinition<{
       oneDriveConnection: {
@@ -350,7 +343,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         default: string;
         required: false;
-        clean: (value: unknown) => number;
+        clean: (value: unknown) => number | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: GraphSubscription;
@@ -442,6 +435,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         clean: (value: unknown) => string;
+      };
+      includeFullResponse: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       method: {
         label: string;
@@ -656,7 +657,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
     }>;
     downloadFile: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -1683,9 +1688,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       source: {
         label: string;
+        placeholder: string;
         type: "string";
         required: true;
         shown: false;
+        example: string;
         default: string;
       };
     };

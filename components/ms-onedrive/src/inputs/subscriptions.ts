@@ -64,7 +64,7 @@ const subscriptionId = input({
   type: "string",
   required: true,
   comments: "The unique identifier of the subscription.",
-  example: "48bf81d7-2d37-40a9-b47b-c1d1960d00f87",
+  example: "48bf81d7-2d37-40a9-b47b-c1d1960d00f8",
   placeholder: "Enter subscription ID",
   dataSource: "selectSubscription",
   clean: util.types.toString,

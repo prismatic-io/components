@@ -206,10 +206,10 @@ describe("getEntries", () => {
 
   it("validates dynamicPaths as well as filePaths", () => {
     expect(() => getEntries(undefined, ["no-leading-slash.txt"])).toThrow(
-      /Dropbox requires all file paths to start with a leading "\/"/,
+      /Dropbox requires a path starting with/,
     );
     expect(() => getEntries(["no-leading-slash.txt"], undefined)).toThrow(
-      /Dropbox requires all file paths to start with a leading "\/"/,
+      /Dropbox requires a path starting with/,
     );
   });
 });

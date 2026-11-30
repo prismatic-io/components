@@ -7,7 +7,7 @@ import {
   checkDebug,
   handleDropboxError,
   pathBasename,
-  validatePath,
+  validateWritePathOrId,
 } from "../../util";
 
 export const uploadFile = action({
@@ -18,7 +18,7 @@ export const uploadFile = action({
   performSafety: "notAllowed",
   perform: async (context, { dropboxConnection, path, fileContents }) => {
     checkDebug({ dropboxConnection, path, fileContents }, context);
-    validatePath(path);
+    validateWritePathOrId(path);
     const dbx = createAuthorizedClient(dropboxConnection);
     const { data } = fileContents;
     try {

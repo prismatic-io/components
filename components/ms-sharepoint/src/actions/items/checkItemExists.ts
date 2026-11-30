@@ -3,6 +3,7 @@ import { createClient } from "../../client";
 import { checkItemExistsExamplePayload } from "../../examplePayloads";
 import { checkItemExistsInputs } from "../../inputs";
 import { checkItemExistsOutputSchema } from "../../outputSchemas";
+import { encodeItemPath } from "../../util";
 
 export const checkItemExists = action({
   display: {
@@ -15,7 +16,9 @@ export const checkItemExists = action({
     const client = await createClient(connection, context.debug.enabled);
 
     try {
-      const { data } = await client.get(`/sites/${siteId}/drives/${driveId}/root:/${itemPath}`);
+      const { data } = await client.get(
+        `/sites/${siteId}/drives/${driveId}/root:/${encodeItemPath(itemPath)}`,
+      );
 
       return {
         data: {

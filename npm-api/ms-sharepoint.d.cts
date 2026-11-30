@@ -11,6 +11,11 @@ interface GraphSubscription {
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
+interface DriveSearchResult {
+  driveId: string;
+  driveName: string;
+  items: unknown[];
+}
 interface ParentRef {
   id: string;
   label?: string;
@@ -428,6 +433,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         clean: (value: unknown) => string;
       };
+      includeFullResponse: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
       method: {
         label: string;
         type: "string";
@@ -835,6 +848,35 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: Record<string, unknown[]>;
+    }>;
+    searchItemsByDrive: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      siteId: {
+        comments: string;
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        dataSource: string;
+        example: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      query: {
+        comments: string;
+        label: string;
+        type: "string";
+        required: true;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: DriveSearchResult[];
     }>;
     checkItemExists: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {

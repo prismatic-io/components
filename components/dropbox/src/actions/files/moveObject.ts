@@ -7,7 +7,7 @@ import {
   checkDebug,
   handleDropboxError,
   pathBasename,
-  validatePath,
+  validateWritePathOrId,
 } from "../../util";
 
 export const moveObject = action({
@@ -18,8 +18,8 @@ export const moveObject = action({
   performSafety: "notAllowed",
   perform: async (context, { dropboxConnection, fromPath, toPath }) => {
     checkDebug({ dropboxConnection, fromPath, toPath }, context);
-    validatePath(fromPath);
-    validatePath(toPath);
+    validateWritePathOrId(fromPath);
+    validateWritePathOrId(toPath);
     const dbx = createAuthorizedClient(dropboxConnection);
     try {
       const result = await dbx.filesMoveV2({

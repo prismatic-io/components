@@ -4,6 +4,7 @@ import { createClient } from "../../client";
 import { uploadFileExamplePayload } from "../../examplePayloads";
 import { uploadFileInputs } from "../../inputs";
 import { uploadFileOutputSchema } from "../../outputSchemas";
+import { encodePathSegment } from "../../util";
 
 export const uploadFile = action({
   display: {
@@ -19,7 +20,7 @@ export const uploadFile = action({
     const client = await createClient(connection, debug);
     const { data } = util.types.toData(fileData);
     const { data: uploadedData } = await client.put(
-      `/drives/${driveId}/items/${folderId}:/${fileName}:/content`,
+      `/drives/${driveId}/items/${folderId}:/${encodePathSegment(fileName)}:/content`,
       Readable.from(data),
     );
 

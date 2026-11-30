@@ -1,5 +1,5 @@
 import { type KeyValuePair, util } from "@prismatic-io/spectral";
-import { DEFAULT_SUBSCRIPTION_DAYS, MAX_SUBSCRIPTION_DAYS } from "../constants";
+import { MAX_SUBSCRIPTION_DAYS } from "../constants";
 import type { ParentRef } from "../types";
 
 export const toTrimmedString = (value: unknown): string =>
@@ -60,9 +60,7 @@ export const toParentRefs = (value: unknown): ParentRef[] => {
   return [...unique.values()];
 };
 
-export const cleanExpirationDays = (value: unknown): number => {
-  const days = util.types.toNumber(value, DEFAULT_SUBSCRIPTION_DAYS);
-  return days > 0
-    ? Math.min(days, MAX_SUBSCRIPTION_DAYS)
-    : DEFAULT_SUBSCRIPTION_DAYS;
+export const cleanExpirationDays = (value: unknown): number | undefined => {
+  const days = util.types.toNumber(value, 0);
+  return days > 0 ? Math.min(days, MAX_SUBSCRIPTION_DAYS) : undefined;
 };

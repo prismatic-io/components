@@ -1,10 +1,9 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { getOneDriveClient } from "../../client";
-import { handleErrors } from "../../errors";
 import { moveFileExamplePayload } from "../../examplePayloads";
 import { moveFileInputs } from "../../inputs";
 import { moveFileOutputSchema } from "../../outputSchemas";
-import { driveRootPath } from "../../util";
+import { driveRootPath, handleErrors, rootItemPath } from "../../util";
 
 export const moveFile = action({
   display: {
@@ -18,7 +17,7 @@ export const moveFile = action({
 
     return {
       data: await handleErrors(
-        client.patch(`/me/drive/root:${dir}`, {
+        client.patch(rootItemPath(dir), {
           parentReference: {
             path: driveRootPath(path),
           },

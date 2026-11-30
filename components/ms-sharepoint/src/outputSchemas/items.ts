@@ -24,3 +24,16 @@ export const searchItemsOutputSchema = {
   type: "object" as const,
   additionalProperties: { type: "array", items: driveItemSchema },
 };
+
+export const searchItemsByDriveOutputSchema = {
+  type: "array" as const,
+  items: {
+    type: "object",
+    properties: {
+      driveId: { type: "string" },
+      driveName: { type: "string" },
+      items: { type: "array", items: driveItemSchema },
+    },
+    required: ["driveId", "driveName", "items"],
+  },
+};

@@ -154,7 +154,8 @@ export const getTemporaryLinkInputs = {
   dropboxConnection: connectionInput,
   path: {
     ...path,
-    comments: "The path of the file to generate a temporary link for.",
+    comments:
+      "The file to generate a temporary link for. Accepts a path with a leading / or a Dropbox file ID (id:, rev:, or ns: prefix).",
     example: "/video.mp4",
   },
   teamMemberId: {

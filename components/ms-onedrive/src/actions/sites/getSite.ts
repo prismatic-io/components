@@ -1,9 +1,9 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { getOneDriveClient } from "../../client";
-import { handleErrors } from "../../errors";
 import { getSiteExamplePayload } from "../../examplePayloads";
 import { getSiteInputs } from "../../inputs";
 import { getSiteOutputSchema } from "../../outputSchemas";
+import { handleErrors } from "../../util";
 
 export const getSite = action({
   display: {

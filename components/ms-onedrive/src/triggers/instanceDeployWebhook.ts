@@ -16,7 +16,12 @@ import { TriggerBranches } from "../enums";
 import { instanceDeployWebhookExamplePayload } from "../examplePayloads";
 import { instanceDeployWebhookInputs } from "../inputs";
 import type { GraphNotificationPayload } from "../types";
-import { createDriveSubscription, isLifecycleNotification } from "../util";
+import {
+  createDriveSubscription,
+  isLifecycleNotification,
+  notificationsWithClientState,
+  replaceDriveSubscription,
+} from "../util";
 
 export const instanceDeployWebhook = trigger({
   display: {
@@ -105,21 +110,14 @@ export const instanceDeployWebhook = trigger({
 
     const body = payload.body?.data as GraphNotificationPayload | undefined;
     const notifications = Array.isArray(body?.value) ? body.value : [];
-
-    const expectedClientState = params.clientState;
-    if (expectedClientState && notifications.length > 0) {
-      const receivedClientState = notifications[0]?.clientState;
-      if (receivedClientState !== expectedClientState) {
-        context.logger.warn(
-          "ClientState mismatch in webhook notification. Expected: [REDACTED], Received: [REDACTED]",
-        );
-      }
-    }
+    const expectedClientState = context.isSimulatedTestExecution
+      ? undefined
+      : params.clientState;
 
     const lifecycleNotices = notifications.filter(isLifecycleNotification);
-    const lifecycleEvents = lifecycleNotices.filter(
-      (event) =>
-        !expectedClientState || event.clientState === expectedClientState,
+    const lifecycleEvents = notificationsWithClientState(
+      lifecycleNotices,
+      expectedClientState,
     );
     if (lifecycleNotices.length > 0) {
       let client: HttpClient | undefined;
@@ -194,8 +192,24 @@ export const instanceDeployWebhook = trigger({
       };
     }
 
+    const changes = notificationsWithClientState(
+      notifications,
+      expectedClientState,
+    );
+    if (changes.length < notifications.length) {
+      context.logger.warn(
+        `Discarded ${notifications.length - changes.length} webhook notification(s) whose Client State did not match.`,
+      );
+    }
+
     return {
-      payload,
+      payload:
+        changes.length < notifications.length
+          ? {
+              ...payload,
+              body: { ...payload.body, data: { ...body, value: changes } },
+            }
+          : payload,
       branch: TriggerBranches.Notification,
     };
   },
@@ -211,18 +225,13 @@ export const instanceDeployWebhook = trigger({
         `Creating OneDrive subscription for resource: ${params.resource}`,
       );
 
-      const subscription = await createDriveSubscription(
-        client,
-        context,
-        params,
-        params.expirationDateTime,
-      );
-
       return {
-        crossFlowState: {
-          [getBase64FromUrl(context.webhookUrls[context.flow.name])]:
-            subscription.id,
-        },
+        crossFlowState: await replaceDriveSubscription(
+          client,
+          context,
+          params,
+          params.expirationDateTime,
+        ),
       };
     },
     delete: async (context, params) => {

@@ -1,8 +1,11 @@
 import {
+  deleteResultSchema,
   identitySetSchema,
   itemReferenceSchema,
   sharepointIdsSchema,
 } from "./common";
+
+export const deleteFileOutputSchema = deleteResultSchema;
 
 const fileFacetSchema = {
   type: "object" as const,

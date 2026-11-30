@@ -6,10 +6,10 @@ import {
   searchUserExamplePayload,
 } from "../examplePayloads";
 import dataSources from "./index";
-import { listDrives } from "./listDrives";
+import { listDrivesDataSource as listDrives } from "./listDrivesDataSource";
 import { listFilesInDirectory } from "./listFilesInDirectory";
 import { listFolders } from "./listFolders";
-import { listGroups } from "./listGroups";
+import { listGroupsDataSource as listGroups } from "./listGroupsDataSource";
 import { listUsers } from "./listUsers";
 import { selectDriveItem } from "./selectDriveItem";
 import { selectDrivesFromSites } from "./selectDrivesFromSites";

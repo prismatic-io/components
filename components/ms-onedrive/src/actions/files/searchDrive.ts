@@ -1,9 +1,9 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { getOneDriveClient } from "../../client";
-import { handleErrors } from "../../errors";
 import { searchDriveExamplePayload } from "../../examplePayloads";
 import { searchDriveInputs } from "../../inputs";
 import { searchDriveOutputSchema } from "../../outputSchemas";
+import { handleErrors, odataStringLiteral } from "../../util";
 
 export const searchDrive = action({
   display: {
@@ -15,7 +15,7 @@ export const searchDrive = action({
     const client = getOneDriveClient(connection, context.debug.enabled);
     return {
       data: await handleErrors(
-        client.get(`/me/drive/root/search(q='${search}')`),
+        client.get(`/me/drive/root/search(q=${odataStringLiteral(search)})`),
       ),
     };
   },

@@ -38,6 +38,19 @@ describe("searchUser", () => {
     expect(result).toEqual(searchUserExamplePayload);
   });
 
+  test("encodes a guest user principal name", async () => {
+    const scope = nock(BASE_URL)
+      .get("/users/jane_contoso.com%23EXT%23%40tenant.onmicrosoft.com")
+      .reply(200, searchUserExamplePayload.data);
+
+    await invoke(searchUser, {
+      connection,
+      userId: "jane_contoso.com#EXT#@tenant.onmicrosoft.com",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("rejects when the user does not exist", async () => {
     nock(BASE_URL)
       .get(`/users/${USER_ID}`)

@@ -2,6 +2,7 @@ import { dataSource, type Element } from "@prismatic-io/spectral";
 import { getOneDriveClient } from "../client";
 import { listFilesInDirectoryExamplePayload } from "../examplePayloads";
 import { listFilesInDirectoryInputs } from "../inputs";
+import { rootChildrenPath } from "../util";
 
 export const listFilesInDirectory = dataSource({
   display: {
@@ -11,10 +12,7 @@ export const listFilesInDirectory = dataSource({
   inputs: listFilesInDirectoryInputs,
   perform: async (_context, { connection, dir }) => {
     const client = getOneDriveClient(connection, false);
-    const path =
-      dir === "/"
-        ? "/me/drive/root/children"
-        : `/me/drive/root:${dir}:/children`;
+    const path = rootChildrenPath(dir);
     let files: Record<string, unknown>[] = [];
     let nextLink = `${client.defaults.baseURL}${path}`;
     client.defaults.baseURL = undefined;

@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-ms-sharepoint",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.1",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.6",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",

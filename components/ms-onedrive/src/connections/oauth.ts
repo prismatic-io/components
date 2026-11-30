@@ -59,9 +59,11 @@ export const oauth = oauth2Connection({
     },
     source: {
       label: "Source",
+      placeholder: "Enter source",
       type: "string",
       required: true,
       shown: false,
+      example: "OneDrive",
       default: "OneDrive",
     },
   },

@@ -64,6 +64,22 @@ describe("createSubscription", () => {
     expect(result).toEqual(createSubscriptionExamplePayload);
   });
 
+  test("omits clientState from the request body when it is blank", async () => {
+    nock(BASE_URL)
+      .get("/subscriptions")
+      .reply(200, listSubscriptionsExamplePayload.data);
+    const scope = nock(BASE_URL)
+      .post("/subscriptions", (body) => !("clientState" in body))
+      .reply(201, createSubscriptionExamplePayload.data);
+
+    await invoke(createSubscription, {
+      ...createParams,
+      clientState: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("rejects when Graph refuses the subscription", async () => {
     nock(BASE_URL)
       .get("/subscriptions")
@@ -93,7 +109,13 @@ describe("deleteSubscription", () => {
     });
 
     expect(scope.isDone()).toBe(true);
-    expect(result).toEqual({ data: "" });
+    expect(result).toEqual({
+      data: {
+        success: true,
+        id: instanceSubscription.id,
+        message: "Subscription deleted successfully",
+      },
+    });
   });
 
   test("rejects when the subscription does not exist", async () => {
@@ -108,7 +130,7 @@ describe("deleteSubscription", () => {
         oneDriveConnection,
         subscriptionId: instanceSubscription.id,
       }),
-    ).rejects.toThrow();
+    ).rejects.toThrow("Status: 404 code: ResourceNotFound message: Not found");
   });
 });
 

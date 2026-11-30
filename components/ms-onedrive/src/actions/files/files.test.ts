@@ -285,12 +285,17 @@ describe("searchDrive", () => {
     ).rejects.toThrow("Status: 400 code: invalidRequest");
   });
 
-  test("interpolates the search term into the OData literal without escaping", async () => {
+  test.each([
+    ["Ada's notes", "/me/drive/root/search(q='Ada''s%20notes')"],
+    ["a#b", "/me/drive/root/search(q='a%23b')"],
+    ["a?b", "/me/drive/root/search(q='a%3Fb')"],
+    ["100%", "/me/drive/root/search(q='100%25')"],
+  ])("escapes %s inside the OData literal", async (search, path) => {
     const scope = nock(BASE_URL)
-      .get("/me/drive/root/search(q='Ada's%20notes')")
+      .get(path)
       .reply(200, searchDriveExamplePayload.data);
 
-    await invoke(searchDrive, { connection, search: "Ada's notes" });
+    await invoke(searchDrive, { connection, search });
 
     expect(scope.isDone()).toBe(true);
   });
@@ -370,6 +375,22 @@ describe("updateFile", () => {
     });
 
     expect(result).toEqual(updateFileExamplePayload);
+  });
+
+  test("sends an empty body when every optional input is blank", async () => {
+    const scope = nock(BASE_URL)
+      .patch(`/me/drive/root:${FILE_PATH}`, {})
+      .reply(200, updateFileExamplePayload.data);
+
+    await invoke(updateFile, {
+      connection,
+      dir: FILE_PATH,
+      values: undefined,
+      fileName: undefined,
+      path: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
   });
 
   test("keeps a parent path that already names the drive root", async () => {
@@ -458,7 +479,13 @@ describe("deleteFile", () => {
     });
 
     expect(scope.isDone()).toBe(true);
-    expect(result).toEqual({ data: "" });
+    expect(result).toEqual({
+      data: {
+        success: true,
+        id: ITEM_ID,
+        message: "File deleted successfully",
+      },
+    });
   });
 
   test("rejects when the item does not exist", async () => {
@@ -501,5 +528,98 @@ describe("downloadFile", () => {
         timeout: undefined,
       }),
     ).rejects.toThrow("Status: 404 code: itemNotFound");
+  });
+});
+
+describe("free-text paths", () => {
+  const RAW = "/O'Brien/Q1 #1?100%.docx";
+  const ENCODED = "/me/drive/root:/O'Brien/Q1%20%231%3F100%25.docx";
+
+  test("getItem encodes each path segment", async () => {
+    const scope = nock(BASE_URL)
+      .get(ENCODED)
+      .reply(200, getItemExamplePayload.data);
+
+    await invoke(getItem, { connection, dir: RAW });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("downloadFile encodes the path of both requests", async () => {
+    const scope = nock(BASE_URL)
+      .get(ENCODED)
+      .reply(200, getItemExamplePayload.data)
+      .get(`${ENCODED}:/content`)
+      .reply(200, Buffer.from("x"));
+
+    await invoke(downloadFile, {
+      connection,
+      fileLocation: RAW,
+      timeout: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("uploadFile encodes the target path", async () => {
+    const scope = nock(BASE_URL)
+      .put(`${ENCODED}:/content`)
+      .reply(201, uploadFileExamplePayload.data);
+
+    await invoke(uploadFile, {
+      connection,
+      fileName: RAW,
+      fileData: { data: Buffer.from("x"), contentType: "text/plain" },
+      timeout: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("moveFile encodes the source path", async () => {
+    const scope = nock(BASE_URL)
+      .patch(ENCODED)
+      .reply(200, moveFileExamplePayload.data);
+
+    await invoke(moveFile, {
+      connection,
+      dir: RAW,
+      path: "/Archive",
+      fileName: "renamed.docx",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("updateFile encodes the item path", async () => {
+    const scope = nock(BASE_URL)
+      .patch(ENCODED)
+      .reply(200, updateFileExamplePayload.data);
+
+    await invoke(updateFile, {
+      connection,
+      dir: RAW,
+      values: undefined,
+      fileName: undefined,
+      path: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("listDriveItems encodes the folder path", async () => {
+    const scope = nock(BASE_URL)
+      .get("/me/drive/root:/O'Brien/Q1%20%231%3F:/children")
+      .query(pageQuery)
+      .reply(200, listDriveItemsExamplePayload.data);
+
+    await invoke(listDriveItems, {
+      connection,
+      dir: "/O'Brien/Q1 #1?",
+      fetchAll: false,
+      pagination,
+    });
+
+    expect(scope.isDone()).toBe(true);
   });
 });

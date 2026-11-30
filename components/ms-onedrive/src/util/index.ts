@@ -2,6 +2,7 @@ export * from "./auth";
 export * from "./clean";
 export * from "./concurrency";
 export * from "./elements";
+export * from "./errors";
 export * from "./groupedInputs";
 export * from "./pagination";
 export * from "./parents";

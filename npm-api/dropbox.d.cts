@@ -1,25 +1,16 @@
 import { files } from "dropbox";
-//#region src/types/common.d.ts
 interface StringTag {
   ".tag": string;
 }
-//#endregion
-//#region src/types/entries.d.ts
 type DropboxEntry = files.FileMetadataReference | files.FolderMetadataReference | files.DeletedMetadataReference;
-//#endregion
-//#region src/types/listChanges.d.ts
 interface ListChangesResult {
   entries: DropboxEntry[];
   cursor: string;
   has_more: boolean;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "dropbox";
   documentationUrl: "https://prismatic.io/docs/components/dropbox/";
@@ -940,11 +931,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       path: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -1214,11 +1205,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       path: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -1234,11 +1225,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       path: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -1668,11 +1659,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       path: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;

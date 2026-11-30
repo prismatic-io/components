@@ -1,3 +1,7 @@
+import { deleteResultSchema } from "./common";
+
+export const deleteSubscriptionOutputSchema = deleteResultSchema;
+
 export const subscriptionSchema = {
   type: "object" as const,
   properties: {

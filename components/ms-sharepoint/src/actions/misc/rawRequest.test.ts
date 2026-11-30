@@ -46,6 +46,7 @@ describe("rawRequest", () => {
       retryAllErrors: false,
       maxRetries: 0,
       useExponentialBackoff: false,
+      includeFullResponse: false,
     });
 
     expect(scope.isDone()).toBe(true);
@@ -80,10 +81,44 @@ describe("rawRequest", () => {
       retryAllErrors: false,
       maxRetries: 0,
       useExponentialBackoff: false,
+      includeFullResponse: false,
     });
 
     expect(scope.isDone()).toBe(true);
     expect(result).toEqual({ data: rawRequestExamplePayload.data });
+  });
+
+  test("returns the status and headers with the body under data.data when Include Full Response is on", async () => {
+    nock(GRAPH)
+      .get("/v1.0/sites")
+      .reply(200, rawRequestExamplePayload.data, { "Content-Type": "application/json" });
+
+    const { result } = await invoke(rawRequest, {
+      connection,
+      url: "/sites",
+      method: "GET",
+      data: "",
+      formData: [],
+      fileData: [],
+      fileDataFileNames: {},
+      queryParams: [],
+      headers: [],
+      responseType: "json",
+      timeout: 0,
+      retryDelayMS: 0,
+      retryAllErrors: false,
+      maxRetries: 0,
+      useExponentialBackoff: false,
+      includeFullResponse: true,
+    });
+
+    expect(result).toEqual({
+      data: {
+        data: rawRequestExamplePayload.data,
+        status: 200,
+        headers: expect.objectContaining({ "content-type": "application/json" }),
+      },
+    });
   });
 
   test("throws a ConnectionError instead of sending an empty bearer token", async () => {
@@ -106,6 +141,7 @@ describe("rawRequest", () => {
         retryAllErrors: false,
         maxRetries: 0,
         useExponentialBackoff: false,
+        includeFullResponse: false,
       }),
     ).rejects.toThrow(ConnectionError);
     expect(scope.isDone()).toBe(false);

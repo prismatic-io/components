@@ -4,7 +4,7 @@ import { listDrivesDataSourceExamplePayload } from "../examplePayloads";
 import { listDrivesDataSourceInputs } from "../inputs";
 import { fetchAllPages } from "../util";
 
-export const listDrives = dataSource({
+export const listDrivesDataSource = dataSource({
   display: {
     label: "List Drives from Source",
     description: "Lists available drives for an account.",

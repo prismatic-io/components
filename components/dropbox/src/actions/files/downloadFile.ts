@@ -5,7 +5,7 @@ import * as mime from "mime-types";
 import { createAuthorizedClient } from "../../auth";
 import { downloadFileExamplePayload } from "../../examplePayloads";
 import { downloadFileInputs } from "../../inputs";
-import { checkDebug, handleDropboxError, validatePath } from "../../util";
+import { checkDebug, handleDropboxError, validateReadPath } from "../../util";
 
 export const downloadFile = action({
   display: {
@@ -22,7 +22,7 @@ export const downloadFile = action({
       },
       context,
     );
-    validatePath(path);
+    validateReadPath(path);
     const dbx = createAuthorizedClient(dropboxConnection);
     try {
       if (download_as_zip) {
@@ -41,8 +41,7 @@ export const downloadFile = action({
         return {
           data: (result as files.FileMetadata & { fileBinary: Buffer })
             .fileBinary,
-          contentType:
-            mime.lookup(basename(result.path_lower)) || mime.types.bin,
+          contentType: mime.lookup(result.name) || mime.types.bin,
         };
       }
     } catch (err) {

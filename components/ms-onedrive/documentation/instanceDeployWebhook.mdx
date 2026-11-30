@@ -1,7 +1,7 @@
 The Drive Subscription trigger automatically creates and manages webhook subscriptions for OneDrive resources throughout the instance lifecycle. Unlike the manual Webhook trigger, this trigger handles all subscription operations automatically, eliminating the need for manual configuration in the Azure portal or Microsoft Graph API.
 
 When the trigger is configured in a flow:
-- **On Instance Deploy**: Automatically creates a webhook subscription in Microsoft Graph for the specified OneDrive resource. The subscription points to the instance's unique webhook URL and monitors the configured change types.
+- **On Instance Deploy**: Automatically creates a webhook subscription in Microsoft Graph for the specified OneDrive resource. The subscription points to the instance's unique webhook URL and monitors the configured change types. A redeploy replaces the flow's previous subscription, so changed Resource, Change Type or Client State values take effect.
 - **On Scheduled Execution**: Renews the subscription before it expires, or creates a new one if it has already lapsed. Set a schedule on the trigger to keep notifications flowing.
 - **On Lifecycle Notification**: Answers Microsoft Graph's `reauthorizationRequired` challenges by renewing the subscription, and recreates the subscription if Microsoft Graph ever reports it removed.
 - **On Instance Deletion**: Automatically removes all webhook subscriptions created by this instance, ensuring clean resource management.
@@ -18,7 +18,7 @@ This trigger is ideal for production integrations where webhook lifecycle should
 
 **Notification Processing:**
 1. When changes occur to the monitored resource, Microsoft Graph sends webhook notifications to the instance
-2. The trigger validates the `clientState` value (if configured) to ensure notifications originate from Microsoft Graph
+2. The trigger validates the `clientState` value (if configured) and discards any notification that does not carry it
 3. Notifications route to the "Notification" branch for processing
 4. The integration uses the notification to trigger delta queries that identify specific changes
 
@@ -45,7 +45,7 @@ This trigger is ideal for production integrations where webhook lifecycle should
 
 - **Change Type**: The type of changes to monitor. OneDrive primarily supports `updated` for drive resources.
 
-- **Client State**: Optional validation token sent with each notification. Use to verify notifications originate from Microsoft Graph. The trigger logs a warning if the received clientState doesn't match the expected value.
+- **Client State**: Optional validation token sent with each notification. Use to verify notifications originate from Microsoft Graph. The trigger discards a change notification whose clientState doesn't match the expected value and logs a warning. When left blank, every notification is delivered.
 
 - **Expiration Date Time**: Optional expiration date/time for the subscription. If not provided, defaults to about 7 days from now. Maximum is just under 30 days (42,300 minutes) for OneDrive resources. Set a schedule on the trigger to renew the subscription before it expires.
 
@@ -162,18 +162,19 @@ Lifecycle notifications describe the subscription rather than a changed resource
 
 - **Subscription Renewal**: OneDrive subscriptions expire after about 7 days by default and after just under 30 days (42,300 minutes) at most. Configure the trigger with a schedule (for example, daily) so it renews the subscription before it expires. Each renewal extends the subscription to the 42,300-minute maximum, so any schedule shorter than that keeps it active.
 - **Resource Scope**: On personal OneDrive, subscribe to the most specific folder needed, because the root generates more notifications than a single folder. OneDrive for Business supports only the root folder.
-- **Client State Validation**: Configure a unique `clientState` value to verify notification authenticity. The trigger logs warnings for mismatched values.
+- **Client State Validation**: Configure a unique `clientState` value to verify notification authenticity. The trigger discards change notifications with mismatched values and does not act on mismatched lifecycle notifications.
 - **Delta Queries**: Webhook notifications indicate changes occurred but don't specify what changed. Implement delta query logic to identify specific changes after receiving notifications.
 - **Error Handling**: Monitor logs for subscription creation failures. Common issues include insufficient permissions or invalid resource paths.
 - **Multiple Instances**: Each instance creates separate subscriptions. If deploying multiple instances monitoring the same resource, ensure the integration handles duplicate notifications appropriately.
 
 #### Notes
 
-- Subscriptions are automatically created when the instance is deployed and deleted when the instance is removed
+- Subscriptions are automatically created when the instance is deployed, replaced when it is redeployed, and deleted when the instance is removed
+- A redeploy creates the new subscription before deleting the old one, so a change made during the redeploy can be delivered twice
 - OneDrive only supports `changeType: "updated"` for drive resources
 - Personal OneDrive allows subscriptions to any folder; OneDrive for Business only allows root folder subscriptions
 - The default expiration is about 7 days; maximum is just under 30 days (42,300 minutes) for OneDrive resources
-- The trigger validates `clientState` if configured and logs warnings for mismatches
+- The trigger validates `clientState` if configured: it discards change notifications that do not match, and acknowledges mismatched lifecycle notifications without acting on them
 - Microsoft Graph retries failed webhook deliveries with exponential backoff for up to 4 hours
 - The platform automatically URL-decodes query parameters before passing them to the trigger
 

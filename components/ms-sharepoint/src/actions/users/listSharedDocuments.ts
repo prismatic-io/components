@@ -6,8 +6,9 @@ import { listSharedDocumentsOutputSchema } from "../../outputSchemas";
 
 export const listSharedDocuments = action({
   display: {
-    label: "List Shared Documents",
-    description: "Lists documents shared with the user.",
+    label: "List Shared Documents (Deprecated)",
+    description:
+      "Lists documents shared with the user. Deprecated: Microsoft Graph stops returning data from this endpoint after November 2026; after that the action returns an empty list rather than an error.",
   },
   inputs: listSharedDocumentsInputs,
   performSafety: "notAllowed",

@@ -4,7 +4,7 @@ import { createAuthorizedClient } from "../../auth";
 import { getTemporaryLinkExamplePayload } from "../../examplePayloads";
 import { getTemporaryLinkInputs } from "../../inputs";
 import { getTemporaryLinkOutputSchema } from "../../outputSchemas";
-import { checkDebug, handleDropboxError, validatePath } from "../../util";
+import { checkDebug, handleDropboxError, validateReadPath } from "../../util";
 
 export const getTemporaryLink = action({
   display: {
@@ -27,7 +27,7 @@ export const getTemporaryLink = action({
       teamMemberId ? "user" : undefined,
       teamMemberId,
     );
-    validatePath(path);
+    validateReadPath(path);
     try {
       const getTemporaryLinkArg: files.GetTemporaryLinkArg = {
         path,

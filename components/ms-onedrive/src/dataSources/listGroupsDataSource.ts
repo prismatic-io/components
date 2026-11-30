@@ -4,7 +4,7 @@ import { listGroupsDataSourceExamplePayload } from "../examplePayloads";
 import { listGroupsDataSourceInputs } from "../inputs";
 import { fetchAllPages } from "../util";
 
-export const listGroups = dataSource({
+export const listGroupsDataSource = dataSource({
   display: {
     label: "List Groups from Source",
     description: "Lists available groups for an account.",

@@ -7,7 +7,7 @@ import {
   checkDebug,
   handleDropboxError,
   pathBasename,
-  validatePath,
+  validateWritePath,
 } from "../../util";
 
 export const createFolder = action({
@@ -18,7 +18,7 @@ export const createFolder = action({
   performSafety: "notAllowed",
   perform: async (context, { dropboxConnection, path }) => {
     checkDebug({ dropboxConnection, path }, context);
-    validatePath(path);
+    validateWritePath(path);
     const dbx = createAuthorizedClient(dropboxConnection);
     try {
       const result = await dbx.filesCreateFolderV2({

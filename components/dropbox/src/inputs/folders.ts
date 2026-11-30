@@ -30,7 +30,11 @@ export const folderActions = input({
 
 export const createFolderInputs = {
   dropboxConnection: connectionInput,
-  path,
+  path: {
+    ...path,
+    comments:
+      "The path for the new folder. Accepts a path with a leading / or an ns: reference.",
+  },
 };
 
 export const listChangesInputs = {
