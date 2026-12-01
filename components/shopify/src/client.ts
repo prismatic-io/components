@@ -8,7 +8,7 @@ import {
   DEFAULT_SHOPIFY_VERSION,
   SHOPIFY_ACCESS_TOKEN_HEADER,
 } from "./constants";
-import { gqlErrorsCheck } from "./util";
+import { describeErrors, describeRequestBody, describeShape, gqlErrorsCheck } from "./util";
 
 export const getShopifyHostname = (host: string): string => {
   const trimmed = host.trim();
@@ -101,12 +101,28 @@ export const getShopifyGraphQlClient = (
       "Content-type": "application/json",
     },
     requestMiddleware: (request) => {
-      if (debug) logger.debug(JSON.stringify(request));
+      if (debug)
+        logger.debug(`GraphQL request: ${JSON.stringify(describeRequestBody(request.body))}`);
       return request;
     },
     responseMiddleware: (response) => {
       if (debug) {
-        logger.debug(JSON.stringify(response));
+        if (response instanceof Error) {
+          const failure = response as Error & {
+            response?: { status?: number; errors?: unknown };
+          };
+          logger.debug(
+            `GraphQL request failed: ${JSON.stringify({
+              name: failure.name,
+              status: failure.response?.status,
+              errors: describeErrors(failure.response?.errors),
+            })}`,
+          );
+        } else {
+          logger.debug(
+            `GraphQL response: ${JSON.stringify({ data: describeShape(response.data), errors: describeErrors(response.errors) })}`,
+          );
+        }
       }
       gqlErrorsCheck(response);
       return response;

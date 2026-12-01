@@ -70,7 +70,7 @@ const useCustomerAddress = input({
   type: "boolean",
   required: true,
   default: "true",
-  comments: "This flag determines if the order will use the customers default address.",
+  comments: "When true, the draft order uses the customer's default address.",
   clean: util.types.toBool,
 });
 
@@ -80,7 +80,7 @@ const note = input({
   required: false,
   example: "Test draft order",
   placeholder: "Enter note",
-  comments: "A note on the draft order.",
+  comments: "An optional note the merchant attaches to the draft order.",
   clean: cleanStringInput,
 });
 
@@ -110,7 +110,8 @@ export const createDraftOrderInputs = {
     ...taxExempt,
     required: false,
     default: "false",
-    comments: "Whether or not taxes are exempt for the draft order.",
+    comments:
+      "When true, the draft order is tax exempt. When a customer is set, Shopify applies the customer's tax-exempt setting instead.",
   }),
   tags: input({
     ...tags,

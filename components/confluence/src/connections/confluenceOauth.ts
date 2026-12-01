@@ -5,7 +5,7 @@ export const confluenceOauth = oauth2Connection({
   key: "oauth2",
   display: {
     label: "OAuth 2.0",
-    description: "OAuth 2.0 connection for Confluence",
+    description: "Authenticate using OAuth 2.0",
   },
   inputs: {
     authorizeUrl: {

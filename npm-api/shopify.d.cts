@@ -1,4 +1,3 @@
-//#region src/types/collections.d.ts
 interface CollectionProductImage {
   url: string | null;
   width: number | null;
@@ -53,26 +52,18 @@ interface Collection {
   sortOrder: string | null;
   title: string | null;
 }
-//#endregion
-//#region src/types/common.d.ts
 interface Count {
   count: number;
 }
-//#endregion
-//#region src/types/metafields.d.ts
 interface DeletedMetafield {
   key: string;
   namespace: string;
   ownerId: string;
 }
-//#endregion
-//#region src/types/pagination.d.ts
 interface PageInfo {
   hasNextPage: boolean;
   endCursor: string | null;
 }
-//#endregion
-//#region src/types/productImages.d.ts
 interface RestProductImage {
   id: number | null;
   alt: string | null;
@@ -85,13 +76,9 @@ interface RestProductImage {
   height: number | null;
   src: string | null;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "shopify";
   public: true;
@@ -822,6 +809,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
       };
       tags: {
+        clean: (value: unknown) => string[] | undefined;
         label: string;
         type: "string";
         required: false;
@@ -829,7 +817,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
         comments: string;
-        clean: (value: unknown, returnUndefinedOnNoValue?: boolean) => string[] | undefined;
       };
       additionalFields: {
         label: string;
@@ -1190,10 +1177,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       locationId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         placeholder: string;
         clean: (value: unknown) => string;
@@ -2345,7 +2332,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
         comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown, returnUndefinedOnNoValue?: boolean) => string[] | undefined;
       };
       additionalFields: {
         label: string;

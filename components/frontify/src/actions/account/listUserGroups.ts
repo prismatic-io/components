@@ -1,17 +1,19 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { DEFAULT_USER_PAGE_SIZE } from "../../constants";
 import { listUserGroupsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listUserGroupsInputs as inputs } from "../../inputs/account";
+import { listUserGroupsOutputSchema } from "../../outputSchemas";
+import type { ListUserGroupsResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListUserGroupsResponse from "../types/listUserGroups";
 
 export const listUserGroups = action({
   display: {
     label: "List User Groups",
     description: "Retrieve UserGroups list for the current Account.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, pagination, fetchAll },
@@ -19,6 +21,7 @@ export const listUserGroups = action({
     const client = createClient({
       connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     });
 
     const query = gql`
@@ -103,6 +106,11 @@ export const listUserGroups = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listUserGroupsOutputSchema,
+  }),
   examplePayload,
 });

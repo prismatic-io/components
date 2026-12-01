@@ -31,6 +31,6 @@ export const webhookId = input({
   required: true,
   example: "450789469",
   placeholder: "Enter webhook ID",
-  comments: "The ID of an existing webhook.",
+  comments: "The unique identifier for the webhook.",
   clean: util.types.toNumber,
 });

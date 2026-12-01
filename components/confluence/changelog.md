@@ -1,5 +1,12 @@
 ## Changelog
 
+### 2026-12-01
+
+Fixed credentials appearing in debug logs and updated output schemas and descriptions:
+- Fixed the **Raw GraphQL Request** action writing the connection's credentials, the query text and response values to the execution logs when debug mode was enabled; debug logs now record the operation by name, type and length, the variables and response data by shape, and errors by code and path
+- Updated the output schemas of the **Create Page**, **Get Attachment**, **Get Page**, **Get Space**, **List Spaces**, and **Update Page** actions with additional optional fields, for improved field mapping during configuration
+- Updated the component description and the **New Spaces** description to accurately reflect what they do
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

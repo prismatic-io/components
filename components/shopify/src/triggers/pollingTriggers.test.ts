@@ -88,36 +88,37 @@ afterEach(() => {
 });
 
 describe("polling triggers across sequential polls", () => {
-  test.each(
-    cases,
-  )("%s second poll starts at the first poll's committed window end and redelivers nothing", async (_name, trigger, listKey, example) => {
-    const { context, store } = createStatefulContext({ lastPolledAt: SEED });
-    const params = { shopifyConnection, lookBackDate: "" } as unknown as InvokableParams;
-    const records = [...example.created, ...example.updated];
+  test.each(cases)(
+    "%s second poll starts at the first poll's committed window end and redelivers nothing",
+    async (_name, trigger, listKey, example) => {
+      const { context, store } = createStatefulContext({ lastPolledAt: SEED });
+      const params = { shopifyConnection, lookBackDate: "" } as unknown as InvokableParams;
+      const records = [...example.created, ...example.updated];
 
-    vi.setSystemTime(new Date(FIRST_POLL_AT));
-    const firstSent = mockFinalPage(listKey, records);
-    const first = await invokeTrigger(trigger, context, undefined, params);
+      vi.setSystemTime(new Date(FIRST_POLL_AT));
+      const firstSent = mockFinalPage(listKey, records);
+      const first = await invokeTrigger(trigger, context, undefined, params);
 
-    expect(firstSent.variables?.query).toBe(
-      `updated_at:>='${SEED}' updated_at:<'${FIRST_POLL_AT}'`,
-    );
-    expect((first.result?.payload as TriggerPayload).body.data).toEqual(example);
-    expect(store.state).toEqual({ lastPolledAt: FIRST_POLL_AT });
+      expect(firstSent.variables?.query).toBe(
+        `updated_at:>='${SEED}' updated_at:<'${FIRST_POLL_AT}'`,
+      );
+      expect((first.result?.payload as TriggerPayload | undefined)?.body.data).toEqual(example);
+      expect(store.state).toEqual({ lastPolledAt: FIRST_POLL_AT });
 
-    vi.setSystemTime(new Date(SECOND_POLL_AT));
-    const secondSent = mockFinalPage(listKey, []);
-    const second = await invokeTrigger(trigger, context, undefined, params);
+      vi.setSystemTime(new Date(SECOND_POLL_AT));
+      const secondSent = mockFinalPage(listKey, []);
+      const second = await invokeTrigger(trigger, context, undefined, params);
 
-    expect(secondSent.variables?.query).toBe(
-      `updated_at:>='${FIRST_POLL_AT}' updated_at:<'${SECOND_POLL_AT}'`,
-    );
-    expect(secondSent.variables?.cursor).toBeUndefined();
-    expect((second.result?.payload as TriggerPayload).body.data).toEqual({
-      created: [],
-      updated: [],
-    });
-    expect((second.result as { polledNoChanges?: boolean }).polledNoChanges).toBe(true);
-    expect(store.state).toEqual({ lastPolledAt: SECOND_POLL_AT });
-  });
+      expect(secondSent.variables?.query).toBe(
+        `updated_at:>='${FIRST_POLL_AT}' updated_at:<'${SECOND_POLL_AT}'`,
+      );
+      expect(secondSent.variables?.cursor).toBeUndefined();
+      expect((second.result?.payload as TriggerPayload | undefined)?.body.data).toEqual({
+        created: [],
+        updated: [],
+      });
+      expect((second.result as { polledNoChanges?: boolean }).polledNoChanges).toBe(true);
+      expect(store.state).toEqual({ lastPolledAt: SECOND_POLL_AT });
+    },
+  );
 });

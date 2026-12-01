@@ -1,13 +1,13 @@
-import { brandDataSource } from "./brands";
-import { libraryAssetDataSource } from "./libaryAssets";
-import { libraryDataSource } from "./library";
-import { selectLibraryCollection } from "./libraryCollections";
-import { selectLibraryFolder } from "./libraryFolders";
-import { selectRelatedAsset } from "./relatedAssets";
-import { selectWebhook } from "./webhooks";
-import { workspaceProjectDatasource } from "./workspaceProject";
-import { workspaceProjectAssetDataSource } from "./workspaceProjectAssets";
-import { selectWorkspaceProjectFolder } from "./workspaceProjectFolders";
+import { brandDataSource } from "./brandDataSource";
+import { libraryAssetDataSource } from "./libraryAssetDataSource";
+import { libraryDataSource } from "./libraryDataSource";
+import { selectLibraryCollection } from "./selectLibraryCollection";
+import { selectLibraryFolder } from "./selectLibraryFolder";
+import { selectRelatedAsset } from "./selectRelatedAsset";
+import { selectWebhook } from "./selectWebhook";
+import { selectWorkspaceProjectFolder } from "./selectWorkspaceProjectFolder";
+import { workspaceProjectAssetDataSource } from "./workspaceProjectAssetDataSource";
+import { workspaceProjectDatasource } from "./workspaceProjectDatasource";
 
 export default {
   brandDataSource,

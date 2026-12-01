@@ -1,14 +1,16 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { getWorkspaceProjectExamplePayload as examplePayload } from "../../examplePayloads";
 import { getWorkspaceProjectInputs as inputs } from "../../inputs/workspaceProjects";
+import { getWorkspaceProjectOutputSchema } from "../../outputSchemas";
 
 export const getWorkspaceProject = action({
   display: {
     label: "Get Workspace Project",
     description: "Retrieve a Workspace Project by its ID.",
   },
+  performSafety: "safe",
   perform: async (context, { connection, projectId }) => {
     const query = gql`
       query getWorkspaceProject($projectId: ID!) {
@@ -78,6 +80,7 @@ export const getWorkspaceProject = action({
     const response = await createClient({
       connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     }).request(query, { projectId });
 
     return {
@@ -85,5 +88,9 @@ export const getWorkspaceProject = action({
     };
   },
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: getWorkspaceProjectOutputSchema,
+  }),
   examplePayload,
 });

@@ -1,6 +1,6 @@
 import { input, util } from "@prismatic-io/spectral";
 import { lookBackDateClean } from "../utils/polling";
-import { connection, libraryId } from "./sharedInputs";
+import { connection, libraryId } from "./common";
 
 const showNewRecords = input({
   label: "Show New Records",
@@ -33,7 +33,7 @@ const lookBackDate = input({
   clean: lookBackDateClean,
 });
 
-export const pollLibraryAssetsInputs = {
+export const pollChangesTriggerInputs = {
   connection,
   libraryId,
   lookBackDate,

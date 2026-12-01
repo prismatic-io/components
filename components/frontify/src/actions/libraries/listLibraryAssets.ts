@@ -1,10 +1,11 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listLibraryAssetsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listLibraryAssetsInputs as inputs } from "../../inputs/libraries";
+import { listLibraryAssetsOutputSchema } from "../../outputSchemas";
+import type { ListLibraryAssetsResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListLibraryAssetsResponse from "../types/listLibraryAssets";
 export const listLibraryAssetsQuery = gql`
   query listLibraryAssets(
     $libraryId: ID!
@@ -141,6 +142,7 @@ export const listLibraryAssets = action({
     label: "List Library Assets",
     description: "Retrieve a list of Assets belonging to a Library.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -154,7 +156,11 @@ export const listLibraryAssets = action({
   ): Promise<{ data: ListLibraryAssetsResponse }> => {
     const query = { externalId: assetExternalId, search: assetSearch };
 
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     if (fetchAll) {
       const hasNextPath = ["library", "assets", "hasNextPage"];
@@ -198,6 +204,11 @@ export const listLibraryAssets = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listLibraryAssetsOutputSchema,
+  }),
   examplePayload,
 });

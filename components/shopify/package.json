@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-shopify",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -44,7 +44,7 @@
     "parse-link-header": "^2.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
+    "@biomejs/biome": "2.6.5",
     "@rollup/plugin-graphql": "3.0.0",
     "@types/node": "^26",
     "@types/parse-link-header": "^2.0.3",
@@ -52,6 +52,6 @@
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.2"
+    "@prismatic-io/spectral": "^10.39.3"
   }
 }

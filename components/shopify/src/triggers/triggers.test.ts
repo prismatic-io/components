@@ -36,13 +36,14 @@ const updatedOrder = {
 };
 
 describe("polling trigger batching", () => {
-  test.each(
-    pollingTriggers,
-  )("%s is opt-in batchable with a default batch size, batch limit, and resolver", (_label, trigger) => {
-    expect(trigger.triggerResolverSupport).toBe("valid");
-    expect(trigger.batchConfig).toEqual({ batchSize: 50, concurrentBatchLimit: 1 });
-    expect(trigger.triggerResolver?.resolveItems).toBeInstanceOf(Function);
-  });
+  test.each(pollingTriggers)(
+    "%s is opt-in batchable with a default batch size, batch limit, and resolver",
+    (_label, trigger) => {
+      expect(trigger.triggerResolverSupport).toBe("valid");
+      expect(trigger.batchConfig).toEqual({ batchSize: 50, concurrentBatchLimit: 1 });
+      expect(trigger.triggerResolver?.resolveItems).toBeInstanceOf(Function);
+    },
+  );
 
   test("resolvePollingRecordChanges flattens created then updated into tagged items", () => {
     expect(
@@ -74,37 +75,42 @@ describe("polling trigger batching", () => {
     ]);
   });
 
-  test.each(
-    pollingTriggers,
-  )("%s resolveItems tags the records it reads off payload.body.data", (_label, trigger) => {
-    expect(resolveThrough(trigger, { created: [createdOrder], updated: [updatedOrder] })).toEqual([
-      { changeType: "created", record: createdOrder },
-      { changeType: "updated", record: updatedOrder },
-    ]);
-  });
-
-  test.each(
-    pollingTriggers,
-  )("%s resolveItems returns [] when perform reported no changes", (_label, trigger) => {
-    expect(resolveThrough(trigger, { created: [], updated: [] })).toEqual([]);
-    expect(resolveThrough(trigger, undefined)).toEqual([]);
-  });
-  test.each(
-    pollingTriggers,
-  )("%s getNextPaginationState hands back the cursor perform stamped, and null once drained", (_label, trigger) => {
-    const cursor = {
-      windowStart: "2026-08-24T00:00:00.000Z",
-      windowEnd: "2026-08-25T00:00:00.000Z",
-      after: "CURSOR-1",
-      isBackfill: false,
-    };
-    const next = (paginationState: unknown) =>
-      trigger.triggerResolver?.getNextPaginationState?.(
-        {} as never,
-        { payload: { paginationState } } as never,
+  test.each(pollingTriggers)(
+    "%s resolveItems tags the records it reads off payload.body.data",
+    (_label, trigger) => {
+      expect(resolveThrough(trigger, { created: [createdOrder], updated: [updatedOrder] })).toEqual(
+        [
+          { changeType: "created", record: createdOrder },
+          { changeType: "updated", record: updatedOrder },
+        ],
       );
+    },
+  );
 
-    expect(next(cursor)).toEqual(cursor);
-    expect(next(undefined)).toBeNull();
-  });
+  test.each(pollingTriggers)(
+    "%s resolveItems returns [] when perform reported no changes",
+    (_label, trigger) => {
+      expect(resolveThrough(trigger, { created: [], updated: [] })).toEqual([]);
+      expect(resolveThrough(trigger, undefined)).toEqual([]);
+    },
+  );
+  test.each(pollingTriggers)(
+    "%s getNextPaginationState hands back the cursor perform stamped, and null once drained",
+    (_label, trigger) => {
+      const cursor = {
+        windowStart: "2026-08-24T00:00:00.000Z",
+        windowEnd: "2026-08-25T00:00:00.000Z",
+        after: "CURSOR-1",
+        isBackfill: false,
+      };
+      const next = (paginationState: unknown) =>
+        trigger.triggerResolver?.getNextPaginationState?.(
+          {} as never,
+          { payload: { paginationState } } as never,
+        );
+
+      expect(next(cursor)).toEqual(cursor);
+      expect(next(undefined)).toBeNull();
+    },
+  );
 });

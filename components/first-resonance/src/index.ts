@@ -10,7 +10,7 @@ export default component({
   display: {
     label: "First Resonance ION",
     description:
-      "Manage purchase orders and manufacturing data in First Resonance ION.",
+      "Manage purchase orders and manufacturing data in First Resonance ION, and receive ION events with a webhook trigger.",
     iconPath: "icon.png",
     category: "Application Connectors",
   },

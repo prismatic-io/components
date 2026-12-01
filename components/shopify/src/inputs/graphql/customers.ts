@@ -17,7 +17,8 @@ const firstName = input({
   required: true,
   example: "John",
   placeholder: "Enter first name",
-  comments: "The first name of the customer.",
+  comments:
+    "The customer's given name, shown on the customer record and in customer notifications.",
   clean: util.types.toString,
 });
 
@@ -27,7 +28,8 @@ const lastName = input({
   required: true,
   example: "Doe",
   placeholder: "Enter last name",
-  comments: "The last name of the customer.",
+  comments:
+    "The customer's family name, shown on the customer record and in customer notifications.",
   clean: util.types.toString,
 });
 
@@ -47,7 +49,7 @@ const phone = input({
   required: false,
   example: "+18005555454",
   placeholder: "Enter phone number",
-  comments: "The phone number of the customer.",
+  comments: "The customer's phone number in E.164 format, such as +16135551111.",
   clean: cleanStringInput,
 });
 
@@ -81,7 +83,7 @@ const notes = input({
   required: false,
   example: "This is an example note.",
   placeholder: "Enter note",
-  comments: "A note about the customer.",
+  comments: "An internal note about the customer, visible to staff in the Shopify admin.",
   clean: cleanStringInput,
 });
 

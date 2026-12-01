@@ -1,21 +1,27 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listUsersExamplePayload as examplePayload } from "../../examplePayloads";
 import { listUsersInputs as inputs } from "../../inputs/account";
+import { listUsersOutputSchema } from "../../outputSchemas";
+import type { ListUsersResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListUsersResponse from "../types/listUsers";
 
 export const listUsers = action({
   display: {
     label: "List Users",
     description: "Retrieve Users list for the current Account.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, pagination, fetchAll },
   ): Promise<{ data: ListUsersResponse }> => {
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     const query = gql`
       query GetAccountUsers($page: Int, $limit: Int) {
@@ -77,6 +83,11 @@ export const listUsers = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listUsersOutputSchema,
+  }),
   examplePayload,
 });

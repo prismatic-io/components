@@ -10,7 +10,11 @@ export const graphqlRequest = action({
   inputs: graphqlRequestInputs,
   performSafety: "notAllowed",
   perform: async (context, { connection, headers, query, variables }) => {
-    const client = createGraphClient(connection, context.debug.enabled);
+    const client = createGraphClient(
+      connection,
+      context.debug.enabled,
+      context.logger,
+    );
     const { data } = await client.rawRequest(
       query,
       variables,

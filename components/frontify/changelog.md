@@ -1,5 +1,14 @@
 ## Changelog
 
+### 2026-12-01
+
+Fixed debug logging, folder pagination and duplicate trigger output, and added inline action calling support and output schemas:
+- Fixed debug mode writing the connection token, request variables such as webhook secrets, and response values to the logs; debug logs now record each request's operation name and the structure of its variables, data and errors, without their values
+- Fixed **List Library Folders** and **List Workspace Project Folders** ignoring **Page** and **Page Size**, which made **Fetch All** request the first page repeatedly on more than 25 folders
+- Fixed the **New and Updated Assets** trigger emitting the same asset more than once when the library changed while its pages were being read
+- Added inline action calling support to 37 actions for improved example output during configuration
+- Added output schemas to 37 actions for improved field mapping during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

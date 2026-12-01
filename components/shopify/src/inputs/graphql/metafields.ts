@@ -18,7 +18,8 @@ const key = input({
   required: true,
   example: "myKey",
   placeholder: "Enter key",
-  comments: "The key for the metafield.",
+  comments:
+    "The identifier of the metafield within its namespace. 2–64 characters: letters, numbers, hyphens, and underscores.",
   clean: util.types.toString,
 });
 
@@ -28,7 +29,7 @@ const value = input({
   required: true,
   example: "myValue",
   placeholder: "Enter value",
-  comments: "The value for the metafield.",
+  comments: "The data stored in the metafield, formatted to match the metafield type.",
   clean: util.types.toString,
 });
 
@@ -79,7 +80,8 @@ const namespace = input({
   required: false,
   example: "global",
   placeholder: "Enter namespace",
-  comments: "The namespace for the metafield.",
+  comments:
+    "The container that groups related metafields, used with Key to identify the metafield. When omitted, Shopify uses the app-reserved namespace.",
   clean: cleanStringInput,
 });
 

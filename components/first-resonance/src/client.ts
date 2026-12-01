@@ -1,8 +1,17 @@
-import type { Connection } from "@prismatic-io/spectral";
-import { GraphQLClient } from "graphql-request";
-import { getApiUrl, validConnection } from "./util";
+import type { ActionLogger, Connection } from "@prismatic-io/spectral";
+import { type ClientError, GraphQLClient } from "graphql-request";
+import {
+  describeErrors,
+  describeRequestBody,
+  getApiUrl,
+  validConnection,
+} from "./util";
 
-export const createGraphQLClient = (connection: Connection, debug: boolean) => {
+export const createGraphQLClient = (
+  connection: Connection,
+  debug: boolean,
+  logger?: ActionLogger,
+) => {
   validConnection(connection);
   const apiUrl = getApiUrl(connection);
   return new GraphQLClient(apiUrl, {
@@ -11,18 +20,27 @@ export const createGraphQLClient = (connection: Connection, debug: boolean) => {
       "Content-type": "application/json",
     },
     requestMiddleware: (request) => {
-      if (debug) console.log(JSON.stringify(request));
+      if (debug && logger) {
+        logger.debug(
+          `GraphQL request: ${JSON.stringify(describeRequestBody(request.body))}`,
+        );
+      }
       return request;
     },
     responseMiddleware: (response) => {
-      if (debug && !(response instanceof Error) && response.errors) {
-        const traceId = response.headers.get("x-b3-trace-id") || "unknown";
-        console.error(
-          `[${traceId}] Request error:
-          status ${String(response.status)}
-          details: ${response.errors.map((_) => _.message).join(", ")}`,
-        );
-      }
+      if (!debug || !logger) return;
+      const failure =
+        response instanceof Error
+          ? (response as ClientError).response
+          : response;
+      if (!(response instanceof Error) && !response.errors) return;
+      const traceId = failure?.headers?.get("x-b3-trace-id") || "unknown";
+      logger.debug(
+        `[${traceId}] Request error: ${JSON.stringify({
+          status: failure?.status,
+          errors: describeErrors(failure?.errors),
+        })}`,
+      );
     },
   });
 };

@@ -10,7 +10,7 @@ import {
   sort,
 } from "./common";
 
-export const customContentId = input({
+const customContentId = input({
   label: "Custom Content ID",
   type: "string",
   required: true,
@@ -20,7 +20,7 @@ export const customContentId = input({
   placeholder: "Enter custom content ID",
 });
 
-export const propertyId = input({
+const propertyId = input({
   label: "Property ID",
   type: "string",
   required: true,
@@ -30,7 +30,7 @@ export const propertyId = input({
   placeholder: "Enter property ID",
 });
 
-export const bodyData = input({
+const bodyData = input({
   label: "Body Data",
   type: "code",
   language: "json",

@@ -1,10 +1,11 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listBrandWorkspaceProjectsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listBrandWorkspaceProjectsInputs as inputs } from "../../inputs/brands";
+import { listBrandWorkspaceProjectsOutputSchema } from "../../outputSchemas";
+import type { ListBrandWorkspaceProjectsResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListBrandWorkspaceProjectsResponse from "../types/listBrandWorkspaceProjects";
 
 export const listBrandWorkspaceProjectsQuery = gql`
   query listBrandWorkspaceProjects($brandId: ID!, $limit: Int, $page: Int) {
@@ -31,11 +32,16 @@ export const listBrandWorkspaceProjects = action({
     description:
       "Retrieve list of Workspace Projects belonging to a Brand. For full details, please use the 'Get Workspace Project' action.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, pagination, brandId, fetchAll },
   ): Promise<{ data: ListBrandWorkspaceProjectsResponse }> => {
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     if (fetchAll) {
       const hasNextPath = ["brand", "workspaceProjects", "hasNextPage"];
@@ -84,6 +90,11 @@ export const listBrandWorkspaceProjects = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listBrandWorkspaceProjectsOutputSchema,
+  }),
   examplePayload,
 });

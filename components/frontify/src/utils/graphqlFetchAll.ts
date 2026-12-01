@@ -1,5 +1,5 @@
 import type { GraphQLClient } from "graphql-request";
-import { DEFAULT_PAGE_SIZE } from "../inputs/pagination";
+import { DEFAULT_PAGE_SIZE } from "../inputs/common";
 
 export const graphqlFetchAll = async <T = unknown>({
   client,

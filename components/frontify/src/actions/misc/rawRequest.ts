@@ -8,10 +8,12 @@ export const rawRequest = action({
     label: "Raw GraphQL Request",
     description: "Send a raw GraphQL request to Frontify.",
   },
+  performSafety: "notAllowed",
   perform: async (context, { connection, query, variableMap }) => {
     const response = await createClient({
       connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     }).request(query as RequestDocument, variableMap);
 
     return {

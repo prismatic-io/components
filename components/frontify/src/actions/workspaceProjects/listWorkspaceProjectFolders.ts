@@ -1,32 +1,38 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listWorkspaceProjectFoldersExamplePayload as examplePayload } from "../../examplePayloads";
 import { listWorkspaceProjectFoldersInputs as inputs } from "../../inputs/workspaceProjects";
+import { listWorkspaceProjectFoldersOutputSchema } from "../../outputSchemas";
+import type { ListWorkspaceProjectFoldersResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListWorkspaceProjectFoldersResponse from "../types/listWorkspaceProjectFolders";
 
 export const listWorkspaceProjectFolders = action({
   display: {
     label: "List Workspace Project Folders",
     description:
-      "Retrieve a list of the top-level folders in a Workspace Project. To browse further, use the Raw Request action.",
+      "Retrieve a list of the top-level folders in a Workspace Project. To browse further, use the Raw GraphQL Request action.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, ...configVars },
   ): Promise<{ data: ListWorkspaceProjectFoldersResponse }> => {
     const { projectId, pagination, fetchAll } = configVars;
 
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     const query = gql`
-      query listWorkspaceProjectFolders($projectId: ID!) {
+      query listWorkspaceProjectFolders($projectId: ID!, $page: Int, $limit: Int) {
         workspaceProject(id: $projectId) {
           id
           name
           browse {
-            folders {
+            folders(page: $page, limit: $limit) {
               limit
               page
               hasNextPage
@@ -111,6 +117,11 @@ export const listWorkspaceProjectFolders = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listWorkspaceProjectFoldersOutputSchema,
+  }),
   examplePayload,
 });

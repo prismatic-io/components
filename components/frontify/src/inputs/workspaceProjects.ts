@@ -1,11 +1,13 @@
 import { structuredObjectInput } from "@prismatic-io/spectral";
-import { fetchAll, limit, page } from "./pagination";
 import {
   assetExternalId,
   assetSearch,
   connection,
+  fetchAll,
+  limit,
+  page,
   projectId,
-} from "./sharedInputs";
+} from "./common";
 
 export const getWorkspaceProjectInputs = {
   connection,

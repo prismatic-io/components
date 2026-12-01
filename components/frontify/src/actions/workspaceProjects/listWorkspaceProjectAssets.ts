@@ -1,10 +1,11 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listWorkspaceProjectAssetsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listWorkspaceProjectAssetsInputs as inputs } from "../../inputs/workspaceProjects";
+import { listWorkspaceProjectAssetsOutputSchema } from "../../outputSchemas";
+import type { ListWorkspaceProjectAssetsResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListWorkspaceProjectAssetsResponse from "../types/listWorkspaceProjectAssets";
 
 export const listWorkspaceProjectAssetsQuery = gql`
   query listWorkspaceProjectAssets(
@@ -143,6 +144,7 @@ export const listWorkspaceProjectAssets = action({
     label: "List Workspace Project Assets",
     description: "Retrieve a list of Assets belonging to a Workspace Project.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -156,7 +158,11 @@ export const listWorkspaceProjectAssets = action({
   ): Promise<{ data: ListWorkspaceProjectAssetsResponse }> => {
     const query = { search: assetSearch, externalId: assetExternalId };
 
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     if (fetchAll) {
       const hasNextPath = ["workspaceProject", "assets", "hasNextPage"];
@@ -201,6 +207,11 @@ export const listWorkspaceProjectAssets = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listWorkspaceProjectAssetsOutputSchema,
+  }),
   examplePayload,
 });

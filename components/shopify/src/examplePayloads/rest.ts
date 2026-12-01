@@ -1329,7 +1329,7 @@ const restCountProductsExamplePayload = {
 const restListWebhooksExamplePayload = [
   {
     id: 4759306,
-    address: "https://apple.com",
+    address: "https://example.com/webhooks/shopify",
     topic: "orders/create",
     created_at: "2024-03-14T13:44:21-04:00",
     updated_at: "2024-03-14T13:44:21-04:00",

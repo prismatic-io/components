@@ -1,16 +1,18 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listWebhooksExamplePayload as examplePayload } from "../../examplePayloads";
 import { listWebhooksInputs as inputs } from "../../inputs/webhooks";
+import { listWebhooksOutputSchema } from "../../outputSchemas";
+import type { ListWebhooksResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListWebhooksResponse from "../types/listWebhooks";
 
 export const listWebhooks = action({
   display: {
     label: "List Webhooks",
     description: "Retrieve WebhookItems related to current Account.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, pagination, fetchAll },
@@ -58,7 +60,11 @@ export const listWebhooks = action({
       }
     `;
 
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     if (fetchAll) {
       const hasNextPath = ["webhooks", "hasNextPage"];
@@ -98,6 +104,11 @@ export const listWebhooks = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listWebhooksOutputSchema,
+  }),
   examplePayload,
 });

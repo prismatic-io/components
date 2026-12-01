@@ -10,6 +10,8 @@ import type {
   SpaceRecordChange,
 } from "../types";
 
+export * from "./debug";
+
 export const jsonInputClean = (value: unknown) => {
   if (typeof value === "string") {
     if (value !== null && value.trim() !== "") {

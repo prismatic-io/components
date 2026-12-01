@@ -1,17 +1,18 @@
 import { pollingTrigger } from "@prismatic-io/spectral";
 import { listLibraryAssetsQuery } from "../actions/libraries/listLibraryAssets";
-import type ListLibraryAssetsResponse from "../actions/types/listLibraryAssets";
-import type { AssetResponse } from "../actions/types/shared";
 import { createClient } from "../client";
 import { DEFAULT_BATCH_SIZE } from "../constants";
-import { pollLibraryAssetsInputs } from "../inputs/triggers";
-import type { PollingState } from "../types";
-import { classifyAssetsByPollDate } from "../utils/classifyAssets";
-import { graphqlFetchAll } from "../utils/graphqlFetchAll";
+import { pollChangesTriggerExamplePayload } from "../examplePayloads";
+import { pollChangesTriggerInputs } from "../inputs/triggers";
 import type {
+  AssetResponse,
   FrontifyChangesObject,
   FrontifyRecordChange,
-} from "../utils/polling";
+  ListLibraryAssetsResponse,
+  PollingState,
+} from "../types";
+import { classifyAssetsByPollDate } from "../utils/classifyAssets";
+import { graphqlFetchAll } from "../utils/graphqlFetchAll";
 import { resolvePollingRecordChanges } from "../utils/polling";
 
 export const pollChangesTrigger = pollingTrigger({
@@ -20,7 +21,7 @@ export const pollChangesTrigger = pollingTrigger({
     description:
       "Retrieves existing and ongoing Assets from Frontify. Load history once, check for changes on a schedule, or both.",
   },
-  inputs: pollLibraryAssetsInputs,
+  inputs: pollChangesTriggerInputs,
   triggerResolverSupport: "valid",
   batchConfig: { batchSize: DEFAULT_BATCH_SIZE },
   triggerResolver: {
@@ -38,6 +39,7 @@ export const pollChangesTrigger = pollingTrigger({
     const client = createClient({
       connection: params.connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     });
 
     const responses: ListLibraryAssetsResponse[] = await graphqlFetchAll({
@@ -47,9 +49,13 @@ export const pollChangesTrigger = pollingTrigger({
       hasNextPath: ["library", "assets", "hasNextPage"],
     });
 
-    const assets: AssetResponse[] = responses.flatMap(
-      (response) => response.library?.assets?.items ?? [],
-    );
+    const assets: AssetResponse[] = [
+      ...new Map(
+        responses
+          .flatMap((response) => response.library?.assets?.items ?? [])
+          .map((asset) => [asset.id, asset] as const),
+      ).values(),
+    ];
 
     const { created, updated } = classifyAssetsByPollDate(assets, lastPolledAt);
     const emittedCreated = isBackfill || params.showNewRecords ? created : [];
@@ -73,4 +79,5 @@ export const pollChangesTrigger = pollingTrigger({
       polledNoChanges: totalMatched === 0,
     };
   },
+  examplePayload: pollChangesTriggerExamplePayload,
 });

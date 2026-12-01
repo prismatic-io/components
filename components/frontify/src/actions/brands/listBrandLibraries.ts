@@ -1,10 +1,11 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { LIST_BRAND_LIBRARIES_QUERY } from "../../constants";
 import { listBrandLibrariesExamplePayload as examplePayload } from "../../examplePayloads";
 import { listBrandLibrariesInputs as inputs } from "../../inputs/brands";
+import { listBrandLibrariesOutputSchema } from "../../outputSchemas";
+import type { ListBrandLibrariesResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListBrandLibrariesResponse from "../types/listBrandLibraries";
 
 export const listBrandLibraries = action({
   display: {
@@ -12,11 +13,16 @@ export const listBrandLibraries = action({
     description:
       "Retrieve list of Libraries belonging to a Brand. For full Library details, please use the 'Get Library' action.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, pagination, brandId, fetchAll },
   ): Promise<{ data: ListBrandLibrariesResponse }> => {
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     if (fetchAll) {
       const hasNextPath = ["brand", "libraries", "hasNextPage"];
@@ -64,6 +70,11 @@ export const listBrandLibraries = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listBrandLibrariesOutputSchema,
+  }),
   examplePayload,
 });

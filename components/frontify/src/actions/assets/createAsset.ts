@@ -1,14 +1,16 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { createAssetExamplePayload as examplePayload } from "../../examplePayloads";
 import { createAssetInputs as inputs } from "../../inputs/assets";
+import { createAssetOutputSchema } from "../../outputSchemas";
 
 export const createAsset = action({
   display: {
     label: "Create Asset",
     description: "Create an Asset.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -61,12 +63,18 @@ export const createAsset = action({
     const response = await createClient({
       connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     }).request(mutation, { input });
 
     return {
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: createAssetOutputSchema,
+  }),
   examplePayload,
 });

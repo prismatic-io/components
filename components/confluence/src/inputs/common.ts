@@ -53,10 +53,10 @@ export const limit = input({
   label: "Limit",
   type: "string",
   required: false,
-  comments:
-    "Maximum number of pages per result to return. If more results exist, use the Link header to retrieve a relative URL that will return the next set of results.",
+  comments: "The maximum number of results to return per page.",
   clean: cleanNumberInput,
   example: "25",
+  placeholder: "Enter maximum number of results",
   default: "25",
 });
 
@@ -121,6 +121,9 @@ const queryInput = input({
   type: "code",
   required: true,
   language: "graphql",
+  comments:
+    "The GraphQL query or mutation to run against the Confluence GraphQL API.",
+  placeholder: "Enter GraphQL query or mutation",
   default: `query ($customerName: String!) {
     customers(name: $customerName) {
       nodes {
@@ -226,8 +229,8 @@ export const rawRequestInputs = {
   url: {
     ...httpClientInputs.url,
     comments:
-      "Input the path only (/wiki/api/v2/attachments/attachments), The base URL is already included (https://{your-domain}). For example, to connect to https://{your-domain}/wiki/api/v2/attachments, only /wiki/api/v2/attachments/attachments is entered in this field.",
-    example: "/wiki/api/v2/attachments/attachments",
-    placeholder: "/wiki/api/v2/attachments/attachments",
+      "The path only; the base URL (https://{your-domain}) is already included. For example, to call https://{your-domain}/wiki/api/v2/attachments, enter /wiki/api/v2/attachments.",
+    example: "/wiki/api/v2/attachments",
+    placeholder: "/wiki/api/v2/attachments",
   },
 };

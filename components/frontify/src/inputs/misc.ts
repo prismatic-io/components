@@ -1,6 +1,6 @@
 import { input, util } from "@prismatic-io/spectral";
 import { cleanVariablesInput } from "../utils/cleanVariablesInput";
-import { connection } from "./sharedInputs";
+import { connection } from "./common";
 
 export const getCurrentUserInputs = {
   connection,
@@ -23,15 +23,18 @@ export const rawRequestInputs = {
         }
       }
     `,
+    placeholder: "Enter GraphQL query or mutation",
     clean: util.types.toString,
   }),
   variableMap: input({
     label: "GraphQL Variables",
-    comments: "These should match the variables of your query or mutation.",
+    comments:
+      "The variables referenced by the query or mutation, as key-value pairs.",
     type: "string",
     collection: "keyvaluelist",
     required: false,
     example: JSON.stringify({ key: "libraryId", value: "eyJpZGVudGl..." }),
+    placeholder: "Enter GraphQL variables",
     clean: cleanVariablesInput,
   }),
 };

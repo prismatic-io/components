@@ -7,7 +7,13 @@ import {
   LIST_ORDERS_DATASOURCE_REFERENCE,
   LIST_PRODUCTS_DATASOURCE_REFERENCE,
 } from "../constants";
-import { cleanCodeInput, cleanKeyValueListInput, cleanStringInput, toArray } from "../util";
+import {
+  cleanCodeInput,
+  cleanKeyValueListInput,
+  cleanStringInput,
+  cleanValueListInput,
+  toArray,
+} from "../util";
 import shopifyEvents from "../webhook_events.json";
 
 export const connectionInput = input({
@@ -70,7 +76,7 @@ export const pageInfo = input({
 export const pagination = structuredObjectInput({
   label: "Pagination",
   required: false,
-  comments: "Page and page-size controls.",
+  comments: "Cursor and page-size controls for paging through results.",
   inputs: { limit, pageInfo },
 });
 
@@ -125,8 +131,8 @@ export const tags = input({
   collection: "valuelist",
   example: "Style",
   placeholder: "Enter tag",
-  comments: "Tags for the product. Each list item is a tag string.",
-  clean: util.types.toString,
+  comments: "Tags to apply to the record. Each list item is one tag.",
+  clean: cleanValueListInput,
 });
 
 export const itemId = input({
@@ -185,7 +191,7 @@ export const secretKey = input({
   label: "Secret Key",
   type: "password",
   required: true,
-  comments: "The Shopify app's client secret, viewable from the Partner Dashboard.",
+  comments: "The Shopify app's client secret, viewable from the Dev Dashboard.",
   placeholder: "Enter secret key",
   clean: util.types.toString,
 });

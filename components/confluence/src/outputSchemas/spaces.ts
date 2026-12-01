@@ -1,4 +1,25 @@
-import { bodyRepresentationSchema } from "./common";
+import {
+  bodyRepresentationSchema,
+  labelSchema,
+  operationSchema,
+  optionalFieldCollectionSchema,
+} from "./common";
+
+const spaceDescriptionSchema = {
+  type: "object" as const,
+  properties: {
+    plain: bodyRepresentationSchema,
+    view: bodyRepresentationSchema,
+  },
+};
+
+const spaceIconSchema = {
+  type: ["object", "null"],
+  properties: {
+    path: { type: "string" },
+    apiDownloadLink: { type: "string" },
+  },
+};
 
 export const spaceSingleSchema = {
   type: "object" as const,
@@ -26,20 +47,83 @@ export const spaceSingleSchema = {
     spaceOwnerId: { type: ["string", "null"] },
     createdAt: { type: "string", format: "date-time" },
     homepageId: { type: ["string", "null"] },
-    description: {
+    description: spaceDescriptionSchema,
+    icon: spaceIconSchema,
+    labels: optionalFieldCollectionSchema(labelSchema),
+    properties: optionalFieldCollectionSchema({
       type: "object" as const,
       properties: {
-        plain: bodyRepresentationSchema,
-        view: bodyRepresentationSchema,
+        id: { type: "string" },
+        key: { type: "string" },
+        value: {},
+        createdAt: { type: "string", format: "date-time" },
+        createdBy: { type: "string" },
+        version: {
+          type: "object" as const,
+          properties: {
+            createdAt: { type: "string", format: "date-time" },
+            createdBy: { type: "string" },
+            message: { type: "string" },
+            number: { type: "integer" },
+          },
+        },
       },
-    },
-    icon: {
-      type: ["object", "null"],
+    }),
+    operations: optionalFieldCollectionSchema(operationSchema),
+    permissions: optionalFieldCollectionSchema({
+      type: "object" as const,
       properties: {
-        path: { type: "string" },
-        apiDownloadLink: { type: "string" },
+        id: { type: "string" },
+        principal: {
+          type: "object" as const,
+          properties: {
+            type: { type: "string", enum: ["user", "group", "role"] },
+            id: { type: "string" },
+          },
+        },
+        operation: {
+          type: "object" as const,
+          properties: {
+            key: {
+              type: "string",
+              enum: [
+                "use",
+                "create",
+                "read",
+                "update",
+                "delete",
+                "copy",
+                "move",
+                "export",
+                "purge",
+                "purge_version",
+                "administer",
+                "restore",
+                "create_space",
+                "restrict_content",
+                "archive",
+              ],
+            },
+            targetType: {
+              type: "string",
+              enum: [
+                "page",
+                "blogpost",
+                "comment",
+                "attachment",
+                "whiteboard",
+                "database",
+                "embed",
+                "folder",
+                "space",
+                "application",
+                "userProfile",
+              ],
+            },
+          },
+        },
       },
-    },
+    }),
     _links: {
       type: "object" as const,
       properties: {
@@ -78,6 +162,8 @@ export const spaceBulkSchema = {
     createdAt: { type: "string", format: "date-time" },
     homepageId: { type: ["string", "null"] },
     currentActiveAlias: { type: "string" },
+    description: spaceDescriptionSchema,
+    icon: spaceIconSchema,
     _links: {
       type: "object" as const,
       properties: {

@@ -1,21 +1,27 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listLibraryCollaboratorsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listLibraryCollaboratorsInputs as inputs } from "../../inputs/libraries";
+import { listLibraryCollaboratorsOutputSchema } from "../../outputSchemas";
+import type { ListLibraryCollaboratorsResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListLibraryCollaboratorsResponse from "../types/listLibraryCollaborators";
 
 export const listLibraryCollaborators = action({
   display: {
     label: "List Library Collaborators",
     description: "Retrieve a list of Collaborators belonging to a Library.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, libraryId, pagination, fetchAll },
   ): Promise<{ data: ListLibraryCollaboratorsResponse }> => {
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
     const query = gql`
       query listLibraryCollaborators($libraryId: ID!, $page: Int, $limit: Int) {
         library(id: $libraryId) {
@@ -83,6 +89,11 @@ export const listLibraryCollaborators = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listLibraryCollaboratorsOutputSchema,
+  }),
   examplePayload,
 });

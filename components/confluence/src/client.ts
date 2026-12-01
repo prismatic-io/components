@@ -1,7 +1,13 @@
-import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
+import {
+  type ActionLogger,
+  type Connection,
+  ConnectionError,
+  util,
+} from "@prismatic-io/spectral";
 import { basicConnection, confluenceOauth } from "./connections";
 import { createClient as createHttpClient } from "@prismatic-io/spectral/http";
-import { GraphQLClient } from "graphql-request";
+import { type ClientError, GraphQLClient } from "graphql-request";
+import { describeErrors, describeRequestBody, describeShape } from "./util";
 import axios from "axios";
 import type { AccessibleResource } from "./types";
 
@@ -112,32 +118,43 @@ export const createClient = async (connection: Connection, debug = false) => {
   return getClient(connection, baseUrl, debug);
 };
 
-export const createGraphClient = (connection: Connection, debug = false) => {
+export const createGraphClient = (
+  connection: Connection,
+  debug = false,
+  logger?: ActionLogger,
+): GraphQLClient => {
   validateConnection(connection);
   const headers = buildAuthHeaders(connection);
   const baseURL = getGraphBaseUrl(connection);
-  try {
-    const client = new GraphQLClient(baseURL, {
-      headers: {
-        ...headers,
-        "Content-Type": "application/json",
-      },
-      requestMiddleware: (request) => {
-        if (debug) {
-          console.log({ request: JSON.stringify(request) });
-        }
-        return request;
-      },
-      responseMiddleware: (response) => {
-        if (debug) {
-          console.log({ response: JSON.stringify(response) });
-        }
-      },
-    });
-    return client;
-  } catch (error) {
-    console.log(error);
-  }
+  return new GraphQLClient(baseURL, {
+    headers: {
+      ...headers,
+      "Content-Type": "application/json",
+    },
+    requestMiddleware: (request) => {
+      if (debug && logger) {
+        logger.debug(
+          `GraphQL request: ${JSON.stringify(describeRequestBody(request.body))}`,
+        );
+      }
+      return request;
+    },
+    responseMiddleware: (response) => {
+      if (debug && logger) {
+        logger.debug(
+          response instanceof Error
+            ? `GraphQL request failed: ${JSON.stringify({
+                name: response.name,
+                status: (response as ClientError).response?.status,
+                errors: describeErrors(
+                  (response as ClientError).response?.errors,
+                ),
+              })}`
+            : `GraphQL response: ${JSON.stringify({ data: describeShape(response.data), errors: describeErrors(response.errors) })}`,
+        );
+      }
+    },
+  });
 };
 
 export const getHostBasedOnConnection = async (connection: Connection) => {

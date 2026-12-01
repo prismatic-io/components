@@ -1,4 +1,3 @@
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "first-resonance";
   public: true;
@@ -32,6 +31,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "data";
         required: false;
         comments: string;
+        example: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -48,6 +48,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "data";
         required: false;
         comments: string;
+        example: string;
       };
       queryInput: {
         label: string;

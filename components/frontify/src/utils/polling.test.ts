@@ -1,7 +1,7 @@
-import { describe, test, expect } from "vitest";
-import { lookBackDateClean, resolvePollingRecordChanges } from "./polling";
+import { describe, expect, test } from "vitest";
+import type { AssetResponse } from "../types";
 import { classifyAssetsByPollDate } from "./classifyAssets";
-import type { AssetResponse } from "../actions/types/shared";
+import { lookBackDateClean, resolvePollingRecordChanges } from "./polling";
 
 const asset = (createdAt: string, modifiedAt: string): AssetResponse =>
   ({ createdAt, modifiedAt }) as unknown as AssetResponse;
@@ -19,8 +19,8 @@ describe("resolvePollingRecordChanges", () => {
 
   test("maps created and updated with correct changeType", () => {
     const result = resolvePollingRecordChanges({
-      created: [{ id: "c1" }],
-      updated: [{ id: "u1" }],
+      created: [{ id: "c1" } as unknown as AssetResponse],
+      updated: [{ id: "u1" } as unknown as AssetResponse],
     });
     expect(result).toEqual([
       { changeType: "created", record: { id: "c1" } },

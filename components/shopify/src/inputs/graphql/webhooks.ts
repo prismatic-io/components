@@ -27,7 +27,7 @@ const webhookFormat = input({
 
 const showOnlyInstanceWebhooks = input({
   label: "Show Only Instance Webhooks",
-  comments: "Show only webhooks that point to this instance.",
+  comments: "When true, only webhooks that point to this instance are returned.",
   type: "boolean",
   default: "false",
   clean: util.types.toBool,

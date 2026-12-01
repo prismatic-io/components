@@ -10,7 +10,7 @@ import {
   spaceId,
 } from "./common";
 
-export const parentId = input({
+const parentId = input({
   label: "Parent ID",
   type: "string",
   required: false,
@@ -20,7 +20,7 @@ export const parentId = input({
   placeholder: "Enter parent page ID",
 });
 
-export const status = input({
+const status = input({
   label: "Status",
   type: "string",
   required: true,
@@ -34,7 +34,7 @@ export const status = input({
   clean: util.types.toString,
 });
 
-export const title = input({
+const title = input({
   label: "Title",
   type: "string",
   required: true,
@@ -44,7 +44,7 @@ export const title = input({
   placeholder: "Enter page title",
 });
 
-export const body = input({
+const body = input({
   label: "Body",
   type: "code",
   language: "json",
@@ -62,7 +62,7 @@ export const body = input({
   required: true,
 });
 
-export const version = input({
+const version = input({
   label: "Version",
   type: "code",
   language: "json",
@@ -80,7 +80,7 @@ export const version = input({
   required: true,
 });
 
-export const embedded = input({
+const embedded = input({
   label: "Embedded",
   type: "boolean",
   required: false,
@@ -89,7 +89,7 @@ export const embedded = input({
   clean: util.types.toBool,
 });
 
-export const privateInput = input({
+const privateInput = input({
   label: "Private",
   type: "boolean",
   required: false,
@@ -98,7 +98,7 @@ export const privateInput = input({
   clean: util.types.toBool,
 });
 
-export const bodyFormat = input({
+const bodyFormat = input({
   label: "Body Format",
   type: "string",
   required: false,
@@ -116,7 +116,7 @@ export const bodyFormat = input({
   clean: cleanStringInput,
 });
 
-export const getDraft = input({
+const getDraft = input({
   label: "Get Draft",
   type: "string",
   required: false,
@@ -124,7 +124,7 @@ export const getDraft = input({
   clean: util.types.toBool,
 });
 
-export const previousVersion = input({
+const previousVersion = input({
   label: "Version",
   type: "string",
   required: false,
@@ -135,7 +135,7 @@ export const previousVersion = input({
   clean: cleanNumberInput,
 });
 
-export const includeLabels = input({
+const includeLabels = input({
   label: "Include Labels",
   type: "boolean",
   required: false,
@@ -144,7 +144,7 @@ export const includeLabels = input({
   clean: util.types.toBool,
 });
 
-export const includeProperties = input({
+const includeProperties = input({
   label: "Include Properties",
   type: "boolean",
   required: false,
@@ -153,7 +153,7 @@ export const includeProperties = input({
   clean: util.types.toBool,
 });
 
-export const includeOperations = input({
+const includeOperations = input({
   label: "Include Operations",
   type: "boolean",
   required: false,
@@ -162,7 +162,7 @@ export const includeOperations = input({
   clean: util.types.toBool,
 });
 
-export const includeLikes = input({
+const includeLikes = input({
   label: "Include Likes",
   type: "boolean",
   required: false,
@@ -171,7 +171,7 @@ export const includeLikes = input({
   clean: util.types.toBool,
 });
 
-export const includeVersions = input({
+const includeVersions = input({
   label: "Include Versions",
   type: "boolean",
   required: false,
@@ -180,7 +180,7 @@ export const includeVersions = input({
   clean: util.types.toBool,
 });
 
-export const includeVersion = input({
+const includeVersion = input({
   label: "Include Version",
   type: "boolean",
   required: false,
@@ -190,7 +190,7 @@ export const includeVersion = input({
   default: "true",
 });
 
-export const includeFavoritedByCurrentUserStatus = input({
+const includeFavoritedByCurrentUserStatus = input({
   label: "Include Favorited By Current User Status",
   type: "boolean",
   required: false,
@@ -199,7 +199,7 @@ export const includeFavoritedByCurrentUserStatus = input({
   clean: util.types.toBool,
 });
 
-export const purge = input({
+const purge = input({
   label: "Purge",
   type: "boolean",
   required: false,
@@ -208,7 +208,7 @@ export const purge = input({
   clean: util.types.toBool,
 });
 
-export const draft = input({
+const draft = input({
   label: "Draft",
   type: "boolean",
   required: false,
@@ -216,7 +216,7 @@ export const draft = input({
   clean: util.types.toBool,
 });
 
-export const id = input({
+const id = input({
   label: "Page IDs",
   type: "string",
   required: false,
@@ -227,7 +227,7 @@ export const id = input({
   clean: cleanStringInput,
 });
 
-export const spaceIdFilter = input({
+const spaceIdFilter = input({
   label: "Space IDs",
   type: "string",
   required: false,
@@ -238,7 +238,7 @@ export const spaceIdFilter = input({
   clean: cleanStringInput,
 });
 
-export const statusPages = input({
+const statusPages = input({
   label: "Status",
   type: "string",
   required: false,
@@ -249,7 +249,7 @@ export const statusPages = input({
   clean: cleanStringInput,
 });
 
-export const titlePages = input({
+const titlePages = input({
   label: "Title",
   type: "string",
   required: false,
@@ -259,7 +259,7 @@ export const titlePages = input({
   clean: cleanStringInput,
 });
 
-export const bodyFormatPages = input({
+const bodyFormatPages = input({
   label: "Body Format",
   type: "string",
   required: false,
@@ -272,7 +272,7 @@ export const bodyFormatPages = input({
   clean: cleanStringInput,
 });
 
-export const depth = input({
+const depth = input({
   label: "Depth",
   type: "string",
   required: false,

@@ -7,7 +7,7 @@ const notifyCustomer = input({
   type: "boolean",
   required: false,
   default: "false",
-  comments: "Whether the customer should be notified of the cancellation.",
+  comments: "When true, Shopify notifies the customer of the cancellation.",
   clean: util.types.toBool,
 });
 
@@ -51,7 +51,7 @@ const refund = input({
   label: "Refund",
   type: "boolean",
   required: true,
-  comments: "Whether to refund the amount paid by the customer.",
+  comments: "When true, refunds the amount paid by the customer.",
   clean: util.types.toBool,
 });
 
@@ -59,7 +59,7 @@ const restock = input({
   label: "Restock",
   type: "boolean",
   required: true,
-  comments: "Whether to restock the inventory committed to the order.",
+  comments: "When true, restocks the inventory committed to the order.",
   clean: util.types.toBool,
 });
 

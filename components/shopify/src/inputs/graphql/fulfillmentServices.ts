@@ -20,7 +20,7 @@ const inventoryManagement = input({
   required: false,
   default: "false",
   comments:
-    "Whether the fulfillment services tracks product inventory and provides updates to Shopify.",
+    "When true, the fulfillment service tracks product inventory and provides updates to Shopify.",
   clean: util.types.toBool,
 });
 
@@ -39,7 +39,7 @@ const trackingSupport = input({
   type: "boolean",
   required: false,
   default: "false",
-  comments: "Whether the fulfillment service supports tracking numbers for packages.",
+  comments: "When true, the fulfillment service supports tracking numbers for packages.",
   clean: util.types.toBool,
 });
 

@@ -50,9 +50,6 @@ fragment MetafieldDetails on Metafield {
     ... on GiftCardCreditTransaction {
       giftCardCreditTransactionId: id
     }
-    ... on GateConfiguration {
-      gateConfigurationId: id
-    }
     ... on FulfillmentConstraintRule {
       fulfillmentConstraintRuleId: id
     }

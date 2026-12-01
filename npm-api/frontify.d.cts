@@ -1,16 +1,15 @@
-//#region src/actions/types/shared.d.ts
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  avatar?: string | null;
+}
 interface UsersResponse {
   total: number;
   page: number;
   limit: number;
   hasNextPage: boolean;
   items: User[];
-}
-interface User {
-  id: string;
-  email: string;
-  name: string;
-  avatar?: string | null;
 }
 interface CustomMetadataProperty {
   id: string;
@@ -210,58 +209,101 @@ interface BrowseResponse {
     }[];
   };
 }
-//#endregion
-//#region src/actions/types/listWorkspaceProjectAssets.d.ts
-interface ListWorkspaceProjectAssetsResponse {
-  workspaceProject: {
+interface UserGroup {
+  id: string;
+  name: string;
+  users: UsersResponse;
+}
+interface ListUsersResponse {
+  account: {
+    users: UsersResponse;
+  };
+}
+interface ListUserGroupsResponse {
+  account: {
     id: string;
-    name: string;
-    assets: {
-      limit: number;
+    userGroups: {
+      total: number;
       page: number;
+      limit: number;
+      hasNextPage: boolean;
+      items: UserGroup[];
+    };
+  };
+}
+interface ListAssetCommentsResponse {
+  asset: {
+    id: string;
+    externalId: string | null;
+    comments: {
+      total: number;
+      page: number;
+      limit: number;
+      hasNextPage: boolean;
+      items: CommentResponse[];
+    };
+  };
+}
+interface ListRelatedAssetsResponse {
+  asset: {
+    id: string;
+    externalId: string | null;
+    relatedAssets: {
       total: number;
       hasNextPage: boolean;
+      page: number;
+      limit: number;
       items: AssetResponse[];
     };
   };
 }
-//#endregion
-//#region src/actions/types/listWorkspaceProjectFolders.d.ts
-interface ListWorkspaceProjectFoldersResponse {
-  workspaceProject: {
+interface ListBrandsResponse {
+  brands: {
     id: string;
     name: string;
-    browse: BrowseResponse;
-  };
+    rgbaColor: {
+      red: number;
+      green: number;
+      blue: number;
+      alpha: number;
+    };
+    avatar: string | null;
+    slug: string;
+    customMetadataProperties: CustomMetadataProperty[];
+  }[];
 }
-//#endregion
-//#region src/actions/types/listWebhooks.d.ts
-interface ListWebhooksResponse {
-  webhooks: {
-    total: number;
-    page: number;
-    limit: number;
-    hasNextPage: boolean;
-    items: {
-      id: string;
-      creator: {
+interface ListBrandLibrariesResponse {
+  brand: {
+    id: string;
+    name: string;
+    libraries: {
+      total: number;
+      hasNextPage: boolean;
+      page: number;
+      limit: number;
+      items: {
         id: string;
         name: string;
-        email: string;
-      };
-      createdAt: string;
-      name: string;
-      notificationUrl: string;
-      secret?: string;
-      __typename: string;
-      project?: {
-        id?: string;
-      };
-    }[];
+      }[];
+    };
   };
 }
-//#endregion
-//#region src/actions/types/listLibraryAssets.d.ts
+interface ListBrandWorkspaceProjectsResponse {
+  brand: {
+    id: string;
+    name: string;
+    workspaceProjects: {
+      total: number;
+      limit: number;
+      page: number;
+      hasNextPage: boolean;
+      items: {
+        id: string;
+        name: string;
+      }[];
+    };
+  };
+}
 interface ListLibraryAssetsResponse {
   library: {
     id: string;
@@ -275,8 +317,6 @@ interface ListLibraryAssetsResponse {
     };
   };
 }
-//#endregion
-//#region src/actions/types/listLibraryCollectionts.d.ts
 interface ListLibraryCollectionsResponse {
   library: {
     id: string;
@@ -302,8 +342,6 @@ interface ListLibraryCollectionsResponse {
     };
   };
 }
-//#endregion
-//#region src/actions/types/listLibraryFolders.d.ts
 interface ListLibraryFoldersResponse {
   library: {
     id: string;
@@ -311,117 +349,50 @@ interface ListLibraryFoldersResponse {
     browse: BrowseResponse;
   };
 }
-//#endregion
-//#region src/actions/types/listBrandLibraries.d.ts
-interface ListBrandLibrariesResponse {
-  brand: {
-    id: string;
-    name: string;
-    libraries: {
-      total: number;
-      hasNextPage: boolean;
-      page: number;
-      limit: number;
-      items: {
+interface ListWebhooksResponse {
+  webhooks: {
+    total: number;
+    page: number;
+    limit: number;
+    hasNextPage: boolean;
+    items: {
+      id: string;
+      creator: {
         id: string;
         name: string;
-      }[];
-    };
+        email: string;
+      };
+      createdAt: string;
+      name: string;
+      notificationUrl: string;
+      secret?: string;
+      __typename: string;
+      project?: {
+        id?: string;
+      };
+    }[];
   };
 }
-//#endregion
-//#region src/actions/types/listBrands.d.ts
-interface ListBrandsResponse {
-  brands: {
+interface ListWorkspaceProjectAssetsResponse {
+  workspaceProject: {
     id: string;
     name: string;
-    rgbaColor: {
-      red: number;
-      green: number;
-      blue: number;
-      alpha: number;
-    };
-    avatar: string | null;
-    slug: string;
-    customMetadataProperties: CustomMetadataProperty[];
-  }[];
-}
-//#endregion
-//#region src/actions/types/listBrandWorkspaceProjects.d.ts
-interface ListBrandWorkspaceProjectsResponse {
-  brand: {
-    id: string;
-    name: string;
-    workspaceProjects: {
-      total: number;
+    assets: {
       limit: number;
       page: number;
-      hasNextPage: boolean;
-      items: {
-        id: string;
-        name: string;
-      }[];
-    };
-  };
-}
-//#endregion
-//#region src/actions/types/listAssetComments.d.ts
-interface ListAssetCommentsResponse {
-  asset: {
-    id: string;
-    externalId: string | null;
-    comments: {
-      total: number;
-      page: number;
-      limit: number;
-      hasNextPage: boolean;
-      items: CommentResponse[];
-    };
-  };
-}
-//#endregion
-//#region src/actions/types/listRelatedAssets.d.ts
-interface ListRelatedAssetsResponse {
-  asset: {
-    id: string;
-    externalId: string | null;
-    relatedAssets: {
       total: number;
       hasNextPage: boolean;
-      page: number;
-      limit: number;
       items: AssetResponse[];
     };
   };
 }
-//#endregion
-//#region src/actions/types/listUserGroups.d.ts
-interface ListUserGroupsResponse {
-  account: {
+interface ListWorkspaceProjectFoldersResponse {
+  workspaceProject: {
     id: string;
-    userGroups: {
-      total: number;
-      page: number;
-      limit: number;
-      hasNextPage: boolean;
-      items: UserGroup[];
-    };
+    name: string;
+    browse: BrowseResponse;
   };
 }
-interface UserGroup {
-  id: string;
-  name: string;
-  users: UsersResponse;
-}
-//#endregion
-//#region src/actions/types/listUsers.d.ts
-interface ListUsersResponse {
-  account: {
-    users: UsersResponse;
-  };
-}
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "frontify";
   public: true;
@@ -455,6 +426,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         language: "graphql";
         example: string;
+        placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       variableMap: {
@@ -464,6 +436,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         collection: "keyvaluelist";
         required: false;
         example: string;
+        placeholder: string;
         clean: (value: unknown) => Record<string, string>;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -1550,6 +1523,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         comments: string;
         example: string;
+        placeholder: string;
         collection: "valuelist";
         required: false;
         type: "string";
@@ -2185,42 +2159,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>, boolean, {
-      payload: {
-        body: {
-          data: {
-            created: AssetResponse[];
-            updated: AssetResponse[];
-          };
-        };
-        headers: {
-          [key: string]: string;
-        };
-        queryParameters: {
-          [key: string]: string;
-        };
-        rawBody: {
-          data: unknown;
-          contentType?: string;
-        };
-        pathFragment: string;
-        webhookUrls: {
-          [key: string]: string;
-        };
-        webhookApiKeys: {
-          [key: string]: string[];
-        };
-        invokeUrl: string;
-        executionId: string;
-        customer: import("@prismatic-io/spectral").CustomerAttributes;
-        instance: import("@prismatic-io/spectral").InstanceAttributes;
-        user: import("@prismatic-io/spectral").UserAttributes;
-        integration: import("@prismatic-io/spectral").IntegrationAttributes;
-        flow: import("@prismatic-io/spectral").FlowAttributes;
-        startedAt: string;
-        globalDebug: boolean;
-        paginationState?: Record<string, unknown> | undefined;
-      };
-      polledNoChanges: boolean;
+      payload: import("@prismatic-io/spectral").TriggerPayload;
     }, import("@prismatic-io/spectral").Inputs>;
   };
   dataSources: {
@@ -2306,6 +2245,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       projectId: {
+        dataSource: undefined;
         label: string;
         type: "string";
         required: true;
@@ -2345,6 +2285,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       libraryId: {
+        dataSource: undefined;
         label: string;
         type: "string";
         required: true;
@@ -2361,6 +2302,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       libraryId: {
+        dataSource: undefined;
         label: string;
         type: "string";
         required: true;

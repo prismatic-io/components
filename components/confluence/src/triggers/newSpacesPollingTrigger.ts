@@ -17,7 +17,7 @@ export const newSpacesPollingTrigger = pollingTrigger({
   display: {
     label: "New Spaces",
     description:
-      "Retrieves existing and ongoing spaces from Confluence. Load history once, check for changes on a schedule, or both.",
+      "Retrieves existing and newly created spaces from Confluence. Load history once, check for new spaces on a schedule, or both.",
   },
   inputs: newSpacesPollingTriggerInputs,
   examplePayload: newSpacesPollingTriggerExamplePayload,

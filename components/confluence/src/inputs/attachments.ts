@@ -8,7 +8,7 @@ import {
   queryParameters,
 } from "./common";
 
-export const purgeAttachment = input({
+const purgeAttachment = input({
   label: "Purge",
   type: "boolean",
   required: false,

@@ -1,3 +1,4 @@
+import { input } from "@prismatic-io/spectral";
 import { getAlldata, locationId, pagination, shopifyConnection } from "./common";
 
 export const listLocationsInputs = {
@@ -12,5 +13,5 @@ export const countLocationsInputs = {
 
 export const getLocationInputs = {
   shopifyConnection,
-  locationId,
+  locationId: input({ ...locationId, comments: "The unique identifier for the location." }),
 };

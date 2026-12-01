@@ -1,5 +1,13 @@
 ## Changelog
 
+### 2026-12-01
+
+Fixed debug mode logging, with related updates:
+- Fixed debug mode printing each GraphQL request's query text and variable values to the execution logs, which could expose a credential written into a query or passed as a variable; debug logs now record only the operation name, type and query length, and the variables by shape
+- Fixed debug mode logging nothing when a request failed; a failed request now logs its trace ID, HTTP status and the code and path of each GraphQL error
+- Added inline action calling support to the **Import Purchase Order from Quickbooks** action for improved example output during configuration
+- Updated the component description and the **Trigger** description to accurately reflect what they do
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

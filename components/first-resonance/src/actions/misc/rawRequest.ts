@@ -9,8 +9,13 @@ export const rawRequest = action({
     description: "Performs a generic GraphQL query against the API.",
   },
   examplePayload: rawRequestExamplePayload,
+  performSafety: "notAllowed",
   perform: async (context, { connection, query, variables }) => {
-    const client = createGraphQLClient(connection, context.debug.enabled);
+    const client = createGraphQLClient(
+      connection,
+      context.debug.enabled,
+      context.logger,
+    );
     const data = await client.request(
       query,
       (variables ?? {}) as Record<string, unknown>,

@@ -1,9 +1,10 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listBrandsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listBrandsInputs as inputs } from "../../inputs/brands";
-import type ListBrandsResponse from "../types/listBrands";
+import { listBrandsOutputSchema } from "../../outputSchemas";
+import type { ListBrandsResponse } from "../../types";
 
 export const listBrandsQuery = gql`
   query listBrands {
@@ -48,6 +49,7 @@ export const listBrands = action({
     label: "List Brands",
     description: "Retrieve Brand list for current Account.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection },
@@ -55,12 +57,18 @@ export const listBrands = action({
     const response: ListBrandsResponse = await createClient({
       connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     }).request(listBrandsQuery);
 
     return {
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listBrandsOutputSchema,
+  }),
   examplePayload,
 });

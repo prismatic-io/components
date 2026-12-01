@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-first-resonance",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -31,7 +31,7 @@
     "typecheck": "tsc --noEmit",
     "generate:manifest": "npm run build && npx @prismatic-io/spectral component-manifest",
     "generate:manifest:dev": "npm run build && npx @prismatic-io/spectral component-manifest --skip-signature-verify",
-    "test": "echo 'no tests'",
+    "test": "vitest run",
     "lint": "biome lint --write .",
     "format": "biome format --write .",
     "prepare": "npm run build",
@@ -47,11 +47,12 @@
     "graphql-tag": "^2.12.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
-    "@types/node": "^26.6.4",
+    "@biomejs/biome": "2.6.5",
+    "@types/node": "^26.6.6",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.2"
+    "@prismatic-io/spectral": "^10.39.3",
+    "nock": "^14.0.17"
   }
 }

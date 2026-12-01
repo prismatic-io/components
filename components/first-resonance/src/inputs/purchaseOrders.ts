@@ -3,7 +3,7 @@ import { CREATE_PO } from "../constants";
 import { print } from "graphql";
 import { connection, graphQLVariables } from "./general";
 
-export const queryInput = input({
+const queryInput = input({
   label: "Query",
   type: "code",
   required: true,

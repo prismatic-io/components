@@ -110,9 +110,19 @@ export const createPageExamplePayload = {
 
 export const listPagesExamplePayload = {
   results: [
-    getPageExamplePayload,
     {
       ...getPageExamplePayload,
+      body: {
+        storage: getPageExamplePayload.body.storage,
+        atlas_doc_format: getPageExamplePayload.body.atlas_doc_format,
+      },
+    },
+    {
+      ...getPageExamplePayload,
+      body: {
+        storage: getPageExamplePayload.body.storage,
+        atlas_doc_format: getPageExamplePayload.body.atlas_doc_format,
+      },
       id: "55667788",
       status: "draft",
       title: "Incident Response Runbook",

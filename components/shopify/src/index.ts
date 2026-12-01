@@ -11,7 +11,8 @@ export default component({
   documentationUrl: "https://prismatic.io/docs/components/shopify/",
   display: {
     label: "Shopify",
-    description: "Manage customers, products, and orders in Shopify.",
+    description:
+      "Manage customers, products, and orders in Shopify, and react to store events with webhook and polling triggers.",
     iconPath: "icon.png",
     category: "Application Connectors",
   },

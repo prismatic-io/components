@@ -1,7 +1,7 @@
 import { input, util } from "@prismatic-io/spectral";
 import { connectionInput } from "./common";
 
-export const webhookId = input({
+const webhookId = input({
   label: "Webhook ID",
   type: "string",
   required: true,
@@ -11,7 +11,7 @@ export const webhookId = input({
   placeholder: "Enter webhook ID",
 });
 
-export const webhookUrl = input({
+const webhookUrl = input({
   label: "Webhook URL",
   type: "string",
   required: true,
@@ -21,7 +21,7 @@ export const webhookUrl = input({
   clean: util.types.toString,
 });
 
-export const webhookDetails = input({
+const webhookDetails = input({
   label: "Webhook Details",
   type: "code",
   language: "json",

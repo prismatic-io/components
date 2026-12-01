@@ -1,21 +1,27 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listRelatedAssetsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listRelatedAssetsInputs as inputs } from "../../inputs/assets";
+import { listRelatedAssetsOutputSchema } from "../../outputSchemas";
+import type { ListRelatedAssetsResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListRelatedAssetsResponse from "../types/listRelatedAssets";
 
 export const listRelatedAssets = action({
   display: {
     label: "List Related Assets",
     description: "Retrieve a list of assets that relate to a specific Asset.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, assetId, pagination, fetchAll },
   ): Promise<{ data: ListRelatedAssetsResponse }> => {
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
     const query = gql`
       query listRelatedAssets($assetId: ID!, $page: Int, $limit: Int) {
         asset(id: $assetId) {
@@ -185,6 +191,11 @@ export const listRelatedAssets = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listRelatedAssetsOutputSchema,
+  }),
   examplePayload,
 });

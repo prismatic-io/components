@@ -1,4 +1,10 @@
-import { versionSchema } from "./common";
+import {
+  labelSchema,
+  operationSchema,
+  optionalFieldCollectionSchema,
+  versionSchema,
+} from "./common";
+import { contentPropertySchema } from "./contentProperties";
 
 export const attachmentSchema = {
   type: "object" as const,
@@ -48,6 +54,18 @@ export const attachmentSchema = {
     "fileSize",
     "version",
   ],
+};
+
+export const getAttachmentOutputSchema = {
+  ...attachmentSchema,
+  properties: {
+    ...attachmentSchema.properties,
+    labels: optionalFieldCollectionSchema(labelSchema),
+    properties: optionalFieldCollectionSchema(contentPropertySchema),
+    operations: optionalFieldCollectionSchema(operationSchema),
+    versions: optionalFieldCollectionSchema(versionSchema),
+  },
+  required: attachmentSchema.required.filter((field) => field !== "version"),
 };
 
 export const listAttachmentsOutputSchema = {

@@ -1,4 +1,11 @@
-import { bodyRepresentationSchema, versionSchema } from "./common";
+import {
+  bodyRepresentationSchema,
+  labelSchema,
+  operationSchema,
+  optionalFieldCollectionSchema,
+  versionSchema,
+} from "./common";
+import { contentPropertySchema } from "./contentProperties";
 
 export const pageSingleSchema = {
   type: "object" as const,
@@ -37,6 +44,16 @@ export const pageSingleSchema = {
         view: bodyRepresentationSchema,
       },
     },
+    labels: optionalFieldCollectionSchema(labelSchema),
+    properties: optionalFieldCollectionSchema(contentPropertySchema),
+    operations: optionalFieldCollectionSchema(operationSchema),
+    likes: optionalFieldCollectionSchema({
+      type: "object" as const,
+      properties: {
+        accountId: { type: "string" },
+      },
+    }),
+    versions: optionalFieldCollectionSchema(versionSchema),
     isFavoritedByCurrentUser: { type: "boolean" },
     _links: {
       type: "object" as const,

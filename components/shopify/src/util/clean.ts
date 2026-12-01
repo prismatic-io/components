@@ -41,6 +41,9 @@ export const cleanValueListInput = (
   return returnUndefinedOnNoValue ? undefined : [];
 };
 
+export const cleanOptionalValueListInput = (value: unknown): string[] | undefined =>
+  Array.isArray(value) && value.length ? value.map((el) => util.types.toString(el)) : undefined;
+
 export const cleanCodeInputEmptyObject = (value: unknown, inputLabel: string): object => {
   if (value) {
     try {

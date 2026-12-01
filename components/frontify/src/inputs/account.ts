@@ -1,6 +1,5 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
-import { fetchAll, limit, page } from "./pagination";
-import { connection } from "./sharedInputs";
+import { connection, fetchAll, limit, page } from "./common";
 
 export const getAccountIdInputs = { connection };
 
@@ -11,7 +10,7 @@ export const listUserGroupsInputs = {
     type: "boolean",
     required: false,
     comments:
-      "If true, it will fetch all UserGroups and ignore parameters like page and page size. This toggle will not affect the User pagination within each UserGroup.",
+      "When true, automatically fetches all pages of results using pagination. Page and Page Size are ignored. This toggle does not affect the User pagination within each User Group.",
     clean: util.types.toBool,
   }),
   pagination: structuredObjectInput({
@@ -23,11 +22,12 @@ export const listUserGroupsInputs = {
       limit,
       userPage: input({
         label: "Page (users)",
-        comments: "For paging through users belonging to a userGroup.",
+        comments:
+          "The page of users to retrieve within each User Group (starts at 1).",
         type: "string",
         default: "1",
         example: "1",
-        placeholder: "1",
+        placeholder: "Enter page number",
         clean: util.types.toInt,
       }),
       userPageLimit: input({
@@ -36,7 +36,7 @@ export const listUserGroupsInputs = {
         type: "string",
         default: "25",
         example: "25",
-        placeholder: "25",
+        placeholder: "Enter page size",
         clean: util.types.toInt,
       }),
     },

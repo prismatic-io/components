@@ -1,5 +1,17 @@
 ## Changelog
 
+### 2026-12-01
+
+Fixed credential logging in Debug Mode and several action defects, and updated the customer output schemas and the component description:
+
+- Fixed Debug Mode printing the access token, along with the full request and response, to the execution logs on actions that call the Shopify GraphQL API; Debug Mode now logs each request by operation name, and its variables and response by shape only
+- Fixed **List Metafields** ignoring the **Page Offset Cursor** and, with **Fetch All** on, requesting the first page again instead of the next one
+- Fixed **List Metafields** and **Set Metafield** failing on every request with a GraphQL error about an owner type the Shopify API no longer has
+- Fixed **Create Customer** dropping every tag entered in **Tags**
+- Fixed **Update Product** clearing the product's tags when **Tags** was left blank
+- Updated the output schemas of the **Create Customer**, **Get Customer**, and **List Customers** actions to match the fields those actions return
+- Updated the component description to better summarize what the component does
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

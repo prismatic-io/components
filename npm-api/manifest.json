@@ -235,8 +235,8 @@
   },
   "confluence": {
     "name": "@prismatic-io/components-confluence",
-    "version": "0.3.2",
-    "build": "6d23ad5185f38fda6d26d2b024787ffa9e04865f2755d54f9050386ed09070d0",
+    "version": "0.4.0",
+    "build": "38ed0ab8036af78d760678f5b2ec7e82c23776713d40baa457fd3cc67d5db244",
     "spectral": "^10.39.1"
   },
   "contentful": {
@@ -313,8 +313,8 @@
   },
   "first-resonance": {
     "name": "@prismatic-io/components-first-resonance",
-    "version": "0.1.1",
-    "build": "e82f21fd58c8b5dde690af181cfb852fa30e79737e11dd1121c94f9967cd1e4a",
+    "version": "0.2.0",
+    "build": "8fa392ce80d1ff0e8d62d1d1d9a2890687e00f68a23f24feee7c7391f9a045e2",
     "spectral": "^10.39.2"
   },
   "fluent-commerce": {
@@ -331,8 +331,8 @@
   },
   "frontify": {
     "name": "@prismatic-io/components-frontify",
-    "version": "0.3.2",
-    "build": "0cb233bebd99bc34a6d7741000084bf967343776eb35aecaddd7083abcb49820",
+    "version": "0.4.0",
+    "build": "a65a6358cadc8dd6872d8779738158bd472d6e74983f15d8a7c3299db7ee5cb5",
     "spectral": "^10.39.1"
   },
   "ftp": {
@@ -895,8 +895,8 @@
   },
   "shopify": {
     "name": "@prismatic-io/components-shopify",
-    "version": "0.1.1",
-    "build": "550421f18d477f3b7389c06c1d0fd5dba94775cd1cb58acafa54906296c25a28",
+    "version": "0.2.0",
+    "build": "ac10f5dae26ab75c5f49defbae28b67d03bf208696387199f138538ae3f61fbc",
     "spectral": "^10.39.2"
   },
   "slack": {

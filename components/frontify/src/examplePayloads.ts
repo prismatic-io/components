@@ -1,5 +1,8 @@
-import type ListLibraryCollectionsResponse from "./actions/types/listLibraryCollectionts";
-import type ListUsersResponse from "./actions/types/listUsers";
+import type { TriggerPayload } from "@prismatic-io/spectral";
+import type {
+  ListLibraryCollectionsResponse,
+  ListUsersResponse,
+} from "./types";
 
 export const getAccountIdExamplePayload = {
   data: {
@@ -234,7 +237,7 @@ export const getAssetsByIdsExamplePayload = {
 };
 
 export const listAssetCommentsExamplePayload: {
-  data: import("./actions/types/listAssetComments").default;
+  data: import("./types").ListAssetCommentsResponse;
 } = {
   data: {
     asset: {
@@ -406,21 +409,6 @@ export const getLibraryExamplePayload = {
       licenses: [],
       customMetadataProperties: [],
     },
-  },
-};
-
-export const pollLibraryAssetsExamplePayload = {
-  data: {
-    created: [
-      {
-        id: "eyJpZGV...",
-        title: "example_title_1",
-        status: "FINISHED",
-        createdAt: "2024-09-05T19:49:25.000+00:00",
-        modifiedAt: "2024-09-05T19:49:27.000+00:00",
-      },
-    ],
-    updated: [],
   },
 };
 
@@ -828,5 +816,139 @@ export const getCurrentUserExamplePayload = {
       name: "John Doe",
       avatar: null,
     },
+  },
+};
+
+export const pollChangesTriggerExamplePayload: { payload: TriggerPayload } = {
+  payload: {
+    headers: {},
+    queryParameters: {},
+    rawBody: { data: null },
+    body: {
+      data: {
+        created: [
+          {
+            id: "eyJpZGV...",
+            creator: {
+              id: "eyJpZGV...",
+              name: "John Doe",
+              email: "john@example.com",
+            },
+            createdAt: "2024-09-05T19:49:25.000+00:00",
+            modifier: {
+              id: "eyJpZGV...",
+              name: "John Doe",
+              email: "john@example.com",
+            },
+            modifiedAt: "2024-09-05T19:49:25.000+00:00",
+            title: "Brand Logo Primary",
+            description: null,
+            attachments: [],
+            externalId: null,
+            tags: [],
+            copyright: {
+              status: "UNKNOWN",
+              notice: "",
+            },
+            expiresAt: null,
+            licenses: [],
+            status: "FINISHED",
+            relatedAssets: {
+              total: 0,
+            },
+            comments: {
+              total: 0,
+            },
+            customMetadata: [],
+            location: {
+              brand: {
+                id: "eyJpZGV...",
+                name: "ExampleBrand",
+              },
+              library: {
+                id: "eyJpZGV...",
+                name: "Example Library",
+              },
+              workspaceProject: null,
+              folder: null,
+            },
+          },
+        ],
+        updated: [
+          {
+            id: "eyJpZGV...",
+            creator: {
+              id: "eyJpZGV...",
+              name: "John Doe",
+              email: "john@example.com",
+            },
+            createdAt: "2024-08-12T14:03:11.000+00:00",
+            modifier: {
+              id: "eyJpZGV...",
+              name: "Jane Smith",
+              email: "jane@example.com",
+            },
+            modifiedAt: "2024-09-05T20:15:42.000+00:00",
+            title: "Product Hero Banner",
+            description: "Hero banner for the autumn product launch",
+            attachments: [],
+            externalId: null,
+            tags: [],
+            copyright: {
+              status: "UNKNOWN",
+              notice: "",
+            },
+            expiresAt: null,
+            licenses: [],
+            status: "FINISHED",
+            relatedAssets: {
+              total: 0,
+            },
+            comments: {
+              total: 1,
+            },
+            customMetadata: [],
+            location: {
+              brand: {
+                id: "eyJpZGV...",
+                name: "ExampleBrand",
+              },
+              library: {
+                id: "eyJpZGV...",
+                name: "Example Library",
+              },
+              workspaceProject: null,
+              folder: null,
+            },
+          },
+        ],
+      },
+    },
+    pathFragment: "",
+    webhookUrls: {},
+    webhookApiKeys: {},
+    invokeUrl: "",
+    executionId: "RXhhbXBsZUV4ZWN1dGlvblJlc3VsdElk",
+    customer: {
+      id: "testCustomerId",
+      name: "Test Customer",
+      externalId: "testExternalId",
+    },
+    instance: { id: "testInstanceId", name: "Test Instance" },
+    user: {
+      id: "testUserId",
+      email: "user@example.com",
+      name: "Test User",
+      externalId: "testUserExternalId",
+    },
+    integration: {
+      id: "testIntegrationId",
+      name: "Test Integration",
+      versionSequenceId: "1",
+      externalVersion: "",
+    },
+    flow: { id: "testFlowId", name: "Test Flow", stableId: "testFlowStableId" },
+    startedAt: "2024-01-15T00:00:00.000Z",
+    globalDebug: false,
   },
 };

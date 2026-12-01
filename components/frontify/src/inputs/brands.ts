@@ -1,6 +1,5 @@
 import { structuredObjectInput } from "@prismatic-io/spectral";
-import { fetchAll, limit, page } from "./pagination";
-import { brandId, connection } from "./sharedInputs";
+import { brandId, connection, fetchAll, limit, page } from "./common";
 
 export const getBrandInputs = {
   connection,

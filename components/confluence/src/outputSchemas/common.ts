@@ -17,3 +17,40 @@ export const bodyRepresentationSchema = {
     value: { type: "string" },
   },
 };
+
+export const optionalFieldCollectionSchema = <T>(items: T) => ({
+  type: "object" as const,
+  properties: {
+    results: { type: "array", items },
+    meta: {
+      type: "object" as const,
+      properties: {
+        hasMore: { type: "boolean" },
+        cursor: { type: "string" },
+      },
+    },
+    _links: {
+      type: "object" as const,
+      properties: {
+        self: { type: "string" },
+      },
+    },
+  },
+});
+
+export const labelSchema = {
+  type: "object" as const,
+  properties: {
+    id: { type: "string" },
+    name: { type: "string" },
+    prefix: { type: "string" },
+  },
+};
+
+export const operationSchema = {
+  type: "object" as const,
+  properties: {
+    operation: { type: "string" },
+    targetType: { type: "string" },
+  },
+};

@@ -12,14 +12,12 @@ describe("lookBackDateClean", () => {
     expect(lookBackDateClean("2026-01-01")).toBe("2026-01-01T00:00:00.000Z");
   });
 
-  test.each([
-    "2026-1-1",
-    "01-01-2026",
-    "yesterday",
-    "2026-01-01T00:00:00Z",
-  ])("rejects %p as malformed", (value) => {
-    expect(() => lookBackDateClean(value)).toThrow("YYYY-MM-DD format");
-  });
+  test.each(["2026-1-1", "01-01-2026", "yesterday", "2026-01-01T00:00:00Z"])(
+    "rejects %p as malformed",
+    (value) => {
+      expect(() => lookBackDateClean(value)).toThrow("YYYY-MM-DD format");
+    },
+  );
 
   test("rejects a date the calendar does not have", () => {
     expect(() => lookBackDateClean("2026-02-31")).toThrow("YYYY-MM-DD format");

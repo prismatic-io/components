@@ -1,6 +1,5 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
-import { fetchAll, limit, page } from "./pagination";
-import { connection } from "./sharedInputs";
+import { connection, fetchAll, limit, page } from "./common";
 
 export const installWebhookInputs = {
   connection,
@@ -11,16 +10,16 @@ export const installWebhookInputs = {
     comments:
       "The ID of the Workspace Project or Library to attach the Webhook to.",
     example: "eyJpZGV...",
-    placeholder: "eyJpZGV...",
+    placeholder: "Enter workspace project or library ID",
     clean: util.types.toString,
   }),
   name: input({
     label: "Webhook Name",
     type: "string",
     required: true,
-    comments: "The name of the Webhook.",
+    comments: "A descriptive label to identify the Webhook in Frontify.",
     example: "My Webhook",
-    placeholder: "My Webhook",
+    placeholder: "Enter webhook name",
     clean: util.types.toString,
   }),
   notificationUrl: input({
@@ -30,7 +29,7 @@ export const installWebhookInputs = {
     comments:
       "The URL that the Webhook will send notifications to when triggered.",
     example: "https://example.com/webhook",
-    placeholder: "https://example.com/webhook",
+    placeholder: "Enter notification URL",
     clean: util.types.toString,
   }),
 };
@@ -54,7 +53,7 @@ export const uninstallWebhookInputs = {
     required: true,
     comments: "The ID of the Webhook to uninstall.",
     example: "eyJpZGV...",
-    placeholder: "eyJpZGV...",
+    placeholder: "Enter webhook ID",
     clean: util.types.toString,
     dataSource: "selectWebhook",
   }),

@@ -1,12 +1,14 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
-import { fetchAll, limit, page } from "./pagination";
 import {
   assetExternalId,
   assetSearch,
   brandId,
   connection,
+  fetchAll,
   libraryId,
-} from "./sharedInputs";
+  limit,
+  page,
+} from "./common";
 
 export const createCollectionInputs = {
   connection,
@@ -16,17 +18,17 @@ export const createCollectionInputs = {
     required: true,
     comments: "ID of the parent Library entity.",
     example: "eyJpZG...",
-    placeholder: "eyJpZG...",
+    placeholder: "Enter library ID",
     clean: util.types.toString,
     dataSource: "libraryDataSource",
   }),
   name: input({
     label: "Name",
-    comments: "Collection name.",
+    comments: "The display name of the collection.",
     type: "string",
     required: true,
     example: "My Collection",
-    placeholder: "My Collection",
+    placeholder: "Enter collection name",
     clean: util.types.toString,
   }),
 };
@@ -41,7 +43,7 @@ export const deleteCollectionInputs = {
     type: "string",
     required: true,
     example: "eyJpZG...",
-    placeholder: "eyJpZG...",
+    placeholder: "Enter collection ID",
     clean: util.types.toString,
     dataSource: "selectLibraryCollection",
   }),
@@ -90,7 +92,7 @@ export const listLibraryCollectionsInputs = {
     type: "boolean",
     required: false,
     comments:
-      "If true, it will fetch all top-level Collections records and ignore parameters like page and page size. This toggle will not affect the Asset pagination within each Collection.",
+      "When true, automatically fetches all pages of results using pagination. Page and Page Size are ignored. This toggle does not affect the Asset pagination within each Collection.",
     clean: util.types.toBool,
   }),
   pagination: structuredObjectInput({
@@ -103,21 +105,21 @@ export const listLibraryCollectionsInputs = {
       assetPage: input({
         label: "Page (Assets)",
         comments:
-          "Assets are paginated within collections. Use this to control the nested Asset pagination.",
+          "The page of Assets to retrieve within each Collection (starts at 1).",
         type: "string",
         default: "1",
         example: "1",
-        placeholder: "1",
+        placeholder: "Enter page number",
         clean: util.types.toInt,
       }),
       assetLimit: input({
         label: "Page Size (Assets)",
         comments:
-          "Assets are paginated within collections. Use this to control the nested Asset pagination.",
+          "The number of Assets to return per page within each Collection.",
         type: "string",
         default: "50",
         example: "50",
-        placeholder: "50",
+        placeholder: "Enter page size",
         clean: util.types.toInt,
       }),
     },
@@ -147,17 +149,17 @@ export const updateCollectionInputs = {
     required: true,
     comments: "ID of the Collection to update.",
     example: "eyJpZG...",
-    placeholder: "eyJpZG...",
+    placeholder: "Enter collection ID",
     clean: util.types.toString,
     dataSource: "selectLibraryCollection",
   }),
   name: input({
     label: "Name",
-    comments: "Collection name.",
+    comments: "The display name of the collection.",
     type: "string",
     required: true,
     example: "My Collection",
-    placeholder: "My Collection",
+    placeholder: "Enter collection name",
     clean: util.types.toString,
   }),
 };

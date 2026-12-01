@@ -10,8 +10,14 @@ export const importPurchaseOrderFromQuickbooks = action({
   },
   examplePayload: importPurchaseOrderFromQuickbooksExamplePayload,
   inputs: createPurchaseOrderFromQuickbooksInputs,
+  performSafety: "notAllowed",
+  examplePerform: async () => importPurchaseOrderFromQuickbooksExamplePayload,
   perform: async (context, { connection, variables, queryInput }) => {
-    const client = createGraphQLClient(connection, context.debug.enabled);
+    const client = createGraphQLClient(
+      connection,
+      context.debug.enabled,
+      context.logger,
+    );
     const data = await client.request(
       queryInput,
       (variables ?? {}) as Record<string, unknown>,

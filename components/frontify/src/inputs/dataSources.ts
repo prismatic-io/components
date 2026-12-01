@@ -1,25 +1,60 @@
-import { brandId, connection, libraryId, projectId } from "./sharedInputs";
+import { input, util } from "@prismatic-io/spectral";
+import { brandId, connection, libraryId, projectId } from "./common";
 
-export const brandsInputs = {
+const assetId = input({
+  label: "Asset ID",
+  type: "string",
+  required: true,
+  comments: "The unique identifier for the Asset.",
+  example: "eyJpZG...",
+  placeholder: "Enter asset ID",
+  clean: util.types.toString,
+});
+
+export const brandDataSourceInputs = {
   connection,
 };
 
-export const libraryAssetsInputs = {
+export const libraryAssetDataSourceInputs = {
   connection,
   libraryId: { ...libraryId, dataSource: undefined },
 };
 
-export const libraryInputs = {
+export const libraryDataSourceInputs = {
   connection,
   brandId: { ...brandId, dataSource: undefined },
 };
 
-export const workspaceProjectInputs = {
+export const workspaceProjectDatasourceInputs = {
   connection,
   brandId: { ...brandId, dataSource: undefined },
 };
 
-export const workspaceProjectAssetInputs = {
+export const workspaceProjectAssetDataSourceInputs = {
   connection,
   projectId: { ...projectId, dataSource: undefined },
+};
+
+export const selectLibraryCollectionInputs = {
+  connection,
+  libraryId: { ...libraryId, dataSource: undefined },
+};
+
+export const selectLibraryFolderInputs = {
+  connection,
+  libraryId: { ...libraryId, dataSource: undefined },
+};
+
+export const selectWorkspaceProjectFolderInputs = {
+  connection,
+  projectId: { ...projectId, dataSource: undefined },
+};
+
+export const selectWebhookInputs = {
+  connection,
+};
+
+export const selectRelatedAssetInputs = {
+  connection,
+  assetId,
 };

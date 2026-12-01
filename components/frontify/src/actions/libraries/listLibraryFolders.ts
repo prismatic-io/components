@@ -1,30 +1,36 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listLibraryFoldersExamplePayload as examplePayload } from "../../examplePayloads";
 import { listLibraryFoldersInputs as inputs } from "../../inputs/libraries";
+import { listLibraryFoldersOutputSchema } from "../../outputSchemas";
+import type { ListLibraryFoldersResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListLibraryFoldersResponse from "../types/listLibraryFolders";
 
 export const listLibraryFolders = action({
   display: {
     label: "List Library Folders",
     description:
-      "Retrieve a list of the top-level folders in a Library. To browse further, use the Raw Request action.",
+      "Retrieve a list of the top-level folders in a Library. To browse further, use the Raw GraphQL Request action.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, libraryId, pagination, fetchAll },
   ): Promise<{ data: ListLibraryFoldersResponse }> => {
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     const query = gql`
-      query listLibraryFolders($libraryId: ID!) {
+      query listLibraryFolders($libraryId: ID!, $page: Int, $limit: Int) {
         library(id: $libraryId) {
           id
           name
           browse {
-            folders {
+            folders(page: $page, limit: $limit) {
               limit
               page
               hasNextPage
@@ -104,6 +110,11 @@ export const listLibraryFolders = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listLibraryFoldersOutputSchema,
+  }),
   examplePayload,
 });

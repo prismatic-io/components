@@ -4,7 +4,7 @@ export const basicConnection = connection({
   key: "basic",
   display: {
     label: "Basic Authentication",
-    description: "Basic Authentication connection for Confluence",
+    description: "Authenticate using an email address and API token",
   },
   inputs: {
     email: {

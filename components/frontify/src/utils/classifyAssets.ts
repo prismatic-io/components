@@ -1,4 +1,4 @@
-import type { AssetResponse } from "../actions/types/shared";
+import type { AssetResponse } from "../types";
 
 export const classifyAssetsByPollDate = (
   assets: AssetResponse[],

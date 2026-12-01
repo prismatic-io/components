@@ -68,7 +68,7 @@ export const endCursor = input({
 export const pagination = structuredObjectInput({
   label: "Pagination",
   required: false,
-  comments: "Page and page-size controls.",
+  comments: "Cursor and page-size controls for paging through results.",
   inputs: {
     limit: {
       ...limit,
@@ -118,7 +118,7 @@ export const tags = input({
   collection: "valuelist",
   example: "Style",
   placeholder: "Enter tag",
-  comments: "For each list item, provide a string to tag the product with.",
+  comments: "Tags to apply to the record. Each list item is one tag.",
   clean: cleanValueListInput,
 });
 
@@ -141,7 +141,7 @@ export const taxExempt = input({
   label: "Tax Exempt",
   type: "boolean",
   required: false,
-  comments: "Determines if the customer is tax exempt.",
+  comments: "When true, the customer is exempt from paying taxes.",
   default: "false",
   clean: util.types.toBool,
 });

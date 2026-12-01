@@ -1,14 +1,16 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { getAssetExamplePayload as examplePayload } from "../../examplePayloads";
 import { getAssetInputs as inputs } from "../../inputs/assets";
+import { getAssetOutputSchema } from "../../outputSchemas";
 
 export const getAsset = action({
   display: {
     label: "Get Asset",
     description: "Retrieve an Asset by ID.",
   },
+  performSafety: "safe",
   perform: async (context, { connection, assetId }) => {
     const query = gql`
       query getAsset($assetId: ID!) {
@@ -129,6 +131,7 @@ export const getAsset = action({
     const response = await createClient({
       connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     }).request(query, { assetId });
 
     return {
@@ -136,5 +139,9 @@ export const getAsset = action({
     };
   },
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: getAssetOutputSchema,
+  }),
   examplePayload,
 });

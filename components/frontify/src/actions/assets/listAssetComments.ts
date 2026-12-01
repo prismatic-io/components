@@ -1,21 +1,27 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { listAssetCommentsExamplePayload as examplePayload } from "../../examplePayloads";
 import { listAssetCommentsInputs as inputs } from "../../inputs/assets";
+import { listAssetCommentsOutputSchema } from "../../outputSchemas";
+import type { ListAssetCommentsResponse } from "../../types";
 import { graphqlFetchAll } from "../../utils/graphqlFetchAll";
-import type ListAssetCommentsResponse from "../types/listAssetComments";
 
 export const listAssetComments = action({
   display: {
     label: "List Asset Comments",
     description: "Retrieve a list of Comments relating to a given Asset.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, assetId, pagination, fetchAll },
   ): Promise<{ data: ListAssetCommentsResponse }> => {
-    const client = createClient({ connection, debug: context.debug.enabled });
+    const client = createClient({
+      connection,
+      debug: context.debug.enabled,
+      logger: context.logger,
+    });
 
     const query = gql`
       query listAssetComments(
@@ -150,6 +156,11 @@ export const listAssetComments = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listAssetCommentsOutputSchema,
+  }),
   examplePayload,
 });

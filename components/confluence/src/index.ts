@@ -12,7 +12,7 @@ export default component({
   display: {
     label: "Confluence",
     description:
-      "Manage Confluence spaces, pages, attachments, and content properties, and react to new and updated pages and spaces.",
+      "Manage Confluence spaces, pages, attachments, and content properties, and react to new and updated pages and new spaces.",
     iconPath: "icon.png",
     category: "Application Connectors",
   },

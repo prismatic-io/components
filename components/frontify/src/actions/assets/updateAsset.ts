@@ -1,14 +1,16 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { gql } from "graphql-request";
 import { createClient } from "../../client";
 import { updateAssetExamplePayload as examplePayload } from "../../examplePayloads";
 import { updateAssetInputs as inputs } from "../../inputs/assets";
+import { updateAssetOutputSchema } from "../../outputSchemas";
 
 export const updateAsset = action({
   display: {
     label: "Update Asset",
     description: "Update an existing Asset.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -45,6 +47,7 @@ export const updateAsset = action({
     const response = await createClient({
       connection,
       debug: context.debug.enabled,
+      logger: context.logger,
     }).request(mutation, {
       input: {
         id: assetId,
@@ -63,6 +66,11 @@ export const updateAsset = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
   inputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: updateAssetOutputSchema,
+  }),
   examplePayload,
 });

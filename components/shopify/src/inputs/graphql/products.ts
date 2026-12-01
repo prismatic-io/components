@@ -1,5 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanStringInput, cleanValueListInput } from "../../util";
+import { cleanOptionalValueListInput, cleanStringInput, cleanValueListInput } from "../../util";
 import {
   additionalFields,
   getAlldata,
@@ -16,7 +16,7 @@ const title = input({
   required: true,
   example: "Example Product",
   placeholder: "Enter product title",
-  comments: "Provide a string value for the title of the product.",
+  comments: "The product name shown to customers and in the Shopify admin.",
   clean: util.types.toString,
 });
 
@@ -26,7 +26,7 @@ const vendor = input({
   required: true,
   example: "Burton inc.",
   placeholder: "Enter vendor name",
-  comments: "Provide a value for the vendor of the product.",
+  comments: "The name of the product's vendor or manufacturer, used to filter and group products.",
   clean: util.types.toString,
 });
 
@@ -89,13 +89,13 @@ export const createProductInputs = {
   imageUrl: input({
     ...imageURL,
     required: false,
-    comments: "Provide a URL for the image of the product.",
+    comments: "The publicly accessible URL of an image to add to the product.",
     clean: cleanStringInput,
   }),
   imageAlt: input({
     ...imageAlt,
     required: false,
-    comments: "Provide the alt text for the image of the product.",
+    comments: "Alternative text for the product image, used for accessibility and SEO.",
     clean: cleanStringInput,
   }),
   tags: input({
@@ -145,7 +145,10 @@ export const updateProductInputs = {
     required: false,
     clean: cleanStringInput,
   }),
-  tags,
+  tags: input({
+    ...tags,
+    clean: cleanOptionalValueListInput,
+  }),
   additionalFields,
 };
 

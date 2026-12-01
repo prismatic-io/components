@@ -17,7 +17,8 @@ export const firstName = input({
   required: true,
   example: "John",
   placeholder: "Enter first name",
-  comments: "The first name of the customer.",
+  comments:
+    "The customer's given name, shown on the customer record and in customer notifications.",
   clean: util.types.toString,
 });
 
@@ -27,7 +28,8 @@ export const updateFirstName = input({
   required: false,
   example: "John",
   placeholder: "Enter first name",
-  comments: "The first name of the customer.",
+  comments:
+    "The customer's given name, shown on the customer record and in customer notifications.",
   clean: cleanStringInput,
 });
 
@@ -37,7 +39,8 @@ export const lastName = input({
   required: true,
   example: "Doe",
   placeholder: "Enter last name",
-  comments: "The last name of the customer.",
+  comments:
+    "The customer's family name, shown on the customer record and in customer notifications.",
   clean: util.types.toString,
 });
 
@@ -47,7 +50,8 @@ export const updateLastName = input({
   required: false,
   example: "Doe",
   placeholder: "Enter last name",
-  comments: "The last name of the customer.",
+  comments:
+    "The customer's family name, shown on the customer record and in customer notifications.",
   clean: cleanStringInput,
 });
 

@@ -7,13 +7,13 @@ export const connection = input({
   comments: "The First Resonance ION connection to use.",
 });
 
-export const graphQLQuery = input({
+const graphQLQuery = input({
   label: "GraphQL Query",
   type: "code",
   required: true,
   language: "graphql",
   comments:
-    "The GraphQL query to execute against the ION API. Use the [ION GraphQL Explorer](https://manual.firstresonance.io/api/about-graphql) to build and test queries.",
+    "The GraphQL query to execute against the ION API. Use the [ION GraphQL API documentation](https://manual.firstresonance.io/api/about-graphql) for the available queries and mutations.",
   example: "query {\n  me {\n    id\n    name\n    email\n  }\n}",
   placeholder: "Enter GraphQL query",
   clean: util.types.toString,
@@ -24,7 +24,8 @@ export const graphQLVariables = input({
   type: "data",
   required: false,
   comments:
-    "Optional variables to pass to the GraphQL query. Variables allow you to parameterize your queries for reusability and security.",
+    "Variables to pass to the GraphQL query, referenced in the query as $name. Passing values as variables keeps them out of the query text.",
+  example: JSON.stringify({ id: "123" }, null, 2),
 });
 
 export const rawRequestInputs = {
