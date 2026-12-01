@@ -19,5 +19,20 @@ The **Basic Authentication** connection is used to connect to SFTP servers that 
 - **Enable Unsecure Ciphers**: Enable CBC ciphers for legacy servers
 - **Custom Server Host Key Algorithms**: Comma-separated list of custom host key algorithms (overrides defaults)
 - **Custom Ciphers**: Comma-separated list of custom ciphers (overrides defaults)
+- **Custom KEX Algorithms**: Comma-separated list of custom key exchange algorithms (overrides defaults)
+
+### On-Prem Connections
+
+The on-prem agent runs inside the network and makes only outbound connections on ports 22 and 443. No inbound ports are required.
+
+Install the agent with **APP_HOST** set to the SFTP server's hostname or IP address and **APP_PORT** set to its port (usually `22`). `localhost` and `127.0.0.1` refer to the agent's own container, so for a service on the same machine use `host.docker.internal`.
+
+When building the integration:
+
+1. Select **Allow On-Prem Connections** on the connection step.
+
+When deploying:
+
+1. Turn on **Use On-Prem Connection** and select the agent's connection. The agent supplies **Host** and **Port**, so those fields are hidden.
 
 Consult the SFTP server administrator to determine which login method the server supports.

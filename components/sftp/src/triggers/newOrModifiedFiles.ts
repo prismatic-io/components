@@ -1,5 +1,5 @@
 import { pollingTrigger } from "@prismatic-io/spectral";
-import { connection, path, pattern, includeSubdirectories } from "../inputs";
+import { newOrModifiedFilesInputs } from "../inputs";
 import { getSftpClient } from "../client";
 import type {
   FileChange,
@@ -12,6 +12,7 @@ import {
   listFilesRecursive,
   resolveFileChanges,
 } from "../util";
+import { newOrModifiedFilesExamplePayload } from "../examplePayloads";
 
 export const newOrModifiedFiles = pollingTrigger({
   display: {
@@ -19,12 +20,8 @@ export const newOrModifiedFiles = pollingTrigger({
     description:
       "Checks for new and modified files in a directory on an SFTP server on a configured schedule.",
   },
-  inputs: {
-    connection,
-    path,
-    pattern,
-    includeSubdirectories,
-  },
+  inputs: newOrModifiedFilesInputs,
+  examplePayload: newOrModifiedFilesExamplePayload,
   triggerResolverSupport: "valid",
   batchConfig: { batchSize: 50 },
   triggerResolver: {

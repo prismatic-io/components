@@ -9,7 +9,8 @@ export default component({
   public: true,
   display: {
     label: "SFTP",
-    description: "Read, write, move and delete files on an SFTP server",
+    description:
+      "Read, write, move and delete files on an SFTP server, and detect new or modified files with a polling trigger.",
     iconPath: "icon.png",
     category: "Data Platforms",
   },

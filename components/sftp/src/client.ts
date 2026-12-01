@@ -2,6 +2,7 @@ import Client from "ssh2-sftp-client";
 import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
 import { basic, privateKey } from "./connections";
 import {
+  DEFAULT_READY_TIMEOUT_MS,
   secureCipherAlgorithms,
   secureServerHostKeyAlgorithms,
   unsecureCipherAlgorithms,
@@ -99,7 +100,7 @@ export const getSftpClient = async (connection: Connection, debug: boolean) => {
     await sftp.connect({
       host: util.types.toString(host),
       port: util.types.toInt(port),
-      readyTimeout: util.types.toInt(timeout) || 3000,
+      readyTimeout: util.types.toInt(timeout) || DEFAULT_READY_TIMEOUT_MS,
       tryKeyboard: true,
       debug: (msg) => {
         if (debug) {

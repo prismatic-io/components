@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-sftp",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -31,7 +31,7 @@
     "typecheck": "tsc --noEmit",
     "generate:manifest": "npm run build && npx @prismatic-io/spectral component-manifest",
     "generate:manifest:dev": "npm run build && npx @prismatic-io/spectral component-manifest --skip-signature-verify",
-    "lint": "biome lint .",
+    "lint": "biome lint --write .",
     "format": "biome format --write . --indent-style=space",
     "test": "vitest run",
     "prepare": "npm run build",

@@ -877,8 +877,8 @@
   },
   "sftp": {
     "name": "@prismatic-io/components-sftp",
-    "version": "0.2.1",
-    "build": "48a2b8a0b32ba444976ebd23a727bec6d6e9498f514a55c24338c38bf3a7421b",
+    "version": "0.3.0",
+    "build": "c7ebac9054525c07c96fde7ec92a997f9ed2c73635b059520dabf65720aa837c",
     "spectral": "^10.39.1"
   },
   "shipbob": {

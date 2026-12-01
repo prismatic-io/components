@@ -1,12 +1,12 @@
-import { action } from "@prismatic-io/spectral";
-import { connection, data, outputPath } from "../../inputs";
+import { action, PerformSafety } from "@prismatic-io/spectral";
+import { writeFileInputs } from "../../inputs";
 import { getSftpClient } from "../../client";
 import { writeFileExamplePayload } from "../../examplePayloads";
 
 const writeFile = action({
   display: {
     label: "Write File",
-    description: "Write a file to SFTP",
+    description: "Writes a file to an SFTP server.",
   },
   perform: async (context, { connection, data, outputPath }) => {
     const sftp = await getSftpClient(connection, context.debug.enabled);
@@ -17,7 +17,11 @@ const writeFile = action({
       await sftp.end();
     }
   },
-  inputs: { connection, outputPath, data },
+  performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async (_context, { outputPath }) => ({
+    data: `Uploaded data stream to ${outputPath}`,
+  }),
+  inputs: writeFileInputs,
   examplePayload: writeFileExamplePayload,
 });
 

@@ -1,4 +1,4 @@
-export interface FileMetadata {
+interface FileMetadata {
   size: number;
   modifiedAt: number;
 }

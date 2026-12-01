@@ -1,5 +1,13 @@
 ## Changelog
 
+### 2026-12-01
+
+Improved the **Fast Get** action, inline action support and component metadata:
+- Added an optional **Detect Content Type** input to the **Fast Get** action that returns the file's MIME type from its extension instead of `application/octet-stream`; it is off by default
+- Updated the **Return Buffer** input on the **Fast Get** action to show **(Deprecated)** in its label; it continues to work as before, and new steps should use **Detect Content Type** instead
+- Added inline action calling support across all actions for improved example output during configuration
+- Updated the component description and the **Append File**, **Delete File**, **Fast Get**, **Move File**, **Read File**, **Stat File** and **Write File** action descriptions to accurately reflect what they do
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

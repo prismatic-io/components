@@ -1,24 +1,14 @@
 import { basename } from "node:path";
 import * as mime from "mime-types";
-import { action, util, input } from "@prismatic-io/spectral";
-import { connection, returnBuffer } from "../../inputs";
+import { action, PerformSafety } from "@prismatic-io/spectral";
+import { readFileInputs } from "../../inputs";
 import { getSftpClient } from "../../client";
 import { readFileExamplePayload } from "../../examplePayloads";
-
-const inputPath = input({
-  label: "Path",
-  placeholder: "Path on SFTP server to read data from",
-  type: "string",
-  required: true,
-  comments: "Path of file on SFTP server to read data from",
-  example: "/path/to/file.txt",
-  clean: util.types.toString,
-});
 
 const readFile = action({
   display: {
     label: "Read File",
-    description: "Read a file from SFTP",
+    description: "Reads a file from an SFTP server.",
   },
   perform: async (context, { connection, inputPath, returnBuffer }) => {
     const sftp = await getSftpClient(connection, context.debug.enabled);
@@ -35,11 +25,8 @@ const readFile = action({
       await sftp.end();
     }
   },
-  inputs: {
-    connection,
-    inputPath,
-    returnBuffer,
-  },
+  performSafety: PerformSafety.SAFE,
+  inputs: readFileInputs,
   examplePayload: readFileExamplePayload,
 });
 

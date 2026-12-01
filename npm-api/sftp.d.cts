@@ -1,9 +1,3 @@
-//#region src/types/index.d.ts
-interface FileEntry {
-  path: string;
-  size: number;
-  modifiedAt: number;
-}
 interface FileStats {
   mode: number;
   uid: number;
@@ -19,8 +13,6 @@ interface FileStats {
   isFIFO: boolean;
   isSocket: boolean;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "sftp";
   documentationUrl: "https://prismatic.io/docs/components/sftp/";
@@ -150,8 +142,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       returnBuffer: {
         label: string;
+        required: false;
+        comments: string;
         type: "boolean";
-        required: true;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      detectContentType: {
+        label: string;
+        type: "boolean";
+        required: false;
         default: string;
         comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
@@ -201,7 +201,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "text";
         required: true;
         comments: string;
-        clean: (value: unknown) => Buffer<ArrayBufferLike>;
+        clean: (value: unknown) => Buffer;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: string;
@@ -228,7 +228,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "text";
         required: true;
-        clean: (value: unknown) => Buffer<ArrayBufferLike>;
+        clean: (value: unknown) => Buffer;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: string;
@@ -312,44 +312,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>, boolean, {
-      payload: {
-        body: {
-          data: {
-            newFiles: FileEntry[];
-            modifiedFiles: FileEntry[];
-          };
-        };
-        headers: {
-          [key: string]: string;
-        };
-        queryParameters: {
-          [key: string]: string;
-        };
-        rawBody: {
-          data: unknown;
-          contentType?: string;
-        };
-        pathFragment: string;
-        webhookUrls: {
-          [key: string]: string;
-        };
-        webhookApiKeys: {
-          [key: string]: string[];
-        };
-        invokeUrl: string;
-        executionId: string;
-        customer: import("@prismatic-io/spectral").CustomerAttributes;
-        instance: import("@prismatic-io/spectral").InstanceAttributes;
-        user: import("@prismatic-io/spectral").UserAttributes;
-        integration: import("@prismatic-io/spectral").IntegrationAttributes;
-        flow: import("@prismatic-io/spectral").FlowAttributes;
-        startedAt: string;
-        globalDebug: boolean;
-        paginationState?: Record<string, unknown>;
-      };
-      polledNoChanges: boolean;
-    }, import("@prismatic-io/spectral").Inputs>;
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>, boolean, import("@prismatic-io/spectral").TriggerBaseResult<import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>>, import("@prismatic-io/spectral").Inputs>;
   };
   connections: (import("@prismatic-io/spectral").KeyedConnection<{
     key: "basic";
@@ -358,14 +321,84 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       description: string;
     };
     inputs: {
-      host: import("@prismatic-io/spectral").OnPremConnectionInput;
-      port: import("@prismatic-io/spectral").OnPremConnectionInput;
+      username: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
       password: {
         label: string;
-        comments: string;
-        placeholder: string;
         type: "password";
         required: true;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
+      host: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        comments: string;
+        example: string;
+        onPremControlled: true;
+      };
+      port: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        default: string;
+        comments: string;
+        example: string;
+        onPremControlled: true;
+      };
+      timeout: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        default: string;
+        comments: string;
+        example: string;
+      };
+      enableUnsecureServerHostKeyAlgorithms: {
+        label: string;
+        type: "boolean";
+        required: false;
+        comments: string;
+      };
+      enableUnsecureCiphers: {
+        label: string;
+        type: "boolean";
+        required: false;
+        comments: string;
+      };
+      customServerHostKeyAlgorithms: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
+      customCiphers: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
+      customKexAlgorithms: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
         example: string;
       };
     };
@@ -376,30 +409,100 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       description: string;
     };
     inputs: {
-      host: import("@prismatic-io/spectral").OnPremConnectionInput;
-      port: import("@prismatic-io/spectral").OnPremConnectionInput;
+      username: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
       privateKey: {
         label: string;
-        comments: string;
-        placeholder: string;
         type: "text";
         required: true;
+        placeholder: string;
+        comments: string;
         example: string;
       };
       passphrase: {
         label: string;
-        comments: string;
-        placeholder: string;
         type: "password";
         required: false;
+        placeholder: string;
+        comments: string;
         example: string;
       };
       password: {
         label: string;
-        comments: string;
-        placeholder: string;
         type: "password";
         required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
+      host: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        comments: string;
+        example: string;
+        onPremControlled: true;
+      };
+      port: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        default: string;
+        comments: string;
+        example: string;
+        onPremControlled: true;
+      };
+      timeout: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        default: string;
+        comments: string;
+        example: string;
+      };
+      enableUnsecureServerHostKeyAlgorithms: {
+        label: string;
+        type: "boolean";
+        required: false;
+        comments: string;
+      };
+      enableUnsecureCiphers: {
+        label: string;
+        type: "boolean";
+        required: false;
+        comments: string;
+      };
+      customServerHostKeyAlgorithms: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
+      customCiphers: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+      };
+      customKexAlgorithms: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
         example: string;
       };
     };

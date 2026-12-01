@@ -1,12 +1,6 @@
-import { action } from "@prismatic-io/spectral";
+import { action, PerformSafety } from "@prismatic-io/spectral";
 import { minimatch } from "minimatch";
-import {
-  connection,
-  path,
-  pattern,
-  includeSubdirectories,
-  includeDirectories,
-} from "../../inputs";
+import { listDirectoryInputs } from "../../inputs";
 import { getSftpClient } from "../../client";
 import { listDirectoryExamplePayload } from "../../examplePayloads";
 
@@ -14,7 +8,7 @@ const listDirectory = action({
   display: {
     label: "List Directory",
     description:
-      "List files and directories in a directory on an SFTP server. Optionally list files in subdirectories.",
+      "Lists files and directories in a directory on an SFTP server. Optionally lists files in subdirectories.",
   },
   perform: async (
     context,
@@ -72,13 +66,9 @@ const listDirectory = action({
       await sftp.end();
     }
   },
-  inputs: {
-    connection,
-    path,
-    pattern,
-    includeSubdirectories,
-    includeDirectories,
-  },
+  performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => listDirectoryExamplePayload,
+  inputs: listDirectoryInputs,
   examplePayload: listDirectoryExamplePayload,
 });
 

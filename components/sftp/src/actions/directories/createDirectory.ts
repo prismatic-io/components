@@ -1,13 +1,13 @@
-import { action } from "@prismatic-io/spectral";
+import { action, PerformSafety } from "@prismatic-io/spectral";
 import { getSftpClient } from "../../client";
-import { connection, path, recursive } from "../../inputs";
+import { createDirectoryInputs } from "../../inputs";
 import { createDirectoryExamplePayload } from "../../examplePayloads";
 
 const createDirectory = action({
   display: {
     label: "Create Directory",
     description:
-      "Create a new directory. When Include Subfolders is enabled, recursively creates any missing directories in the path.",
+      "Creates a new directory. When Include Subfolders is enabled, recursively creates any missing directories in the path.",
   },
   perform: async (context, { connection, path, recursive }) => {
     const sftp = await getSftpClient(connection, context.debug.enabled);
@@ -21,7 +21,11 @@ const createDirectory = action({
       await sftp.end();
     }
   },
-  inputs: { connection, path, recursive },
+  performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async (_context, { path }) => ({
+    data: path,
+  }),
+  inputs: createDirectoryInputs,
   examplePayload: createDirectoryExamplePayload,
 });
 

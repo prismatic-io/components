@@ -1,12 +1,12 @@
-import { action } from "@prismatic-io/spectral";
-import { connection, outputPathAppend, dataAppend } from "../../inputs";
+import { action, PerformSafety } from "@prismatic-io/spectral";
+import { appendFileInputs } from "../../inputs";
 import { getSftpClient } from "../../client";
 import { appendFileExamplePayload } from "../../examplePayloads";
 
 const appendFile = action({
   display: {
     label: "Append File",
-    description: "Append data to an existing file on a SFTP server.",
+    description: "Appends data to an existing file on an SFTP server.",
   },
   perform: async (context, { connection, data, outputPath }) => {
     const sftp = await getSftpClient(connection, context.debug.enabled);
@@ -17,11 +17,11 @@ const appendFile = action({
       await sftp.end();
     }
   },
-  inputs: {
-    connection,
-    outputPath: outputPathAppend,
-    data: dataAppend,
-  },
+  performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async (_context, { outputPath }) => ({
+    data: `Appended data to ${outputPath}`,
+  }),
+  inputs: appendFileInputs,
   examplePayload: appendFileExamplePayload,
 });
 
