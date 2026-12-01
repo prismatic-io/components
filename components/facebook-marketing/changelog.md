@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-11-30
+
+Updated to Facebook Graph API version 27
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

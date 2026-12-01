@@ -1,6 +1,6 @@
 export const API_URL = "https://graph.facebook.com";
 
-export const DEFAULT_VERSION = 25;
+export const DEFAULT_VERSION = 27;
 
 export const COUNTRY_CODES = [
   {
