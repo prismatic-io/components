@@ -50,7 +50,7 @@ export const clientCredentials = oauth2Connection({
         "Provide a valid list of scopes. A list per use case is provided on the Meta Ads docs: https://developers.facebook.com/docs/marketing-api/overview/authorization/",
       required: true,
       default:
-        "ads_read ads_management pages_show_list groups_access_member_info leads_retrieval page_events pages_read_user_content public_profile",
+        "ads_read ads_management pages_show_list leads_retrieval page_events pages_read_user_content public_profile",
     },
   },
 });

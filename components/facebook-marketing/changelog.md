@@ -1,8 +1,14 @@
 ## Changelog
 
-### 2026-11-30
+### 2026-12-01
 
 Updated to Facebook Graph API version 27
+
+**Create Campaign** no longer sends **Is Using L3 Schedule** unless it is enabled, which Meta rejected for most apps on every Graph API version
+
+Added the **Is Ad Set Budget Sharing Enabled** input to **Create Campaign**, which Meta requires when a campaign has no campaign budget
+
+Removed the retired `groups_access_member_info` scope from the default scopes of the **OAuth 2.0** and **OAuth 2.0 Client Credentials** connections
 
 ### 2026-11-19
 

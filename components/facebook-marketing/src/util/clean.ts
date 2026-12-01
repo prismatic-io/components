@@ -11,6 +11,13 @@ export const valueListInputClean = (value: unknown) => {
 export const cleanString = (value: unknown) =>
   value ? util.types.toString(value) : undefined;
 
+export const cleanOptionalBooleanSelect = (value: unknown) =>
+  value === "true" || value === true
+    ? true
+    : value === "false" || value === false
+      ? false
+      : undefined;
+
 export const cleanNumber = (value: unknown) => {
   return value ? util.types.toNumber(value) : undefined;
 };

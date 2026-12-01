@@ -3,6 +3,7 @@ import { COUNTRY_CODES } from "../constants";
 import {
   cleanArrayCodeInput,
   cleanCodeInput,
+  cleanOptionalBooleanSelect,
   cleanString,
   valueListInputClean,
 } from "../util/clean";
@@ -98,6 +99,19 @@ const daily_budget = input({
     "Daily budget of this campaign. All adsets under this campaign will share this budget. You can either set budget at the campaign level or at the adset level, not both.",
   placeholder: "1000",
   clean: cleanString,
+});
+
+const is_adset_budget_sharing_enabled = input({
+  label: "Is Ad Set Budget Sharing Enabled",
+  type: "string",
+  required: false,
+  comments:
+    "Whether ad sets may share up to 20% of their budget to optimize overall performance. Meta requires a value when the campaign has no campaign budget (Daily Budget or Lifetime Budget). Leave empty to send nothing.",
+  model: [
+    { label: "True", value: "true" },
+    { label: "False", value: "false" },
+  ],
+  clean: cleanOptionalBooleanSelect,
 });
 
 const is_skadnetwork_attribution = input({
@@ -233,13 +247,14 @@ const createCampaignAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
   comments:
-    "Additional optional fields: includes Ad Labels, Bid Strategy, Buying Type, Campaign Optimization Type, Daily Budget, Is Skadnetwork Attribution, Is Using L3 Schedule, Iterative Split Test Configs, Lifetime Budget, Promoted Object, Spend Cap, Start Time, and Stop Time.",
+    "Additional optional fields: includes Ad Labels, Bid Strategy, Buying Type, Campaign Optimization Type, Daily Budget, Is Ad Set Budget Sharing Enabled, Is Skadnetwork Attribution, Is Using L3 Schedule, Iterative Split Test Configs, Lifetime Budget, Promoted Object, Spend Cap, Start Time, and Stop Time.",
   inputs: {
     adLabels,
     bid_strategy,
     buying_type,
     campaign_optimization_type,
     daily_budget,
+    is_adset_budget_sharing_enabled,
     is_skadnetwork_attribution,
     is_using_l3_schedule,
     iterative_split_test_configs,

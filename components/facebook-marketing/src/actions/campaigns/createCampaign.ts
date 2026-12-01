@@ -43,7 +43,11 @@ export const createCampaign = action({
           daily_budget: additionalFields.daily_budget,
           is_skadnetwork_attribution:
             additionalFields.is_skadnetwork_attribution,
-          is_using_l3_schedule: additionalFields.is_using_l3_schedule,
+          is_adset_budget_sharing_enabled:
+            additionalFields.is_adset_budget_sharing_enabled,
+          is_using_l3_schedule: additionalFields.is_using_l3_schedule
+            ? true
+            : undefined,
           iterative_split_test_configs:
             additionalFields.iterative_split_test_configs,
           lifetime_budget: additionalFields.lifetime_budget,

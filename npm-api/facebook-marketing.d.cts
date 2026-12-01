@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "facebook-marketing";
   public: true;
@@ -762,6 +759,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             comments: string;
             placeholder: string;
             clean: (value: unknown) => string | undefined;
+          };
+          is_adset_budget_sharing_enabled: {
+            label: string;
+            type: "string";
+            required: false;
+            comments: string;
+            model: {
+              label: string;
+              value: string;
+            }[];
+            clean: (value: unknown) => boolean | undefined;
           };
           is_skadnetwork_attribution: {
             label: string;
