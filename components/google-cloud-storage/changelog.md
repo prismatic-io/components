@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-02
+
+Fixed an error where importing the npm package in a code-native integration failed with "no published version matching signature"
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

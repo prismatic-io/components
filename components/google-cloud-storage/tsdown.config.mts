@@ -15,7 +15,11 @@ export default defineConfig([
 			onlyBundle: false,
 		},
 		outExtensions: () => ({ js: ".js" }),
-		outputOptions: { exports: "named", codeSplitting: false },
+		outputOptions: {
+			exports: "named",
+			codeSplitting: false,
+			comments: { legal: true, annotation: false, jsdoc: false },
+		},
 		copy: [{ from: "assets/**/*", to: "dist", flatten: false }],
 	},
 	{

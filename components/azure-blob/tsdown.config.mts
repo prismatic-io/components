@@ -9,7 +9,7 @@ export default defineConfig([
     platform: "node",
     clean: true,
     dts: false,
-    minify: false,
+    minify: true,
     deps: {
       alwaysBundle: () => true,
       onlyBundle: false,
