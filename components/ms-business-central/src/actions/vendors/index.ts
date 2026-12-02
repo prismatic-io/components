@@ -1,8 +1,8 @@
-import { createVendor } from "./create";
-import { deleteVendor } from "./delete";
-import { getVendor } from "./get";
-import { listVendors } from "./list";
-import { updateVendor } from "./update";
+import { createVendor } from "./createVendor";
+import { deleteVendor } from "./deleteVendor";
+import { getVendor } from "./getVendor";
+import { listVendors } from "./listVendors";
+import { updateVendor } from "./updateVendor";
 
 export default {
   createVendor,

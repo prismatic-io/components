@@ -1,5 +1,12 @@
 ## Changelog
 
+### 2026-12-02
+
+Added scheduled subscription renewal and improved request handling:
+- Added scheduled renewal to the **User Changes** and **Group Changes** triggers; when a schedule is set on the trigger, each scheduled run extends the Microsoft Graph subscription to just under the 29-day maximum regardless of **Expiration Date Time**, or creates a new subscription if it no longer exists, so notifications no longer stop when the subscription expires
+- Fixed **Upsert Group** and **Upsert Application** failing when the unique name contains an apostrophe or another character reserved in URLs
+- Updated actions, data sources, and triggers to fail with a clear connection error when the connection has no OAuth access token, instead of sending the request without one
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

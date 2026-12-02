@@ -85,7 +85,7 @@ const TRIGGER_TENANT_ID = "84bd8158-6d4d-4958-8b9f-9d6445542f95";
 
 export const resourceTriggerExamplePayload: {
   payload: TriggerPayload;
-  branch: TriggerBranches;
+  branch: string;
 } = {
   payload: {
     headers: { "content-type": "application/json; charset=utf-8" },

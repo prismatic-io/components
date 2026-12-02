@@ -37,7 +37,10 @@ const baseParams = {
 };
 
 describe("createSubscription", () => {
-  afterEach(() => nock.cleanAll());
+  afterEach(() => {
+    nock.cleanAll();
+    vi.useRealTimers();
+  });
 
   test("lists existing subscriptions, then creates one per change type", async () => {
     const listScope = nock(HOST).get(PATH).reply(200, { value: [] });
@@ -106,6 +109,64 @@ describe("createSubscription", () => {
 
     expect(createScope.isDone()).toBe(true);
     expect(result.data).toEqual([createdSubscription]);
+  });
+
+  test("defaults the expiration and omits the lifecycle URL and body fields when they are blank", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-01-01T00:00:00.000Z"));
+    nock(HOST).get(PATH).reply(200, { value: [] });
+    const createScope = nock(HOST)
+      .post(PATH, {
+        changeType: "updated",
+        notificationUrl: NOTIFICATION_URL,
+        resource: "users",
+        expirationDateTime: "2026-01-30T00:00:00.0000000Z",
+      })
+      .reply(201, createdSubscription);
+
+    await invoke(createSubscription, {
+      connection,
+      changeType: ["updated"],
+      notificationUrl: NOTIFICATION_URL,
+      resource: "users",
+      expirationDateTime: undefined,
+      lifecycleNotificationUrl: undefined,
+      bodyFields: {},
+    });
+
+    expect(createScope.isDone()).toBe(true);
+  });
+
+  test("posts one subscription per selected change type with the same body otherwise", async () => {
+    nock(HOST).get(PATH).reply(200, { value: [] });
+    const createdScope = nock(HOST)
+      .post(PATH, {
+        changeType: "created",
+        notificationUrl: NOTIFICATION_URL,
+        resource: "users",
+        expirationDateTime: EXPIRATION,
+        clientState: "secret",
+        lifecycleNotificationUrl: LIFECYCLE_URL,
+      })
+      .reply(201, createdSubscription);
+    const updatedScope = nock(HOST)
+      .post(PATH, {
+        changeType: "updated",
+        notificationUrl: NOTIFICATION_URL,
+        resource: "users",
+        expirationDateTime: EXPIRATION,
+        clientState: "secret",
+        lifecycleNotificationUrl: LIFECYCLE_URL,
+      })
+      .reply(201, createdSubscription);
+
+    await invoke(createSubscription, {
+      ...baseParams,
+      changeType: ["created", "updated"],
+    });
+
+    expect(createdScope.isDone()).toBe(true);
+    expect(updatedScope.isDone()).toBe(true);
   });
 
   test("surfaces the failure when the API rejects the subscription", async () => {

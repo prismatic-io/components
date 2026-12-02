@@ -1,10 +1,10 @@
-import { type Connection, util } from "@prismatic-io/spectral";
+import type { Connection } from "@prismatic-io/spectral";
 import {
   createClient as createAxiosClient,
   type HttpClient,
 } from "@prismatic-io/spectral/http";
 import { API_URL } from "./constants";
-import { validateConnection } from "./util";
+import { getAccessToken, validateConnection } from "./util";
 
 export const createClient = (
   connection: Connection,
@@ -16,7 +16,7 @@ export const createClient = (
     baseUrl: API_URL,
     responseType: "json",
     headers: {
-      Authorization: `Bearer ${util.types.toString(connection.token?.access_token)}`,
+      Authorization: `Bearer ${getAccessToken(connection)}`,
       Accept: "application/json",
     },
     debug,

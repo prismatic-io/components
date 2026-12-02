@@ -1,5 +1,5 @@
 import { getCompanyInformation } from "./getCompanyInformation";
-import { listCompanies } from "./list";
+import { listCompanies } from "./listCompanies";
 import { updateCompanyInformation } from "./updateCompanyInformation";
 
 export default {

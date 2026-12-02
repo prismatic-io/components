@@ -42,6 +42,47 @@ describe("getUser", () => {
     expect(result.data).toEqual(user);
   });
 
+  test("sends no query string when Select is blank", async () => {
+    const scope = nock(HOST).get(PATH).reply(200, user);
+
+    await invoke(getUser, {
+      connection,
+      userId: USER_ID,
+      $select: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("puts a user principal name in the path unencoded", async () => {
+    const scope = nock(HOST)
+      .get("/v1.0/users/adele.vance@contoso.com")
+      .reply(200, user);
+
+    await invoke(getUser, {
+      connection,
+      userId: "adele.vance@contoso.com",
+      $select: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("truncates a guest user principal name at the first # (current behavior)", async () => {
+    const scope = nock(HOST)
+      .get("/v1.0/users/adele_contoso.com")
+      .query({ $select: "id" })
+      .reply(200, user);
+
+    await invoke(getUser, {
+      connection,
+      userId: "adele_contoso.com#EXT#@fabrikam.onmicrosoft.com",
+      $select: "id",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the user does not exist", async () => {
     nock(HOST)
       .get(PATH)

@@ -1,8 +1,8 @@
-import { createSalesOrder } from "./create";
-import { deleteSalesOrder } from "./delete";
-import { getSalesOrder } from "./get";
-import { listSalesOrders } from "./list";
-import { updateSalesOrder } from "./update";
+import { createSalesOrder } from "./createSalesOrder";
+import { deleteSalesOrder } from "./deleteSalesOrder";
+import { getSalesOrder } from "./getSalesOrder";
+import { listSalesOrders } from "./listSalesOrders";
+import { updateSalesOrder } from "./updateSalesOrder";
 
 export default {
   listSalesOrders,

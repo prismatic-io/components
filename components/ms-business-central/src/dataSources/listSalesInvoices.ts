@@ -1,14 +1,14 @@
 import { dataSource } from "@prismatic-io/spectral";
 import { getMsBusinessCentralClient } from "../client";
-import { companyId } from "../inputs/accounts/getAccountsInputs";
-import { connectionInput } from "../inputs/general";
-import type { MultipleItemsResponse, SalesInvoice } from "../interfaces";
-import { toSortedPicklist } from "./helpers";
+import { listSalesInvoicesDataSourceExamplePayload } from "../examplePayloads";
+import { listSalesInvoicesInputs } from "../inputs/dataSources";
+import type { MultipleItemsResponse, SalesInvoice } from "../types";
+import { toSortedPicklist } from "../utils";
 
 export const listSalesInvoices = dataSource({
   display: {
     label: "Select Sales Invoices",
-    description: "A picklist of sales invoices objects in your Business Central organization.",
+    description: "A picklist of sales invoice objects in the Business Central organization.",
   },
   perform: async (context, { connection, companyId }) => {
     const client = getMsBusinessCentralClient(connection, context, false);
@@ -23,12 +23,7 @@ export const listSalesInvoices = dataSource({
       })),
     };
   },
-  inputs: {
-    connection: connectionInput,
-    companyId: { ...companyId, dataSource: undefined },
-  },
+  inputs: listSalesInvoicesInputs,
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [{ label: "SI-001", key: "5d115c9c-44e3-ea11-bb43-000d3a2feca1" }],
-  },
+  examplePayload: listSalesInvoicesDataSourceExamplePayload,
 });

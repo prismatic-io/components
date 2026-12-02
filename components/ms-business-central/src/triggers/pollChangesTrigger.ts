@@ -1,14 +1,14 @@
 import { pollingTrigger } from "@prismatic-io/spectral";
 import { getMsBusinessCentralClient } from "../client";
 import { POLL_RESOURCE_CONFIG, TRIGGER_BATCH_SIZE } from "../constants";
-import { pollChangesExamplePayload } from "../examplePayloads";
-import { pollChangesInputs } from "../inputs/polling";
+import { pollChangesTriggerExamplePayload } from "../examplePayloads";
+import { pollChangesTriggerInputs } from "../inputs";
 import type {
   BusinessCentralRecord,
   PollingChangesObject,
   PollingRecordChange,
   PollingState,
-} from "../interfaces";
+} from "../types";
 import {
   fetchAllPagedSince,
   nextPollingState,
@@ -23,8 +23,8 @@ export const pollChangesTrigger = pollingTrigger({
     description:
       "Retrieves existing and ongoing records of a Microsoft Dynamics 365 Business Central entity. Load history once, check for changes on a schedule, or both.",
   },
-  examplePayload: pollChangesExamplePayload,
-  inputs: pollChangesInputs,
+  examplePayload: pollChangesTriggerExamplePayload,
+  inputs: pollChangesTriggerInputs,
   triggerResolverSupport: "valid",
   batchConfig: { batchSize: TRIGGER_BATCH_SIZE },
   triggerResolver: {

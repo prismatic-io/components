@@ -3,7 +3,7 @@ import { listCustomers } from "./listCustomers";
 import { listItems } from "./listItems";
 import { listSalesInvoices } from "./listSalesInvoices";
 import { listSalesOrders } from "./listSalesOrders";
-import { listSalesShipment } from "./listSalesShipments";
+import { listSalesShipment } from "./listSalesShipment";
 import { selectAccount } from "./selectAccount";
 import { selectGeneralLedgerEntry } from "./selectGeneralLedgerEntry";
 import { selectItemLedgerEntry } from "./selectItemLedgerEntry";

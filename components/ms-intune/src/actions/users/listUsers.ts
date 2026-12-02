@@ -4,7 +4,7 @@ import { ENDPOINTS } from "../../constants";
 import { listUsersExamplePayload } from "../../examplePayloads";
 import { listUsersInputs } from "../../inputs";
 import { listUsersOutputSchema } from "../../outputSchemas";
-import { paginateResults } from "../../util";
+import { enableAdvancedQueries, paginateResults } from "../../util";
 
 export const listUsers = action({
   display: {
@@ -18,6 +18,7 @@ export const listUsers = action({
   performSafety: "notAllowed",
   perform: async (context, { connection, fetchAll, pagination, filters }) => {
     const client = createClient(connection, context.debug.enabled);
+    enableAdvancedQueries(client, filters.$search, filters.$count);
     const params = {
       $filter: filters.$filter,
       $select: filters.$select,

@@ -82,6 +82,90 @@ describe("listMobileApps", () => {
     expect(result.data).toEqual({ value: [firstApp, secondApp] });
   });
 
+  test("sends only $count=false when every optional input is blank", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .query({ $count: "false" })
+      .reply(200, listReply);
+
+    await invoke(listMobileApps, {
+      connection,
+      fetchAll: false,
+      pagination: emptyPagination,
+      filters: emptyFilters,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("forwards every Pagination and Filters child as exact OData query params when Fetch All is false", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .query({
+        $filter: "isAssigned eq true",
+        $select: "id,displayName",
+        $expand: "assignments",
+        $orderBy: "displayName desc",
+        $top: 5,
+        $skip: 10,
+        $count: "true",
+        $search: '"displayName:Office"',
+        $format: "json",
+        $skipToken: "page-token",
+      })
+      .reply(200, listReply);
+
+    await invoke(listMobileApps, {
+      connection,
+      fetchAll: false,
+      pagination: { $top: 5, $skip: 10, $skipToken: "page-token" },
+      filters: {
+        $filter: "isAssigned eq true",
+        $select: "id,displayName",
+        $expand: "assignments",
+        $orderBy: "displayName desc",
+        $count: true,
+        $search: '"displayName:Office"',
+        $format: "json",
+      },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("keeps the Filters params but drops every Pagination child on the first request when Fetch All is true", async () => {
+    const firstPage = nock(HOST)
+      .get(PATH)
+      .query({
+        $filter: "isAssigned eq true",
+        $select: "id,displayName",
+        $count: "true",
+      })
+      .reply(200, {
+        value: [firstApp],
+        "@odata.nextLink": `${HOST}${PATH}?$skiptoken=page-2`,
+      });
+    const secondPage = nock(HOST)
+      .get(PATH)
+      .query({ $skiptoken: "page-2" })
+      .reply(200, { value: [secondApp] });
+
+    await invoke(listMobileApps, {
+      connection,
+      fetchAll: true,
+      pagination: { $top: 5, $skip: 10, $skipToken: "page-token" },
+      filters: {
+        ...emptyFilters,
+        $filter: "isAssigned eq true",
+        $select: "id,displayName",
+        $count: true,
+      },
+    });
+
+    expect(firstPage.isDone()).toBe(true);
+    expect(secondPage.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the API rejects the request", async () => {
     nock(HOST)
       .get(PATH)

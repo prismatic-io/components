@@ -80,7 +80,7 @@ export const webhookExamplePayload: {
 
 export const userTriggerExamplePayload: {
   payload: TriggerPayload;
-  branch: TriggerBranches;
+  branch: string;
 } = {
   payload: {
     ...triggerPayloadAttributes,
@@ -97,7 +97,7 @@ export const userTriggerExamplePayload: {
 
 export const groupTriggerExamplePayload: {
   payload: TriggerPayload;
-  branch: TriggerBranches;
+  branch: string;
 } = {
   payload: {
     ...triggerPayloadAttributes,

@@ -4,7 +4,7 @@ import { SUCCESS_RESPONSE } from "../../constants";
 import { upsertApplicationExamplePayload as examplePayload } from "../../examplePayloads";
 import { upsertApplicationInputs as inputs } from "../../inputs/application";
 import { upsertApplicationOutputSchema } from "../../outputSchemas";
-import { getUpsertHeader } from "../../util";
+import { getUpsertHeader, odataLiteral } from "../../util";
 
 export const upsertApplication = action({
   display: {
@@ -23,7 +23,7 @@ export const upsertApplication = action({
       ...(additionalProperties || {}),
     };
     const { data } = await client.patch(
-      `/applications(uniqueName='${uniqueName}')`,
+      `/applications(uniqueName='${odataLiteral(uniqueName)}')`,
       payload,
       { headers: getUpsertHeader(useAsUpsert) },
     );

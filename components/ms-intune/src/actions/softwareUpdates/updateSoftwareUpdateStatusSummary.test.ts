@@ -1,3 +1,4 @@
+import { util } from "@prismatic-io/spectral";
 import { createConnection, invoke } from "@prismatic-io/spectral/testing";
 import nock from "nock";
 import { msIntuneOAuth2 } from "../../connections";
@@ -63,6 +64,53 @@ describe("updateSoftwareUpdateStatusSummary", () => {
 
     expect(scope.isDone()).toBe(true);
     expect(result.data).toEqual(summary);
+  });
+
+  test("sends an empty display name and zero counts when every input is blank (current behavior)", async () => {
+    const scope = nock(HOST)
+      .patch(PATH, {
+        displayName: "",
+        compliantDeviceCount: 0,
+        nonCompliantDeviceCount: 0,
+        remediatedDeviceCount: 0,
+        errorDeviceCount: 0,
+        unknownDeviceCount: 0,
+        conflictDeviceCount: 0,
+        notApplicableDeviceCount: 0,
+        compliantUserCount: 0,
+        nonCompliantUserCount: 0,
+        remediatedUserCount: 0,
+        errorUserCount: 0,
+        unknownUserCount: 0,
+        conflictUserCount: 0,
+        notApplicableUserCount: 0,
+      })
+      .reply(200, summary);
+
+    await invoke(updateSoftwareUpdateStatusSummary, {
+      connection,
+      displayName: util.types.toString(undefined),
+      deviceCounts: {
+        compliantDeviceCount: util.types.toNumber(""),
+        nonCompliantDeviceCount: util.types.toNumber(""),
+        remediatedDeviceCount: util.types.toNumber(""),
+        errorDeviceCount: util.types.toNumber(""),
+        unknownDeviceCount: util.types.toNumber(""),
+        conflictDeviceCount: util.types.toNumber(""),
+        notApplicableDeviceCount: util.types.toNumber(""),
+      },
+      userCounts: {
+        compliantUserCount: util.types.toNumber(""),
+        nonCompliantUserCount: util.types.toNumber(""),
+        remediatedUserCount: util.types.toNumber(""),
+        errorUserCount: util.types.toNumber(""),
+        unknownUserCount: util.types.toNumber(""),
+        conflictUserCount: util.types.toNumber(""),
+        notApplicableUserCount: util.types.toNumber(""),
+      },
+    });
+
+    expect(scope.isDone()).toBe(true);
   });
 
   test("surfaces the failure when the API rejects the update", async () => {

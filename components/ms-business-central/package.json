@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-ms-business-central",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -9,7 +9,7 @@
       "default": "./npm-dist/index.cjs"
     }
   },
-  "description": "Manage Sales Orders, Customers, Invoices, Vendors, and Shipments in Microsoft Dynamics 365 Business Central.",
+  "description": "Manage Sales Orders, Customers, Invoices, Vendors, and Shipments in Microsoft Dynamics 365 Business Central, and react to record changes with webhook and polling triggers.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -36,16 +36,17 @@
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.39.3"
   },
   "dependencies": {},
   "devDependencies": {
     "@biomejs/biome": "2.5.1",
     "@types/node": "^26.6.5",
+    "nock": "14.0.17",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1",
+    "@prismatic-io/spectral": "^10.39.3",
     "ms-utils": "file:../../packages/ms-utils"
   }
 }

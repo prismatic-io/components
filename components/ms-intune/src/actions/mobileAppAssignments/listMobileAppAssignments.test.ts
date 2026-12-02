@@ -91,6 +91,110 @@ describe("listMobileAppAssignments", () => {
     });
   });
 
+  test("sends only $count=false when every optional input is blank", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .query({ $count: "false" })
+      .reply(200, listReply);
+
+    await invoke(listMobileAppAssignments, {
+      connection,
+      mobileAppId: MOBILE_APP_ID,
+      fetchAll: false,
+      pagination: emptyPagination,
+      filters: emptyFilters,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("forwards every Pagination and Filters child as exact OData query params when Fetch All is false", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .query({
+        $filter: "intent eq 'required'",
+        $select: "id,intent",
+        $expand: "target",
+        $orderBy: "id desc",
+        $top: 5,
+        $skip: 10,
+        $count: "true",
+        $search: '"intent:required"',
+        $format: "json",
+        $skipToken: "page-token",
+      })
+      .reply(200, listReply);
+
+    await invoke(listMobileAppAssignments, {
+      connection,
+      mobileAppId: MOBILE_APP_ID,
+      fetchAll: false,
+      pagination: { $top: 5, $skip: 10, $skipToken: "page-token" },
+      filters: {
+        $filter: "intent eq 'required'",
+        $select: "id,intent",
+        $expand: "target",
+        $orderBy: "id desc",
+        $count: true,
+        $search: '"intent:required"',
+        $format: "json",
+      },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("keeps the Filters params but drops every Pagination child on the first request when Fetch All is true", async () => {
+    const firstPage = nock(HOST)
+      .get(PATH)
+      .query({
+        $filter: "intent eq 'required'",
+        $select: "id,intent",
+        $count: "true",
+      })
+      .reply(200, {
+        value: [firstAssignment],
+        "@odata.nextLink": `${HOST}${PATH}?$skiptoken=page-2`,
+      });
+    const secondPage = nock(HOST)
+      .get(PATH)
+      .query({ $skiptoken: "page-2" })
+      .reply(200, { value: [secondAssignment] });
+
+    await invoke(listMobileAppAssignments, {
+      connection,
+      mobileAppId: MOBILE_APP_ID,
+      fetchAll: true,
+      pagination: { $top: 5, $skip: 10, $skipToken: "page-token" },
+      filters: {
+        ...emptyFilters,
+        $filter: "intent eq 'required'",
+        $select: "id,intent",
+        $count: true,
+      },
+    });
+
+    expect(firstPage.isDone()).toBe(true);
+    expect(secondPage.isDone()).toBe(true);
+  });
+
+  test("interpolates the mobile app ID into the path without encoding it (current behavior)", async () => {
+    const scope = nock(HOST)
+      .get("/v1.0/deviceAppManagement/mobileApps/O'Brien%20")
+      .query({ $count: "false" })
+      .reply(200, listReply);
+
+    await invoke(listMobileAppAssignments, {
+      connection,
+      mobileAppId: "O'Brien #1?",
+      fetchAll: false,
+      pagination: emptyPagination,
+      filters: emptyFilters,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the mobile app does not exist", async () => {
     nock(HOST)
       .get(PATH)

@@ -38,4 +38,12 @@ describe("deleteGroup", () => {
       invoke(deleteGroup, { connection, groupId: GROUP_ID }),
     ).rejects.toThrow();
   });
+
+  test("sends an ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash (current behavior)", async () => {
+    const scope = mockGraph()
+      .delete((path) => path === `${API_PATH}/groups/O'Brien%20`)
+      .reply(204);
+    await invoke(deleteGroup, { connection, groupId: "O'Brien #1?" });
+    expect(scope.isDone()).toBe(true);
+  });
 });

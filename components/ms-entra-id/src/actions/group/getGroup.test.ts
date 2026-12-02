@@ -34,4 +34,28 @@ describe("getGroup", () => {
       invoke(getGroup, { connection, groupId: GROUP_ID, $select: undefined }),
     ).rejects.toThrow();
   });
+
+  test("omits $select from the query when left blank", async () => {
+    const scope = mockGraph()
+      .get((path) => path === `${API_PATH}/groups/${GROUP_ID}`)
+      .reply(200, getGroupExamplePayload.data);
+    await invoke(getGroup, {
+      connection,
+      groupId: GROUP_ID,
+      $select: undefined,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("sends an ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash (current behavior)", async () => {
+    const scope = mockGraph()
+      .get((path) => path === `${API_PATH}/groups/O'Brien%20`)
+      .reply(200, getGroupExamplePayload.data);
+    await invoke(getGroup, {
+      connection,
+      groupId: "O'Brien #1?",
+      $select: undefined,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

@@ -47,6 +47,76 @@ describe("addMembersToGroup", () => {
     expect(result.data).toEqual(addMembersToGroupExamplePayload.data);
   });
 
+  test("splits the comma-separated Member IDs when Dynamic Member IDs is blank", async () => {
+    const scope = nock(HOST)
+      .patch(PATH, {
+        "members@odata.bind": [
+          `${HOST}/v1.0/directoryObjects/${FIRST_MEMBER_ID}`,
+          `${HOST}/v1.0/directoryObjects/${SECOND_MEMBER_ID}`,
+        ],
+      })
+      .reply(204);
+
+    await invoke(addMembersToGroup, {
+      connection,
+      groupId: GROUP_ID,
+      memberIdsString: `${FIRST_MEMBER_ID},${SECOND_MEMBER_ID}`,
+      memberIds: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("keeps the space after a comma inside the bound member ID (current behavior)", async () => {
+    const scope = nock(HOST)
+      .patch(PATH, {
+        "members@odata.bind": [
+          `${HOST}/v1.0/directoryObjects/${FIRST_MEMBER_ID}`,
+          `${HOST}/v1.0/directoryObjects/ ${SECOND_MEMBER_ID}`,
+        ],
+      })
+      .reply(204);
+
+    await invoke(addMembersToGroup, {
+      connection,
+      groupId: GROUP_ID,
+      memberIdsString: `${FIRST_MEMBER_ID}, ${SECOND_MEMBER_ID}`,
+      memberIds: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("passes a member given as a full URL through unchanged", async () => {
+    const memberUrl = `${HOST}/v1.0/users/${FIRST_MEMBER_ID}`;
+    const scope = nock(HOST)
+      .patch(PATH, { "members@odata.bind": [memberUrl] })
+      .reply(204);
+
+    await invoke(addMembersToGroup, {
+      connection,
+      groupId: GROUP_ID,
+      memberIdsString: undefined,
+      memberIds: [memberUrl],
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("rejects a call with no member IDs and sends no request", async () => {
+    const scope = nock(HOST).patch(PATH).reply(204);
+
+    await expect(
+      invoke(addMembersToGroup, {
+        connection,
+        groupId: GROUP_ID,
+        memberIdsString: undefined,
+        memberIds: undefined,
+      }),
+    ).rejects.toThrow("No member IDs provided.");
+    expect(scope.isDone()).toBe(false);
+  });
+
   test("surfaces the failure when the group rejects the members", async () => {
     nock(HOST)
       .patch(PATH)

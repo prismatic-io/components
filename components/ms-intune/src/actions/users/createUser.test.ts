@@ -57,6 +57,74 @@ describe("createUser", () => {
     expect(result.data).toEqual(createdUser);
   });
 
+  test("posts only the required user fields when Additional Properties is blank", async () => {
+    const scope = nock(HOST)
+      .post(PATH, {
+        accountEnabled: true,
+        displayName: "Adele Vance",
+        passwordProfile: {
+          forceChangePasswordNextSignIn: true,
+          password: "xWwvJ]6NMw+bWH-d",
+        },
+        mailNickname: "AdeleV",
+        userPrincipalName: "AdeleV@contoso.com",
+      })
+      .reply(201, createdUser);
+
+    await invoke(createUser, {
+      ...baseParams,
+      additionalProperties: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("sends false for Account Enabled and Force Change Password when they are off", async () => {
+    const scope = nock(HOST)
+      .post(PATH, {
+        accountEnabled: false,
+        displayName: "Adele Vance",
+        passwordProfile: {
+          forceChangePasswordNextSignIn: false,
+          password: "xWwvJ]6NMw+bWH-d",
+        },
+        mailNickname: "AdeleV",
+        userPrincipalName: "AdeleV@contoso.com",
+      })
+      .reply(201, createdUser);
+
+    await invoke(createUser, {
+      ...baseParams,
+      accountEnabled: false,
+      forceChangePasswordNextSignIn: false,
+      additionalProperties: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("lets Additional Properties override a field set by a dedicated input (current behavior)", async () => {
+    const scope = nock(HOST)
+      .post(PATH, {
+        accountEnabled: true,
+        displayName: "Overridden Name",
+        passwordProfile: {
+          forceChangePasswordNextSignIn: true,
+          password: "xWwvJ]6NMw+bWH-d",
+        },
+        mailNickname: "AdeleV",
+        userPrincipalName: "AdeleV@contoso.com",
+      })
+      .reply(201, createdUser);
+
+    await invoke(createUser, {
+      ...baseParams,
+      additionalProperties: { displayName: "Overridden Name" },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the API rejects the new user", async () => {
     nock(HOST)
       .post(PATH)

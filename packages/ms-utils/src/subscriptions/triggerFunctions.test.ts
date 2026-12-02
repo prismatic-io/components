@@ -1,8 +1,16 @@
 import {
+  GRAPH_SUBSCRIPTION_MAX_MINUTES,
+  MAX_SUBSCRIPTION_EXPIRATION_MINUTES,
+} from "./constants";
+import {
+  createMsWebhookPerformFN,
   deleteSubscriptionTrigger,
   replaceSubscriptionOnDeploy,
 } from "./triggerFunctions";
 
+const NOW = new Date("2026-11-24T12:00:00.000Z");
+const MS_PER_MINUTE = 60 * 1000;
+const DIRECTORY_RENEWAL_MINUTES = 41750;
 const FLOW_KEY = "SW5zdGFuY2VGbG93";
 const WEBHOOK_URL = `https://hooks.example.com/trigger/${FLOW_KEY}`;
 const OTHER_URL = "https://hooks.example.com/trigger/T3RoZXJGbG93";
@@ -338,5 +346,196 @@ describe("deleteSubscriptionTrigger", () => {
       "/subscriptions/app-only-sub",
       "/subscriptions/visible-sub",
     ]);
+  });
+});
+
+describe("createMsWebhookPerformFN on a scheduled run", () => {
+  const params = { connection: { key: "oauth" }, changeType: "updated" };
+
+  const minutesFromNow = (minutes: number): string =>
+    new Date(NOW.getTime() + minutes * MS_PER_MINUTE).toISOString();
+
+  const scheduledPayload = () => ({
+    headers: { "prismatic-invoke-type": "Scheduled" },
+    queryParameters: {},
+    body: { data: undefined },
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(NOW);
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it("renews the stored subscription up to the renewal ceiling it is given", async () => {
+    const client = createMockClient([]);
+    client.patch.mockResolvedValue({
+      data: subscription("sub-1", WEBHOOK_URL),
+    });
+    const perform = createMsWebhookPerformFN({
+      createClient: () => client as never,
+      renewalExpirationMinutes: DIRECTORY_RENEWAL_MINUTES,
+      maxRenewalMinutes: GRAPH_SUBSCRIPTION_MAX_MINUTES.DIRECTORY,
+    });
+
+    const result = await perform(
+      createContext({ [FLOW_KEY]: "sub-1" }) as never,
+      scheduledPayload(),
+      params,
+    );
+
+    expect(client.patch).toHaveBeenCalledTimes(1);
+    expect(client.patch).toHaveBeenCalledWith("/subscriptions/sub-1", {
+      expirationDateTime: minutesFromNow(DIRECTORY_RENEWAL_MINUTES),
+    });
+    expect(result.branch).toBe("Scheduled Renewal");
+  });
+
+  it("keeps the conservative cap when no renewal ceiling is given", async () => {
+    const client = createMockClient([]);
+    client.patch.mockResolvedValue({
+      data: subscription("sub-1", WEBHOOK_URL),
+    });
+    const perform = createMsWebhookPerformFN({
+      createClient: () => client as never,
+      renewalExpirationMinutes: DIRECTORY_RENEWAL_MINUTES,
+    });
+
+    await perform(
+      createContext({ [FLOW_KEY]: "sub-1" }) as never,
+      scheduledPayload(),
+      params,
+    );
+
+    expect(client.patch).toHaveBeenCalledWith("/subscriptions/sub-1", {
+      expirationDateTime: minutesFromNow(MAX_SUBSCRIPTION_EXPIRATION_MINUTES),
+    });
+  });
+
+  it("creates a subscription and stores its ID when none is left to renew", async () => {
+    const client = createMockClient([]);
+    client.patch.mockRejectedValue(httpError(404));
+    const recreateSubscription = jest
+      .fn()
+      .mockResolvedValue(subscription("recreated", WEBHOOK_URL));
+    const context = createContext({ [FLOW_KEY]: "lapsed" });
+    const perform = createMsWebhookPerformFN({
+      createClient: () => client as never,
+      renewalExpirationMinutes: DIRECTORY_RENEWAL_MINUTES,
+      maxRenewalMinutes: GRAPH_SUBSCRIPTION_MAX_MINUTES.DIRECTORY,
+      recreateSubscription,
+    });
+
+    const result = await perform(context as never, scheduledPayload(), params);
+
+    expect(recreateSubscription).toHaveBeenCalledTimes(1);
+    expect(recreateSubscription).toHaveBeenCalledWith(
+      client,
+      context,
+      params,
+      minutesFromNow(DIRECTORY_RENEWAL_MINUTES),
+    );
+    expect(result.branch).toBe("Scheduled Renewal");
+    expect(result.crossFlowState).toEqual({
+      [FLOW_KEY]: "recreated",
+      [UNDELETED_KEY]: "lapsed",
+    });
+  });
+
+  it("keeps every earlier subscription ID for the delete handler when it creates a new one", async () => {
+    const client = createMockClient([]);
+    client.patch.mockRejectedValue(httpError(403));
+    const recreateSubscription = jest
+      .fn()
+      .mockResolvedValue(subscription("recreated", WEBHOOK_URL));
+    const perform = createMsWebhookPerformFN({
+      createClient: () => client as never,
+      renewalExpirationMinutes: DIRECTORY_RENEWAL_MINUTES,
+      maxRenewalMinutes: GRAPH_SUBSCRIPTION_MAX_MINUTES.DIRECTORY,
+      recreateSubscription,
+    });
+
+    const result = await perform(
+      createContext({
+        [FLOW_KEY]: "other-principal-sub",
+        [UNDELETED_KEY]: "older-sub",
+      }) as never,
+      scheduledPayload(),
+      params,
+    );
+
+    expect(result.crossFlowState).toEqual({
+      [FLOW_KEY]: "recreated",
+      [UNDELETED_KEY]: "other-principal-sub,older-sub",
+    });
+  });
+
+  it("stores no earlier ID when the flow had none", async () => {
+    const client = createMockClient([]);
+    const recreateSubscription = jest
+      .fn()
+      .mockResolvedValue(subscription("recreated", WEBHOOK_URL));
+    const perform = createMsWebhookPerformFN({
+      createClient: () => client as never,
+      renewalExpirationMinutes: DIRECTORY_RENEWAL_MINUTES,
+      maxRenewalMinutes: GRAPH_SUBSCRIPTION_MAX_MINUTES.DIRECTORY,
+      recreateSubscription,
+    });
+
+    const result = await perform(
+      createContext() as never,
+      scheduledPayload(),
+      params,
+    );
+
+    expect(client.patch).not.toHaveBeenCalled();
+    expect(result.crossFlowState).toEqual({
+      [FLOW_KEY]: "recreated",
+      [UNDELETED_KEY]: "",
+    });
+  });
+
+  it("does not create a subscription when one was renewed", async () => {
+    const client = createMockClient([]);
+    client.patch.mockResolvedValue({
+      data: subscription("sub-1", WEBHOOK_URL),
+    });
+    const recreateSubscription = jest.fn();
+    const perform = createMsWebhookPerformFN({
+      createClient: () => client as never,
+      renewalExpirationMinutes: DIRECTORY_RENEWAL_MINUTES,
+      maxRenewalMinutes: GRAPH_SUBSCRIPTION_MAX_MINUTES.DIRECTORY,
+      recreateSubscription,
+    });
+
+    const result = await perform(
+      createContext({ [FLOW_KEY]: "sub-1" }) as never,
+      scheduledPayload(),
+      params,
+    );
+
+    expect(recreateSubscription).not.toHaveBeenCalled();
+    expect(result.crossFlowState).toBeUndefined();
+  });
+
+  it("creates nothing when none is left to renew and no recreate callback is given", async () => {
+    const client = createMockClient([]);
+    client.patch.mockRejectedValue(httpError(404));
+    const perform = createMsWebhookPerformFN({
+      createClient: () => client as never,
+      renewalExpirationMinutes: DIRECTORY_RENEWAL_MINUTES,
+    });
+
+    const result = await perform(
+      createContext({ [FLOW_KEY]: "lapsed" }) as never,
+      scheduledPayload(),
+      params,
+    );
+
+    expect(client.post).not.toHaveBeenCalled();
+    expect(result.branch).toBe("Scheduled Renewal");
+    expect(result.crossFlowState).toBeUndefined();
   });
 });

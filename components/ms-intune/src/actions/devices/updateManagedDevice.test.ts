@@ -52,6 +52,45 @@ describe("updateManagedDevice", () => {
     expect(result.data).toEqual(updateReply);
   });
 
+  test("sends only the OData type when every optional input is blank", async () => {
+    const scope = nock(HOST)
+      .patch(PATH, { "@odata.type": ODATA_TYPES.MANAGED_DEVICE })
+      .reply(200, updateReply);
+
+    await invoke(updateManagedDevice, {
+      connection,
+      managedDeviceId: DEVICE_ID,
+      managedDeviceName: undefined,
+      notes: undefined,
+      extraFields: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("lets Extra Fields override the OData type and a dedicated input (current behavior)", async () => {
+    const scope = nock(HOST)
+      .patch(PATH, {
+        "@odata.type": "#microsoft.graph.somethingElse",
+        managedDeviceName: DEVICE_NAME,
+        notes: "From extra fields",
+      })
+      .reply(200, updateReply);
+
+    await invoke(updateManagedDevice, {
+      connection,
+      managedDeviceId: DEVICE_ID,
+      managedDeviceName: DEVICE_NAME,
+      notes: NOTES,
+      extraFields: {
+        "@odata.type": "#microsoft.graph.somethingElse",
+        notes: "From extra fields",
+      },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the update is rejected", async () => {
     nock(HOST)
       .patch(PATH)

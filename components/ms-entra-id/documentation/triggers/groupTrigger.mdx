@@ -5,12 +5,14 @@ This trigger receives [change notifications](https://learn.microsoft.com/en-us/g
 When this trigger is used in a flow:
 
 - **On Instance Deploy**: The trigger automatically creates a [subscription](https://learn.microsoft.com/en-us/graph/api/subscription-post-subscriptions?view=graph-rest-1.0) in Microsoft Graph for group change notifications, pointing to the instance's unique webhook URL. On a redeploy, it creates a new subscription from the current inputs and connection, then removes the previous one, so a changed **Change Type** or connection takes effect. If Microsoft Graph refuses to delete the previous subscription, for example because it belongs to another account than the new connection, both subscriptions deliver notifications until the old one is deleted: the trigger retries the delete on every later deploy and when the instance is deleted, and Microsoft Graph removes the old subscription when it expires.
+- **On Scheduled Execution**: The trigger renews the subscription before it expires, or creates a new one if it has already lapsed. Set a schedule on the trigger to keep notifications flowing.
 - **On Instance Deletion**: The trigger automatically removes all subscriptions associated with the instance's webhook URL.
 
-The trigger uses two branches to handle incoming requests:
+The trigger uses three branches:
 
 - **URL Validation**: Automatically responds to Microsoft Graph's [validation handshake](https://learn.microsoft.com/en-us/graph/change-notifications-overview) when the subscription is created or renewed.
 - **Notification**: Routes all group change notification payloads for processing.
+- **Scheduled Renewal**: Activated when the trigger runs on its configured schedule. The trigger renews the subscription, or creates a new one if none remains. No steps are required on this branch.
 
 #### Configuration
 
@@ -18,7 +20,7 @@ Configure the following inputs:
 
 - **Connection**: The OAuth 2.0 connection to Microsoft Entra ID.
 - **Change Type**: The types of changes to monitor. Select "Created / Updated / Soft Deleted" for standard change tracking, or "Permanently Deleted" for hard-delete notifications.
-- **Expiration Date Time**: Optional. The date and time when the subscription expires. If not specified, defaults to 29 days from creation. The subscription must be reactivated after expiration.
+- **Expiration Date Time**: Optional. The date and time when the subscription expires. If not specified, defaults to 29 days from creation. Set a schedule on the trigger to renew the subscription before it expires. Each scheduled renewal extends the subscription to just under the 29-day maximum, regardless of this date.
 
 #### Event Types
 
@@ -63,5 +65,6 @@ Refer to the [Microsoft Graph change notifications documentation](https://learn.
 
 #### Notes
 
-- Group subscriptions have a maximum lifetime of 29 days (41,760 minutes). The trigger sets this as the default expiration when no custom value is provided.
+- Group subscriptions have a maximum lifetime of 29 days (41,760 minutes). The trigger defaults to 10 minutes under that maximum when no custom value is provided.
 - Each instance deploy replaces the subscription with a new one. When **Expiration Date Time** is empty, this restarts the 29-day expiration window.
+- Configure the trigger with a schedule (for example, daily) so it renews the subscription before it expires. Each renewal extends the subscription to 10 minutes under the 41,760-minute maximum, whatever **Expiration Date Time** was set at deploy, so any schedule shorter than that keeps it active. Without a schedule, notifications stop when the subscription expires, until the next deploy.

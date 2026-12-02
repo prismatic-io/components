@@ -6,7 +6,11 @@ import {
   util,
 } from "@prismatic-io/spectral";
 import type { HttpClient } from "@prismatic-io/spectral/http";
-import { TriggerBranches } from "../constants";
+import {
+  createSubscriptionTrigger,
+  type RecreateSubscriptionCallback,
+} from "ms-utils";
+import { type SubscriptionResources, TriggerBranches } from "../constants";
 import type { Subscription } from "../types";
 import { getValues } from "./pagination";
 
@@ -48,6 +52,20 @@ export const addMinutesToDate = (
 
   return formattedDate;
 };
+
+export const recreateSubscription =
+  (resource: SubscriptionResources): RecreateSubscriptionCallback =>
+  (client, context, params, expirationDateTime) =>
+    createSubscriptionTrigger(
+      client,
+      {
+        resource,
+        changeType: util.types.toString(params.changeType),
+        expirationDateTime,
+        allowDuplicates: true,
+      },
+      context,
+    );
 
 export const removeSubscriptions = async (
   client: HttpClient,

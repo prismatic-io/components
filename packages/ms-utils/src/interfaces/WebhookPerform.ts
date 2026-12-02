@@ -5,6 +5,7 @@ import type {
   BoundaryHttpClient as HttpClient,
   BoundaryHttpResponse as HttpResponse,
 } from "./boundary";
+import type { GraphSubscription } from "./Subscriptions";
 
 export interface SubscriptionNotification {
   subscriptionId: string;
@@ -33,9 +34,18 @@ export type ResourceFetchCallback = (
   params: Record<string, unknown>,
 ) => Promise<{ key: string; data: Record<string, unknown> } | undefined>;
 
+export type RecreateSubscriptionCallback = (
+  client: HttpClient,
+  context: ActionContext,
+  params: Record<string, unknown>,
+  expirationDateTime: string,
+) => Promise<GraphSubscription>;
+
 export interface CreateMsWebhookPerformOptions {
   createClient: (connection: Connection, debug: boolean) => HttpClient;
   renewalExpirationMinutes: number;
+  maxRenewalMinutes?: number;
+  recreateSubscription?: RecreateSubscriptionCallback;
   fetchResourceData?: ResourceFetchCallback;
 }
 

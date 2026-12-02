@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-intune";
   public: true;
@@ -3432,15 +3429,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       expirationDateTime: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
-        comments: string;
         example: string;
         placeholder: string;
         clean: (value: unknown) => string | undefined;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, import("@prismatic-io/spectral").TriggerBranchingResult<import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>>, import("@prismatic-io/spectral").Inputs>;
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, {
+      payload: import("@prismatic-io/spectral").TriggerPayload;
+      branch: string;
+    }, import("@prismatic-io/spectral").Inputs>;
   };
 }>;
 export = _default;

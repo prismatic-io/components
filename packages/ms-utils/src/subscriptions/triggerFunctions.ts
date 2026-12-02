@@ -251,7 +251,13 @@ export const triggerPerformFN = async <TPayload extends BoundaryTriggerPayload>(
 export const createMsWebhookPerformFN = (
   options: CreateMsWebhookPerformOptions,
 ) => {
-  const { createClient, renewalExpirationMinutes, fetchResourceData } = options;
+  const {
+    createClient,
+    renewalExpirationMinutes,
+    maxRenewalMinutes,
+    recreateSubscription,
+    fetchResourceData,
+  } = options;
 
   return async <TPayload extends BoundaryTriggerPayload>(
     context: ActionContext,
@@ -286,16 +292,49 @@ export const createMsWebhookPerformFN = (
       );
       const webhookUrl = context.webhookUrls[context.flow.name];
       const flowKey = getBase64FromUrl(webhookUrl);
-      const storedSubscriptionId = context.crossFlowState[flowKey] as
-        | string
-        | undefined;
+      const storedSubscriptionId = util.types.toString(
+        context.crossFlowState[flowKey],
+      );
 
       const result = await scheduledRenewalFN(
         client,
         storedSubscriptionId,
         webhookUrl,
         renewalExpirationMinutes,
+        maxRenewalMinutes,
       );
+
+      if (result.renewedCount === 0 && recreateSubscription) {
+        const subscription = await recreateSubscription(
+          client,
+          context,
+          params,
+          calculateExpirationDateTime(
+            renewalExpirationMinutes,
+            maxRenewalMinutes,
+          ),
+        );
+        const undeletedKey = `${flowKey}${UNDELETED_SUBSCRIPTIONS_KEY_SUFFIX}`;
+        const earlierIds = [
+          storedSubscriptionId,
+          ...readSubscriptionIds(context.crossFlowState[undeletedKey]),
+        ].filter(
+          (id, index, ids) =>
+            id && id !== subscription.id && ids.indexOf(id) === index,
+        );
+        context.logger.info(
+          `No subscription left to renew for this flow; created ${subscription.id}`,
+        );
+        return {
+          payload,
+          response,
+          branch: "Scheduled Renewal",
+          crossFlowState: {
+            [flowKey]: subscription.id,
+            [undeletedKey]: earlierIds.join(SUBSCRIPTION_ID_SEPARATOR),
+          },
+        };
+      }
 
       context.logger.info(
         `Renewed ${result.renewedCount} subscription(s)${result.usedUrlFallback ? " via URL fallback" : ""}`,

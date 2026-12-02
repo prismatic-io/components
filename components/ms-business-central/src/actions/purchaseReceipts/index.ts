@@ -1,5 +1,5 @@
-import { getPurchaseReceipt } from "./get";
-import { listPurchaseReceipts } from "./list";
+import { getPurchaseReceipt } from "./getPurchaseReceipt";
+import { listPurchaseReceipts } from "./listPurchaseReceipts";
 
 export default {
   getPurchaseReceipt,

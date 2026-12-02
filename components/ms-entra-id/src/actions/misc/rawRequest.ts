@@ -2,7 +2,7 @@ import { action } from "@prismatic-io/spectral";
 import { sendRawRequest } from "@prismatic-io/spectral/http";
 import { API_URL } from "../../constants";
 import { rawRequestInputs as inputs } from "../../inputs/misc";
-import { validateConnection } from "../../util";
+import { getAccessToken, validateConnection } from "../../util";
 
 export const rawRequest = action({
   display: {
@@ -12,9 +12,8 @@ export const rawRequest = action({
   performSafety: "notAllowed",
   perform: async (_context, { connection, ...httpClientInputs }) => {
     validateConnection(connection);
-    const token = connection?.token?.access_token;
     const headers = {
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${getAccessToken(connection)}`,
     };
 
     const { data } = await sendRawRequest(API_URL, httpClientInputs, headers);

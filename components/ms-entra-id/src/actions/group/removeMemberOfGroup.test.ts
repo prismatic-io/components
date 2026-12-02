@@ -46,4 +46,18 @@ describe("removeMemberOfGroup", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("sends a member ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash and loses /$ref (current behavior)", async () => {
+    const scope = mockGraph()
+      .delete(
+        (path) => path === `${API_PATH}/groups/${GROUP_ID}/members/O'Brien%20`,
+      )
+      .reply(204);
+    await invoke(removeMemberOfGroup, {
+      connection,
+      groupId: GROUP_ID,
+      memberId: "O'Brien #1?",
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

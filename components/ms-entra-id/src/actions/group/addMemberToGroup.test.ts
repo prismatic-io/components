@@ -46,4 +46,16 @@ describe("addMemberToGroup", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("sends a group ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash and loses /members/$ref (current behavior)", async () => {
+    const scope = mockGraph()
+      .post((path) => path === `${API_PATH}/groups/O'Brien%20`)
+      .reply(204);
+    await invoke(addMemberToGroup, {
+      connection,
+      groupId: "O'Brien #1?",
+      groupMemberOdataId: MEMBER_ODATA_ID,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

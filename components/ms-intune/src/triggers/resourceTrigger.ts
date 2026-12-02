@@ -1,29 +1,41 @@
 import { trigger } from "@prismatic-io/spectral";
 import {
+  createMsWebhookPerformFN,
   deleteSubscriptionTrigger,
   replaceSubscriptionOnDeploy,
 } from "ms-utils";
 import { createClient } from "../client";
-import { MISSING_CHANGE_TYPE_MESSAGE, TriggerBranches } from "../constants";
+import {
+  MAX_MINUTES_EXPIRATION_USERS_GROUPS_SUBSCRIPTION,
+  MISSING_CHANGE_TYPE_MESSAGE,
+  RENEWAL_EXPIRATION_MINUTES,
+  TriggerBranches,
+} from "../constants";
 import { resourceTriggerExamplePayload } from "../examplePayloads";
 import { resourceTriggerInputs } from "../inputs";
-import { getExpirationDate, triggerPerformFunction } from "../util";
+import { getExpirationDate, recreateSubscription } from "../util";
 
 export const resourceTrigger = trigger({
   display: {
     label: "Resource Change",
     description:
-      "Receive resource change notifications from Microsoft Intune. Handles URL validation challenges automatically and manages webhook subscriptions on deploy and deletion.",
+      "Receive resource change notifications from Microsoft Intune. Handles URL validation challenges automatically and manages webhook subscriptions on deploy and deletion. Supports scheduled renewal to keep the subscription active.",
   },
-  scheduleSupport: "invalid",
+  scheduleSupport: "valid",
   synchronousResponseSupport: "invalid",
   allowsBranching: true,
   inputs: resourceTriggerInputs,
   staticBranchNames: [
     TriggerBranches.Notification,
     TriggerBranches.URLValidation,
+    TriggerBranches.ScheduledRenewal,
   ],
-  perform: triggerPerformFunction,
+  perform: createMsWebhookPerformFN({
+    createClient,
+    renewalExpirationMinutes: RENEWAL_EXPIRATION_MINUTES,
+    maxRenewalMinutes: MAX_MINUTES_EXPIRATION_USERS_GROUPS_SUBSCRIPTION,
+    recreateSubscription: recreateSubscription(),
+  }),
   examplePayload: resourceTriggerExamplePayload,
   webhookLifecycleHandlers: {
     create: async (
@@ -40,7 +52,10 @@ export const resourceTrigger = trigger({
         {
           resource,
           changeType: changeType.join(","),
-          expirationDateTime: getExpirationDate(expirationDateTime),
+          expirationDateTime: getExpirationDate(
+            expirationDateTime,
+            RENEWAL_EXPIRATION_MINUTES,
+          ),
         },
         context,
       );

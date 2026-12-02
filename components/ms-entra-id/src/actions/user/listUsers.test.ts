@@ -54,4 +54,19 @@ describe("listUsers", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("sends only the $count default and no consistency header when every optional input is left blank", async () => {
+    const scope = mockGraph()
+      .matchHeader("ConsistencyLevel", (value) => value === undefined)
+      .get(`${API_PATH}/users`)
+      .query({ $count: "false" })
+      .reply(200, listUsersExamplePayload.data);
+    await invoke(listUsers, {
+      connection,
+      getAllPaginatedResults: false,
+      odataQueryParams: emptyOdataQueryParams,
+      eventualConsistencyLevelHeader: false,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

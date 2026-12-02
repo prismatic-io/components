@@ -1,19 +1,16 @@
 import { dataSource } from "@prismatic-io/spectral";
 import { getMsBusinessCentralClient } from "../client";
-import { companyId } from "../inputs/accounts/getAccountsInputs";
-import { connectionInput } from "../inputs/general";
-import type { MultipleItemsResponse, PurchaseReceiptLine } from "../interfaces";
-import { toSortedPicklist } from "./helpers";
+import { selectPurchaseReceiptLineExamplePayload } from "../examplePayloads";
+import { selectPurchaseReceiptLineInputs } from "../inputs/dataSources";
+import type { MultipleItemsResponse, PurchaseReceiptLine } from "../types";
+import { toSortedPicklist } from "../utils";
 
 export const selectPurchaseReceiptLine = dataSource({
   display: {
     label: "Select Purchase Receipt Line",
-    description: "A picklist of purchase receipt lines in your Business Central organization.",
+    description: "A picklist of purchase receipt lines in the Business Central organization.",
   },
-  inputs: {
-    connection: connectionInput,
-    companyId: { ...companyId, dataSource: undefined },
-  },
+  inputs: selectPurchaseReceiptLineInputs,
   perform: async (context, { connection, companyId }) => {
     const client = getMsBusinessCentralClient(connection, context, false);
     const { data } = await client.get<MultipleItemsResponse<PurchaseReceiptLine[]>>(
@@ -28,7 +25,5 @@ export const selectPurchaseReceiptLine = dataSource({
     };
   },
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [{ label: "10000 - ATHENS Desk", key: "5d115c9c-44e3-ea11-bb43-000d3a2feca1" }],
-  },
+  examplePayload: selectPurchaseReceiptLineExamplePayload,
 });

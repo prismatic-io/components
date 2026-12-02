@@ -12,6 +12,8 @@ export const paginateResults = async (
     let nextLink = url;
     let lastResponse = null;
     let firstRequest = true;
+    let isFirstPage = true;
+    let count: unknown;
     let paramsToSend = params;
     do {
       if (
@@ -29,14 +31,19 @@ export const paginateResults = async (
         params: paramsToSend,
       });
       const { value, ...rest } = data;
+      if (isFirstPage) {
+        count = rest["@odata.count"];
+        isFirstPage = false;
+      }
       lastResponse = rest;
       results.push(...value);
       nextLink = data["@odata.nextLink"];
     } while (nextLink);
-    return {
-      value: results,
-      ...lastResponse,
-    };
+    const merged: GraphResponseData = { value: results, ...lastResponse };
+    if (count !== undefined) {
+      merged["@odata.count"] = count;
+    }
+    return merged;
   }
   const { data } = await client.get(url, {
     params,

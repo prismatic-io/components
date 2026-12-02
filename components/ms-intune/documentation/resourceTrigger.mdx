@@ -5,16 +5,18 @@ The Resource Trigger monitors Microsoft Intune resources for changes using Micro
 This trigger uses lifecycle webhook handlers to automatically manage Microsoft Graph subscriptions:
 
 - **On Deploy**: When the instance is deployed, a subscription is automatically created for the selected resource and change types. On a redeploy, the trigger creates a new subscription from the current inputs and connection, then removes the previous ones, so a changed **Resource**, **Change Type** or connection takes effect. If Microsoft Graph refuses to delete a previous subscription, for example because it belongs to another account than the new connection, both subscriptions deliver notifications until the old one is deleted: the trigger retries the delete on every later deploy and when the instance is deleted, and Microsoft Graph removes the old subscription when it expires.
+- **On Scheduled Execution**: When the trigger runs on a schedule, it renews the subscription before it expires, or creates a new one if it has already lapsed. Set a schedule on the trigger to keep notifications flowing
 - **On Delete**: When the instance is deleted, all subscriptions associated with the webhook URL are automatically removed
 
 #### Branches
 
-This trigger uses two branches to handle different types of incoming requests:
+This trigger uses three branches:
 
 | Branch | Description |
 |--------|-------------|
 | **Notification** | Receives actual change notifications when the monitored resource changes |
 | **URL Validation** | Handles Microsoft Graph validation requests when subscriptions are created |
+| **Scheduled Renewal** | Runs when the trigger fires on its configured schedule. The trigger renews the subscription, or creates a new one if none remains. No steps are required on this branch |
 
 #### Configuration
 
@@ -22,9 +24,13 @@ This trigger uses two branches to handle different types of incoming requests:
 |-------|-------------|
 | **Resource** | The Microsoft Graph resource to monitor (e.g., `users`, `groups`) |
 | **Change Type** | The types of changes to monitor. Multiple selections allowed: `created`, `updated`, `deleted` |
-| **Expiration Date Time** | Optional. When the subscription expires. Defaults to 29 days from deploy |
+| **Expiration Date Time** | Optional. When the subscription expires. Defaults to just under 29 days from deploy. Each scheduled renewal extends the subscription to just under the 29-day maximum for users and groups, regardless of this date |
 
 Each instance deploy replaces the subscription with a new one. When **Expiration Date Time** is empty, this restarts the expiration window.
+
+Configure the trigger with a schedule (for example, daily) so it renews the subscription before it expires. Each renewal extends the subscription to 10 minutes under the 41,760-minute maximum for users and groups, so any schedule shorter than that keeps it active. Without a schedule, notifications stop when the subscription expires, until the next deploy.
+
+Scheduled renewal requests just under the users and groups maximum. That is longer than Microsoft Graph supports for resources with a shorter subscription lifetime, so renewal is not supported for those.
 
 #### Supported Resources
 

@@ -1,5 +1,5 @@
-import { getGeneralLedgerEntry } from "./get";
-import { listGeneralLedgerEntries } from "./list";
+import { getGeneralLedgerEntry } from "./getGeneralLedgerEntry";
+import { listGeneralLedgerEntries } from "./listGeneralLedgerEntries";
 
 export default {
   listGeneralLedgerEntries,

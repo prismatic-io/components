@@ -78,9 +78,13 @@ export const NO_RESPONSE_SUCCESSFUL_PAYLOAD = "Action successfully completed.";
 export enum TriggerBranches {
   Notification = "Notification",
   URLValidation = "URL Validation",
+  ScheduledRenewal = "Scheduled Renewal",
 }
 
 export const MAX_MINUTES_EXPIRATION_USERS_GROUPS_SUBSCRIPTION = 41760;
+export const RENEWAL_MARGIN_MINUTES = 10;
+export const RENEWAL_EXPIRATION_MINUTES =
+  MAX_MINUTES_EXPIRATION_USERS_GROUPS_SUBSCRIPTION - RENEWAL_MARGIN_MINUTES;
 
 export const MISSING_CHANGE_TYPE_MESSAGE = "Select at least one Change Type.";
 

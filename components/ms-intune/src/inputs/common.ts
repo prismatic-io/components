@@ -102,10 +102,10 @@ export const $search = input({
   label: "Search",
   type: "string",
   comments:
-    "Returns results based on search criteria. Use format 'property:value' for specific searches.",
+    'Returns results based on search criteria. Each clause is "property:value" enclosed in double quotes; join clauses with AND or OR outside the quotes.',
   required: false,
   placeholder: "Enter search query",
-  example: "displayName:Marketing",
+  example: '"displayName:Marketing"',
   clean: cleanStringInput,
 });
 
@@ -258,7 +258,7 @@ export const expirationDateTime = input({
   comments:
     "The date and time when the webhook subscription expires in UTC format (ISO 8601). The maximum duration varies by resource type. [Learn more](https://learn.microsoft.com/en-us/graph/api/resources/subscription?view=graph-rest-1.0)",
   example: "2025-12-31T23:59:59.0000000Z",
-  placeholder: "Enter expiration date/time",
+  placeholder: "Enter expiration date/time (ISO 8601)",
   clean: cleanStringInput,
 });
 

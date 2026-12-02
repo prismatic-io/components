@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import type { BusinessCentralRecord, PollingState } from "../interfaces";
+import type { BusinessCentralRecord, PollingState } from "../types";
 import { lookBackDateClean, resolveRecordChanges } from "../utils";
 import { pollChangesTrigger } from "./pollChangesTrigger";
 

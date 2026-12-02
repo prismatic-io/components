@@ -1,15 +1,17 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { getCompanyInformationOutputSchema } from "../../outputSchemas";
 import { getMsBusinessCentralClient } from "../../client";
 import { getCompanyInformationExamplePayload } from "../../examplePayloads";
-import { companyId } from "../../inputs/accounts/getAccountsInputs";
-import { connectionInput } from "../../inputs/general";
-import type { CompanyInformation } from "../../interfaces";
+import { getCompanyInformationInputs } from "../../inputs";
+import type { CompanyInformation } from "../../types";
 
 export const getCompanyInformation = action({
+  outputSchema: outputSchema({ type: "actionOutput", schema: getCompanyInformationOutputSchema }),
   display: {
     label: "Get Company Information",
-    description: "Get information about a company in your Business Central organization.",
+    description: "Get information about a company in the Business Central organization.",
   },
+  performSafety: "notAllowed",
   perform: async (context, { companyId, connection }) => {
     const client = getMsBusinessCentralClient(connection, context, context.debug.enabled);
 
@@ -19,9 +21,7 @@ export const getCompanyInformation = action({
 
     return { data };
   },
-  inputs: {
-    connection: connectionInput,
-    companyId,
-  },
+  examplePerform: async () => getCompanyInformationExamplePayload,
+  inputs: getCompanyInformationInputs,
   examplePayload: getCompanyInformationExamplePayload,
 });

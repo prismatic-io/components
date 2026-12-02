@@ -41,5 +41,6 @@ export const createClient = (
   createAxiosClient({
     baseUrl: getBaseUrl(useBeta),
     headers: getAuthHeaders(connection),
+    responseType: "json",
     debug,
   });

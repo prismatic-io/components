@@ -1,4 +1,6 @@
-import { trigger } from "@prismatic-io/spectral";
+import { type HttpResponse, trigger, util } from "@prismatic-io/spectral";
+import { webhookReceiverExamplePayload } from "../examplePayloads";
+import { webhookReceiverInputs } from "../inputs";
 
 export const webhookReceiver = trigger({
   display: {
@@ -9,14 +11,18 @@ export const webhookReceiver = trigger({
   scheduleSupport: "invalid",
   synchronousResponseSupport: "invalid",
   allowsBranching: false,
+  examplePayload: webhookReceiverExamplePayload,
   perform: async (_context, payload) => {
-    return Promise.resolve({
-      payload,
-      response: {
-        statusCode: 200,
-        contentType: "text/plain; charset=utf-8",
-      },
-    });
+    const rawValidationToken = payload.queryParameters?.validationToken;
+    const validationToken = util.types.toString(rawValidationToken);
+
+    const response: HttpResponse = {
+      statusCode: 200,
+      contentType: "text/plain; charset=utf-8",
+      body: validationToken,
+    };
+
+    return Promise.resolve({ payload, response });
   },
-  inputs: {},
+  inputs: webhookReceiverInputs,
 });

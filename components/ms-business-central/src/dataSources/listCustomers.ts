@@ -1,14 +1,14 @@
 import { dataSource } from "@prismatic-io/spectral";
 import { getMsBusinessCentralClient } from "../client";
-import { companyId } from "../inputs/accounts/getAccountsInputs";
-import { connectionInput } from "../inputs/general";
-import type { Customer, MultipleItemsResponse } from "../interfaces";
-import { toSortedPicklist } from "./helpers";
+import { listCustomersDataSourceExamplePayload } from "../examplePayloads";
+import { listCustomersInputs } from "../inputs/dataSources";
+import type { Customer, MultipleItemsResponse } from "../types";
+import { toSortedPicklist } from "../utils";
 
 export const listCustomers = dataSource({
   display: {
     label: "Select Customers",
-    description: "A picklist of customer objects in your Business Central organization.",
+    description: "A picklist of customer objects in the Business Central organization.",
   },
   perform: async (context, { connection, companyId }) => {
     const client = getMsBusinessCentralClient(connection, context, false);
@@ -23,12 +23,7 @@ export const listCustomers = dataSource({
       })),
     };
   },
-  inputs: {
-    connection: connectionInput,
-    companyId: { ...companyId, dataSource: undefined },
-  },
+  inputs: listCustomersInputs,
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [{ label: "Adatum Corporation", key: "5d115c9c-44e3-ea11-bb43-000d3a2feca1" }],
-  },
+  examplePayload: listCustomersDataSourceExamplePayload,
 });

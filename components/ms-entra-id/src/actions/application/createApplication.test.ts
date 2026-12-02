@@ -38,4 +38,16 @@ describe("createApplication", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("omits every optional input from the body when left blank", async () => {
+    const scope = mockGraph()
+      .post(`${API_PATH}/applications`, { displayName: "My Application" })
+      .reply(201, createApplicationExamplePayload.data);
+    await invoke(createApplication, {
+      connection,
+      displayName: "My Application",
+      additionalProperties: undefined,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

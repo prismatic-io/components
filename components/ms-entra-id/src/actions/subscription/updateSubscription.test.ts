@@ -39,4 +39,26 @@ describe("updateSubscription", () => {
       .reply(400, graphError);
     await expect(invoke(updateSubscription, params)).rejects.toThrow();
   });
+
+  test("omits every optional input from the body when left blank", async () => {
+    const scope = mockGraph()
+      .patch(`${API_PATH}/subscriptions/${SUBSCRIPTION_ID}`, {})
+      .reply(200, updateSubscriptionExamplePayload.data);
+    await invoke(updateSubscription, {
+      ...params,
+      expirationDateTime: undefined,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("sends an ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash (current behavior)", async () => {
+    const scope = mockGraph()
+      .patch((path) => path === `${API_PATH}/subscriptions/O'Brien%20`)
+      .reply(200, updateSubscriptionExamplePayload.data);
+    await invoke(updateSubscription, {
+      ...params,
+      subscriptionId: "O'Brien #1?",
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

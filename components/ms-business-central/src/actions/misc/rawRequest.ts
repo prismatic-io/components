@@ -1,40 +1,27 @@
-import { action, util } from "@prismatic-io/spectral";
-import { inputs as httpClientInputs, sendRawRequest } from "@prismatic-io/spectral/http";
-import { connectionInput } from "../../inputs/general";
-import { validateConnection } from "../../utils";
-
-const { debugRequest, ...rawRequestInputs } = httpClientInputs;
+import { action } from "@prismatic-io/spectral";
+import { sendRawRequest } from "@prismatic-io/spectral/http";
+import { getConnectionDetails } from "../../client";
+import { rawRequestInputs } from "../../inputs";
 
 export const rawRequest = action({
   display: {
     label: "Raw Request",
-    description: "Send a raw HTTP request to Microsoft's Business Central API",
+    description: "Send a raw HTTP request to Microsoft's Business Central API.",
   },
+  performSafety: "notAllowed",
   perform: async (context, { connection, ...httpClientInputs }) => {
-    validateConnection(connection);
-    const baseUrl = util.types.toString(connection.fields.webApiUrl);
-    const accessToken = util.types.toString(connection.token?.access_token);
+    const { baseUrl, headers } = getConnectionDetails(connection);
 
     const { data } = await sendRawRequest(
-      `${baseUrl}/api/v2.0`,
+      baseUrl,
       {
         ...httpClientInputs,
         debugRequest: context.debug.enabled,
       },
-      {
-        Authorization: `Bearer ${accessToken}`,
-      },
+      headers,
     );
 
     return { data };
   },
-  inputs: {
-    connection: connectionInput,
-    ...rawRequestInputs,
-    url: {
-      ...rawRequestInputs.url,
-      comments:
-        "Input the path only (/companies(companyId), the base URL along with the version is already included",
-    },
-  },
+  inputs: rawRequestInputs,
 });

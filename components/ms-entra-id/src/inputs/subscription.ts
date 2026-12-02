@@ -81,7 +81,8 @@ export const listSubscriptionsInputs = {
   connection,
   getAllPaginatedResults: input({
     ...getAllPaginatedResults,
-    comments: "When true, automatically fetches all pages of subscriptions.",
+    comments:
+      "When true, automatically fetches all pages of results using pagination.",
   }),
 };
 

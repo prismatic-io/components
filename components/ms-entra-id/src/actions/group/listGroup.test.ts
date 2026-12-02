@@ -57,4 +57,19 @@ describe("listGroup", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("sends only the $count default and no consistency header when every optional input is left blank", async () => {
+    const scope = mockGraph()
+      .matchHeader("ConsistencyLevel", (value) => value === undefined)
+      .get(`${API_PATH}/groups`)
+      .query({ $count: "false" })
+      .reply(200, listGroupExamplePayload.data);
+    await invoke(listGroup, {
+      connection,
+      getAllPaginatedResults: false,
+      odataQueryParams: emptyOdataQueryParams,
+      eventualConsistencyLevelHeader: false,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

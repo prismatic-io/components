@@ -1,7 +1,7 @@
-import { createShipmentMethod } from "./create";
-import { deleteShipmentMethod } from "./delete";
-import { getShipmentMethod } from "./get";
-import { updateShipmentMethod } from "./update";
+import { createShipmentMethod } from "./createShipmentMethod";
+import { deleteShipmentMethod } from "./deleteShipmentMethod";
+import { getShipmentMethod } from "./getShipmentMethod";
+import { updateShipmentMethod } from "./updateShipmentMethod";
 
 export default {
   getShipmentMethod,

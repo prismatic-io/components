@@ -1,9 +1,38 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/interfaces.d.ts
+interface Attachment {
+  "@odata.context": string;
+  "@odata.etag": string;
+  id: string;
+  parentId: string;
+  fileName: string;
+  byteSize: number;
+  lastModifiedDateTime: string;
+  parentType: string;
+  "attachmentContent@odata.mediaEditLink": string;
+  "attachmentContent@odata.mediaReadLink": string;
+}
+interface CompanyInformation {
+  id: string;
+  displayName: string;
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+  phoneNumber: string;
+  faxNumber: string;
+  email: string;
+  website: string;
+  taxRegistrationNumber: string;
+  currencyCode: string;
+  currentFiscalYearStartDate: string;
+  industry: string;
+  "picture@odata.mediaReadLink": string;
+  lastModifiedDateTime: string;
+}
 interface Account {
   id: string;
   number: string;
@@ -18,6 +47,235 @@ interface Account {
   consolidationDebitAccount: string;
   consolidationCreditAccount: string;
   excludeFromConsolidation: boolean;
+  lastModifiedDateTime: string;
+}
+interface GeneralLedgerEntry {
+  id: string;
+  entryNumber: number;
+  postingDate: string;
+  documentNumber: string;
+  documentType: string;
+  accountId: string;
+  accountNumber: string;
+  description: string;
+  debitAmount: number;
+  creditAmount: number;
+  additionalCurrencyDebitAmount: number;
+  additionalCurrencyCreditAmount: number;
+  lastModifiedDateTime: string;
+}
+interface ShipmentMethod {
+  id: string;
+  code: string;
+  displayName: string;
+  lastModifiedDateTime: string;
+}
+interface Item {
+  id: string;
+  number: string;
+  displayName: string;
+  displayName2: string;
+  type: string;
+  itemCategoryId: string;
+  itemCategoryCode: string;
+  blocked: boolean;
+  gtin: string;
+  inventory: number;
+  unitPrice: number;
+  priceIncludesTax: boolean;
+  unitCost: number;
+  taxGroupId: string;
+  taxGroupCode: string;
+  baseUnitOfMeasureId: string;
+  baseUnitOfMeasureCode: string;
+  generalProductPostingGroupId: string;
+  generalProductPostingGroupCode: string;
+  inventoryPostingGroupId: string;
+  inventoryPostingGroupCode: string;
+  lastModifiedDateTime: string;
+}
+interface ItemLedgerEntry {
+  id: string;
+  entryNumber: number;
+  itemNumber: string;
+  postingDate: string;
+  entryType: string;
+  sourceNumber: string;
+  sourceType: string;
+  documentNumber: string;
+  documentType: string;
+  description: string;
+  quantity: number;
+  salesAmountActual: number;
+  costAmountActual: number;
+  lastModifiedDateTime: string;
+}
+interface PurchaseOrder {
+  id: string;
+  number: string;
+  orderDate: string;
+  postingDate: string;
+  dueDate: string;
+  vendorId: string;
+  vendorNumber: string;
+  vendorName: string;
+  payToName: string;
+  payToVendorId: string;
+  payToVendorNumber: string;
+  shipToName: string;
+  shipToContact: string;
+  buyFromAddressLine1: string;
+  buyFromAddressLine2: string;
+  buyFromCity: string;
+  buyFromCountry: string;
+  buyFromState: string;
+  buyFromPostCode: string;
+  payToAddressLine1: string;
+  payToAddressLine2: string;
+  payToCity: string;
+  payToCountry: string;
+  payToState: string;
+  payToPostCode: string;
+  shipToAddressLine1: string;
+  shipToAddressLine2: string;
+  shipToCity: string;
+  shipToCountry: string;
+  shipToState: string;
+  shipToPostCode: string;
+  shortcutDimension1Code: string;
+  shortcutDimension2Code: string;
+  currencyId: string;
+  currencyCode: string;
+  pricesIncludeTax: boolean;
+  paymentTermsId: string;
+  shipmentMethodId: string;
+  purchaser: string;
+  requestedReceiptDate: string;
+  discountAmount: number;
+  discountAppliedBeforeTax: boolean;
+  totalAmountExcludingTax: number;
+  totalTaxAmount: number;
+  totalAmountIncludingTax: number;
+  fullyReceived: boolean;
+  status: string;
+  lastModifiedDateTime: string;
+}
+interface PurchaseOrderLine {
+  id: string;
+  documentId: string;
+  sequence: number;
+  itemId: string;
+  accountId: string;
+  lineType: string;
+  lineObjectNumber: string;
+  description: string;
+  unitOfMeasureId: string;
+  unitOfMeasureCode: string;
+  quantity: number;
+  directUnitCost: number;
+  discountAmount: number;
+  discountPercent: number;
+  discountAppliedBeforeTax: boolean;
+  amountExcludingTax: number;
+  taxCode: string;
+  taxPercent: number;
+  totalTaxAmount: number;
+  amountIncludingTax: number;
+  invoiceDiscountAllocation: number;
+  netAmount: number;
+  netTaxAmount: number;
+  netAmountIncludingTax: number;
+  expectedReceiptDate: string;
+  receivedQuantity: number;
+  invoicedQuantity: number;
+  invoiceQuantity: number;
+  receiveQuantity: number;
+  itemVariantId: string;
+  locationId: string;
+}
+interface PurchaseReceiptLine {
+  id: string;
+  documentId: string;
+  sequence: number;
+  lineType: string;
+  lineObjectNumber: string;
+  description: string;
+  unitOfMeasureCode: string;
+  unitCost: number;
+  quantity: number;
+  discountPercent: number;
+  taxPercent: number;
+  expectedReceiptDate: string;
+}
+interface Vendor {
+  id: string;
+  number: string;
+  displayName: string;
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+  phoneNumber: string;
+  email: string;
+  website: string;
+  taxRegistrationNumber: string;
+  currencyId: string;
+  currencyCode: string;
+  irs1099Code: string;
+  paymentTermsId: string;
+  paymentMethodId: string;
+  taxLiable: boolean;
+  blocked: string;
+  balance: number;
+  lastModifiedDateTime: string;
+}
+interface PurchaseInvoice {
+  id: string;
+  number: string;
+  invoiceDate: string;
+  postingDate: string;
+  dueDate: string;
+  vendorInvoiceNumber: string;
+  vendorId: string;
+  vendorNumber: string;
+  vendorName: string;
+  payToName: string;
+  payToContact: string;
+  payToVendorId: string;
+  payToVendorNumber: string;
+  shipToName: string;
+  shipToContact: string;
+  buyFromAddressLine1: string;
+  buyFromAddressLine2: string;
+  buyFromCity: string;
+  buyFromCountry: string;
+  buyFromState: string;
+  buyFromPostCode: string;
+  payToAddressLine1: string;
+  payToAddressLine2: string;
+  payToCity: string;
+  payToCountry: string;
+  payToState: string;
+  payToPostCode: string;
+  shipToAddressLine1: string;
+  shipToAddressLine2: string;
+  shipToCity: string;
+  shipToCountry: string;
+  shipToState: string;
+  shipToPostCode: string;
+  currencyId: string;
+  currencyCode: string;
+  orderId: string;
+  orderNumber: string;
+  pricesIncludeTax: boolean;
+  discountAmount: number;
+  discountAppliedBeforeTax: boolean;
+  totalAmountExcludingTax: number;
+  totalTaxAmount: number;
+  totalAmountIncludingTax: number;
+  status: string;
   lastModifiedDateTime: string;
 }
 interface Customer {
@@ -49,24 +307,6 @@ interface Customer {
   blocked: string;
   lastModifiedDateTime: string;
 }
-interface Attachment {
-  "@odata.context": string;
-  "@odata.etag": string;
-  id: string;
-  parentId: string;
-  fileName: string;
-  byteSize: number;
-  lastModifiedDateTime: string;
-  parentType: string;
-  "attachmentContent@odata.mediaEditLink": string;
-  "attachmentContent@odata.mediaReadLink": string;
-}
-interface ShipmentMethod {
-  id: string;
-  code: string;
-  displayName: string;
-  lastModifiedDateTime: string;
-}
 interface SalesShipmentLine {
   id: string;
   documentId: string;
@@ -82,30 +322,6 @@ interface SalesShipmentLine {
   discountPercent: number;
   taxPercent: number;
   shipmentDate: string;
-}
-interface Item {
-  id: string;
-  number: string;
-  displayName: string;
-  displayName2: string;
-  type: string;
-  itemCategoryId: string;
-  itemCategoryCode: string;
-  blocked: boolean;
-  gtin: string;
-  inventory: number;
-  unitPrice: number;
-  priceIncludesTax: boolean;
-  unitCost: number;
-  taxGroupId: string;
-  taxGroupCode: string;
-  baseUnitOfMeasureId: string;
-  baseUnitOfMeasureCode: string;
-  generalProductPostingGroupId: string;
-  generalProductPostingGroupCode: string;
-  inventoryPostingGroupId: string;
-  inventoryPostingGroupCode: string;
-  lastModifiedDateTime: string;
 }
 interface SalesOrder {
   id: string;
@@ -204,155 +420,35 @@ interface SaleShipment {
   phoneNumber: string;
   email: string;
 }
-interface PurchaseOrder {
+interface SalesInvoice {
   id: string;
   number: string;
-  orderDate: Date;
-  postingDate: Date;
-  dueDate: Date;
-  vendorId: string;
-  vendorNumber: string;
-  vendorName: string;
-  payToName: string;
-  payToVendorId: string;
-  payToVendorNumber: string;
-  shipToName: string;
-  shipToContact: string;
-  buyFromAddressLine1: string;
-  buyFromAddressLine2: string;
-  buyFromCity: string;
-  buyFromCountry: string;
-  buyFromState: string;
-  buyFromPostCode: string;
-  payToAddressLine1: string;
-  payToAddressLine2: string;
-  payToCity: string;
-  payToCountry: string;
-  payToState: string;
-  payToPostCode: string;
-  shipToAddressLine1: string;
-  shipToAddressLine2: string;
-  shipToCity: string;
-  shipToCountry: string;
-  shipToState: string;
-  shipToPostCode: string;
-  shortcutDimension1Code: string;
-  shortcutDimension2Code: string;
-  currencyId: string;
-  currencyCode: string;
-  pricesIncludeTax: boolean;
-  paymentTermsId: string;
-  shipmentMethodId: string;
-  purchaser: string;
-  requestedReceiptDate: Date;
-  discountAmount: number;
-  discountAppliedBeforeTax: boolean;
-  totalAmountExcludingTax: number;
-  totalTaxAmount: number;
-  totalAmountIncludingTax: number;
-  fullyReceived: boolean;
-  status: string;
-  lastModifiedDateTime: Date;
-}
-interface PurchaseOrderLine {
-  id: string;
-  documentId: string;
-  sequence: number;
-  itemId: string;
-  accountId: string;
-  lineType: string;
-  lineObjectNumber: string;
-  description: string;
-  unitOfMeasureId: string;
-  unitOfMeasureCode: string;
-  quantity: number;
-  directUnitCost: number;
-  discountAmount: number;
-  discountPercent: number;
-  discountAppliedBeforeTax: boolean;
-  amountExcludingTax: number;
-  taxCode: string;
-  taxPercent: number;
-  totalTaxAmount: number;
-  amountIncludingTax: number;
-  invoiceDiscountAllocation: number;
-  netAmount: number;
-  netTaxAmount: number;
-  netAmountIncludingTax: number;
-  expectedReceiptDate: Date;
-  receivedQuantity: number;
-  invoicedQuantity: number;
-  invoiceQuantity: number;
-  receiveQuantity: number;
-  itemVariantId: string;
-  locationId: string;
-}
-interface PurchaseReceiptLine {
-  id: string;
-  documentId: string;
-  sequence: number;
-  lineType: string;
-  lineObjectNumber: string;
-  description: string;
-  unitOfMeasureCode: string;
-  unitCost: number;
-  quantity: number;
-  discountPercent: number;
-  taxPercent: number;
-  expectedReceiptDate: Date;
-}
-interface Vendor {
-  id: string;
-  number: string;
-  displayName: string;
-  addressLine1: string;
-  addressLine2: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
-  phoneNumber: string;
-  email: string;
-  website: string;
-  taxRegistrationNumber: string;
-  currencyId: string;
-  currencyCode: string;
-  irs1099Code: string;
-  paymentTermsId: string;
-  paymentMethodId: string;
-  taxLiable: boolean;
-  blocked: string;
-  balance: number;
-  lastModifiedDateTime: string;
-}
-interface PurchaseInvoice {
-  id: string;
-  number: string;
+  externalDocumentNumber: string;
   invoiceDate: string;
   postingDate: string;
   dueDate: string;
-  vendorInvoiceNumber: string;
-  vendorId: string;
-  vendorNumber: string;
-  vendorName: string;
-  payToName: string;
-  payToContact: string;
-  payToVendorId: string;
-  payToVendorNumber: string;
+  promisedPayDate: string;
+  customerPurchaseOrderReference: string;
+  customerId: string;
+  customerNumber: string;
+  customerName: string;
+  billToName: string;
+  billToCustomerId: string;
+  billToCustomerNumber: string;
   shipToName: string;
   shipToContact: string;
-  buyFromAddressLine1: string;
-  buyFromAddressLine2: string;
-  buyFromCity: string;
-  buyFromCountry: string;
-  buyFromState: string;
-  buyFromPostCode: string;
-  payToAddressLine1: string;
-  payToAddressLine2: string;
-  payToCity: string;
-  payToCountry: string;
-  payToState: string;
-  payToPostCode: string;
+  sellToAddressLine1: string;
+  sellToAddressLine2: string;
+  sellToCity: string;
+  sellToCountry: string;
+  sellToState: string;
+  sellToPostCode: string;
+  billToAddressLine1: string;
+  billToAddressLine2: string;
+  billToCity: string;
+  billToCountry: string;
+  billToState: string;
+  billToPostCode: string;
   shipToAddressLine1: string;
   shipToAddressLine2: string;
   shipToCity: string;
@@ -360,10 +456,18 @@ interface PurchaseInvoice {
   shipToState: string;
   shipToPostCode: string;
   currencyId: string;
+  shortcutDimension1Code: string;
+  shortcutDimension2Code: string;
   currencyCode: string;
   orderId: string;
   orderNumber: string;
+  paymentTermsId: string;
+  shipmentMethodId: string;
+  salesperson: string;
+  disputeStatusId: string;
+  disputeStatus: string;
   pricesIncludeTax: boolean;
+  remainingAmount: number;
   discountAmount: number;
   discountAppliedBeforeTax: boolean;
   totalAmountExcludingTax: number;
@@ -371,48 +475,20 @@ interface PurchaseInvoice {
   totalAmountIncludingTax: number;
   status: string;
   lastModifiedDateTime: string;
+  phoneNumber: string;
+  email: string;
 }
-interface GeneralLedgerEntry {
-  id: string;
-  entryNumber: number;
-  postingDate: string;
-  documentNumber: string;
-  documentType: string;
-  accountId: string;
-  accountNumber: string;
-  description: string;
-  debitAmount: number;
-  creditAmount: number;
-  additionalCurrencyDebitAmount: number;
-  additionalCurrencyCreditAmount: number;
-  lastModifiedDateTime: string;
+interface SubscriptionRecord {
+  etag: string;
+  notificationUrl: string;
+  subscriptionId: string;
+  resource: string;
+  [key: string]: unknown;
 }
-interface ItemLedgerEntry {
-  id: string;
-  entryNumber: number;
-  itemNumber: string;
-  postingDate: string;
-  entryType: string;
-  sourceNumber: string;
-  sourceType: string;
-  documentNumber: string;
-  documentType: string;
-  description: string;
-  quantity: number;
-  salesAmountActual: number;
-  costAmountActual: number;
-  lastModifiedDateTime: string;
-}
-//#endregion
-//#region ../../packages/ms-utils/dist/interfaces/pagination.d.ts
-interface ODataResponse<T = unknown> {
-  value: T[];
-  "@odata.nextLink"?: string;
+interface ListSubscriptionsResponse<TSubscription = SubscriptionRecord> {
   "@odata.context": string;
-  nextLink?: string;
+  value: TSubscription[];
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-business-central";
   public: true;
@@ -944,32 +1020,41 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
         clean: (value: unknown) => string | undefined;
       };
-      invoiceDate: {
+      invoiceDates: {
         label: string;
-        type: "string";
+        required: boolean;
         comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
-      };
-      postingDate: {
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
-      };
-      dueDate: {
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
+        inputs: {
+          invoiceDate: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+          postingDate: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+          dueDate: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
       vendorInvoiceNumber: {
         label: string;
@@ -1351,6 +1436,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -1400,32 +1487,41 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
       };
-      invoiceDate: {
+      invoiceDates: {
         label: string;
-        type: "string";
+        required: boolean;
         comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
-      };
-      postingDate: {
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
-      };
-      dueDate: {
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
+        inputs: {
+          invoiceDate: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+          postingDate: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+          dueDate: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
       vendorInvoiceNumber: {
         label: string;
@@ -1605,7 +1701,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
     }>;
     createVendor: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -1674,7 +1774,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             clean: (value: unknown) => string | undefined;
           };
-          country: {
+          postalCode: {
             label: string;
             type: "string";
             comments: string;
@@ -1683,7 +1783,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             clean: (value: unknown) => string | undefined;
           };
-          postalCode: {
+          country: {
             label: string;
             type: "string";
             comments: string;
@@ -2018,6 +2118,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -2098,7 +2200,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             clean: (value: unknown) => string | undefined;
           };
-          country: {
+          postalCode: {
             label: string;
             type: "string";
             comments: string;
@@ -2107,7 +2209,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             clean: (value: unknown) => string | undefined;
           };
-          postalCode: {
+          country: {
             label: string;
             type: "string";
             comments: string;
@@ -2403,7 +2505,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           quantity: number;
           discountPercent: number;
           taxPercent: number;
-          expectedReceiptDate: Date;
+          expectedReceiptDate: string;
         }[];
       };
     }>;
@@ -2438,9 +2540,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: {
         id: string;
         number: string;
-        invoiceDate: Date;
-        postingDate: Date;
-        dueDate: Date;
+        invoiceDate: string;
+        postingDate: string;
+        dueDate: string;
         vendorNumber: string;
         vendorName: string;
         payToName: string;
@@ -2467,7 +2569,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         payToState: string;
         payToPostCode: string;
         currencyCode: string;
-        lastModifiedDateTime: Date;
+        lastModifiedDateTime: string;
       };
     }>;
     listPurchaseReceipts: import("@prismatic-io/spectral").ActionDefinition<{
@@ -2599,9 +2701,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         value: {
           id: string;
           number: string;
-          invoiceDate: Date;
-          postingDate: Date;
-          dueDate: Date;
+          invoiceDate: string;
+          postingDate: string;
+          dueDate: string;
           vendorNumber: string;
           vendorName: string;
           payToName: string;
@@ -2628,7 +2730,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           payToState: string;
           payToPostCode: string;
           currencyCode: string;
-          lastModifiedDateTime: Date;
+          lastModifiedDateTime: string;
         }[];
       };
     }>;
@@ -2736,6 +2838,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: PurchaseOrderLine;
@@ -2769,6 +2872,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -2963,7 +3068,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           netAmount: number;
           netTaxAmount: number;
           netAmountIncludingTax: number;
-          expectedReceiptDate: Date;
+          expectedReceiptDate: string;
           receivedQuantity: number;
           invoicedQuantity: number;
           invoiceQuantity: number;
@@ -3077,6 +3182,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
       };
       purchaseOrderLineId: {
         comments: string;
@@ -3092,22 +3198,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: PurchaseOrderLine;
     }>;
     createPurchaseOrder: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      companyId: {
-        label: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        placeholder: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
       vendorNumber: {
         label: string;
         required: true;
@@ -3127,18 +3217,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       shipToName: {
+        comments: string;
         label: string;
         required: false;
-        comments: string;
         type: "string";
         example: string;
         placeholder: string;
         clean: (value: unknown) => string | undefined;
       };
       currencyCode: {
+        comments: string;
         label: string;
         required: false;
-        comments: string;
         type: "string";
         example: string;
         placeholder: string;
@@ -3198,6 +3288,23 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      companyId: {
+        label: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
+        placeholder: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: PurchaseOrder;
@@ -3231,6 +3338,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -3393,9 +3502,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         value: {
           id: string;
           number: string;
-          orderDate: Date;
-          postingDate: Date;
-          dueDate: Date;
+          orderDate: string;
+          postingDate: string;
+          dueDate: string;
           vendorId: string;
           vendorNumber: string;
           vendorName: string;
@@ -3428,7 +3537,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           paymentTermsId: string;
           shipmentMethodId: string;
           purchaser: string;
-          requestedReceiptDate: Date;
+          requestedReceiptDate: string;
           discountAmount: number;
           discountAppliedBeforeTax: boolean;
           totalAmountExcludingTax: number;
@@ -3436,7 +3545,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           totalAmountIncludingTax: number;
           fullyReceived: boolean;
           status: string;
-          lastModifiedDateTime: Date;
+          lastModifiedDateTime: string;
           shortcutDimension1Code: string;
           shortcutDimension2Code: string;
         }[];
@@ -3452,22 +3561,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         clean: (value: unknown) => string | undefined;
       };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      companyId: {
-        label: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        placeholder: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
       shipToAddressLine1: {
         label: string;
         required: false;
@@ -3478,18 +3571,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       shipToName: {
+        comments: string;
         label: string;
         required: false;
-        comments: string;
         type: "string";
         example: string;
         placeholder: string;
         clean: (value: unknown) => string | undefined;
       };
       currencyCode: {
+        comments: string;
         label: string;
         required: false;
-        comments: string;
         type: "string";
         example: string;
         placeholder: string;
@@ -3549,6 +3642,23 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      companyId: {
+        label: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
+        placeholder: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       purchaseOrderId: {
         comments: string;
@@ -3597,7 +3707,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
+      data: SubscriptionRecord;
     }>;
     deleteSubscription: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -3626,7 +3736,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: string;
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
     }>;
     deleteAllInstanceSubscriptions: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -3637,10 +3751,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
-        subscriptionsRemoved: {
-          subscriptionId: string;
-          etag: string;
-        }[];
+        subscriptionsRemoved: SubscriptionRecord[];
       };
     }>;
     listSubscriptions: import("@prismatic-io/spectral").ActionDefinition<{
@@ -3658,7 +3769,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
+      data: ListSubscriptionsResponse<SubscriptionRecord>;
     }>;
     updateEventSubscription: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -3806,44 +3917,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        id: string;
-        number: string;
-        externalDocumentNumber: string;
-        invoiceDate: string;
-        postingDate: string;
-        dueDate: string;
-        customerPurchaseOrderReference: string;
-        customerId: string;
-        customerNumber: string;
-        customerName: string;
-        billToCustomerId: string;
-        billToCustomerNumber: string;
-        shipToName: string;
-        shipToContact: string;
-        sellToAddressLine1: string;
-        sellToAddressLine2: string;
-        sellToCity: string;
-        sellToCountry: string;
-        sellToState: string;
-        sellToPostCode: string;
-        shipToAddressLine1: string;
-        shipToAddressLine2: string;
-        shipToCity: string;
-        shipToCountry: string;
-        shipToState: string;
-        shipToPostCode: string;
-        currencyId: string;
-        currencyCode: string;
-        paymentTermsId: string;
-        shipmentMethodId: string;
-        salesperson: string;
-        discountAmount: number;
-        phoneNumber: string;
-        email: string;
-      };
+      data: SalesInvoice;
     }>;
     updateSalesInvoice: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -3873,7 +3950,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
       customerId: {
-        required: false;
+        required: boolean;
         clean: (value: unknown) => string | undefined;
         label: string;
         type: "string";
@@ -3954,44 +4031,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        id: string;
-        number: string;
-        externalDocumentNumber: string;
-        invoiceDate: string;
-        postingDate: string;
-        dueDate: string;
-        customerPurchaseOrderReference: string;
-        customerId: string;
-        customerNumber: string;
-        customerName: string;
-        billToCustomerId: string;
-        billToCustomerNumber: string;
-        shipToName: string;
-        shipToContact: string;
-        sellToAddressLine1: string;
-        sellToAddressLine2: string;
-        sellToCity: string;
-        sellToCountry: string;
-        sellToState: string;
-        sellToPostCode: string;
-        shipToAddressLine1: string;
-        shipToAddressLine2: string;
-        shipToCity: string;
-        shipToCountry: string;
-        shipToState: string;
-        shipToPostCode: string;
-        currencyId: string;
-        currencyCode: string;
-        paymentTermsId: string;
-        shipmentMethodId: string;
-        salesperson: string;
-        discountAmount: number;
-        phoneNumber: string;
-        email: string;
-      };
+      data: SalesInvoice;
     }>;
     deleteSalesInvoice: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -4022,6 +4065,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -4053,134 +4098,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        id: string;
-        number: string;
-        externalDocumentNumber: string;
-        invoiceDate: string;
-        postingDate: string;
-        dueDate: string;
-        customerPurchaseOrderReference: string;
-        customerId: string;
-        customerNumber: string;
-        customerName: string;
-        billToCustomerId: string;
-        billToCustomerNumber: string;
-        shipToName: string;
-        shipToContact: string;
-        sellToAddressLine1: string;
-        sellToAddressLine2: string;
-        sellToCity: string;
-        sellToCountry: string;
-        sellToState: string;
-        sellToPostCode: string;
-        shipToAddressLine1: string;
-        shipToAddressLine2: string;
-        shipToCity: string;
-        shipToCountry: string;
-        shipToState: string;
-        shipToPostCode: string;
-        currencyId: string;
-        currencyCode: string;
-        paymentTermsId: string;
-        shipmentMethodId: string;
-        salesperson: string;
-        discountAmount: number;
-        phoneNumber: string;
-        email: string;
-      };
+      data: SalesInvoice;
     }>;
     listSalesInvoices: import("@prismatic-io/spectral").ActionDefinition<{
-      $filter: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $select: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $expand: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $orderBy: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $top: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skip: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $count: {
-        label: string;
-        type: "boolean";
-        comments: string;
-        required: false;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      $search: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $format: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skipToken: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -4204,6 +4124,105 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         required: false;
         default: string;
+      };
+      odataQueryParams: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          $filter: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            default: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $select: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $expand: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $orderBy: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $top: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skip: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $count: {
+            label: string;
+            type: "boolean";
+            comments: string;
+            required: false;
+            default: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+          };
+          $search: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $format: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skipToken: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -4298,96 +4317,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: SaleShipment;
     }>;
     listSaleShipments: import("@prismatic-io/spectral").ActionDefinition<{
-      $filter: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $select: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $expand: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $orderBy: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $top: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skip: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $count: {
-        label: string;
-        type: "boolean";
-        comments: string;
-        required: false;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      $search: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $format: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skipToken: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -4411,6 +4340,105 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         required: false;
         default: string;
+      };
+      odataQueryParams: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          $filter: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            default: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $select: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $expand: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $orderBy: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $top: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skip: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $count: {
+            label: string;
+            type: "boolean";
+            comments: string;
+            required: false;
+            default: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+          };
+          $search: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $format: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skipToken: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -4462,96 +4490,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     listSalesOrders: import("@prismatic-io/spectral").ActionDefinition<{
-      $filter: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $select: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $expand: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $orderBy: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $top: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skip: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $count: {
-        label: string;
-        type: "boolean";
-        comments: string;
-        required: false;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      $search: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $format: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skipToken: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -4575,6 +4513,105 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         required: false;
         default: string;
+      };
+      odataQueryParams: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          $filter: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            default: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $select: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $expand: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $orderBy: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $top: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skip: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $count: {
+            label: string;
+            type: "boolean";
+            comments: string;
+            required: false;
+            default: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+          };
+          $search: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $format: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skipToken: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -4762,6 +4799,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: SalesOrder;
@@ -4794,7 +4832,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       customerId: {
-        required: false;
+        required: boolean;
         clean: (value: unknown) => string | undefined;
         label: string;
         type: "string";
@@ -4875,6 +4913,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown) => object;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: SalesOrder;
@@ -4908,6 +4947,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -4942,96 +4983,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: SalesShipmentLine;
     }>;
     listSalesShipmentLines: import("@prismatic-io/spectral").ActionDefinition<{
-      $filter: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $select: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $expand: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $orderBy: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $top: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skip: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $count: {
-        label: string;
-        type: "boolean";
-        comments: string;
-        required: false;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      $search: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $format: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skipToken: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -5055,6 +5006,105 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         required: false;
         default: string;
+      };
+      odataQueryParams: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          $filter: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            default: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $select: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $expand: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $orderBy: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $top: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skip: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $count: {
+            label: string;
+            type: "boolean";
+            comments: string;
+            required: false;
+            default: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+          };
+          $search: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $format: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skipToken: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -5143,6 +5193,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -5204,7 +5256,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       displayName: {
-        required: false;
+        required: boolean;
         clean: (value: unknown) => string | undefined;
         label: string;
         example: string;
@@ -5264,35 +5316,44 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         clean: (value: unknown) => string | undefined;
       };
-      unitPrice: {
+      pricing: {
         label: string;
+        required: boolean;
         comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        type: "string";
-        clean: (value: unknown) => number | undefined;
-      };
-      unitCost: {
-        label: string;
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        type: "string";
-        clean: (value: unknown) => number | undefined;
-      };
-      priceIncludesTax: {
-        label: string;
-        comments: string;
-        default: string;
-        model: {
-          value: string;
-          label: string;
-        }[];
-        required: false;
-        type: "string";
-        clean: (value: unknown) => boolean | undefined;
+        inputs: {
+          unitPrice: {
+            label: string;
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            type: "string";
+            clean: (value: unknown) => number | undefined;
+          };
+          unitCost: {
+            label: string;
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            type: "string";
+            clean: (value: unknown) => number | undefined;
+          };
+          priceIncludesTax: {
+            label: string;
+            comments: string;
+            default: string;
+            model: {
+              value: string;
+              label: string;
+            }[];
+            required: false;
+            type: "string";
+            clean: (value: unknown) => boolean | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
       taxGroupId: {
         label: string;
@@ -5458,7 +5519,33 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: ODataResponse<unknown>;
+      data: {
+        "@odata.context": string;
+        value: {
+          id: string;
+          number: string;
+          displayName: string;
+          displayName2: string;
+          type: string;
+          itemCategoryId: string;
+          itemCategoryCode: string;
+          blocked: boolean;
+          gtin: string;
+          inventory: number;
+          unitPrice: number;
+          priceIncludesTax: boolean;
+          unitCost: number;
+          taxGroupId: string;
+          taxGroupCode: string;
+          baseUnitOfMeasureId: string;
+          baseUnitOfMeasureCode: string;
+          generalProductPostingGroupId: string;
+          generalProductPostingGroupCode: string;
+          inventoryPostingGroupId: string;
+          inventoryPostingGroupCode: string;
+          lastModifiedDateTime: string;
+        }[];
+      };
     }>;
     getShipmentMethod: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -5554,7 +5641,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       shipmentMethodName: {
-        required: false;
+        required: boolean;
         clean: (value: unknown) => string | undefined;
         label: string;
         type: "string";
@@ -5563,7 +5650,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
       };
       shipmentCode: {
-        required: false;
+        required: boolean;
         clean: (value: unknown) => string | undefined;
         label: string;
         type: "string";
@@ -5602,6 +5689,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -5648,8 +5737,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         model: {
-          label: "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Sales Invoice" | "Purchase Invoice";
-          value: "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Sales Invoice" | "Purchase Invoice";
+          label: "Sales Invoice" | "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Purchase Invoice";
+          value: "Sales Invoice" | "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Purchase Invoice";
         }[];
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -5690,8 +5779,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         model: {
-          label: "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Sales Invoice" | "Purchase Invoice";
-          value: "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Sales Invoice" | "Purchase Invoice";
+          label: "Sales Invoice" | "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Purchase Invoice";
+          value: "Sales Invoice" | "Journal" | "Sales Order" | "Sales Quote" | "Sales Credit" | "Sales Credit Memo" | "Purchase Invoice";
         }[];
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -5776,6 +5865,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
@@ -5985,96 +6076,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: Customer;
     }>;
     listCustomers: import("@prismatic-io/spectral").ActionDefinition<{
-      $filter: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $select: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $expand: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $orderBy: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $top: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skip: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $count: {
-        label: string;
-        type: "boolean";
-        comments: string;
-        required: false;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      $search: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $format: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skipToken: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -6098,6 +6099,105 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         required: false;
         default: string;
+      };
+      odataQueryParams: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          $filter: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            default: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $select: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $expand: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $orderBy: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $top: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skip: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $count: {
+            label: string;
+            type: "boolean";
+            comments: string;
+            required: false;
+            default: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+          };
+          $search: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $format: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skipToken: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -6191,12 +6291,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
+        success: boolean;
+        id: string;
         message: string;
       };
     }>;
     updateCustomer: import("@prismatic-io/spectral").ActionDefinition<{
       taxLiable: {
-        required: false;
+        required: boolean;
         clean: (value: unknown) => boolean | undefined;
         type: "string";
         model: {
@@ -6228,86 +6330,104 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           label: string;
         }[];
       };
-      addressLine1: {
+      address: {
+        label: string;
         required: boolean;
-        clean: (value: unknown) => string | undefined;
-        label: string;
-        type: "string";
         comments: string;
-        example: string;
-        placeholder: string;
+        inputs: {
+          addressLine1: {
+            required: boolean;
+            clean: (value: unknown) => string | undefined;
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+          };
+          addressLine2: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+          city: {
+            required: boolean;
+            clean: (value: unknown) => string | undefined;
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+          };
+          state: {
+            required: boolean;
+            clean: (value: unknown) => string | undefined;
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+          };
+          postalCode: {
+            required: boolean;
+            clean: (value: unknown) => string | undefined;
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+          };
+          country: {
+            required: boolean;
+            clean: (value: unknown) => string | undefined;
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
-      addressLine2: {
+      contactInfo: {
         label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
-      };
-      city: {
         required: boolean;
-        clean: (value: unknown) => string | undefined;
-        label: string;
-        type: "string";
         comments: string;
-        example: string;
-        placeholder: string;
-      };
-      state: {
-        required: boolean;
-        clean: (value: unknown) => string | undefined;
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-      };
-      country: {
-        required: boolean;
-        clean: (value: unknown) => string | undefined;
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-      };
-      postalCode: {
-        required: boolean;
-        clean: (value: unknown) => string | undefined;
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-      };
-      phoneNumber: {
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
-      };
-      email: {
-        required: boolean;
-        clean: (value: unknown) => string | undefined;
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-      };
-      website: {
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: false;
-        clean: (value: unknown) => string | undefined;
+        inputs: {
+          email: {
+            required: boolean;
+            clean: (value: unknown) => string | undefined;
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+          };
+          phoneNumber: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+          website: {
+            label: string;
+            type: "string";
+            comments: string;
+            example: string;
+            placeholder: string;
+            required: false;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
       taxAreaId: {
         required: boolean;
@@ -6414,96 +6534,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: Customer;
     }>;
     listAccounts: import("@prismatic-io/spectral").ActionDefinition<{
-      $filter: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $select: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $expand: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $orderBy: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $top: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skip: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $count: {
-        label: string;
-        type: "boolean";
-        comments: string;
-        required: false;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      $search: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $format: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skipToken: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -6519,6 +6549,105 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
+      };
+      odataQueryParams: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          $filter: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            default: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $select: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $expand: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $orderBy: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $top: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skip: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $count: {
+            label: string;
+            type: "boolean";
+            comments: string;
+            required: false;
+            default: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+          };
+          $search: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $format: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skipToken: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -6572,96 +6701,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: Account;
     }>;
     listCompanies: import("@prismatic-io/spectral").ActionDefinition<{
-      $filter: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $select: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $expand: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $orderBy: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $top: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skip: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $count: {
-        label: string;
-        type: "boolean";
-        comments: string;
-        required: false;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      $search: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $format: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      $skipToken: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -6675,6 +6714,105 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         required: false;
         default: string;
+      };
+      odataQueryParams: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          $filter: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            default: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $select: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $expand: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $orderBy: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $top: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skip: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $count: {
+            label: string;
+            type: "boolean";
+            comments: string;
+            required: false;
+            default: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+          };
+          $search: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $format: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          $skipToken: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            placeholder: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -6711,22 +6849,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        displayName: string;
-        addressLine1: string;
-        addressLine2: string;
-        city: string;
-        state: string;
-        country: string;
-        postalCode: string;
-        phoneNumber: string;
-        faxNumber: string;
-        email: string;
-        website: string;
-        taxRegistrationNumber: string;
-        currencyCode: string;
-        currentFiscalYearStartDate: string;
-      };
+      data: CompanyInformation;
     }>;
     updateCompanyInformation: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -6804,7 +6927,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             type: "string";
             clean: (value: unknown) => string | undefined;
           };
-          companyCountry: {
+          companyPostalCode: {
             label: string;
             comments: string;
             example: string;
@@ -6813,7 +6936,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             type: "string";
             clean: (value: unknown) => string | undefined;
           };
-          companyPostalCode: {
+          companyCountry: {
             label: string;
             comments: string;
             example: string;
@@ -6908,23 +7031,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        displayName: string;
-        addressLine1: string;
-        addressLine2: string;
-        city: string;
-        state: string;
-        country: string;
-        postalCode: string;
-        phoneNumber: string;
-        faxNumber: string;
-        email: string;
-        website: string;
-        taxRegistrationNumber: string;
-        currencyCode: string;
-        currentFiscalYearStartDate: string;
-        industry: string;
-      };
+      data: CompanyInformation;
     }>;
   };
   triggers: {
@@ -6945,16 +7052,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, {
-      payload: import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>;
-      response: import("@prismatic-io/spectral").HttpResponse;
+      payload: import("@prismatic-io/spectral").TriggerPayload;
       branch: string;
     }, import("@prismatic-io/spectral").Inputs>;
     webhookReceiver: import("@prismatic-io/spectral").TriggerDefinition<{}, import("@prismatic-io/spectral").ConfigVarResultCollection, false, {
-      payload: import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>;
-      response: {
-        statusCode: number;
-        contentType: string;
-      };
+      payload: import("@prismatic-io/spectral").TriggerPayload;
     }, import("@prismatic-io/spectral").Inputs>;
     pollChangesTrigger: import("@prismatic-io/spectral").PollingTriggerDefinition<{
       connection: {
@@ -7332,12 +7434,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     inputs: {
       webApiUrl: {
         label: string;
+        placeholder: string;
         type: "string";
         required: true;
         shown: true;
         comments: string;
         example: string;
-        placeholder: string;
       };
       authorizeUrl: {
         label: string;
@@ -7363,9 +7465,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: false;
         shown: true;
+        comments: string;
         example: string;
         default: string;
-        comments: string;
       };
       clientId: {
         label: string;
@@ -7395,12 +7497,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     inputs: {
       webApiUrl: {
         label: string;
+        placeholder: string;
         type: "string";
         required: true;
         shown: true;
         comments: string;
         example: string;
-        placeholder: string;
       };
       tokenUrl: {
         label: string;

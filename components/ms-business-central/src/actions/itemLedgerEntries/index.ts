@@ -1,5 +1,5 @@
-import { getItemLedgerEntry } from "./get";
-import { listItemLedgerEntries } from "./list";
+import { getItemLedgerEntry } from "./getItemLedgerEntry";
+import { listItemLedgerEntries } from "./listItemLedgerEntries";
 
 export default {
   listItemLedgerEntries,

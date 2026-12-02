@@ -1,8 +1,8 @@
-import { createPurchaseOrder } from "./create";
-import { deletePurchaseOrder } from "./delete";
-import { getPurchaseOrder } from "./get";
-import { listPurchaseOrders } from "./list";
-import { updatePurchaseOrder } from "./update";
+import { createPurchaseOrder } from "./createPurchaseOrder";
+import { deletePurchaseOrder } from "./deletePurchaseOrder";
+import { getPurchaseOrder } from "./getPurchaseOrder";
+import { listPurchaseOrders } from "./listPurchaseOrders";
+import { updatePurchaseOrder } from "./updatePurchaseOrder";
 
 export default {
   createPurchaseOrder,

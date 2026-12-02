@@ -42,4 +42,21 @@ describe("createGroup", () => {
     mockGraph().post(`${API_PATH}/groups`).reply(400, graphError);
     await expect(invoke(createGroup, params)).rejects.toThrow();
   });
+
+  test("omits every optional input from the body when left blank", async () => {
+    const scope = mockGraph()
+      .post(`${API_PATH}/groups`, {
+        displayName: "Marketing Team",
+        mailEnabled: true,
+        mailNickname: "MarketingTeam",
+        securityEnabled: false,
+      })
+      .reply(201, createGroupExamplePayload.data);
+    await invoke(createGroup, {
+      ...params,
+      groupTypes: undefined,
+      additionalProperties: undefined,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

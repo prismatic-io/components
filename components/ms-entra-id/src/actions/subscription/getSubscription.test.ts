@@ -33,4 +33,15 @@ describe("getSubscription", () => {
       invoke(getSubscription, { connection, subscriptionId: SUBSCRIPTION_ID }),
     ).rejects.toThrow();
   });
+
+  test("sends an ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash (current behavior)", async () => {
+    const scope = mockGraph()
+      .get((path) => path === `${API_PATH}/subscriptions/O'Brien%20`)
+      .reply(200, getSubscriptionExamplePayload.data);
+    await invoke(getSubscription, {
+      connection,
+      subscriptionId: "O'Brien #1?",
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

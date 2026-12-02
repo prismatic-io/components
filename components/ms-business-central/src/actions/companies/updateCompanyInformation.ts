@@ -1,26 +1,22 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { updateCompanyInformationOutputSchema } from "../../outputSchemas";
 import { getMsBusinessCentralClient } from "../../client";
+import { IF_MATCH_ANY } from "../../constants";
 import { updateCompanyInformationExamplePayload } from "../../examplePayloads";
-import { companyId } from "../../inputs/accounts/getAccountsInputs";
-import {
-  address,
-  companyCurrencyCode,
-  companyCurrentFiscalYearStartDate,
-  companyDisplayName,
-  companyIndustry,
-  companyInformationId,
-  companyTaxRegistrationNumber,
-  contactInfo,
-} from "../../inputs/companies/updateCompanyInformationInputs";
-import { connectionInput } from "../../inputs/general";
-import type { CompanyInformation } from "../../interfaces";
+import { updateCompanyInformationInputs } from "../../inputs";
+import type { CompanyInformation } from "../../types";
 
 export const updateCompanyInformation = action({
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: updateCompanyInformationOutputSchema,
+  }),
   display: {
     label: "Update Company Information",
     description:
-      "Update the properties of a company information object in your Business Central organization.",
+      "Update the properties of a company information object in the Business Central organization.",
   },
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -38,48 +34,34 @@ export const updateCompanyInformation = action({
   ) => {
     const client = getMsBusinessCentralClient(connection, context, context.debug.enabled);
     const payload = {
-      phoneNumber: contactInfo.companyPhoneNumber,
-      faxNumber: contactInfo.companyFaxNumber,
+      phoneNumber: contactInfo?.companyPhoneNumber,
+      faxNumber: contactInfo?.companyFaxNumber,
       industry: companyIndustry,
-      city: address.companyCity,
-      country: address.companyCountry,
-      postalCode: address.companyPostalCode,
-      state: address.companyState,
+      city: address?.companyCity,
+      country: address?.companyCountry,
+      postalCode: address?.companyPostalCode,
+      state: address?.companyState,
       taxRegistrationNumber: companyTaxRegistrationNumber,
-      website: contactInfo.companyWebsite,
-      email: contactInfo.companyEmail,
+      website: contactInfo?.companyWebsite,
+      email: contactInfo?.companyEmail,
       currencyCode: companyCurrencyCode,
       currentFiscalYearStartDate: companyCurrentFiscalYearStartDate,
       displayName: companyDisplayName,
-      addressLine1: address.companyAddressLine1,
-      addressLine2: address.companyAddressLine2,
-    };
-
-    const headers = {
-      "If-Match": "*",
+      addressLine1: address?.companyAddressLine1,
+      addressLine2: address?.companyAddressLine2,
     };
 
     const { data } = await client.patch<CompanyInformation>(
       `/companies(${companyId})/companyInformation(${companyInformationId})`,
       payload,
       {
-        headers,
+        headers: IF_MATCH_ANY,
       },
     );
 
     return { data };
   },
-  inputs: {
-    connection: connectionInput,
-    companyId,
-    companyInformationId,
-    companyDisplayName,
-    address,
-    contactInfo,
-    companyTaxRegistrationNumber,
-    companyCurrencyCode,
-    companyCurrentFiscalYearStartDate,
-    companyIndustry,
-  },
+  examplePerform: async () => updateCompanyInformationExamplePayload,
+  inputs: updateCompanyInformationInputs,
   examplePayload: updateCompanyInformationExamplePayload,
 });

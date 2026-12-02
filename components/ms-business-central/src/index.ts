@@ -12,7 +12,7 @@ export default component({
     category: "Application Connectors",
     label: "Microsoft Dynamics 365 Business Central",
     description:
-      "Manage Sales Orders, Customers, Invoices, Vendors, and Shipments in Microsoft Dynamics 365 Business Central.",
+      "Manage Sales Orders, Customers, Invoices, Vendors, and Shipments in Microsoft Dynamics 365 Business Central, and react to record changes with webhook and polling triggers.",
     iconPath: "icon.png",
   },
   documentationUrl: "https://prismatic.io/docs/components/ms-business-central/",

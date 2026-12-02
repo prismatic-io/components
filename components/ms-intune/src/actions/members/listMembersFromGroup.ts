@@ -4,7 +4,7 @@ import { ENDPOINTS } from "../../constants";
 import { listMembersFromGroupExamplePayload } from "../../examplePayloads";
 import { listMembersFromGroupInputs } from "../../inputs";
 import { listMembersFromGroupOutputSchema } from "../../outputSchemas";
-import { paginateResults } from "../../util";
+import { enableAdvancedQueries, paginateResults } from "../../util";
 
 export const listMembersFromGroup = action({
   display: {
@@ -22,6 +22,7 @@ export const listMembersFromGroup = action({
     { connection, fetchAll, groupId, $top, filters },
   ) => {
     const client = createClient(connection, context.debug.enabled);
+    enableAdvancedQueries(client, filters.$search, filters.$count);
     const params = {
       $select: filters.$select,
       $filter: filters.$filter,

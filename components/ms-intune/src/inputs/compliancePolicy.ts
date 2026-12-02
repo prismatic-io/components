@@ -49,7 +49,7 @@ export const assignDeviceCompliancePolicyInputs = {
   deviceCompliancePolicyId: {
     ...deviceCompliancePolicyId,
     comments:
-      "Unique Identifier for the device to assign the compliance policy.",
+      "The unique identifier for the device compliance policy to assign.",
   },
   assignId,
   target,

@@ -1,19 +1,16 @@
 import { dataSource } from "@prismatic-io/spectral";
 import { getMsBusinessCentralClient } from "../client";
-import { companyId } from "../inputs/accounts/getAccountsInputs";
-import { connectionInput } from "../inputs/general";
-import type { MultipleItemsResponse, SalesShipmentLine } from "../interfaces";
-import { toSortedPicklist } from "./helpers";
+import { selectSalesShipmentLineExamplePayload } from "../examplePayloads";
+import { selectSalesShipmentLineInputs } from "../inputs/dataSources";
+import type { MultipleItemsResponse, SalesShipmentLine } from "../types";
+import { toSortedPicklist } from "../utils";
 
 export const selectSalesShipmentLine = dataSource({
   display: {
     label: "Select Sales Shipment Line",
-    description: "A picklist of sales shipment line items in your Business Central organization.",
+    description: "A picklist of sales shipment line items in the Business Central organization.",
   },
-  inputs: {
-    connection: connectionInput,
-    companyId: { ...companyId, dataSource: undefined },
-  },
+  inputs: selectSalesShipmentLineInputs,
   perform: async (context, { connection, companyId }) => {
     const client = getMsBusinessCentralClient(connection, context, false);
     const { data } = await client.get<MultipleItemsResponse<SalesShipmentLine[]>>(
@@ -28,7 +25,5 @@ export const selectSalesShipmentLine = dataSource({
     };
   },
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [{ label: "SHIP-001 - ATHENS Desk", key: "5d115c9c-44e3-ea11-bb43-000d3a2feca1" }],
-  },
+  examplePayload: selectSalesShipmentLineExamplePayload,
 });

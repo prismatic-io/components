@@ -1,6 +1,6 @@
 This trigger receives and validates [change notification](https://learn.microsoft.com/en-us/graph/change-notifications-overview) webhook requests from Microsoft Entra ID for manually configured webhook subscriptions.
 
-Unlike the Group Trigger and User Trigger (which manage subscriptions automatically), this trigger requires manual subscription creation through the [Create Subscription](https://learn.microsoft.com/en-us/graph/api/subscription-post-subscriptions?view=graph-rest-1.0) API or the component's subscription actions.
+Unlike the Group Changes and User Changes triggers (which manage subscriptions automatically), this trigger requires manual subscription creation through the [Create Subscription](https://learn.microsoft.com/en-us/graph/api/subscription-post-subscriptions?view=graph-rest-1.0) API or the component's subscription actions.
 
 #### How It Works
 
@@ -64,4 +64,4 @@ Refer to the [Microsoft Graph change notifications documentation](https://learn.
 #### Notes
 
 - Subscriptions have a maximum lifetime that varies by resource type. Refer to the [subscription resource documentation](https://learn.microsoft.com/en-us/graph/api/resources/subscription?view=graph-rest-1.0) for expiration limits.
-- Consider using the **Group Trigger** or **User Trigger** instead for automatic subscription lifecycle management.
+- Consider using the **Group Changes** or **User Changes** trigger instead for automatic subscription lifecycle management.

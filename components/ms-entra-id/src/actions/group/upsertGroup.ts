@@ -4,7 +4,7 @@ import { SUCCESS_RESPONSE } from "../../constants";
 import { upsertGroupExamplePayload as examplePayload } from "../../examplePayloads";
 import { upsertGroupInputs as inputs } from "../../inputs/group";
 import { upsertGroupOutputSchema } from "../../outputSchemas";
-import { getUpsertHeader } from "../../util";
+import { getUpsertHeader, odataLiteral } from "../../util";
 
 export const upsertGroup = action({
   display: {
@@ -27,7 +27,7 @@ export const upsertGroup = action({
       ...(additionalProperties || {}),
     };
     const { data } = await client.patch(
-      `/groups(uniqueName='${uniqueName}')`,
+      `/groups(uniqueName='${odataLiteral(uniqueName)}')`,
       payload,
       { headers: getUpsertHeader(useAsUpsert) },
     );

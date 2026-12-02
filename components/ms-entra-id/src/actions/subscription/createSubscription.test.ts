@@ -50,4 +50,22 @@ describe("createSubscription", () => {
     mockGraph().post(`${API_PATH}/subscriptions`).reply(400, graphError);
     await expect(invoke(createSubscription, params)).rejects.toThrow();
   });
+
+  test("omits every optional input from the body and headers when left blank", async () => {
+    const scope = mockGraph()
+      .matchHeader("x-custom", (value) => value === undefined)
+      .post(`${API_PATH}/subscriptions`, {
+        changeType,
+        notificationUrl,
+        resource,
+        expirationDateTime,
+      })
+      .reply(201, createSubscriptionExamplePayload.data);
+    await invoke(createSubscription, {
+      ...params,
+      additionalProperties: undefined,
+      headers: {},
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

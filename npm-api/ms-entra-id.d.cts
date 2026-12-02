@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-entra-id";
   public: true;
@@ -1474,7 +1471,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, import("@prismatic-io/spectral").TriggerBranchingResult<import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>> | undefined, import("@prismatic-io/spectral").Inputs>;
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, {
+      payload: import("@prismatic-io/spectral").TriggerPayload;
+      branch: string;
+    }, import("@prismatic-io/spectral").Inputs>;
     groupTrigger: import("@prismatic-io/spectral").TriggerDefinition<{
       connection: {
         label: string;
@@ -1504,7 +1504,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, import("@prismatic-io/spectral").TriggerBranchingResult<import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>> | undefined, import("@prismatic-io/spectral").Inputs>;
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, {
+      payload: import("@prismatic-io/spectral").TriggerPayload;
+      branch: string;
+    }, import("@prismatic-io/spectral").Inputs>;
   };
   dataSources: {
     selectApplication: import("@prismatic-io/spectral").DataSourceDefinition<{

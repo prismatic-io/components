@@ -1,4 +1,4 @@
-The [Microsoft Dynamics 365 Business Central](https://www.microsoft.com/en-us/dynamics-365/products/business-central) Webhook trigger receives notifications when resources change in Business Central. Subscriptions are automatically created when the instance is deployed and removed when the instance is disabled.
+The [Microsoft Dynamics 365 Business Central](https://www.microsoft.com/en-us/dynamics-365/products/business-central) **Managed Subscription Events** trigger receives notifications when resources change in Business Central. Subscriptions are automatically created when the instance is deployed and removed when the instance is deleted.
 
 #### How It Works
 
@@ -6,11 +6,12 @@ This trigger uses Microsoft Business Central's [webhook subscription API](https:
 
 #### Automatic Lifecycle Management
 
-- **On Instance Deploy**: A webhook subscription is automatically created in Business Central pointing to the instance's endpoint
+- **On Instance Deploy**: A webhook subscription is automatically created in Business Central pointing to the instance's endpoint. On a redeploy, it replaces the subscriptions that already point to that endpoint
+- **On Scheduled Execution**: When the trigger runs on a schedule, it renews the subscription before it expires, or creates a new one if none remains
 - **On Instance Deletion**: The webhook subscription is automatically removed from Business Central
 
-:::note[Subscription Expiration]
-Business Central webhook subscriptions expire after approximately 3 days. The trigger automatically handles subscription renewal to ensure continuous operation.
+:::warning[Subscriptions Expire After Three Days]
+Business Central subscriptions expire after three days unless they are renewed, and notifications then stop until the next deploy. Configure the trigger with a schedule shorter than three days (for example, daily) so each scheduled run renews the subscription.
 :::
 
 #### URL Validation
@@ -19,28 +20,31 @@ Business Central validates webhook endpoints by sending a validation request wit
 
 #### Branching
 
-This trigger uses branching to separate validation requests from actual notifications:
+This trigger uses branching to separate validation requests and scheduled renewals from actual notifications:
 
-- **URL Validation**: Handles initial webhook validation requests from Business Central
+- **URL Validation**: Handles webhook validation requests from Business Central, sent when a subscription is created or renewed
 - **Notification**: Processes actual change notifications for the subscribed resource
+- **Scheduled Renewal**: Runs when the trigger fires on its configured schedule. The trigger renews the subscription, or creates a new one if none remains. No steps are required on this branch
 
 #### Event Types
 
 The following resources can be monitored for changes:
 
 <details>
-<summary>Supported Resources</summary>
+<summary>Supported Resources (6)</summary>
 
 | Resource | Path | Events |
 |----------|------|--------|
-| Customers | `/api/v1.0/companies({companyId})/customers` | Created, Updated, Deleted |
-| Sales Orders | `/api/v1.0/companies({companyId})/salesOrders` | Created, Updated, Deleted |
-| Items | `/api/v1.0/companies({companyId})/items` | Created, Updated, Deleted |
-| Vendors | `/api/v1.0/companies({companyId})/vendors` | Created, Updated, Deleted |
-| Purchase Orders | `/api/v1.0/companies({companyId})/purchaseOrders` | Created, Updated, Deleted |
-| Sales Invoices | `/api/v1.0/companies({companyId})/salesInvoices` | Created, Updated, Deleted |
+| Customers | `/api/v2.0/companies({companyId})/customers` | Created, Updated, Deleted |
+| Sales Orders | `/api/v2.0/companies({companyId})/salesOrders` | Created, Updated, Deleted |
+| Items | `/api/v2.0/companies({companyId})/items` | Created, Updated, Deleted |
+| Vendors | `/api/v2.0/companies({companyId})/vendors` | Created, Updated, Deleted |
+| Purchase Invoices | `/api/v2.0/companies({companyId})/purchaseInvoices` | Created, Updated, Deleted |
+| Sales Invoices | `/api/v2.0/companies({companyId})/salesInvoices` | Created, Updated, Deleted |
 
 Replace `{companyId}` with the actual company GUID.
+
+When more than 1,000 records change within 30 seconds, Business Central sends a single notification with the `collection` change type instead of one notification per change.
 
 </details>
 
@@ -61,8 +65,9 @@ When a resource changes, Business Central sends a notification with the followin
     {
       "subscriptionId": "ba1cba0177854a6091865452e017742b",
       "clientState": "",
+      "expirationDateTime": "2024-01-18T10:30:00Z",
       "changeType": "updated",
-      "resource": "/api/v1.0/companies(5d115c9c-44e3-ea11-bb43-000d3a2feca1)/customers(7d577253-3ef0-4a0a-bb7f-8335c2596e70)",
+      "resource": "api/v2.0/companies(5d115c9c-44e3-ea11-bb43-000d3a2feca1)/customers(7d577253-3ef0-4a0a-bb7f-8335c2596e70)",
       "lastModifiedDateTime": "2024-01-15T10:30:00Z"
     }
   ]

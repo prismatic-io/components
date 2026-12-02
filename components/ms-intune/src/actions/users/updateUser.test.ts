@@ -55,6 +55,75 @@ describe("updateUser", () => {
     expect(result.data).toEqual(NO_RESPONSE_SUCCESSFUL_PAYLOAD);
   });
 
+  test("sends only Account Enabled and Display Name when every optional input is blank", async () => {
+    const scope = nock(HOST)
+      .patch(PATH, {
+        accountEnabled: false,
+        displayName: "Adele Vance",
+      })
+      .reply(204);
+
+    await invoke(updateUser, {
+      connection,
+      userId: USER_ID,
+      accountEnabled: false,
+      displayName: "Adele Vance",
+      userPrincipalName: undefined,
+      domain: undefined,
+      name: { givenName: undefined, surname: undefined },
+      jobTitle: undefined,
+      additionalProperties: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("rejects a User Principal Name without a Domain and sends no request", async () => {
+    const scope = nock(HOST).patch(PATH).reply(204);
+
+    await expect(
+      invoke(updateUser, { ...baseParams, domain: undefined }),
+    ).rejects.toThrow(
+      "'Domain' and 'User Principal Name' inputs must be provided together.",
+    );
+    expect(scope.isDone()).toBe(false);
+  });
+
+  test("rejects a Domain without a User Principal Name and sends no request", async () => {
+    const scope = nock(HOST).patch(PATH).reply(204);
+
+    await expect(
+      invoke(updateUser, { ...baseParams, userPrincipalName: undefined }),
+    ).rejects.toThrow(
+      "'Domain' and 'User Principal Name' inputs must be provided together.",
+    );
+    expect(scope.isDone()).toBe(false);
+  });
+
+  test("puts a user principal name in the path unencoded", async () => {
+    const scope = nock(HOST)
+      .patch("/v1.0/users/adele.vance@contoso.com")
+      .reply(204);
+
+    await invoke(updateUser, {
+      ...baseParams,
+      userId: "adele.vance@contoso.com",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("truncates a guest user principal name at the first # (current behavior)", async () => {
+    const scope = nock(HOST).patch("/v1.0/users/adele_contoso.com").reply(204);
+
+    await invoke(updateUser, {
+      ...baseParams,
+      userId: "adele_contoso.com#EXT#@fabrikam.onmicrosoft.com",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the API rejects the update", async () => {
     nock(HOST)
       .patch(PATH)

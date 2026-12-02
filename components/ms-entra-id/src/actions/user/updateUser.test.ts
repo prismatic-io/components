@@ -67,4 +67,38 @@ describe("updateUser", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("omits every optional input from the body when left blank", async () => {
+    const scope = mockGraph()
+      .patch(`${API_PATH}/users/${USER_ID}`, {})
+      .reply(204);
+    await invoke(updateUser, {
+      connection,
+      userId: USER_ID,
+      userFields: {
+        accountEnabled: undefined,
+        displayName: undefined,
+        userPrincipalName: undefined,
+        domain: undefined,
+        givenName: undefined,
+        surname: undefined,
+        jobTitle: undefined,
+      },
+      additionalProperties: undefined,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("sends an ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash (current behavior)", async () => {
+    const scope = mockGraph()
+      .patch((path) => path === `${API_PATH}/users/O'Brien%20`)
+      .reply(204);
+    await invoke(updateUser, {
+      connection,
+      userId: "O'Brien #1?",
+      userFields,
+      additionalProperties: undefined,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

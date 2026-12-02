@@ -1,8 +1,8 @@
-import { createEventSubscription } from "./create";
-import { deleteSubscription } from "./delete";
-import { deleteAllInstanceSubscriptions } from "./deleteAll";
-import { listSubscriptions } from "./list";
-import { updateEventSubscription } from "./update";
+import { createEventSubscription } from "./createEventSubscription";
+import { deleteSubscription } from "./deleteSubscription";
+import { deleteAllInstanceSubscriptions } from "./deleteAllInstanceSubscriptions";
+import { listSubscriptions } from "./listSubscriptions";
+import { updateEventSubscription } from "./updateEventSubscription";
 
 export default {
   createEventSubscription,

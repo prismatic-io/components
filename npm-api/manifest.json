@@ -571,9 +571,9 @@
   },
   "ms-business-central": {
     "name": "@prismatic-io/components-ms-business-central",
-    "version": "0.3.1",
-    "build": "19313060d50b07d821b8e845908367a2b4eb3664df3216ee67a5638920c74693",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "88a0003c1fe3972a95c31cb32a929f6f5fa41a45eb3b2a82c510bc635b61a3e2",
+    "spectral": "^10.39.3"
   },
   "ms-dynamics": {
     "name": "@prismatic-io/components-ms-dynamics",
@@ -583,9 +583,9 @@
   },
   "ms-entra-id": {
     "name": "@prismatic-io/components-ms-entra-id",
-    "version": "0.2.3",
-    "build": "f068b60d741bb1196ed7902ac1ffe508fe413b20afff4ee180cd2e19bc9ca808",
-    "spectral": "^10.39.2"
+    "version": "0.3.0",
+    "build": "65ba487488ac582f9bda2821e6857df7fb1173be26a038652a1ac53266e49429",
+    "spectral": "^10.39.3"
   },
   "ms-excel": {
     "name": "@prismatic-io/components-ms-excel",
@@ -601,9 +601,9 @@
   },
   "ms-intune": {
     "name": "@prismatic-io/components-ms-intune",
-    "version": "0.4.2",
-    "build": "d14694cba2997a527a8d2e32c55c628064b15799faf20c136a73c9c912bfbbea",
-    "spectral": "^10.39.2"
+    "version": "0.5.0",
+    "build": "b4db09ace5f35b44ccdc907da1749c8670a592d78bdd3482f60e2dcbfb4560c8",
+    "spectral": "^10.39.3"
   },
   "ms-onedrive": {
     "name": "@prismatic-io/components-ms-onedrive",
@@ -613,8 +613,8 @@
   },
   "ms-outlook": {
     "name": "@prismatic-io/components-ms-outlook",
-    "version": "0.6.0",
-    "build": "4fdeb4a63d95bc0099c8e93f26e2ee18d0bc1a951f84dc0dbedf58c279c70b65",
+    "version": "0.6.1",
+    "build": "d73ea9f73699e0900bf3855a960f61135523bb1ea70ff16ec4fdd61bddb56407",
     "spectral": "^10.39.1"
   },
   "ms-planner": {

@@ -1,5 +1,12 @@
 ## Changelog
 
+### 2026-12-02
+
+Updated the **Resource Change** trigger and the user and group list actions:
+- Added scheduled renewal to the **Resource Change** trigger so its Microsoft Graph subscription no longer lapses at expiry; set a schedule on the trigger and each scheduled run renews the subscription to just under the 29-day maximum for users and groups, or creates a new one if it has already expired
+- Fixed **List Users** and **List Group Members** rejecting a filled **Search** and ignoring **Count**; both now send the header Microsoft Graph requires for these queries
+- Fixed **Fetch All** dropping the total that **Count** returns; the result now keeps the count from the first page
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

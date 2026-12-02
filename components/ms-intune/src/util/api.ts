@@ -1,5 +1,16 @@
 import type { InputFieldChoice } from "@prismatic-io/spectral";
+import type { HttpClient } from "@prismatic-io/spectral/http";
 import { API_URL, API_VERSIONS } from "../constants";
+
+export const enableAdvancedQueries = (
+  client: HttpClient,
+  search: string | undefined,
+  count: boolean | undefined,
+): void => {
+  if (search || count) {
+    client.defaults.headers.common.ConsistencyLevel = "eventual";
+  }
+};
 
 export const generateApiVersionModel = (): InputFieldChoice[] =>
   Object.keys(API_VERSIONS).map(

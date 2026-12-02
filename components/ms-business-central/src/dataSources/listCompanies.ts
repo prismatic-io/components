@@ -1,13 +1,14 @@
 import { dataSource } from "@prismatic-io/spectral";
 import { getMsBusinessCentralClient } from "../client";
-import { connectionInput } from "../inputs/general";
-import type { Company, MultipleItemsResponse } from "../interfaces";
-import { toSortedPicklist } from "./helpers";
+import { listCompaniesDataSourceExamplePayload } from "../examplePayloads";
+import { listCompaniesInputs } from "../inputs/dataSources";
+import type { Company, MultipleItemsResponse } from "../types";
+import { toSortedPicklist } from "../utils";
 
 export const listCompanies = dataSource({
   display: {
     label: "Select Companies",
-    description: "A picklist of company objects in your Business Central organization.",
+    description: "A picklist of company objects in the Business Central organization.",
   },
   perform: async (context, { connection }) => {
     const client = getMsBusinessCentralClient(connection, context, false);
@@ -20,11 +21,7 @@ export const listCompanies = dataSource({
       })),
     };
   },
-  inputs: {
-    connection: connectionInput,
-  },
+  inputs: listCompaniesInputs,
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [{ label: "CRONUS USA, Inc.", key: "5d115c9c-44e3-ea11-bb43-000d3a2feca1" }],
-  },
+  examplePayload: listCompaniesDataSourceExamplePayload,
 });

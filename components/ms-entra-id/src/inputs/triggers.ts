@@ -22,7 +22,7 @@ const expirationTriggerDateTime = input({
   required: false,
   clean: toOptionalString,
   comments:
-    "The date and time when the trigger subscription expires. If not specified, the subscription defaults to 29 days from the current date and time. This trigger must be reactivated after expiration.",
+    "The date and time when the trigger subscription expires. If not specified, the subscription defaults to 29 days from the current date and time. Set a schedule on the trigger to renew the subscription before it expires. Each scheduled renewal extends the subscription to just under the 29-day maximum, regardless of this date. Format: ISO 8601 (e.g., 2016-11-20T18:23:45.9356913Z).",
 });
 
 export const userTriggerInputs = {

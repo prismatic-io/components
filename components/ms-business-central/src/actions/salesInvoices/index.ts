@@ -1,8 +1,8 @@
-import { createSalesInvoice } from "./create";
-import { deleteSalesInvoice } from "./delete";
-import { getSalesInvoice } from "./get";
-import { listSalesInvoices } from "./list";
-import { updateSalesInvoice } from "./update";
+import { createSalesInvoice } from "./createSalesInvoice";
+import { deleteSalesInvoice } from "./deleteSalesInvoice";
+import { getSalesInvoice } from "./getSalesInvoice";
+import { listSalesInvoices } from "./listSalesInvoices";
+import { updateSalesInvoice } from "./updateSalesInvoice";
 
 export default {
   createSalesInvoice,

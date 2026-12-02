@@ -80,6 +80,114 @@ describe("listGroups", () => {
     expect(result.data).toEqual({ value: [firstGroup, secondGroup] });
   });
 
+  test("sends only $count=false and the eventual-consistency header when every optional input is blank", async () => {
+    const scope = nock(HOST)
+      .matchHeader("ConsistencyLevel", "eventual")
+      .get(PATH)
+      .query({ $count: "false" })
+      .reply(200, listReply);
+
+    await invoke(listGroups, {
+      connection,
+      fetchAll: false,
+      $top: undefined,
+      filters: emptyFilters,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("forwards Top and every Filters child as exact OData query params", async () => {
+    const scope = nock(HOST)
+      .matchHeader("ConsistencyLevel", "eventual")
+      .get(PATH)
+      .query({
+        $count: "true",
+        $expand: "members",
+        $filter: "startswith(displayName,'HR')",
+        $orderBy: "displayName desc",
+        $search: '"displayName:HR"',
+        $select: "id,displayName",
+        $top: 5,
+      })
+      .reply(200, listReply);
+
+    await invoke(listGroups, {
+      connection,
+      fetchAll: false,
+      $top: 5,
+      filters: {
+        $count: true,
+        $expand: "members",
+        $filter: "startswith(displayName,'HR')",
+        $orderBy: "displayName desc",
+        $search: '"displayName:HR"',
+        $select: "id,displayName",
+      },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("keeps the Filters params but drops Top on the first request when Fetch All is true", async () => {
+    const firstPage = nock(HOST)
+      .get(PATH)
+      .query({
+        $count: "true",
+        $filter: "startswith(displayName,'HR')",
+        $select: "id,displayName",
+      })
+      .reply(200, {
+        value: [firstGroup],
+        "@odata.nextLink": `${HOST}${PATH}?$skiptoken=page-2`,
+      });
+    const secondPage = nock(HOST)
+      .get(PATH)
+      .query({ $skiptoken: "page-2" })
+      .reply(200, { value: [secondGroup] });
+
+    await invoke(listGroups, {
+      connection,
+      fetchAll: true,
+      $top: 5,
+      filters: {
+        ...emptyFilters,
+        $count: true,
+        $filter: "startswith(displayName,'HR')",
+        $select: "id,displayName",
+      },
+    });
+
+    expect(firstPage.isDone()).toBe(true);
+    expect(secondPage.isDone()).toBe(true);
+  });
+
+  test("sends the eventual-consistency header on every page when Fetch All is true", async () => {
+    const firstPage = nock(HOST)
+      .matchHeader("ConsistencyLevel", "eventual")
+      .get(PATH)
+      .query({ $count: "false" })
+      .reply(200, {
+        value: [firstGroup],
+        "@odata.nextLink": `${HOST}${PATH}?$skiptoken=page-2`,
+      });
+    const secondPage = nock(HOST)
+      .matchHeader("ConsistencyLevel", "eventual")
+      .get(PATH)
+      .query({ $skiptoken: "page-2" })
+      .reply(200, { value: [secondGroup] });
+
+    await invoke(listGroups, {
+      connection,
+      fetchAll: true,
+      $top: undefined,
+      filters: emptyFilters,
+    });
+
+    expect(firstPage.isDone()).toBe(true);
+    expect(secondPage.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the API rejects the request", async () => {
     nock(HOST)
       .get(PATH)

@@ -1,8 +1,8 @@
-import { createItem } from "./create";
-import { deleteItem } from "./delete";
-import { getItem } from "./get";
-import { listItems } from "./list";
-import { updateItem } from "./update";
+import { createItem } from "./createItem";
+import { deleteItem } from "./deleteItem";
+import { getItem } from "./getItem";
+import { listItems } from "./listItems";
+import { updateItem } from "./updateItem";
 
 export default {
   createItem,

@@ -1,16 +1,18 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
+import { getAccountOutputSchema } from "../../outputSchemas";
 import { getMsBusinessCentralClient } from "../../client";
 import { getAccountExamplePayload } from "../../examplePayloads";
-import { accountId, companyId } from "../../inputs/accounts/getAccountsInputs";
-import { connectionInput } from "../../inputs/general";
-import type { Account } from "../../interfaces";
+import { getAccountInputs } from "../../inputs";
+import type { Account } from "../../types";
 
 export const getAccount = action({
+  outputSchema: outputSchema({ type: "actionOutput", schema: getAccountOutputSchema }),
   display: {
     label: "Get Account",
     description:
       "Retrieve the properties and relationships of an account object in Microsoft Business Central.",
   },
+  performSafety: "safe",
   perform: async (context, { companyId, connection, accountId }) => {
     const client = getMsBusinessCentralClient(connection, context, context.debug.enabled);
 
@@ -18,10 +20,6 @@ export const getAccount = action({
 
     return { data };
   },
-  inputs: {
-    connection: connectionInput,
-    companyId,
-    accountId,
-  },
+  inputs: getAccountInputs,
   examplePayload: getAccountExamplePayload,
 });

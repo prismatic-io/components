@@ -1,30 +1,50 @@
 import {
   type ActionContext,
   type Connection,
+  ConnectionError,
   type DataSourceContext,
   util,
 } from "@prismatic-io/spectral";
 import { createClient, type HttpClient } from "@prismatic-io/spectral/http";
-import { validateConnection } from "./utils";
+import { businessCentralConnection, businessClientCredentials } from "./connections";
+import { API_VERSION } from "./constants";
+
+export const validateConnection = (connection: Connection): undefined | never => {
+  if (
+    connection.key !== businessClientCredentials.key &&
+    connection.key !== businessCentralConnection.key
+  ) {
+    throw new ConnectionError(
+      connection,
+      `Received unexpected connection type: ${connection.key}. Please provide a valid Microsoft Business Central Connection.`,
+    );
+  }
+
+  return;
+};
+
+export const getConnectionDetails = (
+  connection: Connection,
+  version = API_VERSION,
+): { baseUrl: string; headers: Record<string, string> } => {
+  validateConnection(connection);
+
+  const webApiUrl = util.types.toString(connection.fields.webApiUrl);
+  const accessToken = util.types.toString(connection.token?.access_token);
+
+  return {
+    baseUrl: `${webApiUrl}/api/${version}`,
+    headers: { Authorization: `Bearer ${accessToken}`, Connection: "close" },
+  };
+};
 
 export const getMsBusinessCentralClient = (
   receivedConnection: Connection,
   _context: ActionContext | DataSourceContext,
   debug = false,
-  version = "v2.0",
+  version = API_VERSION,
 ): HttpClient => {
-  validateConnection(receivedConnection);
+  const { baseUrl, headers } = getConnectionDetails(receivedConnection, version);
 
-  const baseUrl = util.types.toString(receivedConnection.fields.webApiUrl);
-  const accessToken = util.types.toString(receivedConnection.token?.access_token);
-
-  const client = createClient({
-    baseUrl: `${baseUrl}/api/${version}`,
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-    debug,
-  });
-
-  return client;
+  return createClient({ baseUrl, headers, debug, responseType: "json" });
 };

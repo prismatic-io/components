@@ -45,7 +45,7 @@ describe("resourceTrigger", () => {
     expect(result?.payload).toEqual(payload);
   });
 
-  test("Notification branch returns the parsed webhook payload with no response", async () => {
+  test("Notification branch returns the parsed webhook payload and acknowledges it with 200", async () => {
     const base = defaultTriggerPayload();
     const payload = {
       ...base,
@@ -62,7 +62,11 @@ describe("resourceTrigger", () => {
 
     expect(observed.branch).toBe(TriggerBranches.Notification);
     expect(observed.payload.body.data).toEqual(notification);
-    expect(observed.response).toBeUndefined();
+    expect(observed.response).toEqual({
+      statusCode: 200,
+      contentType: "text/plain",
+      body: "",
+    });
   });
 });
 
@@ -228,5 +232,137 @@ describe("resourceTrigger webhook lifecycle", () => {
     expect(client.delete).toHaveBeenCalledWith("/subscriptions/listed-sub");
     expect(client.delete).toHaveBeenCalledWith("/subscriptions/stored-sub");
     expect(client.delete).toHaveBeenCalledWith("/subscriptions/undeleted-sub");
+  });
+});
+
+const NOW = new Date("2026-11-24T12:00:00.000Z");
+const MS_PER_MINUTE = 60 * 1000;
+const RENEWAL_MINUTES = 41750;
+
+const minutesFromNow = (minutes: number): string =>
+  new Date(NOW.getTime() + minutes * MS_PER_MINUTE).toISOString();
+
+describe("resourceTrigger expiration and scheduled renewal", () => {
+  const handlers = resourceTrigger.webhookLifecycleHandlers as NonNullable<
+    typeof resourceTrigger.webhookLifecycleHandlers
+  >;
+  const scheduledPayload = {
+    headers: { "prismatic-invoke-type": "Scheduled" },
+    queryParameters: {},
+    body: { data: undefined },
+  };
+
+  beforeEach(() => {
+    vi.mocked(createClient).mockReset();
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test("accepts a schedule and offers a Scheduled Renewal branch", () => {
+    expect(resourceTrigger.scheduleSupport).toBe("valid");
+    expect(resourceTrigger.staticBranchNames).toContain(
+      TriggerBranches.ScheduledRenewal,
+    );
+  });
+
+  test("deploy requests an expiration 10 minutes under the directory maximum when none is given", async () => {
+    const client = createMockClient([]);
+    vi.mocked(createClient).mockReturnValue(client as never);
+
+    await handlers.create(
+      createContext() as never,
+      {
+        connection,
+        changeType: ["updated"],
+        expirationDateTime: undefined,
+        resource: RESOURCE,
+      } as never,
+    );
+
+    expect(client.post).toHaveBeenCalledWith(
+      "/subscriptions",
+      expect.objectContaining({
+        expirationDateTime: minutesFromNow(RENEWAL_MINUTES).replace(
+          "Z",
+          "0000Z",
+        ),
+      }),
+    );
+  });
+
+  test("a scheduled run renews the stored subscription to 10 minutes under the directory maximum", async () => {
+    const client = createMockClient([]);
+    client.patch.mockResolvedValue({ data: subscription("sub-1", "updated") });
+    vi.mocked(createClient).mockReturnValue(client as never);
+
+    const result = await resourceTrigger.perform(
+      createContext({ [FLOW_KEY]: "sub-1" }) as never,
+      scheduledPayload as never,
+      { connection, changeType: ["updated"], resource: RESOURCE } as never,
+    );
+
+    expect(client.patch).toHaveBeenCalledTimes(1);
+    expect(client.patch).toHaveBeenCalledWith("/subscriptions/sub-1", {
+      expirationDateTime: minutesFromNow(RENEWAL_MINUTES),
+    });
+    expect(client.post).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ branch: TriggerBranches.ScheduledRenewal });
+  });
+
+  test("a scheduled run creates a subscription from the current inputs when the stored one has lapsed, and keeps the lapsed ID on record", async () => {
+    const client = createMockClient([]);
+    client.patch.mockRejectedValue(
+      Object.assign(new Error("Request failed with status code 404"), {
+        response: { status: 404 },
+      }),
+    );
+    vi.mocked(createClient).mockReturnValue(client as never);
+
+    const result = await resourceTrigger.perform(
+      createContext({ [FLOW_KEY]: "lapsed-sub" }) as never,
+      scheduledPayload as never,
+      {
+        connection,
+        changeType: ["created", "deleted"],
+        resource: RESOURCE,
+      } as never,
+    );
+
+    expect(client.post).toHaveBeenCalledTimes(1);
+    expect(client.post).toHaveBeenCalledWith(
+      "/subscriptions",
+      expect.objectContaining({
+        resource: RESOURCE,
+        changeType: "created,deleted",
+        notificationUrl: WEBHOOK_URL,
+        expirationDateTime: minutesFromNow(RENEWAL_MINUTES),
+      }),
+    );
+    expect(result).toMatchObject({
+      branch: TriggerBranches.ScheduledRenewal,
+      crossFlowState: { [FLOW_KEY]: "new-sub", [UNDELETED_KEY]: "lapsed-sub" },
+    });
+  });
+
+  test("a scheduled run that has to recreate fails with a clear message when Change Type is empty", async () => {
+    const client = createMockClient([]);
+    vi.mocked(createClient).mockReturnValue(client as never);
+
+    await expect(
+      resourceTrigger.perform(
+        createContext() as never,
+        scheduledPayload as never,
+        {
+          connection,
+          changeType: cleanArrayInput(""),
+          resource: RESOURCE,
+        } as never,
+      ),
+    ).rejects.toThrow(MISSING_CHANGE_TYPE_MESSAGE);
+    expect(client.post).not.toHaveBeenCalled();
   });
 });

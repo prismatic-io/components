@@ -1,9 +1,9 @@
-import { createPurchaseInvoice } from "./create";
-import { deletePurchaseInvoice } from "./delete";
-import { getPurchaseInvoice } from "./get";
-import { listPurchaseInvoices } from "./list";
-import { postPurchaseInvoice } from "./post";
-import { updatePurchaseInvoice } from "./update";
+import { createPurchaseInvoice } from "./createPurchaseInvoice";
+import { deletePurchaseInvoice } from "./deletePurchaseInvoice";
+import { getPurchaseInvoice } from "./getPurchaseInvoice";
+import { listPurchaseInvoices } from "./listPurchaseInvoices";
+import { postPurchaseInvoice } from "./postPurchaseInvoice";
+import { updatePurchaseInvoice } from "./updatePurchaseInvoice";
 
 export default {
   createPurchaseInvoice,

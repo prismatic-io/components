@@ -46,4 +46,21 @@ describe("createUser", () => {
     mockGraph().post(`${API_PATH}/users`).reply(400, graphError);
     await expect(invoke(createUser, params)).rejects.toThrow();
   });
+
+  test("omits every optional input from the body when left blank", async () => {
+    const scope = mockGraph()
+      .post(`${API_PATH}/users`, {
+        accountEnabled: true,
+        displayName: "Adele Vance",
+        passwordProfile: {
+          forceChangePasswordNextSignIn: true,
+          password: "Jaka889740",
+        },
+        mailNickname: "AdeleV",
+        userPrincipalName: "AdeleV@contoso.com",
+      })
+      .reply(201, createUserExamplePayload.data);
+    await invoke(createUser, { ...params, additionalProperties: undefined });
+    expect(scope.isDone()).toBe(true);
+  });
 });

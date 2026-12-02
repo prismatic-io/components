@@ -56,6 +56,59 @@ describe("listDomains", () => {
     expect(result.data).toEqual(listReply);
   });
 
+  test("sends only $count=false when every optional input is blank", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .query({ $count: "false" })
+      .reply(200, listReply);
+
+    await invoke(listDomains, {
+      connection,
+      pagination: emptyPagination,
+      filters: emptyFilters,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("forwards every Pagination and Filters child as exact OData query params", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .query({
+        $filter: "isDefault eq true",
+        $select: "id,isDefault",
+        $expand: "domainNameReferences",
+        $orderBy: "id desc",
+        $top: 5,
+        $skip: 10,
+        $count: "true",
+        $search: '"id:contoso"',
+        $format: "json",
+        $skipToken: "X%274453707402000100000017",
+      })
+      .reply(200, listReply);
+
+    await invoke(listDomains, {
+      connection,
+      pagination: {
+        $top: 5,
+        $skip: 10,
+        $skipToken: "X%274453707402000100000017",
+      },
+      filters: {
+        $filter: "isDefault eq true",
+        $select: "id,isDefault",
+        $expand: "domainNameReferences",
+        $orderBy: "id desc",
+        $count: true,
+        $search: '"id:contoso"',
+        $format: "json",
+      },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the API rejects the request", async () => {
     nock(HOST)
       .get(PATH)

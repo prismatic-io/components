@@ -36,4 +36,15 @@ describe("getApplication", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("sends an ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash (current behavior)", async () => {
+    const scope = mockGraph()
+      .get((path) => path === `${API_PATH}/applications/O'Brien%20`)
+      .reply(200, getApplicationExamplePayload.data);
+    await invoke(getApplication, {
+      connection,
+      applicationObjectId: "O'Brien #1?",
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

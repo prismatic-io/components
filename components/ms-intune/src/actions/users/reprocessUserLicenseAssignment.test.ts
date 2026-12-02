@@ -38,6 +38,32 @@ describe("reprocessUserLicenseAssignment", () => {
     expect(result.data).toEqual(reprocessedUser);
   });
 
+  test("puts a user principal name in the path unencoded", async () => {
+    const scope = nock(HOST)
+      .post("/v1.0/users/adele.vance@contoso.com/reprocessLicenseAssignment")
+      .reply(202, reprocessedUser);
+
+    await invoke(reprocessUserLicenseAssignment, {
+      connection,
+      userId: "adele.vance@contoso.com",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("truncates a guest user principal name and the action segment at the first # (current behavior)", async () => {
+    const scope = nock(HOST)
+      .post("/v1.0/users/adele_contoso.com")
+      .reply(202, reprocessedUser);
+
+    await invoke(reprocessUserLicenseAssignment, {
+      connection,
+      userId: "adele_contoso.com#EXT#@fabrikam.onmicrosoft.com",
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the user does not exist", async () => {
     nock(HOST)
       .post(PATH)

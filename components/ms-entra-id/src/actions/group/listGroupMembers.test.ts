@@ -49,4 +49,34 @@ describe("listGroupMembers", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("sends only the $count default and no consistency header when every optional input is left blank", async () => {
+    const scope = mockGraph()
+      .matchHeader("ConsistencyLevel", (value) => value === undefined)
+      .get(`${API_PATH}/groups/${GROUP_ID}/members`)
+      .query({ $count: "false" })
+      .reply(200, listGroupMembersExamplePayload.data);
+    await invoke(listGroupMembers, {
+      connection,
+      groupId: GROUP_ID,
+      getAllPaginatedResults: false,
+      odataQueryParams: emptyOdataQueryParams,
+      eventualConsistencyLevelHeader: false,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("sends a group ID holding a quote, a hash and a question mark without encoding it, so the path ends at the hash and loses /members (current behavior)", async () => {
+    const scope = mockGraph()
+      .get((path) => path === `${API_PATH}/groups/O'Brien%20?$count=false`)
+      .reply(200, listGroupMembersExamplePayload.data);
+    await invoke(listGroupMembers, {
+      connection,
+      groupId: "O'Brien #1?",
+      getAllPaginatedResults: false,
+      odataQueryParams: emptyOdataQueryParams,
+      eventualConsistencyLevelHeader: false,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });

@@ -3,6 +3,10 @@ export const BOOLEAN_INPUT_MODEL = ["True", "False"].map((value) => ({
   label: value,
 }));
 
+export const API_VERSION = "v2.0";
+
+export const IF_MATCH_ANY = { "If-Match": "*" };
+
 export const ATTACHMENT_PARENT_TYPES = [
   "Journal",
   "Sales Order",
@@ -13,10 +17,11 @@ export const ATTACHMENT_PARENT_TYPES = [
   "Purchase Invoice",
 ] as const;
 
-export const NO_CONTENT_RESPONSE = "ACTION SUCCEEDED";
-
-export const MAX_EXPIRATION_MINUTES = 10070;
-export const MAX_EXPIRATION_DAYS = MAX_EXPIRATION_MINUTES / 60 / 24;
+export const SUCCESS_PAYLOAD = {
+  data: {
+    message: "Success",
+  },
+};
 
 export const POLL_RESOURCE_CONFIG: Record<string, { endpoint: string; label: string }> = {
   items: { endpoint: "items", label: "Items" },
@@ -34,3 +39,5 @@ export const POLL_RESOURCE_CONFIG: Record<string, { endpoint: string; label: str
 export const TRIGGER_BATCH_SIZE = 50;
 
 export const LOOK_BACK_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export const MAX_POLL_PAGES = 100;

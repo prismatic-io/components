@@ -40,6 +40,45 @@ describe("paginateResults", () => {
     });
   });
 
+  test("keeps the count from the first page when Fetch All follows more pages", async () => {
+    nock(HOST)
+      .get(`/v1.0${PATH}`)
+      .query({ $count: "true" })
+      .reply(200, {
+        "@odata.count": 3,
+        value: [{ id: "1" }],
+        "@odata.nextLink": `${BASE_URL}${PATH}?$skiptoken=page2`,
+      });
+    nock(HOST)
+      .get(`/v1.0${PATH}`)
+      .query({ $skiptoken: "page2" })
+      .reply(200, { value: [{ id: "2" }, { id: "3" }] });
+
+    const data = await paginateResults(client, PATH, true, { $count: true });
+
+    expect(data).toEqual({
+      "@odata.count": 3,
+      value: [{ id: "1" }, { id: "2" }, { id: "3" }],
+    });
+  });
+
+  test("adds no count when the first page carries none", async () => {
+    nock(HOST)
+      .get(`/v1.0${PATH}`)
+      .reply(200, {
+        value: [{ id: "1" }],
+        "@odata.nextLink": `${BASE_URL}${PATH}?$skiptoken=page2`,
+      });
+    nock(HOST)
+      .get(`/v1.0${PATH}`)
+      .query({ $skiptoken: "page2" })
+      .reply(200, { value: [{ id: "2" }] });
+
+    const data = await paginateResults(client, PATH, true);
+
+    expect(data).toStrictEqual({ value: [{ id: "1" }, { id: "2" }] });
+  });
+
   test("returns the first page as sent when Fetch All is false", async () => {
     const page = {
       value: [{ id: "1" }],

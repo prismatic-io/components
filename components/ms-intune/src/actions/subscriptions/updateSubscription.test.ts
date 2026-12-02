@@ -26,7 +26,10 @@ const connection = createConnection(
 const subscription = getSubscriptionExamplePayload.data;
 
 describe("updateSubscription", () => {
-  afterEach(() => nock.cleanAll());
+  afterEach(() => {
+    nock.cleanAll();
+    vi.useRealTimers();
+  });
 
   test("patches the expiration and notification URL and returns the subscription", async () => {
     const scope = nock(HOST)
@@ -45,6 +48,23 @@ describe("updateSubscription", () => {
 
     expect(scope.isDone()).toBe(true);
     expect(result.data).toEqual(subscription);
+  });
+
+  test("defaults the expiration to now plus the users and groups maximum and omits a blank notification URL", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-01-01T00:00:00.000Z"));
+    const scope = nock(HOST)
+      .patch(PATH, { expirationDateTime: "2026-01-30T00:00:00.0000000Z" })
+      .reply(200, subscription);
+
+    await invoke(updateSubscription, {
+      connection,
+      subscriptionId: SUBSCRIPTION_ID,
+      expirationDateTime: undefined,
+      notificationUrl: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
   });
 
   test("surfaces the failure when the API rejects the update", async () => {

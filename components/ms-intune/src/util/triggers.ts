@@ -1,43 +1,38 @@
-import {
-  type ActionContext,
-  type ConfigVarResultCollection,
-  type TriggerBranchingResult,
-  type TriggerPayload,
-  util,
-} from "@prismatic-io/spectral";
+import { util } from "@prismatic-io/spectral";
 import type { HttpClient } from "@prismatic-io/spectral/http";
+import {
+  createSubscriptionTrigger,
+  type RecreateSubscriptionCallback,
+} from "ms-utils";
 import {
   ENDPOINTS,
   MAX_MINUTES_EXPIRATION_USERS_GROUPS_SUBSCRIPTION,
   MISSING_CHANGE_TYPE_MESSAGE,
   MS_PER_MINUTE,
-  TriggerBranches,
 } from "../constants";
 import type { GraphResponseData, Subscription } from "../types";
 import { paginateResults } from "./pagination";
 
-export const triggerPerformFunction = async (
-  _context: ActionContext<ConfigVarResultCollection>,
-  payload: TriggerPayload,
-): Promise<TriggerBranchingResult<TriggerPayload>> => {
-  const rawValidationToken = payload.queryParameters?.validationToken;
-  const validationToken = util.types.toString(rawValidationToken);
-  if (validationToken)
-    return Promise.resolve({
-      payload,
-      response: {
-        statusCode: 200,
-        contentType: "text/plain",
-        body: validationToken,
+export const recreateSubscription =
+  (): RecreateSubscriptionCallback =>
+  (client, context, params, expirationDateTime) => {
+    const changeTypes = Array.isArray(params.changeType)
+      ? params.changeType.map((type) => util.types.toString(type))
+      : [];
+    if (!changeTypes.length) {
+      throw new Error(MISSING_CHANGE_TYPE_MESSAGE);
+    }
+    return createSubscriptionTrigger(
+      client,
+      {
+        resource: util.types.toString(params.resource),
+        changeType: changeTypes.join(","),
+        expirationDateTime,
+        allowDuplicates: true,
       },
-      branch: TriggerBranches.URLValidation,
-    });
-
-  return Promise.resolve({
-    payload,
-    branch: TriggerBranches.Notification,
-  });
-};
+      context,
+    );
+  };
 
 const splitChangeTypes = (changeType: unknown): string[] =>
   util.types
@@ -119,11 +114,9 @@ export const removeSubscriptions = async (
 
 export const getExpirationDate = (
   expirationDateTime: string | undefined,
+  defaultMinutes: number = MAX_MINUTES_EXPIRATION_USERS_GROUPS_SUBSCRIPTION,
 ): string => {
   return expirationDateTime
     ? expirationDateTime
-    : addMinutesToDate(
-        new Date(),
-        MAX_MINUTES_EXPIRATION_USERS_GROUPS_SUBSCRIPTION,
-      );
+    : addMinutesToDate(new Date(), defaultMinutes);
 };

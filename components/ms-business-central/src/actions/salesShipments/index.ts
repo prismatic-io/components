@@ -1,5 +1,5 @@
-import { getSaleShipment } from "./get";
-import { listSaleShipments } from "./list";
+import { getSaleShipment } from "./getSaleShipment";
+import { listSaleShipments } from "./listSaleShipments";
 
 export default {
   getSaleShipment,

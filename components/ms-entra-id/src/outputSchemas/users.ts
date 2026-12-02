@@ -23,14 +23,20 @@ export const userSchema = {
   properties: {
     aboutMe: { type: ["string", "null"] },
     accountEnabled: { type: ["boolean", "null"] },
-    ageGroup: { type: ["string", "null"] },
+    ageGroup: {
+      type: ["string", "null"],
+      enum: ["Minor", "NotAdult", "Adult", null],
+    },
     assignedLicenses: { type: "array", items: assignedLicenseSchema },
     assignedPlans: { type: "array", items: assignedPlanSchema },
     birthday: { type: ["string", "null"], format: "date-time" },
     businessPhones: { type: "array", items: { type: "string" } },
     city: { type: ["string", "null"] },
     companyName: { type: ["string", "null"] },
-    consentProvidedForMinor: { type: ["string", "null"] },
+    consentProvidedForMinor: {
+      type: ["string", "null"],
+      enum: ["Granted", "Denied", "NotRequired", null],
+    },
     country: { type: ["string", "null"] },
     createdDateTime: { type: ["string", "null"], format: "date-time" },
     creationType: { type: ["string", "null"] },

@@ -81,6 +81,90 @@ describe("listUsers", () => {
     expect(result.data).toEqual({ value: [firstUser, secondUser] });
   });
 
+  test("forwards every filled OData input as a query parameter", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .query({
+        $filter: "accountEnabled eq true",
+        $select: "id,displayName",
+        $expand: "manager",
+        $orderBy: "displayName",
+        $top: 5,
+        $skip: 10,
+        $count: "false",
+        $format: "json",
+        $skipToken: "token-1",
+      })
+      .reply(200, listReply);
+
+    await invoke(listUsers, {
+      connection,
+      fetchAll: false,
+      pagination: { $top: 5, $skip: 10, $skipToken: "token-1" },
+      filters: {
+        ...emptyFilters,
+        $filter: "accountEnabled eq true",
+        $select: "id,displayName",
+        $expand: "manager",
+        $orderBy: "displayName",
+        $format: "json",
+      },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("sends the ConsistencyLevel eventual header when Search is filled", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .matchHeader("ConsistencyLevel", "eventual")
+      .query({ $count: "false", $search: '"displayName:Adele"' })
+      .reply(200, listReply);
+
+    await invoke(listUsers, {
+      connection,
+      fetchAll: false,
+      pagination: emptyPagination,
+      filters: { ...emptyFilters, $search: '"displayName:Adele"' },
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("sends the ConsistencyLevel eventual header when Count is true", async () => {
+    const scope = nock(HOST)
+      .get(PATH)
+      .matchHeader("ConsistencyLevel", "eventual")
+      .query({ $count: "true" })
+      .reply(200, { ...listReply, "@odata.count": 2 });
+
+    const { result } = await invoke(listUsers, {
+      connection,
+      fetchAll: false,
+      pagination: emptyPagination,
+      filters: { ...emptyFilters, $count: true },
+    });
+
+    expect(scope.isDone()).toBe(true);
+    expect(result.data).toEqual({ ...listReply, "@odata.count": 2 });
+  });
+
+  test("sends no ConsistencyLevel header when Search is blank and Count is false", async () => {
+    const scope = nock(HOST, { badheaders: ["consistencylevel"] })
+      .get(PATH)
+      .query({ $count: "false" })
+      .reply(200, listReply);
+
+    await invoke(listUsers, {
+      connection,
+      fetchAll: false,
+      pagination: emptyPagination,
+      filters: emptyFilters,
+    });
+
+    expect(scope.isDone()).toBe(true);
+  });
+
   test("surfaces the failure when the API rejects the request", async () => {
     nock(HOST)
       .get(PATH)

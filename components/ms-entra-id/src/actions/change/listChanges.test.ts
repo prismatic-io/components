@@ -46,4 +46,18 @@ describe("listChanges", () => {
       }),
     ).rejects.toThrow();
   });
+
+  test("omits every optional query option and the Prefer header when left blank", async () => {
+    const scope = mockGraph()
+      .matchHeader("Prefer", (value) => value === undefined)
+      .get((path) => path === `${API_PATH}/users/delta`)
+      .reply(200, listChangesExamplePayload.data);
+    await invoke(listChanges, {
+      connection,
+      deltaURL: "/users/delta",
+      odataQueryParams: emptyDeltaParams,
+      returnMinimal: false,
+    });
+    expect(scope.isDone()).toBe(true);
+  });
 });
