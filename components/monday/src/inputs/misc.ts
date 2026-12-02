@@ -27,6 +27,7 @@ const variables = input({
   comments:
     "Key-value pairs of variables to pass to the GraphQL query or mutation. Use this for simple variable input.",
   placeholder: "Enter variable name",
+  example: '{"boardId": "1234567890", "limit": "50"}',
   clean: keyValPairListToObject,
 });
 

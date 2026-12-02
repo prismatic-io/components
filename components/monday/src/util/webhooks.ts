@@ -1,9 +1,25 @@
-import type { ActionContext, Connection } from "@prismatic-io/spectral";
+import {
+  type ActionContext,
+  type Connection,
+  type HttpResponse,
+  type TriggerPayload,
+  type TriggerResult,
+  util,
+} from "@prismatic-io/spectral";
 import { getMondayClient } from "../client";
+import {
+  WEBHOOK_BRANCH_CHALLENGE,
+  WEBHOOK_BRANCH_NOTIFICATION,
+} from "../constants";
 import CreateWebhookMutation from "../queries/createWebhook.gql";
 import DeleteWebhookMutation from "../queries/deleteWebhook.gql";
 import ListBoardWebhooksQuery from "../queries/listBoardWebhooks.gql";
-import type { CreateWebhookResponse, ListWebhooksResponse } from "../types";
+import type {
+  ChallengeRequest,
+  CreateWebhookResponse,
+  ListWebhooksResponse,
+} from "../types";
+import { verifyMondayJwt } from "./verifyMondayJwt";
 
 const getBase64FromUrl = (url: string): string => {
   const lastPathSegmentMatch = url.match(/\/([^/]+)$/);
@@ -140,4 +156,46 @@ export const onWebhookDelete = async (
     );
     throw error;
   }
+};
+
+export const webhookPerform = async (
+  context: ActionContext,
+  payload: TriggerPayload,
+  { signingSecret }: { signingSecret?: string },
+): Promise<NonNullable<TriggerResult<true, TriggerPayload>>> => {
+  const body = payload.body.data as ChallengeRequest;
+
+  if (body?.challenge) {
+    context.logger.info("Received challenge verification request.");
+    const response: HttpResponse = {
+      statusCode: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ challenge: body.challenge }),
+    };
+    return {
+      payload,
+      response,
+      branch: WEBHOOK_BRANCH_CHALLENGE,
+    };
+  }
+
+  if (signingSecret && !context.isSimulatedTestExecution) {
+    const headers = util.types.lowerCaseHeaders(payload.headers);
+    try {
+      verifyMondayJwt(headers.authorization, signingSecret);
+    } catch (error) {
+      const reason =
+        error instanceof Error ? error.message : util.types.toString(error);
+      context.logger.error(`Webhook signature verification failed: ${reason}.`);
+      throw new Error(
+        "Signature verification failed. Check the signing secret, and that the webhook was created with an OAuth token for the Monday.com app that owns it. The execution log has the reason.",
+      );
+    }
+    context.logger.info("Webhook signature verified successfully.");
+  }
+
+  return {
+    payload,
+    branch: WEBHOOK_BRANCH_NOTIFICATION,
+  };
 };

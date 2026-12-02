@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-monday",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -38,7 +38,7 @@
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.2"
+    "@prismatic-io/spectral": "^10.39.3"
   },
   "dependencies": {
     "graphql": "15.8.0",
@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.1",
-    "@prismatic-io/spectral": "^10.39.2",
+    "@prismatic-io/spectral": "^10.39.3",
     "@rollup/plugin-graphql": "3.0.0",
     "@types/lodash.merge": "4.6.9",
     "@types/node": "^26",

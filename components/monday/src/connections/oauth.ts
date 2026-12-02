@@ -14,8 +14,8 @@ export const oauth = oauth2Connection({
       type: "string",
       required: true,
       shown: false,
-      default: "https://auth.monday.com/oauth2/authorize",
       comments: "The OAuth 2.0 Authorization URL for Monday.",
+      default: "https://auth.monday.com/oauth2/authorize",
     },
     tokenUrl: {
       label: "Token URL",
@@ -23,8 +23,8 @@ export const oauth = oauth2Connection({
       type: "string",
       required: true,
       shown: false,
-      default: "https://auth.monday.com/oauth2/token",
       comments: "The OAuth 2.0 Token URL for Monday.",
+      default: "https://auth.monday.com/oauth2/token",
     },
     scopes: {
       label: "Scopes",
@@ -33,7 +33,7 @@ export const oauth = oauth2Connection({
       required: false,
       shown: true,
       comments:
-        "Space-separated list of OAuth 2.0 permission scopes for Monday. See [Monday.com OAuth scopes](https://developer.monday.com/apps/docs/oauth#set-up-permission-scopes).",
+        "Space-separated list of OAuth 2.0 permission scopes for Monday. See [Monday.com OAuth scopes](https://developer.monday.com/apps/docs/oauth#permission-scopes).",
       example: "me:read boards:read",
       default:
         "account:read assets:read boards:read boards:write me:read notifications:write tags:read teams:read updates:read updates:write users:read users:write webhooks:read webhooks:write workspaces:read workspaces:write",

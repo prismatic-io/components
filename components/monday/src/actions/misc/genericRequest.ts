@@ -15,6 +15,7 @@ export const genericRequest = action({
       params.connection,
       context.debug.enabled,
       context.logger,
+      params.apiVersion,
     );
     const data = await client.request(
       params.query,

@@ -1,3 +1,21 @@
+interface WebhookNode {
+  id: string;
+  board_id: string;
+  config: string | null;
+  event: string;
+}
+
+export interface CreateWebhookResponse {
+  create_webhook: {
+    id: string;
+    board_id: string;
+  };
+}
+
+export interface ListWebhooksResponse {
+  webhooks: WebhookNode[];
+}
+
 export interface ChallengeRequest {
   challenge?: string;
 }
@@ -21,22 +39,4 @@ export interface WebhookEvent {
   value?: Record<string, unknown>;
   previousValue?: Record<string, unknown>;
   changedAt?: string;
-}
-
-export interface CreateWebhookResponse {
-  create_webhook: {
-    id: string;
-    board_id: string;
-  };
-}
-
-interface WebhookNode {
-  id: string;
-  board_id: string;
-  config: string | null;
-  event: string;
-}
-
-export interface ListWebhooksResponse {
-  webhooks: WebhookNode[];
 }

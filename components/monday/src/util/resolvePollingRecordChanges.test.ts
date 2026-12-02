@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MondayItem } from "../types";
-import { resolvePollingRecordChanges } from "./resolvePollingRecordChanges";
+import { resolvePollingRecordChanges } from "./polling";
 
 const created = { id: "1" } as MondayItem;
 const updated = { id: "2" } as MondayItem;

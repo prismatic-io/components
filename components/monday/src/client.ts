@@ -10,7 +10,14 @@ import { API_BASE_URL, CURRENT_API_VERSION } from "./constants";
 
 const getAccessToken = (connection: Connection): string => {
   if (connection.key === apiKey.key) {
-    return util.types.toString(connection.fields.apiKey);
+    const token = util.types.toString(connection.fields.apiKey);
+    if (!token) {
+      throw new ConnectionError(
+        connection,
+        "Received valid Connection type but did not receive an API key.",
+      );
+    }
+    return token;
   }
 
   if (connection.key === oauth.key) {

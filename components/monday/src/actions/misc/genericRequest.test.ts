@@ -7,23 +7,30 @@ import { genericRequest } from "./genericRequest";
 
 const BASE = "https://api.monday.com";
 const connection = createConnection(apiKey, { apiKey: "test-key" });
+const query = "query ($id: ID!, $limit: Int) { boards(ids: [$id]) { id } }";
+const response = { boards: [{ id: "1" }] };
 
 afterEach(() => nock.cleanAll());
 
-test("forwards the merged variables and headers, and returns data untouched", async () => {
-  const query = "query ($id: ID!, $limit: Int) { boards(ids: [$id]) { id } }";
-  let body: unknown;
-  let headers: Record<string, string | string[] | undefined> = {};
-  const response = { boards: [{ id: "1" }] };
+const captureRequest = () => {
+  const captured: {
+    body?: unknown;
+    headers: Record<string, string | string[] | undefined>;
+  } = { headers: {} };
   nock(BASE)
     .post("/v2", (b) => {
-      body = b;
+      captured.body = b;
       return true;
     })
     .reply(function () {
-      headers = this.req.headers;
+      captured.headers = this.req.headers;
       return [200, { data: response }];
     });
+  return captured;
+};
+
+test("forwards the merged variables, headers and API version, and returns data untouched", async () => {
+  const captured = captureRequest();
 
   const { result } = await invoke(genericRequest, {
     connection,
@@ -34,10 +41,24 @@ test("forwards the merged variables and headers, and returns data untouched", as
   });
 
   expect(result).toEqual({ data: response });
-  expect(body).toEqual({
+  expect(captured.body).toEqual({
     query,
     variables: { id: "1", limit: 10, extra: true },
   });
-  expect(headers.authorization).toBe("Bearer test-key");
-  expect(headers["api-version"]).toBe(CURRENT_API_VERSION);
+  expect(captured.headers.authorization).toBe("Bearer test-key");
+  expect(captured.headers["api-version"]).toBe("2020-01");
+});
+
+test("sends the default API version when API Version is left empty", async () => {
+  const captured = captureRequest();
+
+  await invoke(genericRequest, {
+    connection,
+    query,
+    variables: {},
+    variablesObject: {},
+    apiVersion: undefined,
+  });
+
+  expect(captured.headers["api-version"]).toBe(CURRENT_API_VERSION);
 });

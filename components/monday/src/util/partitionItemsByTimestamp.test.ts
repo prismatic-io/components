@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MondayItem } from "../types";
-import { partitionItemsByTimestamp } from "./fetchItemsSince";
+import { partitionItemsByTimestamp } from "./polling";
 
 const boundary = new Date("2026-05-21T12:00:00Z");
 

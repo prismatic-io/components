@@ -5,7 +5,7 @@ import {
 } from "../constants";
 import { webhookExamplePayload } from "../examplePayloads";
 import { webhookInputs } from "../inputs";
-import { onWebhookCreate, onWebhookDelete, perform } from "../util";
+import { onWebhookCreate, onWebhookDelete, webhookPerform } from "../util";
 
 export const webhook = trigger({
   display: {
@@ -15,7 +15,7 @@ export const webhook = trigger({
   },
   allowsBranching: true,
   staticBranchNames: [WEBHOOK_BRANCH_NOTIFICATION, WEBHOOK_BRANCH_CHALLENGE],
-  perform,
+  perform: webhookPerform,
   inputs: webhookInputs,
   examplePayload: webhookExamplePayload,
   synchronousResponseSupport: "invalid",

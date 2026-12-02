@@ -13,8 +13,7 @@ export const boardId = input({
   label: "Board ID",
   type: "string",
   required: true,
-  comments:
-    "The unique identifier for the Monday.com board that the action targets.",
+  comments: "The unique identifier for the Monday.com board.",
   placeholder: "Enter Board ID",
   example: "1234567890",
   dataSource: "selectBoard",
@@ -22,22 +21,22 @@ export const boardId = input({
 });
 
 export const limit = input({
-  label: "Result Limit",
+  label: "Limit",
   type: "string",
   required: false,
   comments: `The maximum number of results to return. Accepts a value from 1 to ${MAX_LIMIT}.`,
-  placeholder: "Enter result limit",
+  placeholder: "Enter limit",
   example: "20",
   clean: toOptionalNumber,
 });
 
 export const page = input({
-  label: "Page Offset",
+  label: "Page",
   type: "string",
   required: false,
   comments:
     "The page number to retrieve from paginated results. Uses 1-based indexing.",
-  placeholder: "Enter page offset",
+  placeholder: "Enter page number",
   example: "3",
   clean: toOptionalNumber,
 });
@@ -47,7 +46,7 @@ export const fetchAll = input({
   type: "boolean",
   required: false,
   comments:
-    "When true, automatically fetches all pages of results using pagination. Ignores the Result Limit and Page Offset inputs.",
+    "When true, automatically fetches all pages of results using pagination. Ignores the Limit and Page inputs.",
   default: "false",
   clean: util.types.toBool,
 });

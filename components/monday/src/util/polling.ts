@@ -4,6 +4,8 @@ import type {
   ItemsPageResponse,
   MondayItem,
   NextItemsPageResponse,
+  PollingChangesObject,
+  PollingRecordChange,
 } from "../types";
 
 const POLL_ITEMS_QUERY = gql`
@@ -105,4 +107,18 @@ export const partitionItemsByTimestamp = (
   }
 
   return { created, updated };
+};
+
+export const resolvePollingRecordChanges = (
+  data: PollingChangesObject | undefined,
+): PollingRecordChange[] => {
+  const changesObject = data ?? {};
+  return [
+    ...(changesObject.created ?? []).map(
+      (record): PollingRecordChange => ({ changeType: "created", record }),
+    ),
+    ...(changesObject.updated ?? []).map(
+      (record): PollingRecordChange => ({ changeType: "updated", record }),
+    ),
+  ];
 };

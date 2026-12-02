@@ -2,8 +2,10 @@ import type { ActionContext } from "@prismatic-io/spectral";
 import { invokeTrigger } from "@prismatic-io/spectral/testing";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import type { MondayItem } from "../types";
-import { partitionItemsByTimestamp } from "../util/fetchItemsSince";
-import { resolvePollingRecordChanges } from "../util/resolvePollingRecordChanges";
+import {
+  partitionItemsByTimestamp,
+  resolvePollingRecordChanges,
+} from "../util/polling";
 
 const mockFetchAllItemsSince = vi.fn<() => Promise<MondayItem[]>>();
 

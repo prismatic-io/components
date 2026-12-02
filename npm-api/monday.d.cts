@@ -1,4 +1,3 @@
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "monday";
   public: true;
@@ -186,6 +185,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         collection: "keyvaluelist";
         comments: string;
         placeholder: string;
+        example: string;
         clean: (value: unknown) => Record<string, unknown>;
       };
       variablesObject: {
@@ -468,8 +468,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         shown: false;
-        default: string;
         comments: string;
+        default: string;
       };
       tokenUrl: {
         label: string;
@@ -477,8 +477,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         shown: false;
-        default: string;
         comments: string;
+        default: string;
       };
       scopes: {
         label: string;
@@ -517,10 +517,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       apiKey: {
         label: string;
         placeholder: string;
-        type: "string";
+        type: "password";
         required: true;
         shown: true;
         comments: string;
+        example: string;
       };
     };
   }, "apiKey">)[];

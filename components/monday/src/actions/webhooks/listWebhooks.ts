@@ -15,7 +15,7 @@ export const listWebhooks = action({
     type: "actionOutput",
     schema: listWebhooksOutputSchema,
   }),
-  performSafety: "safe",
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = getMondayClient(
       params.connection,

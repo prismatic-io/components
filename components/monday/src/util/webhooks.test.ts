@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import type { ActionContext, TriggerPayload } from "@prismatic-io/spectral";
 import { describe, expect, it, vi } from "vitest";
-import { perform } from "./webhookPerform";
+import { webhookPerform } from "./webhooks";
 
 const SECRET = "test-signing-secret";
 
@@ -50,7 +50,7 @@ describe("webhookPerform", () => {
           contentType: "application/json",
         },
       });
-      const result = await perform(makeContext(), payload, {});
+      const result = await webhookPerform(makeContext(), payload, {});
       expect(result.branch).toBe("Challenge Verification");
       expect(result.response?.statusCode).toBe(200);
       expect(JSON.parse(result.response?.body as string)).toEqual({
@@ -63,7 +63,7 @@ describe("webhookPerform", () => {
         headers: { authorization: "wrong" },
         body: { data: { challenge: "test" }, contentType: "application/json" },
       });
-      const result = await perform(makeContext(), payload, {
+      const result = await webhookPerform(makeContext(), payload, {
         signingSecret: "secret",
       });
       expect(result.branch).toBe("Challenge Verification");
@@ -75,7 +75,7 @@ describe("webhookPerform", () => {
       const payload = makePayload({
         headers: { Authorization: sign(SECRET) },
       });
-      const result = await perform(makeContext(), payload, {
+      const result = await webhookPerform(makeContext(), payload, {
         signingSecret: SECRET,
       });
       expect(result.branch).toBe("Notification");
@@ -85,7 +85,7 @@ describe("webhookPerform", () => {
       const payload = makePayload({
         headers: { AUTHORIZATION: sign(SECRET) },
       });
-      const result = await perform(makeContext(), payload, {
+      const result = await webhookPerform(makeContext(), payload, {
         signingSecret: SECRET,
       });
       expect(result.branch).toBe("Notification");
@@ -96,7 +96,7 @@ describe("webhookPerform", () => {
         headers: { authorization: sign("another-secret") },
       });
       await expect(
-        perform(makeContext(), payload, { signingSecret: SECRET }),
+        webhookPerform(makeContext(), payload, { signingSecret: SECRET }),
       ).rejects.toThrow("Signature verification failed");
     });
 
@@ -105,7 +105,7 @@ describe("webhookPerform", () => {
       const payload = makePayload({
         headers: { authorization: sign("another-secret") },
       });
-      const error = await perform(makeContext(), payload, {
+      const error = await webhookPerform(makeContext(), payload, {
         signingSecret: SECRET,
       }).catch((caught: Error) => caught);
       expect((error as Error).message).not.toContain("does not match");
@@ -121,14 +121,14 @@ describe("webhookPerform", () => {
         headers: { authorization: SECRET },
       });
       await expect(
-        perform(makeContext(), payload, { signingSecret: SECRET }),
+        webhookPerform(makeContext(), payload, { signingSecret: SECRET }),
       ).rejects.toThrow("Signature verification failed");
     });
 
     it("throws when the Authorization header is missing", async () => {
       mockLogger.error.mockClear();
       await expect(
-        perform(makeContext(), makePayload(), { signingSecret: SECRET }),
+        webhookPerform(makeContext(), makePayload(), { signingSecret: SECRET }),
       ).rejects.toThrow("Signature verification failed");
       expect(mockLogger.error).toHaveBeenCalledWith(
         expect.stringContaining("no Authorization header"),
@@ -139,7 +139,7 @@ describe("webhookPerform", () => {
       const payload = makePayload({
         headers: { authorization: "wrong" },
       });
-      const result = await perform(
+      const result = await webhookPerform(
         makeContext({ isSimulatedTestExecution: true }),
         payload,
         { signingSecret: "correct" },
@@ -149,7 +149,7 @@ describe("webhookPerform", () => {
 
     it("skips verification when no signing secret is provided", async () => {
       const payload = makePayload();
-      const result = await perform(makeContext(), payload, {});
+      const result = await webhookPerform(makeContext(), payload, {});
       expect(result.branch).toBe("Notification");
     });
   });

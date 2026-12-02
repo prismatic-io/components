@@ -22,7 +22,7 @@ export const archiveBoardOutputSchema = {
   type: "object" as const,
   properties: {
     archive_board: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         id: { type: "string" },
       },
@@ -36,7 +36,7 @@ export const createBoardOutputSchema = {
   type: "object" as const,
   properties: {
     create_board: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         id: { type: "string" },
       },
@@ -50,15 +50,15 @@ export const getBoardOutputSchema = {
   type: "object" as const,
   properties: {
     boards: {
-      type: "array" as const,
+      type: ["array", "null"],
       items: {
-        type: "object" as const,
+        type: ["object", "null"],
         properties: {
           ...boardProperties,
           columns: {
             type: ["array", "null"],
             items: {
-              type: "object" as const,
+              type: ["object", "null"],
               properties: {
                 title: { type: "string" },
                 type: { type: "string" },
@@ -76,9 +76,9 @@ export const listBoardsOutputSchema = {
   type: "object" as const,
   properties: {
     boards: {
-      type: "array" as const,
+      type: ["array", "null"],
       items: {
-        type: "object" as const,
+        type: ["object", "null"],
         properties: boardProperties,
       },
     },
@@ -137,7 +137,7 @@ export const createWebhookOutputSchema = {
   type: "object" as const,
   properties: {
     create_webhook: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: webhookProperties,
       required: ["id", "board_id"],
     },
@@ -149,7 +149,7 @@ export const deleteWebhookOutputSchema = {
   type: "object" as const,
   properties: {
     delete_webhook: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         id: { type: "string" },
         board_id: { type: "string" },
@@ -164,9 +164,9 @@ export const listWebhooksOutputSchema = {
   type: "object" as const,
   properties: {
     webhooks: {
-      type: "array" as const,
+      type: ["array", "null"],
       items: {
-        type: "object" as const,
+        type: ["object", "null"],
         properties: webhookProperties,
       },
     },

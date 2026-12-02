@@ -72,4 +72,15 @@ describe("listWebhooks", () => {
     nock(BASE).post("/v2").reply(500, errorBody);
     await expect(invoke(listWebhooks, params)).rejects.toThrow();
   });
+
+  test("an API Key connection with no key fails before any request is sent", async () => {
+    const scope = nock(BASE).post("/v2").reply(200, { data: {} });
+    await expect(
+      invoke(listWebhooks, {
+        ...params,
+        connection: createConnection(apiKey, { apiKey: "" }),
+      }),
+    ).rejects.toThrow("did not receive an API key");
+    expect(scope.isDone()).toBe(false);
+  });
 });

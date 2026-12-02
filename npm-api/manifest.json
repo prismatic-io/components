@@ -541,9 +541,9 @@
   },
   "monday": {
     "name": "@prismatic-io/components-monday",
-    "version": "0.2.1",
-    "build": "bd841422491ec1fe1815ea937adbe7640700a6d6b455b4c536049dfc9c8afabc",
-    "spectral": "^10.39.2"
+    "version": "0.3.0",
+    "build": "438f9627186c7d30ff4bae14c73efcbc5b86e548ff2a59a6938a5c7b7a19e062",
+    "spectral": "^10.39.3"
   },
   "mongo": {
     "name": "@prismatic-io/components-mongo",

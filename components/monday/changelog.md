@@ -1,5 +1,14 @@
 ## Changelog
 
+### 2026-12-02
+
+Updated the Monday.com component:
+
+- Updated **Generic GraphQL Request** to send its **API Version** input to Monday.com, which it previously ignored in favor of the current version; a saved **API Version** value now takes effect
+- Updated the **API Key** connection input to a masked password field
+- Updated the **API Key** connection to fail with a clear error when no key is provided
+- Updated the **Page Offset** and **Result Limit** inputs in the **Pagination** group of **List Boards** to **Page** and **Limit**
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:
