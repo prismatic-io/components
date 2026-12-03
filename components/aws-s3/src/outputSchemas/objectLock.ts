@@ -27,6 +27,7 @@ export const getObjectLockConfigurationOutputSchema = {
     },
   },
   required: ["ObjectLockConfiguration"],
+  additionalProperties: true,
 };
 
 export const getObjectRetentionOutputSchema = {
@@ -42,6 +43,7 @@ export const getObjectRetentionOutputSchema = {
     },
   },
   required: ["Retention"],
+  additionalProperties: true,
 };
 
 export const putObjectLockConfigurationOutputSchema = {
@@ -50,6 +52,7 @@ export const putObjectLockConfigurationOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const putObjectRetentionOutputSchema = {
@@ -58,4 +61,5 @@ export const putObjectRetentionOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };

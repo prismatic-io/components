@@ -35,6 +35,7 @@ export const copyObjectOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: ["CopyObjectResult"],
+  additionalProperties: true,
 };
 
 export const putObjectOutputSchema = {
@@ -51,6 +52,7 @@ export const putObjectOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const headObjectOutputSchema = {
@@ -102,6 +104,7 @@ export const deleteObjectOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const deleteObjectsOutputSchema = {
@@ -136,6 +139,7 @@ export const deleteObjectsOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const listObjectsOutputSchema = {

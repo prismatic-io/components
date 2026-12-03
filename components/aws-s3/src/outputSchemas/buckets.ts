@@ -28,4 +28,5 @@ export const headBucketOutputSchema = {
     AccessPointAlias: { type: "boolean" },
   },
   required: [],
+  additionalProperties: true,
 };

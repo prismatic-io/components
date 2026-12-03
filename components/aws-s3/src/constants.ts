@@ -148,3 +148,5 @@ export const LIST_BUCKETS_MAX_BUCKETS = 10000;
 export const DEFAULT_BATCH_SIZE = 50;
 
 export const LOOK_BACK_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export const UPLOAD_STREAM_HIGH_WATER_MARK_BYTES = 1024 * 1024;

@@ -33,21 +33,21 @@ export const getBucketNotificationConfigurationExamplePayload: {
     LambdaFunctionConfigurations: [
       {
         Id: "Lambda",
-        LambdaFunctionArn: "arn:aws:lambda:us-east-2:1234:function:Function",
+        LambdaFunctionArn: "arn:aws:lambda:us-east-2:123456789012:function:Function",
         Events: ["s3:ObjectRemoved:*"],
       },
     ],
     QueueConfigurations: [
       {
         Id: "Queue",
-        QueueArn: "arn:aws:sqs:us-east-2:1234:Queue",
+        QueueArn: "arn:aws:sqs:us-east-2:123456789012:Queue",
         Events: ["s3:ObjectCreated:*"],
       },
     ],
     TopicConfigurations: [
       {
         Id: "Topic",
-        TopicArn: "arn:aws:sns:us-east-2:1234:Topic",
+        TopicArn: "arn:aws:sns:us-east-2:123456789012:Topic",
         Events: ["s3:ObjectRestore:*"],
       },
     ],

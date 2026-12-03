@@ -4,6 +4,7 @@ export const createTopicOutputSchema = {
     TopicArn: { type: "string" },
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const subscribeToTopicOutputSchema = {
@@ -12,4 +13,5 @@ export const subscribeToTopicOutputSchema = {
     SubscriptionArn: { type: "string" },
   },
   required: [],
+  additionalProperties: true,
 };

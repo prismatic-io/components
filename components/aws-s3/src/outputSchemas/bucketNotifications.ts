@@ -69,4 +69,5 @@ export const getBucketNotificationConfigurationOutputSchema = {
     EventBridgeConfiguration: { type: "object" as const },
   },
   required: [],
+  additionalProperties: true,
 };

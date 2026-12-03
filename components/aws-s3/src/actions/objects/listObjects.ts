@@ -10,7 +10,7 @@ export const listObjects = action({
     label: "List Objects",
     description: "List Objects in a Bucket",
   },
-  performSafety: "safe",
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const s3 = await createS3Client({
       awsConnection: params.accessKey,
@@ -25,8 +25,8 @@ export const listObjects = action({
     const listObjectsV2Params = {
       Bucket: params.bucket,
       Prefix: params.prefix,
-      MaxKeys: params.pagination.maxKeys,
-      ContinuationToken: params.pagination.continuationToken,
+      MaxKeys: params.pagination?.maxKeys,
+      ContinuationToken: params.pagination?.continuationToken,
     };
     const command = new ListObjectsV2Command(listObjectsV2Params);
     const response = await s3.send(command);
@@ -39,5 +39,6 @@ export const listObjects = action({
     type: "actionOutput",
     schema: listObjectsOutputSchema,
   }),
+  examplePerform: async () => listObjectsExamplePayload,
   examplePayload: listObjectsExamplePayload,
 });

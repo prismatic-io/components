@@ -13,7 +13,11 @@ export const snsS3NotificationWebhook = trigger({
   },
   allowsBranching: true,
   staticBranchNames: ["Notification", "Subscribe"],
-  perform: async (_context, payload, { expectedTopicArn }) => {
+  perform: async (context, payload, { expectedTopicArn }) => {
+    if (context.isSimulatedTestExecution) {
+      return { branch: "Notification", payload };
+    }
+
     const bodyData = util.types.toString(payload.rawBody.data);
     if (!bodyData.length) throw new Error("Missing data in payload");
 

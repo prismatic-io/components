@@ -127,9 +127,9 @@
   },
   "aws-s3": {
     "name": "@prismatic-io/components-aws-s3",
-    "version": "0.4.1",
-    "build": "ddbcd389a1de8beb3306973f956450d5e1b49c55b6540c76710d1311055805fd",
-    "spectral": "^10.39.1"
+    "version": "0.5.0",
+    "build": "8ec5c2519af05bb58054542fea9440f3e8f884c8cc6d6af33fcc37a0f79bf44f",
+    "spectral": "^10.39.3"
   },
   "aws-ses": {
     "name": "@prismatic-io/components-aws-ses",

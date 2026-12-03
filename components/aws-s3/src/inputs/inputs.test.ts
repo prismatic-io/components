@@ -17,6 +17,7 @@ import {
   generatePresignedUrlInputs,
   getObjectInputs,
   listObjectsInputs,
+  putObjectInputs,
   putObjectLockConfigurationInputs,
   putObjectRetentionInputs,
   subscribeToTopicInputs,
@@ -132,5 +133,65 @@ describe("urlsToGenerate clean (inline toInt wrapper, default 5)", () => {
 
   test("throws for a non-numeric value instead of substituting 5", () => {
     expect(() => clean("abc")).toThrow("must be a whole number greater than 0");
+  });
+});
+
+describe("fileContents clean (util.types.toData)", () => {
+  const clean: Clean = putObjectInputs.fileContents.clean;
+
+  test("normalizes a string to a text/plain Data payload", () => {
+    expect(clean("My File Contents")).toEqual({
+      data: Buffer.from("My File Contents"),
+      contentType: "text/plain",
+    });
+  });
+
+  test("passes a Data payload through with its content type", () => {
+    expect(clean({ data: Buffer.from("png"), contentType: "image/png" })).toEqual({
+      data: Buffer.from("png"),
+      contentType: "image/png",
+    });
+  });
+
+  test("normalizes a blank string to an empty text/plain payload instead of throwing (characterized coercion)", () => {
+    expect(clean("")).toEqual({ data: Buffer.from(""), contentType: "text/plain" });
+  });
+
+  test("serializes a plain object to an application/json payload (characterized coercion)", () => {
+    expect(clean({ a: 1 })).toEqual({
+      data: Buffer.from('{"a":1}'),
+      contentType: "application/json",
+    });
+  });
+
+  test.each([[42], [undefined], [null]])("throws for %j", (value) => {
+    expect(() => clean(value)).toThrow("cannot be converted to a Buffer");
+  });
+});
+
+describe("includeMetadata clean (util.types.toBool)", () => {
+  const clean: Clean = listObjectsInputs.includeMetadata.clean;
+
+  test.each([
+    ["true", true],
+    ["false", false],
+    [true, true],
+    [false, false],
+  ])("normalizes %j to %j", (value, expected) => {
+    expect(clean(value)).toBe(expected);
+  });
+
+  test("treats blank as false", () => {
+    expect(clean("")).toBe(false);
+    expect(clean(undefined)).toBe(false);
+  });
+
+  test.each([
+    ["abc", true],
+    ["0", true],
+    ["off", true],
+    ["no", false],
+  ])("coerces the non-boolean %j to %j rather than throwing (characterized coercion)", (value, expected) => {
+    expect(clean(value)).toBe(expected);
   });
 });

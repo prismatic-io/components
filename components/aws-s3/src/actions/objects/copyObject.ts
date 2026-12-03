@@ -4,6 +4,7 @@ import { createS3Client } from "../../client";
 import { copyObjectExamplePayload } from "../../examplePayloads";
 import { copyObjectInputs } from "../../inputs";
 import { copyObjectOutputSchema } from "../../outputSchemas";
+import { buildCopySource } from "../../utils";
 
 export const copyObject = action({
   display: {
@@ -21,6 +22,7 @@ export const copyObject = action({
       destinationBucket,
       sourceKey,
       destinationKey,
+      sourceVersionId,
       dynamicAccessKeyId,
       dynamicSecretAccessKey,
       dynamicSessionToken,
@@ -38,7 +40,7 @@ export const copyObject = action({
     const copyParameters: CopyObjectCommandInput = {
       ACL: acl || null,
       Bucket: destinationBucket,
-      CopySource: `${sourceBucket}/${sourceKey}`,
+      CopySource: buildCopySource(sourceBucket, sourceKey, sourceVersionId),
       Key: destinationKey,
     };
     const command = new CopyObjectCommand(copyParameters);

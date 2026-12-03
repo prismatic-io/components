@@ -32,6 +32,7 @@ export const generatePresignedUrl = action({
         ? new GetObjectCommand({
             Bucket: params.bucket,
             Key: params.objectKey,
+            VersionId: params.versionId,
           })
         : new PutObjectCommand({
             Bucket: params.bucket,

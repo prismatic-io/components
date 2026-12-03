@@ -9,7 +9,8 @@ import { listBucketsCreatedSince, readLastPolledAt, resolvePolledBucketChanges }
 export const pollNewBucketsTrigger = pollingTrigger({
   display: {
     label: "New Buckets",
-    description: "Checks for new buckets in Amazon S3 on a configured schedule.",
+    description:
+      "Retrieves existing and newly created buckets in Amazon S3. Load history once, check for changes on a schedule, or both.",
   },
   inputs: pollNewBucketsTriggerInputs,
   triggerResolverSupport: "valid",

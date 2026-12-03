@@ -10,7 +10,7 @@ export const listParts = action({
     label: "List Parts",
     description: "List parts of a multipart upload",
   },
-  performSafety: "safe",
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -46,5 +46,6 @@ export const listParts = action({
     type: "actionOutput",
     schema: listPartsOutputSchema,
   }),
+  examplePerform: async () => listPartsExamplePayload,
   examplePayload: listPartsExamplePayload,
 });

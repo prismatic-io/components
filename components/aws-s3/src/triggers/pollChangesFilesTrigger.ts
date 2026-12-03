@@ -10,7 +10,7 @@ export const pollChangesFilesTrigger = pollingTrigger({
   display: {
     label: "New and Updated Files",
     description:
-      "Checks for new and updated files in a specified S3 bucket on a configured schedule.",
+      "Retrieves existing and ongoing files for a specified Amazon S3 bucket. Load history once, check for changes on a schedule, or both.",
   },
   inputs: pollChangesFilesTriggerInputs,
   triggerResolverSupport: "valid",

@@ -1,5 +1,14 @@
 ## Changelog
 
+### 2026-12-03
+
+Added object version targeting to two actions, fixed **Webhook** trigger test runs and the **List Objects** action, and updated inline calls to four list actions:
+- Added an optional **Version ID** input to the **Generate Presigned URL** action for creating a download URL that points to a specific object version
+- Added an optional **Source Version ID** input to the **Copy Object** action for copying a specific object version; copies without it are unchanged
+- Fixed the **Webhook** trigger failing when a flow is tested in the integration designer; a test run now routes its payload to the **Notification** branch
+- Fixed the **List Objects** action failing when the **Pagination** group is left empty
+- Updated the **List Buckets**, **List Objects**, **List Parts** and **List Multipart Uploads** actions to return an example result when called inline instead of listing live resources
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

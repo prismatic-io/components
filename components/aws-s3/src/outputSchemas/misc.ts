@@ -6,4 +6,5 @@ export const getCurrentAccountOutputSchema = {
     Arn: { type: "string" },
   },
   required: [],
+  additionalProperties: true,
 };

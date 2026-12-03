@@ -70,6 +70,19 @@ describe("snsS3NotificationWebhook", () => {
     expect(getMock).not.toHaveBeenCalled();
   });
 
+  test("simulated test run: routes the example payload to the Notification branch without verifying or calling out", async () => {
+    const payload = snsS3NotificationWebhookExamplePayload.payload;
+
+    const { result } = await invokeTrigger(
+      snsS3NotificationWebhook,
+      { isSimulatedTestExecution: true },
+      payload,
+    );
+
+    expect(result).toEqual({ branch: "Notification", payload });
+    expect(createClientMock).not.toHaveBeenCalled();
+  });
+
   test("SubscriptionConfirmation: verifies the signature, GETs the SubscribeURL and routes to the Subscribe branch", async () => {
     const payload = payloadWithBody(JSON.stringify(confirmation));
 

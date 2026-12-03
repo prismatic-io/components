@@ -113,6 +113,30 @@ describe("bucket notification actions", () => {
       expect(result).toEqual(putBucketNotificationConfigurationExamplePayload);
     });
 
+    test("sends a NotificationConfiguration with every entry undefined when all four configurations are blank", async () => {
+      sendMock.mockResolvedValue(putBucketNotificationConfigurationExamplePayload.data);
+      const { inputs } = putBucketNotificationConfiguration;
+
+      await invoke(putBucketNotificationConfiguration, {
+        ...baseInputs,
+        topicConfigurations: inputs.topicConfigurations.clean(""),
+        queueConfigurations: inputs.queueConfigurations.clean(""),
+        lambdaFunctionConfigurations: inputs.lambdaFunctionConfigurations.clean(""),
+        eventBridgeConfiguration: inputs.eventBridgeConfiguration.clean(""),
+      });
+
+      expect(sendMock.mock.calls[0][0].input).toStrictEqual({
+        Bucket: "example-bucket",
+        NotificationConfiguration: {
+          TopicConfigurations: undefined,
+          QueueConfigurations: undefined,
+          LambdaFunctionConfigurations: undefined,
+          EventBridgeConfiguration: undefined,
+        },
+        SkipDestinationValidation: true,
+      });
+    });
+
     test("propagates an SDK service error", async () => {
       sendMock.mockRejectedValue(serviceError("InvalidArgument", 400));
 

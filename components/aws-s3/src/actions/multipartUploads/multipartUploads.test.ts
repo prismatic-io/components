@@ -166,6 +166,23 @@ describe("multipart upload actions", () => {
       expect(result).toEqual(createMultipartUploadExamplePayload);
     });
 
+    test("sends an empty Tagging string and a null ACL when tags and ACL are blank", async () => {
+      sendMock.mockResolvedValue(createMultipartUploadExamplePayload.data);
+
+      await invoke(createMultipartUpload, {
+        ...inputs,
+        tagging: createMultipartUpload.inputs.tagging.clean(undefined),
+        acl: createMultipartUpload.inputs.acl.clean(""),
+      });
+
+      expect(sendMock.mock.calls[0][0].input).toStrictEqual({
+        ACL: null,
+        Bucket: "example-bucket",
+        Key: "example/object.bin",
+        Tagging: "",
+      });
+    });
+
     test("propagates an SDK service error", async () => {
       sendMock.mockRejectedValue(serviceError("AccessDenied", 403));
       await expectServiceError(invoke(createMultipartUpload, inputs), "AccessDenied", 403);

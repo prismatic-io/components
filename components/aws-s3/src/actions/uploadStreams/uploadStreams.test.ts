@@ -95,6 +95,29 @@ describe("upload stream actions", () => {
       expect(state.uploadFinisher).toBe(finisher);
     });
 
+    test("passes an empty Tagging string and a null ACL to the Upload when tags and ACL are blank", async () => {
+      uploadDoneMock.mockReturnValue(Promise.resolve({ $metadata: {} }));
+
+      await invoke(
+        createUploadStream,
+        {
+          ...inputs,
+          tagging: createUploadStream.inputs.tagging.clean(undefined),
+          acl: createUploadStream.inputs.acl.clean(""),
+        },
+        { executionState: {} },
+      );
+
+      const [options] = uploadConstructorMock.mock.calls[0];
+      expect(options.params).toStrictEqual({
+        ACL: null,
+        Bucket: "example-bucket",
+        Key: "example/stream.bin",
+        Body: expect.any(PassThrough),
+        Tagging: "",
+      });
+    });
+
     test("propagates a client creation failure without starting an upload", async () => {
       vi.mocked(createS3Client).mockRejectedValueOnce(serviceError("InvalidAccessKeyId", 403));
 

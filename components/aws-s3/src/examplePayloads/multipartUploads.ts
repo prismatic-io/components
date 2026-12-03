@@ -33,10 +33,10 @@ export const listMultipartUploadsExamplePayload: {
         Initiated: new Date("2024-01-25T16:06:31.000Z"),
         StorageClass: "STANDARD",
         Owner: {
-          ID: "0edc4b00d",
+          ID: "0edc4b00d1bfae1ebe33617c5cfe04e17b6f1fb9c5c2c55796123456",
         },
         Initiator: {
-          ID: "0edc4b00d",
+          ID: "0edc4b00d1bfae1ebe33617c5cfe04e17b6f1fb9c5c2c55796123456",
         },
       },
     ],
@@ -48,7 +48,7 @@ export const generatePresignedForMultiparUploadsExamplePayload: {
 } = {
   data: [
     {
-      url: "https://my-bucket.s3.us-east-2.amazonaws.com/my-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256...",
+      url: "https://my-bucket.s3.us-east-2.amazonaws.com/my-file.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20260115%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20260115T120000Z&X-Amz-Expires=3600&X-Amz-Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024&X-Amz-SignedHeaders=host&partNumber=1&uploadId=hbZQmDNtym9xtdh8XwgT7Ys..FkRWJfV0MUgmNWg&x-id=UploadPart",
       partNumber: 1,
     },
   ],

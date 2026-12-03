@@ -3,6 +3,7 @@ import { Upload } from "@aws-sdk/lib-storage";
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { v4 as uuidv4 } from "uuid";
 import { createS3Client } from "../../client";
+import { UPLOAD_STREAM_HIGH_WATER_MARK_BYTES } from "../../constants";
 import { createUploadStreamExamplePayload } from "../../examplePayloads";
 import { createUploadStreamInputs } from "../../inputs";
 import { createUploadStreamOutputSchema } from "../../outputSchemas";
@@ -30,7 +31,7 @@ export const createUploadStream = action({
 
     const uploadId = uuidv4();
 
-    const fileStream = new PassThrough({ highWaterMark: 1024 * 1024 });
+    const fileStream = new PassThrough({ highWaterMark: UPLOAD_STREAM_HIGH_WATER_MARK_BYTES });
 
     const upload = new Upload({
       client: s3,

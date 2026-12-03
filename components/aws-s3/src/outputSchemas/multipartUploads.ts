@@ -24,6 +24,7 @@ export const createMultipartUploadOutputSchema = {
     ChecksumType: checksumTypeSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const uploadPartOutputSchema = {
@@ -40,6 +41,7 @@ export const uploadPartOutputSchema = {
     },
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const generatePresignedForMultiparUploadsOutputSchema = {
@@ -71,6 +73,7 @@ export const completeMultipartUploadOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const listPartsOutputSchema = {
@@ -107,6 +110,7 @@ export const listPartsOutputSchema = {
     ChecksumType: checksumTypeSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const listMultipartUploadsOutputSchema = {
@@ -143,6 +147,7 @@ export const listMultipartUploadsOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };
 
 export const abortMultipartUploadOutputSchema = {
@@ -151,4 +156,5 @@ export const abortMultipartUploadOutputSchema = {
     RequestCharged: requestChargedSchema,
   },
   required: [],
+  additionalProperties: true,
 };

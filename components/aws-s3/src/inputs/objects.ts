@@ -152,6 +152,12 @@ export const copyObjectInputs = {
   destinationBucket,
   sourceKey,
   destinationKey,
+  sourceVersionId: {
+    ...versionId,
+    label: "Source Version ID",
+    comments:
+      "The version ID of the source object to copy. When omitted, the current version is copied. When set, the Source Key is URL-encoded automatically, so enter it exactly as it appears in S3.",
+  },
   acl,
   awsRegion,
 };
@@ -179,6 +185,11 @@ export const generatePresignedUrlInputs = {
   objectKey,
   actionType,
   expirationSeconds,
+  versionId: {
+    ...versionId,
+    comments:
+      "The version ID of the object the download URL points to. When omitted, the current version is used. Only applies when Action Type is Download; ignored for Upload.",
+  },
   awsRegion,
 };
 

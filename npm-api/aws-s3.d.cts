@@ -1,5 +1,4 @@
 import { Bucket } from "@aws-sdk/client-s3";
-//#region node_modules/@smithy/types/dist-types/response.d.ts
 /**
  * @public
  */
@@ -31,21 +30,15 @@ interface ResponseMetadata {
    */
   totalRetryDelay?: number;
 }
-//#endregion
-//#region node_modules/@smithy/types/dist-types/http/httpHandlerInitialization.d.ts
 declare global {
   /**
    * interface merging stub.
    */
   interface RequestInit {}
 }
-//#endregion
-//#region src/types/polling.d.ts
 type PolledBucket = Omit<Bucket, "CreationDate"> & {
   CreationDate: string;
 };
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "aws-s3";
   documentationUrl: "https://prismatic.io/docs/components/aws-s3/";
@@ -555,6 +548,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
+      sourceVersionId: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
       acl: {
         label: string;
         comments: string;
@@ -768,6 +770,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         comments: string;
         clean: (value: unknown, defaultValue?: number) => number;
+      };
+      versionId: {
+        comments: string;
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
       };
       awsRegion: {
         label: string;
@@ -2461,7 +2472,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, {
       branch: string;
-      payload: import("@prismatic-io/spectral").TriggerPayload;
+      payload: import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>;
     }, import("@prismatic-io/spectral").Inputs>;
     pollChangesFilesTrigger: import("@prismatic-io/spectral").PollingTriggerDefinition<{
       bucket: {

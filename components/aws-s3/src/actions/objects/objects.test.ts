@@ -94,6 +94,7 @@ describe("object actions", () => {
       destinationBucket: "destination-bucket",
       sourceKey: "backups/file.sql",
       destinationKey: "archive/file.sql",
+      sourceVersionId: undefined,
       acl: toObjectCannedACL(""),
     };
 
@@ -111,6 +112,34 @@ describe("object actions", () => {
         Key: "archive/file.sql",
       });
       expect(result).toEqual(copyObjectExamplePayload);
+    });
+
+    test("encodes the key and appends versionId when a source version ID is provided", async () => {
+      sendMock.mockResolvedValue(copyObjectExamplePayload.data);
+
+      await invoke(copyObject, {
+        ...inputs,
+        sourceKey: "backups/my file+v1.sql",
+        sourceVersionId: "3/L4kqtJ+rmSp",
+      });
+
+      expect(sendMock.mock.calls[0][0].input.CopySource).toBe(
+        "source-bucket/backups/my%20file%2Bv1.sql?versionId=3%2FL4kqtJ%2BrmSp",
+      );
+    });
+
+    test("sends the key unencoded when the source version ID input is blank", async () => {
+      sendMock.mockResolvedValue(copyObjectExamplePayload.data);
+
+      await invoke(copyObject, {
+        ...inputs,
+        sourceKey: "backups/my file+v1.sql",
+        sourceVersionId: copyObject.inputs.sourceVersionId.clean("  "),
+      });
+
+      expect(sendMock.mock.calls[0][0].input.CopySource).toBe(
+        "source-bucket/backups/my file+v1.sql",
+      );
     });
 
     test("propagates an SDK service error", async () => {
@@ -172,6 +201,7 @@ describe("object actions", () => {
         ...objectInputs,
         actionType: "download",
         expirationSeconds: 3600,
+        versionId: undefined,
       });
 
       const [, command, options] = getSignedUrlMock.mock.calls[0];
@@ -188,12 +218,47 @@ describe("object actions", () => {
         ...objectInputs,
         actionType: "upload",
         expirationSeconds: 60,
+        versionId: undefined,
       });
 
       const [, command, options] = getSignedUrlMock.mock.calls[0];
       expect(command).toBeInstanceOf(PutObjectCommand);
       expect(command.input).toEqual({ Bucket: "example-bucket", Key: "example/object.txt" });
       expect(options).toEqual({ expiresIn: 60 });
+    });
+
+    test("signs the requested version for download when a version ID is provided", async () => {
+      getSignedUrlMock.mockResolvedValue(generatePresignedUrlExamplePayload.data);
+
+      await invoke(generatePresignedUrl, {
+        ...objectInputs,
+        actionType: "download",
+        expirationSeconds: 3600,
+        versionId: "AMn71WZYnWqbvfy0unBOdtaBC.DRiN_r",
+      });
+
+      const [, command] = getSignedUrlMock.mock.calls[0];
+      expect(command).toBeInstanceOf(GetObjectCommand);
+      expect(command.input).toStrictEqual({
+        Bucket: "example-bucket",
+        Key: "example/object.txt",
+        VersionId: "AMn71WZYnWqbvfy0unBOdtaBC.DRiN_r",
+      });
+    });
+
+    test("ignores the version ID for upload", async () => {
+      getSignedUrlMock.mockResolvedValue(generatePresignedUrlExamplePayload.data);
+
+      await invoke(generatePresignedUrl, {
+        ...objectInputs,
+        actionType: "upload",
+        expirationSeconds: 60,
+        versionId: "AMn71WZYnWqbvfy0unBOdtaBC.DRiN_r",
+      });
+
+      const [, command] = getSignedUrlMock.mock.calls[0];
+      expect(command).toBeInstanceOf(PutObjectCommand);
+      expect(command.input).toStrictEqual({ Bucket: "example-bucket", Key: "example/object.txt" });
     });
 
     test("propagates a signing failure", async () => {
@@ -203,6 +268,7 @@ describe("object actions", () => {
           ...objectInputs,
           actionType: "download",
           expirationSeconds: 3600,
+          versionId: undefined,
         }),
         "CredentialsProviderError",
         400,
@@ -268,6 +334,32 @@ describe("object actions", () => {
       expect(result).toEqual(listObjectsExamplePayload);
     });
 
+    test("omits MaxKeys and ContinuationToken when the Pagination group is left empty", async () => {
+      sendMock.mockResolvedValue(listResponse);
+
+      await invoke(listObjects, { ...inputs, pagination: undefined });
+
+      expect(sendMock.mock.calls[0][0].input).toStrictEqual({
+        Bucket: "example-bucket",
+        Prefix: "invoices/",
+        MaxKeys: undefined,
+        ContinuationToken: undefined,
+      });
+    });
+
+    test("sends Prefix as an empty string when the prefix input is blank", async () => {
+      sendMock.mockResolvedValue(listResponse);
+
+      await invoke(listObjects, { ...inputs, prefix: listObjects.inputs.prefix.clean("") });
+
+      expect(sendMock.mock.calls[0][0].input).toStrictEqual({
+        Bucket: "example-bucket",
+        Prefix: "",
+        MaxKeys: 50,
+        ContinuationToken: "token-1",
+      });
+    });
+
     test("returns the raw response when includeMetadata is true", async () => {
       sendMock.mockResolvedValue(listResponse);
 
@@ -307,6 +399,25 @@ describe("object actions", () => {
         Tagging: "env=prod",
       });
       expect(result).toEqual(putObjectExamplePayload);
+    });
+
+    test("sends an empty Tagging string and a null ACL when tags and ACL are blank", async () => {
+      sendMock.mockResolvedValue(putObjectExamplePayload.data);
+
+      await invoke(putObject, {
+        ...inputs,
+        tagging: putObject.inputs.tagging.clean(undefined),
+        acl: putObject.inputs.acl.clean(""),
+      });
+
+      expect(sendMock.mock.calls[0][0].input).toStrictEqual({
+        ACL: null,
+        Bucket: "example-bucket",
+        Key: "example/object.txt",
+        Body: fileData,
+        ContentType: "text/plain",
+        Tagging: "",
+      });
     });
 
     test("propagates an SDK service error", async () => {

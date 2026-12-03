@@ -10,7 +10,7 @@ export const listMultipartUploads = action({
     label: "List Multipart Uploads",
     description: "Lists in-progress multipart uploads in a bucket",
   },
-  performSafety: "safe",
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -42,5 +42,6 @@ export const listMultipartUploads = action({
     type: "actionOutput",
     schema: listMultipartUploadsOutputSchema,
   }),
+  examplePerform: async () => listMultipartUploadsExamplePayload,
   examplePayload: listMultipartUploadsExamplePayload,
 });

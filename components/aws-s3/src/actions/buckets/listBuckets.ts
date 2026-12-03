@@ -10,7 +10,7 @@ export const listBuckets = action({
     label: "List Buckets",
     description: "List all buckets in an AWS account",
   },
-  performSafety: "safe",
+  performSafety: "notAllowed",
   perform: async (
     context,
     { awsRegion, accessKey, dynamicAccessKeyId, dynamicSecretAccessKey, dynamicSessionToken },
@@ -33,5 +33,6 @@ export const listBuckets = action({
     type: "actionOutput",
     schema: listBucketsOutputSchema,
   }),
+  examplePerform: async () => listBucketsExamplePayload,
   examplePayload: listBucketsExamplePayload,
 });

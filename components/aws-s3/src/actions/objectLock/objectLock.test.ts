@@ -108,6 +108,23 @@ describe("object lock actions", () => {
       expect(result).toEqual(getObjectRetentionExamplePayload);
     });
 
+    test("sends no VersionId when the version ID input is blank", async () => {
+      sendMock.mockResolvedValue(getObjectRetentionExamplePayload.data);
+
+      await invoke(getObjectRetention, {
+        ...inputs,
+        versionId: getObjectRetention.inputs.versionId.clean(""),
+      });
+
+      const command = sendMock.mock.calls[0][0];
+      expect(command.input.VersionId).toBeUndefined();
+      expect(command.input).toStrictEqual({
+        Bucket: "example-bucket",
+        Key: "example/object.txt",
+        VersionId: undefined,
+      });
+    });
+
     test("propagates an SDK service error", async () => {
       sendMock.mockRejectedValue(serviceError("NoSuchKey", 404));
       await expectServiceError(invoke(getObjectRetention, inputs), "NoSuchKey", 404);
@@ -139,6 +156,26 @@ describe("object lock actions", () => {
         },
       });
       expect(result).toEqual(putObjectLockConfigurationExamplePayload);
+    });
+
+    test("sends Object Lock enabled with no Rule when mode, days and years are blank", async () => {
+      sendMock.mockResolvedValue(putObjectLockConfigurationExamplePayload.data);
+      const { inputs: lockInputs } = putObjectLockConfiguration;
+
+      await invoke(putObjectLockConfiguration, {
+        ...baseInputs,
+        defaultRetentionMode: lockInputs.defaultRetentionMode.clean(""),
+        defaultRetentionDays: lockInputs.defaultRetentionDays.clean(""),
+        defaultRetentionYears: lockInputs.defaultRetentionYears.clean(""),
+      });
+
+      expect(sendMock.mock.calls[0][0].input).toStrictEqual({
+        Bucket: "example-bucket",
+        ObjectLockConfiguration: {
+          ObjectLockEnabled: "Enabled",
+          Rule: undefined,
+        },
+      });
     });
 
     test("propagates an SDK service error", async () => {
@@ -177,6 +214,23 @@ describe("object lock actions", () => {
         VersionId: undefined,
       });
       expect(result).toEqual(putObjectRetentionExamplePayload);
+    });
+
+    test("sends an empty Retention when retention mode and retain-until date are blank", async () => {
+      sendMock.mockResolvedValue(putObjectRetentionExamplePayload.data);
+
+      await invoke(putObjectRetention, {
+        ...inputs,
+        retentionMode: putObjectRetention.inputs.retentionMode.clean(""),
+        retainUntilDate: putObjectRetention.inputs.retainUntilDate.clean(""),
+      });
+
+      expect(sendMock.mock.calls[0][0].input).toStrictEqual({
+        Bucket: "example-bucket",
+        Key: "example/object.txt",
+        Retention: {},
+        VersionId: undefined,
+      });
     });
 
     test("propagates an SDK service error", async () => {
