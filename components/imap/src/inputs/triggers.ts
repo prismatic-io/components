@@ -1,6 +1,6 @@
 import { input, util } from "@prismatic-io/spectral";
-import { connection, mailbox } from "./general";
-import { lookBackDateClean } from "../util/polling";
+import { connection, mailbox } from "./common";
+import { lookBackDateClean } from "../util";
 
 const fetchContent = input({
   label: "Fetch Content",

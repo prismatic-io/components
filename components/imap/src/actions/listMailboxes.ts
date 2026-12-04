@@ -1,13 +1,15 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../client";
 import { listMailboxesExamplePayload } from "../examplePayloads";
 import { listMailboxesInputs } from "../inputs/actions";
+import { listMailboxesOutputSchema } from "../outputSchemas";
 
 export const listMailboxes = action({
   display: {
     label: "List Mailboxes",
     description: "Returns a list of available mailboxes",
   },
+  performSafety: "notAllowed",
   perform: async (context, params) => {
     const client = createClient(params.connection, context.debug.enabled);
     await client.connect();
@@ -19,6 +21,11 @@ export const listMailboxes = action({
       client.close();
     }
   },
+  examplePerform: async () => listMailboxesExamplePayload,
   inputs: listMailboxesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listMailboxesOutputSchema,
+  }),
   examplePayload: listMailboxesExamplePayload,
 });

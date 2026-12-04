@@ -6,7 +6,7 @@ export const listMailboxes = dataSource({
   display: {
     label: "List Mailboxes",
     description:
-      "Returns a picklist of available mailboxes that users can choose from",
+      "Returns a picklist of available mailboxes that users can choose from.",
   },
   dataSourceType: "picklist",
   perform: async (_context, params) => {

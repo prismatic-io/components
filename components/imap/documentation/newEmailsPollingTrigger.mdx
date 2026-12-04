@@ -2,17 +2,17 @@ This trigger retrieves existing and new emails for a specified IMAP mailbox. Loa
 
 #### How It Works
 
-On each scheduled recurrence, the trigger connects to the IMAP server and checks the mailbox status. It uses IMAP UIDs to track which messages have already been processed, ensuring each email is returned only once.
+On each scheduled recurrence, the trigger connects to the IMAP server and checks the mailbox status. It uses IMAP UIDs to track which messages have already been processed, ensuring each email is returned only once. If the server does not report the mailbox's `UIDNEXT` and `UIDVALIDITY`, the recurrence fails and keeps the stored position, so no email is skipped.
 
 On the first recurrence without a **Look-back Date** (or when `uidValidity` changes, indicating the mailbox was rebuilt), the trigger records the current UID state and emits nothing. Subsequent recurrences fetch messages with UIDs above the stored threshold.
 
-When **Fetch Content** is enabled, the full email body and attachment metadata are included in the results. When **Mark as Read** is enabled, fetched messages are flagged as `\Seen` on the server.
+When **Fetch Content** is enabled, the full email body and attachment metadata are included in the results. An email whose body cannot be parsed is still delivered, with a `parseError` field in place of its body and attachments, so one malformed message never blocks the emails after it. When **Mark as Read** is enabled, fetched messages are flagged as `\Seen` on the server. If the server refuses the flag, the recurrence fails and keeps the stored position; a read-only mailbox, or one that does not accept `\Seen`, fails every recurrence until **Mark as Read** is turned off.
 
 **Initial sync**
 
-An initial sync seeds a complete starting state from the mailbox. It begins on the first recurrence when the trigger has no stored UID position and a **Look-back Date** (`YYYY-MM-DD`) is set: an IMAP `SEARCH SINCE` finds the messages whose internal date is on or after that date, and the trigger fetches every message from the lowest matching UID onward, delivering each once. No input is ignored while it runs. A later `uidValidity` change starts a new sync from the same date, so a rebuilt mailbox can deliver messages again. Left empty, there is no sync and the trigger starts from its first recurrence.
+An initial sync seeds a complete starting state from the mailbox. It begins on the first recurrence when the trigger has no stored UID position and a **Look-back Date** (`YYYY-MM-DD`) is set: an IMAP `SEARCH SINCE` finds the messages whose internal date is on or after that date, and the trigger fetches every message from the lowest matching UID onward, delivering each once. If the server rejects that search, the recurrence fails and the sync is retried on the next one. No input is ignored while it runs. A later `uidValidity` change starts a new sync from the same date, so a rebuilt mailbox can deliver messages again. Left empty, there is no sync and the trigger starts from its first recurrence.
 
-The sync completes in one recurrence whether or not batching is on. Its fetch has no fixed upper bound, but the position the trigger stores is the mailbox's next UID as read at the start of that recurrence, so a message that arrives while the sync runs can be delivered again by the next recurrence. Later recurrences fetch from that stored UID onward. No field in the payload marks the handoff.
+The sync completes in one recurrence whether or not batching is on. Its fetch has no fixed upper bound, and the position the trigger stores moves past the highest UID it delivered, so a message that arrives while the sync runs is delivered once, either by that recurrence or by the next. Later recurrences fetch from that stored UID onward. No field in the payload marks the handoff.
 
 **Mailbox**, **Fetch Content**, and **Mark as Read** still apply. With **Mark as Read** on, every message the sync delivers is flagged `\Seen`, including older unread messages.
 

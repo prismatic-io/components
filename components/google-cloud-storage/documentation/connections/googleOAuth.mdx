@@ -1,0 +1,45 @@
+:::note[Build-Only Connection Available]
+If **Components** > **Google Cloud Storage** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
+:::
+
+The OAuth 2.0 connection authorizes requests to Google Cloud Storage on behalf of an authenticated Google user.
+
+To create a Google Cloud Storage OAuth 2.0 connection, configure an OAuth client in the Google Cloud Console.
+
+#### Prerequisites
+
+- A Google Cloud account with access to create projects and credentials
+- A Google Cloud project that hosts the storage buckets the integration uses
+
+#### Setup Steps
+
+1. Open the Google Cloud Console at `console.cloud.google.com` and select the project that hosts the buckets
+2. From **APIs & Services** > **Library**, confirm that the **Cloud Storage API** is enabled
+3. Navigate to **APIs & Services** > **Credentials** and select **Create Credentials**
+4. Choose **OAuth client ID**
+5. If this is the first time creating credentials, configure the OAuth consent screen:
+   - Enter an **App name** (company or product name)
+   - Provide a **User support email**
+   - Enter **Developer contact information**
+6. Add the Cloud Storage scope the integration needs. The connection defaults to `https://www.googleapis.com/auth/devstorage.read_write`. Refer to [Google's OAuth 2.0 Scopes documentation](https://developers.google.com/identity/protocols/oauth2/scopes#storage) for the other Cloud Storage scopes
+7. Return to **Create OAuth client ID**:
+   - Under **Application type** select **Web application**
+   - Provide a **Name** for the OAuth client
+   - Under **Authorized redirect URIs** click **Add URI** and enter: <OauthCallbackUrl />
+   - Click **Create**
+8. Copy the **Client ID** and **Client Secret** from the confirmation dialog
+
+The **Client ID** and **Client Secret** can be retrieved later from **APIs & Services** > **Credentials** under **OAuth 2.0 Client IDs** by selecting the name of the OAuth client.
+
+#### Configure the Connection
+
+- Enter the **Client ID** and **Client Secret** from the OAuth client created above
+- For **Scopes**, keep the default value unless the integration needs a different level of access:
+  ```
+  https://www.googleapis.com/auth/devstorage.read_write
+  ```
+- Enter the **Project ID** of the Google Cloud project that hosts the storage buckets
+
+#### App Verification
+
+Until the OAuth app is published, only the test users listed on its OAuth consent screen can authorize the connection. Publish the app from **APIs & Services** > **OAuth consent screen** before customers connect, and complete Google's verification review if the app requests scopes Google classifies as sensitive or restricted.

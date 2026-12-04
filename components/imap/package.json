@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-imap",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -38,19 +38,18 @@
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.39.3"
   },
   "dependencies": {
-    "imapflow": "1.0.120",
-    "mailparser": "3.6.3"
+    "imapflow": "2.12.2",
+    "mailparser": "3.15.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.1",
-    "@types/imapflow": "^1.0.23",
     "@types/node": "^26.6.4",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.39.3"
   }
 }

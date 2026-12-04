@@ -23,7 +23,7 @@ To set up an IMAP connection to a Gmail account, create a [Google App Password](
    - Advanced Protection is enabled
 4. At the bottom, click **Select App** and choose **Mail**, then click **Select device** and choose **Other (Custom name)**.
 5. Click **GENERATE**.
-6. A 16-character code will be generated — this is the **app password**. Copy it to a safe location.
+6. A 16-character code will be generated. This is the **app password**. Copy it to a safe location.
 
 If authentication problems occur, ensure the account has [IMAP enabled](https://support.google.com/mail/answer/7126229).
 
@@ -45,11 +45,11 @@ Create a connection of type **IMAP Connection** and enter the following values:
 
 | Input | Description | Default |
 |-------|-------------|---------|
-| **Host** | The IMAP server hostname (e.g., `imap.gmail.com` for Gmail, `outlook.office365.com` for Office 365) | — |
+| **Host** | The IMAP server hostname (e.g., `imap.gmail.com` for Gmail, `outlook.office365.com` for Office 365) | None |
 | **Port** | The IMAP server port | `993` |
 | **Secure** | Whether to use a secure (TLS) connection | `true` |
-| **Username** | The email address or username for the IMAP account | — |
-| **Password** | The account password or app password | — |
+| **Username** | The email address or username for the IMAP account | None |
+| **Password** | The account password or app password | None |
 | **Minimum TLS Version** | The minimum TLS version accepted by the connection | `TLSv1.1` |
 | **Maximum TLS Version** | The maximum TLS version accepted by the connection | `TLSv1.3` |
 | **Min DH Size** | Minimum key size (in bits) to accept in a TLS connection | `1024` |

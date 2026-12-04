@@ -1,4 +1,4 @@
-import { connection } from "./general";
+import { connection } from "./common";
 
 export const listMailboxesDataSourceInputs = {
   connection,

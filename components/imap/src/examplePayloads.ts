@@ -1,3 +1,6 @@
+import type { TriggerPayload } from "@prismatic-io/spectral";
+import type { DownloadMeta } from "imapflow";
+
 export const addFlagsExamplePayload = {
   data: true,
 };
@@ -16,7 +19,7 @@ export const copyMessageExamplePayload = {
     path: "My-Source-Mailbox",
     destination: "My-Destination-Mailbox",
     uidValidity: "596391920",
-    uidMap: new Map([[1, 2]]),
+    uidMap: { "1": 2 } as Record<string, number>,
   },
 };
 
@@ -36,7 +39,7 @@ export const downloadMessageExamplePayload = {
     meta: {
       expectedSize: 12345,
       contentType: "message/rfc822",
-    },
+    } as DownloadMeta,
     message: {
       headers: {
         from: { value: [{ address: "sender@example.com", name: "Sender" }] },
@@ -52,7 +55,7 @@ export const downloadMessageExamplePayload = {
         size: number;
         checksum: string;
         headers: unknown;
-        related: boolean;
+        related: boolean | undefined;
       }[],
       text: "This is the plain text body of the email." as string | undefined,
       html: "<p>This is the HTML body of the email.</p>" as string | false,
@@ -76,6 +79,9 @@ export const listMailboxesExamplePayload = {
   data: [
     {
       path: "Drafts",
+      pathAsListed: "Drafts",
+      parent: [] as string[],
+      parentPath: "",
       flags: new Set<string>(),
       delimiter: "/",
       listed: true,
@@ -84,6 +90,9 @@ export const listMailboxesExamplePayload = {
     },
     {
       path: "INBOX",
+      pathAsListed: "INBOX",
+      parent: [] as string[],
+      parentPath: "",
       flags: new Set<string>(),
       delimiter: "/",
       listed: true,
@@ -93,6 +102,9 @@ export const listMailboxesExamplePayload = {
     },
     {
       path: "Sent",
+      pathAsListed: "Sent",
+      parent: [] as string[],
+      parentPath: "",
       flags: new Set<string>(),
       delimiter: "/",
       listed: true,
@@ -121,39 +133,78 @@ export const setFlagsExamplePayload = {
   data: true,
 };
 
-export const newEmailsPollingTriggerExamplePayload = {
-  data: [
-    {
-      uid: 1066,
-      envelope: {
-        date: "2026-02-18T23:02:20.000Z",
-        subject: "Weekly Team Update",
-        from: [{ name: "Jane Doe", address: "jane@example.com" }],
-        sender: [{ name: "Jane Doe", address: "jane@example.com" }],
-        replyTo: [{ name: "Jane Doe", address: "jane@example.com" }],
-        to: [{ name: "", address: "inbox@example.com" }],
-        messageId: "<abc123-def456@mail.example.com>",
-      },
-      flags: [],
-      internalDate: "2026-02-18T23:02:20.000Z",
-      size: 33932,
+export const newEmailsPollingTriggerExamplePayload: {
+  payload: TriggerPayload;
+} = {
+  payload: {
+    headers: {},
+    queryParameters: {},
+    rawBody: { data: null },
+    body: {
+      data: [
+        {
+          uid: 1066,
+          envelope: {
+            date: "2026-02-18T23:02:20.000Z",
+            subject: "Weekly Team Update",
+            from: [{ name: "Jane Doe", address: "jane@example.com" }],
+            sender: [{ name: "Jane Doe", address: "jane@example.com" }],
+            replyTo: [{ name: "Jane Doe", address: "jane@example.com" }],
+            to: [{ name: "", address: "inbox@example.com" }],
+            messageId: "<abc123-def456@mail.example.com>",
+          },
+          flags: [],
+          internalDate: "2026-02-18T23:02:20.000Z",
+          size: 33932,
+        },
+        {
+          uid: 1067,
+          envelope: {
+            date: "2026-02-19T16:20:01.000Z",
+            subject: "Your monthly report is ready",
+            from: [
+              { name: "Acme Reports", address: "reports@acme.example.com" },
+            ],
+            sender: [
+              { name: "Acme Reports", address: "reports@acme.example.com" },
+            ],
+            replyTo: [
+              { name: "Acme Reports", address: "reports@acme.example.com" },
+            ],
+            to: [{ name: "", address: "inbox@example.com" }],
+            messageId: "<ghi789-jkl012@mail.acme.example.com>",
+          },
+          flags: ["\\Seen"],
+          internalDate: "2026-02-19T16:20:01.000Z",
+          size: 89372,
+        },
+      ],
     },
-    {
-      uid: 1067,
-      envelope: {
-        date: "2026-02-19T16:20:01.000Z",
-        subject: "Your monthly report is ready",
-        from: [{ name: "Acme Reports", address: "reports@acme.example.com" }],
-        sender: [{ name: "Acme Reports", address: "reports@acme.example.com" }],
-        replyTo: [
-          { name: "Acme Reports", address: "reports@acme.example.com" },
-        ],
-        to: [{ name: "", address: "inbox@example.com" }],
-        messageId: "<ghi789-jkl012@mail.acme.example.com>",
-      },
-      flags: ["\\Seen"],
-      internalDate: "2026-02-19T16:20:01.000Z",
-      size: 89372,
+    pathFragment: "",
+    webhookUrls: {},
+    webhookApiKeys: {},
+    invokeUrl: "",
+    executionId: "RXhhbXBsZUV4ZWN1dGlvblJlc3VsdElk",
+    customer: {
+      id: "testCustomerId",
+      name: "Test Customer",
+      externalId: "testExternalId",
     },
-  ],
+    instance: { id: "testInstanceId", name: "Test Instance" },
+    user: {
+      id: "testUserId",
+      email: "user@example.com",
+      name: "Test User",
+      externalId: "testUserExternalId",
+    },
+    integration: {
+      id: "testIntegrationId",
+      name: "Test Integration",
+      versionSequenceId: "1",
+      externalVersion: "",
+    },
+    flow: { id: "testFlowId", name: "Test Flow", stableId: "testFlowStableId" },
+    startedAt: "2024-01-15T00:00:00.000Z",
+    globalDebug: false,
+  },
 };

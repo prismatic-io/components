@@ -1,5 +1,21 @@
 ## Changelog
 
+### 2026-12-02
+
+Added output schemas and inline action calling, and fixed defects in several actions and the **New Emails** polling trigger:
+- Fixed **New Emails** silently skipping emails when the server refused the mailbox status request or the **Look-back Date** search; the recurrence now fails instead
+- Fixed **New Emails** skipping emails after the server reset the mailbox's message UIDs while a **Look-back Date** was set; it now runs the initial sync again from that date
+- Fixed **New Emails** delivering some emails twice, such as an email that arrived while a recurrence was fetching
+- Fixed **New Emails** stopping on an email whose body could not be parsed when **Fetch Content** is on; it now delivers that email with a `parseError` field
+- Updated **New Emails** to mark as read only the emails it delivered, and to fail the recurrence when the server refuses **Mark as Read** instead of delivering the emails unread
+- Fixed **Set Flags** returning `false` without changing any flags, because it never opened the mailbox; it now also requires at least one flag, since an empty list would clear every flag on the messages
+- Fixed **Get Mailbox Status** returning `false` as a successful result when the server refused the status request; it now fails with an error
+- Fixed **Copy Message** returning an empty `uidMap`; it now maps each source UID to its destination UID
+- Updated **Download Message** to open the mailbox read-only, so downloading a message no longer clears its `\Recent` flag, and to fail with an error naming the UID and mailbox when the message is not found, instead of a parser error
+- Updated the **Download Message** UID input label from **Message Index or ID** to **Message UID**, since the action looks messages up by UID only
+- Added output schemas across all actions for improved field mapping during configuration
+- Added inline action calling support across all actions for improved example output during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

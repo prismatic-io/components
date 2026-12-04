@@ -2,7 +2,7 @@ import { listMailboxes } from "./actions/listMailboxes";
 import { getStatus } from "./actions/getStatus";
 import { addFlags } from "./actions/addFlags";
 import { appendMessage } from "./actions/appendMessage";
-import { copyMessage } from "./actions/copyMessages";
+import { copyMessage } from "./actions/copyMessage";
 import { createMailbox } from "./actions/createMailbox";
 import { deleteMessage } from "./actions/deleteMessage";
 import { downloadMessage } from "./actions/downloadMessage";
