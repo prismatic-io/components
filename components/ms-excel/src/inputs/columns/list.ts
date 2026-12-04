@@ -8,19 +8,19 @@ import {
 import { tableId } from "../tables/general";
 
 export const listColumnsInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
-    comments:
-      "The ID of the workbook that contains the worksheet to list columns from.",
+    comments: "The ID of the workbook that contains the columns.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to list columns from.",
+    comments: "The ID or name of the worksheet that contains the columns.",
   },
   tableId: {
     ...tableId,
-    comments: "The ID or name of the table to list columns from.",
+    comments: "The ID or name of the table that contains the columns.",
   },
   ...oDataParams,
 };

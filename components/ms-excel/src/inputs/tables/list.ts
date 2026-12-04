@@ -7,15 +7,15 @@ import {
 } from "../general";
 
 export const listWorksheetsTablesInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
-    comments:
-      "The ID of the workbook that contains the worksheet to list tables from.",
+    comments: "The ID of the workbook that contains the tables.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to list tables from.",
+    comments: "The ID or name of the worksheet that contains the tables.",
   },
   ...oDataParams,
 };

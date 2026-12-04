@@ -1,5 +1,5 @@
-import { build } from "./actions/build";
-import { parseBuffer } from "./actions/parseBuffer";
+import { build } from "./actions/misc/build";
+import { parseBuffer } from "./actions/misc/parseBuffer";
 import { invoke } from "@prismatic-io/spectral/testing";
 
 const sheetData = [

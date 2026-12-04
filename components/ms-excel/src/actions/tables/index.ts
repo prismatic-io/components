@@ -1,8 +1,8 @@
-import { createTable } from "./create";
-import { deleteTable } from "./delete";
-import { getTable } from "./get";
-import { listTables } from "./list";
-import { updateTable } from "./update";
+import { createTable } from "./createTable";
+import { deleteTable } from "./deleteTable";
+import { getTable } from "./getTable";
+import { listTables } from "./listTables";
+import { updateTable } from "./updateTable";
 
 export default {
   listTables,

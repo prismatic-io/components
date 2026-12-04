@@ -1,8 +1,8 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
 import { selectDriveInputs } from "../inputs/drives/list";
-import { paginateResults } from "../helpers";
-import type { Drive, Site } from "../interfaces";
+import { paginateResults } from "../util";
+import type { Drive, Site } from "../types";
 
 export const selectDriveOrSite = dataSource({
   display: {

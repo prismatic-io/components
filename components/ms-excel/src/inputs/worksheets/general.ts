@@ -1,5 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanNumber, cleanString } from "../../helpers";
+import { cleanNumber, cleanString } from "../../util";
 
 export const name = input({
   label: "Worksheet Name",

@@ -1,9 +1,10 @@
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { tableId } from "../tables/general";
 import { columnId, values } from "./general";
-import { cleanCode, cleanString } from "../../helpers";
+import { cleanCode, cleanString } from "../../util";
 
 export const createColumnInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,

@@ -1,6 +1,7 @@
 import { connection, driveOrSiteId, oDataParams, workbookId } from "../general";
 
 export const listWorksheetsInputs = {
+  connection,
   driveOrSiteId,
   workbookId,
   ...oDataParams,

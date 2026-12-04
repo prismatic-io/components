@@ -1,8 +1,8 @@
 import { input, util } from "@prismatic-io/spectral";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { TABLE_STYLES } from "../../constants";
 import { tableId } from "./general";
-import { cleanString, mapModelArray } from "../../helpers";
+import { cleanString, mapModelArray } from "../../util";
 
 const name = input({
   label: "Name",
@@ -41,15 +41,17 @@ const style = input({
 });
 
 export const updateWorksheetsTablesInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
     comments:
-      "The ID of the workbook that contains the worksheet to update the table from.",
+      "The ID of the workbook that contains the worksheet that contains the table to update.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to update the table from.",
+    comments:
+      "The ID or name of the worksheet that contains the table to update.",
   },
   tableId: {
     ...tableId,

@@ -1,8 +1,8 @@
-import { createWorksheet } from "./create";
-import { deleteWorksheet } from "./delete";
-import { getWorksheet } from "./get";
-import { listWorksheets } from "./list";
-import { updateWorksheet } from "./update";
+import { createWorksheet } from "./createWorksheet";
+import { deleteWorksheet } from "./deleteWorksheet";
+import { getWorksheet } from "./getWorksheet";
+import { listWorksheets } from "./listWorksheets";
+import { updateWorksheet } from "./updateWorksheet";
 
 export default {
   listWorksheets,

@@ -1,8 +1,14 @@
+import type { APIResponse } from "../types";
+
 export const getRowExamplePayload = {
-  index: 99,
-  values: "values-value",
+  data: {
+    index: 0,
+    values: [["Alice", 30, "Portland"]],
+  },
 };
 
-export const listRowsExamplePayload = {
-  value: [getRowExamplePayload],
+export const listRowsExamplePayload: { data: APIResponse<unknown> } = {
+  data: {
+    value: [getRowExamplePayload.data],
+  },
 };

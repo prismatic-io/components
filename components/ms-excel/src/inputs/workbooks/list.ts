@@ -9,7 +9,7 @@ import {
   driveOrSiteId,
   fetchAll,
 } from "../general";
-import { cleanString } from "../../helpers";
+import { cleanString } from "../../util";
 
 const listOrItemId = input({
   label: "List or Item ID",
@@ -34,6 +34,7 @@ export const path = input({
 });
 
 export const listWorkbooksInputs = {
+  connection,
   path,
   driveOrSiteId: {
     ...driveOrSiteId,

@@ -1,11 +1,17 @@
+import type { APIResponse } from "../types";
+
 export const getTableExamplePayload = {
-  id: "99",
-  name: "name-value",
-  showHeaders: true,
-  showTotals: true,
-  style: "style-value",
+  data: {
+    id: "1",
+    name: "SalesData",
+    showHeaders: true,
+    showTotals: false,
+    style: "TableStyleMedium9",
+  },
 };
 
-export const listTablesExamplePayload = {
-  value: [getTableExamplePayload],
+export const listTablesExamplePayload: { data: APIResponse<unknown> } = {
+  data: {
+    value: [getTableExamplePayload.data],
+  },
 };

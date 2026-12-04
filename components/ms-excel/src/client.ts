@@ -1,7 +1,7 @@
 import type { Connection } from "@prismatic-io/spectral";
 import { createClient as createAxiosClient } from "@prismatic-io/spectral/http";
-import { getBaseUrl, getSource, validateConnection } from "./helpers";
-import type { CreateClientData } from "./interfaces";
+import { getBaseUrl, getSource, validateConnection } from "./util";
+import type { CreateClientData } from "./types";
 
 export const createClient = (
   connection: Connection,

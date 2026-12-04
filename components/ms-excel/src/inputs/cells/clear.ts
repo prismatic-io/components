@@ -1,7 +1,7 @@
 import { input } from "@prismatic-io/spectral";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { address } from "./general";
-import { cleanString, mapModelArray } from "../../helpers";
+import { cleanString, mapModelArray } from "../../util";
 
 const applyTo = input({
   label: "Apply To",
@@ -13,15 +13,16 @@ const applyTo = input({
 });
 
 export const clearCellInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
-    comments:
-      "The ID of the workbook that contains the worksheet to clear cells from.",
+    comments: "The ID of the workbook that contains the cells to clear.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to clear cells from.",
+    comments:
+      "The ID or name of the worksheet that contains the cells to clear.",
   },
   address,
   applyTo,

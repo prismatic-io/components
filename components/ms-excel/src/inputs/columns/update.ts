@@ -1,26 +1,28 @@
-import { cleanCode } from "../../helpers";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { cleanCode } from "../../util";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { tableId } from "../tables/general";
 import { columnId, values } from "./general";
 
 export const updateColumnInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
     comments:
-      "The ID of the workbook that contains the worksheet to update the column from.",
+      "The ID of the workbook that contains the worksheet that contains the column to update.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to update the column from.",
+    comments:
+      "The ID or name of the worksheet that contains the column to update.",
   },
   tableId: {
     ...tableId,
-    comments: "The ID or name of the table to update the column from.",
+    comments: "The ID or name of the table that contains the column to update.",
   },
   columnId: {
     ...columnId,
-    comments: "The id or name of the column to update.",
+    comments: "The ID or name of the column to update.",
   },
   values: {
     ...values,

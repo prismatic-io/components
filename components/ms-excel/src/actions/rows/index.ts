@@ -1,6 +1,6 @@
-import { createMultipleRows } from "./createMultiple";
-import { createRow } from "./create";
-import { listRows } from "./list";
+import { createMultipleRows } from "./createMultipleRows";
+import { createRow } from "./createRow";
+import { listRows } from "./listRows";
 
 export default {
   createMultipleRows,

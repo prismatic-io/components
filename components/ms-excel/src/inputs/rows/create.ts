@@ -1,9 +1,10 @@
-import { cleanString } from "../../helpers";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { cleanString } from "../../util";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { tableId } from "../tables/general";
 import { rowId, values } from "./general";
 
 export const createRowInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,

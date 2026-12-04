@@ -1,14 +1,14 @@
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 
 export const getCellRangeInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
-    comments:
-      "The ID of the workbook that contains the worksheet to list cells from.",
+    comments: "The ID of the workbook that contains the cell range.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to list cells from.",
+    comments: "The ID or name of the worksheet that contains the cell range.",
   },
 };

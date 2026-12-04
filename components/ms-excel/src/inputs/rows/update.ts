@@ -1,22 +1,24 @@
-import { cleanCode } from "../../helpers";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { cleanCode } from "../../util";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { tableId } from "../tables/general";
 import { rowId, values } from "./general";
 
 export const updateRowInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
     comments:
-      "The ID of the workbook that contains the worksheet to update the row from.",
+      "The ID of the workbook that contains the worksheet that contains the row to update.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to update the row from.",
+    comments:
+      "The ID or name of the worksheet that contains the row to update.",
   },
   tableId: {
     ...tableId,
-    comments: "The ID or name of the table to update the row from.",
+    comments: "The ID or name of the table that contains the row to update.",
   },
   rowId: {
     ...rowId,

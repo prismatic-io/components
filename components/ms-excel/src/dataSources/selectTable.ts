@@ -1,7 +1,7 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { getDriveOrSiteBaseUrl, paginateResults } from "../helpers";
-import type { Table } from "../interfaces";
+import { getDriveOrSiteBaseUrl, paginateResults } from "../util";
+import type { Table } from "../types";
 import { selectTableInputs } from "../inputs/tables/list";
 
 export const selectTable = dataSource({

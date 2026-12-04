@@ -1,8 +1,8 @@
-import { clearCellRange } from "./clear";
-import { deleteCellRange } from "./delete";
-import { getCell } from "./get";
-import { getCellRange } from "./getRange";
-import { updateCellRange } from "./update";
+import { clearCellRange } from "./clearCellRange";
+import { deleteCellRange } from "./deleteCellRange";
+import { getCell } from "./getCell";
+import { getCellRange } from "./getCellRange";
+import { updateCellRange } from "./updateCellRange";
 
 export default {
   clearCellRange,

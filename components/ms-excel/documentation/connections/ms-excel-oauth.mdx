@@ -23,16 +23,17 @@ To connect Microsoft Excel, create and configure an App Registration in the [Mic
 9. Navigate to **API Permissions** and click **Add a permission**
 10. Select **Microsoft Graph** > **Delegated permissions** and select all permissions required for the integration
 
-:::note[Refresh Token Support]
+:::note[Re-Authentication Required Without offline_access Scope]
 Include the `offline_access` scope in the app registration. It is essential for maintaining the OAuth connection and receiving refresh tokens. Without it, re-authentication is required every hour.
 :::
 
 #### Configure the Connection
 
-Create a connection of type **Microsoft Excel OAuth 2.0**:
+Create a connection of type **OAuth 2.0**:
 
 - **Client ID**: The **Application (client) ID** from the app registration **Overview** page
 - **Client Secret**: The secret **Value** created above
+- **Source**: Select the source from which workbooks will be listed (OneDrive or SharePoint)
 - **Scopes**: Space-separated list of OAuth 2.0 permission scopes. The default value covers common file and site operations:
   ```
   Files.ReadWrite.All Sites.Read.All Sites.ReadWrite.All offline_access
@@ -69,20 +70,18 @@ Apps requesting **application permissions** (permissions that act without a sign
 
 A tenant administrator can grant consent using either method:
 
-**Method 1 — Admin Consent URL:**
+**Method 1: Admin Consent URL:**
 
 Navigate to the following URL, replacing `{tenant}` with the Directory tenant ID and `{client_id}` with the Application client ID:
 
-    https://login.microsoftonline.com/{tenant}/adminconsent?client_id={client_id}
+`https://login.microsoftonline.com/{tenant}/adminconsent?client_id={client_id}`
 
-**Method 2 — Microsoft Entra Admin Center:**
+**Method 2: Microsoft Entra Admin Center:**
 
 1. Navigate to [Microsoft Entra Admin Center](https://entra.microsoft.com/) → **Enterprise applications**
 2. Select the app registration
 3. Under **Permissions**, click **Grant admin consent for [organization name]**
 
-:::note[Delegated vs. Application Permissions]
-Delegated permissions (user-level) typically do not require admin consent unless they are classified as high privilege. Application permissions always require admin consent. Review the [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) to identify which permissions require consent.
-:::
+Delegated permissions typically do not require admin consent unless they are classified as high privilege. Application permissions always require admin consent. Refer to the [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) to identify which permissions require consent.
 
 <Vimeo video="907604023" />

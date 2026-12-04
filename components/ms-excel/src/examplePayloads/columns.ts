@@ -1,10 +1,16 @@
+import type { APIResponse } from "../types";
+
 export const getColumnExamplePayload = {
-  values: [["Column1"], ["Test"]],
-  id: "1",
-  index: 0,
-  name: "Column1",
+  data: {
+    id: "1",
+    index: 0,
+    name: "Name",
+    values: [["Name"], ["Alice"], ["Bob"]],
+  },
 };
 
-export const listColumnsExamplePayload = {
-  value: [getColumnExamplePayload],
+export const listColumnsExamplePayload: { data: APIResponse<unknown> } = {
+  data: {
+    value: [getColumnExamplePayload.data],
+  },
 };

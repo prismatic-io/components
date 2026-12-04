@@ -1,7 +1,7 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { getPathUrl, isExcelWorkbook, paginateResults } from "../helpers";
-import type { DriveItem } from "../interfaces";
+import { getPathUrl, isExcelWorkbook, paginateResults } from "../util";
+import type { DriveItem } from "../types";
 import { selectWorkbookInputs } from "../inputs/workbooks/list";
 
 export const selectWorkbook = dataSource({

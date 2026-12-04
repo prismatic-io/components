@@ -1,4 +1,4 @@
-import { listWorkbooks } from "./list";
+import { listWorkbooks } from "./listWorkbooks";
 
 export default {
   listWorkbooks,

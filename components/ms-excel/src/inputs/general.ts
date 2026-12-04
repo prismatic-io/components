@@ -6,7 +6,7 @@ import {
   is3dArray,
   validateFileParsable,
   mapModel,
-} from "../helpers";
+} from "../util";
 import { API_VERSIONS } from "../constants";
 
 export const connection = input({
@@ -286,7 +286,8 @@ export const oDataParams = {
 export const driveOrSiteId = input({
   label: "Drive or Site ID",
   type: "string",
-  comments: "The ID of the OneDrive or SharePoint site to list workbooks from.",
+  comments:
+    "The ID of the OneDrive drive or SharePoint site that contains the workbook.",
   required: true,
   example: "b!WumF-zsD8ku93Y0QqhKM9jVTjPefo6RGrpVCkPpe547Qrf38sox_TYIFuj9sqJhv",
   placeholder: "Enter Drive or Site ID",

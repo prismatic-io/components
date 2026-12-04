@@ -1,8 +1,8 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { selectColumnInputs } from "../inputs/columns/list";
 import { createClient } from "../client";
-import { getDriveOrSiteBaseUrl, paginateResults } from "../helpers";
-import type { Column } from "../interfaces";
+import { getDriveOrSiteBaseUrl, paginateResults } from "../util";
+import type { Column } from "../types";
 
 export const selectColumn = dataSource({
   display: {

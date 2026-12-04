@@ -1,5 +1,12 @@
 ## Changelog
 
+### 2026-12-04
+
+- Updated node-xlsx from 0.17.1 to 0.25.0, resolving two high-severity vulnerabilities (CVE-2023-30533, GHSA-5pgg-2g8v-p4x9) in the transitive xlsx dependency
+- Updated action descriptions and input comments for consistency and grammar
+- Added output schemas to 23 actions for improved field mapping during configuration
+- Added inline action calling support across all actions for improved example output during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

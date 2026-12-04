@@ -1,5 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 
 const address = input({
   label: "Address",
@@ -22,6 +22,7 @@ const hasHeaders = input({
 });
 
 export const createWorksheetsTablesInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,

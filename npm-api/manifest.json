@@ -589,9 +589,9 @@
   },
   "ms-excel": {
     "name": "@prismatic-io/components-ms-excel",
-    "version": "0.1.2",
-    "build": "fe5c4793f9ccf68f6394ec4036868b5df0afe351edefe448b18259adb78bec97",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "edfa15b0b7f53fdf020980360e561a5e346739f885dbe072c2ab1c3922c5c260",
+    "spectral": "^10.39.3"
   },
   "ms-graph-api": {
     "name": "@prismatic-io/components-ms-graph-api",

@@ -1,8 +1,9 @@
-import { cleanString } from "../../helpers";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { cleanString } from "../../util";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { name, position, visibility } from "./general";
 
 export const updateWorksheetsInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,

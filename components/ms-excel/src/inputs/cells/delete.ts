@@ -1,7 +1,7 @@
 import { input, util } from "@prismatic-io/spectral";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { address } from "./general";
-import { mapModelArray } from "../../helpers";
+import { mapModelArray } from "../../util";
 
 const shift = input({
   label: "Shift",
@@ -13,15 +13,17 @@ const shift = input({
 });
 
 export const deleteCellRangeInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
     comments:
-      "The ID of the workbook that contains the worksheet to delete cells from.",
+      "The ID of the workbook that contains the worksheet that contains the cells to delete.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to delete cells from.",
+    comments:
+      "The ID or name of the worksheet that contains the cells to delete.",
   },
   address,
   shift,

@@ -1,7 +1,7 @@
 import { input, util } from "@prismatic-io/spectral";
-import { driveOrSiteId, workbookId, worksheetId } from "../general";
+import { connection, driveOrSiteId, workbookId, worksheetId } from "../general";
 import { address } from "./general";
-import { cleanCode } from "../../helpers";
+import { cleanCode } from "../../util";
 
 const columnHidden = input({
   label: "Column Hidden",
@@ -112,15 +112,17 @@ const values = input({
 });
 
 export const updateCellInputs = {
+  connection,
   driveOrSiteId,
   workbookId: {
     ...workbookId,
     comments:
-      "The ID of the workbook that contains the worksheet to update cells from.",
+      "The ID of the workbook that contains the worksheet that contains the cells to update.",
   },
   worksheetId: {
     ...worksheetId,
-    comments: "The ID or name of the worksheet to update cells from.",
+    comments:
+      "The ID or name of the worksheet that contains the cells to update.",
   },
   address,
   columnHidden,
