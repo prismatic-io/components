@@ -17,7 +17,7 @@ export const salesforceClientCredentials = oauth2Connection({
         required: true,
         shown: true,
         comments:
-          "The Salesforce My Domain URL (e.g., `https://your-company.my.salesforce.com`). For sandbox, use `https://your-company--sandbox.sandbox.my.salesforce.com`.",
+          "The Salesforce My Domain URL without a trailing slash (e.g., `https://your-company.my.salesforce.com`). For sandbox, use `https://your-company--sandbox.sandbox.my.salesforce.com`.",
         example: "https://acme-corp.my.salesforce.com",
       },
       clientId: {
