@@ -559,9 +559,9 @@
   },
   "ms-bing-ads": {
     "name": "@prismatic-io/components-ms-bing-ads",
-    "version": "0.1.1",
-    "build": "1c09493fadeaa226f4667190a719eab66124713bba61126b436bbafbf15aa486",
-    "spectral": "^10.39.2"
+    "version": "0.2.0",
+    "build": "4a653e9a903aad3d2a56ea6073427bc402c2bb6cbd4614adbea8ab0e6445967a",
+    "spectral": "^10.39.3"
   },
   "ms-bot-framework": {
     "name": "@prismatic-io/components-ms-bot-framework",

@@ -1,4 +1,3 @@
-//#region src/types/rest.d.ts
 interface BatchError {
   Code: number;
   Details?: string;
@@ -19,8 +18,6 @@ interface QueryRestResponse {
   PartialErrors?: BatchError[];
   [key: string]: unknown;
 }
-//#endregion
-//#region src/types/soap.d.ts
 interface AccountInfo {
   Id: number;
   Name: string;
@@ -161,8 +158,6 @@ interface SearchClientLinksResponse {
 interface SendUserInvitationResponse {
   UserInvitationId: number;
 }
-//#endregion
-//#region src/constants.d.ts
 declare enum WEB_SERVICE {
   AD_INSIGHT_API = "AD_INSIGHT_API",
   BULK_API = "BULK_API",
@@ -171,21 +166,15 @@ declare enum WEB_SERVICE {
   CUSTOMER_MANAGEMENT_API = "CUSTOMER_MANAGEMENT_API",
   REPORTING_API = "REPORTING_API"
 }
-//#endregion
-//#region src/inputs/common.d.ts
 declare const connectionInput: {
   label: string;
   type: "connection";
   required: true;
   comments: string;
 };
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   documentationUrl: "https://prismatic.io/docs/components/ms-bing-ads/";
   key: "ms-bing-ads";

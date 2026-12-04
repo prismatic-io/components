@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2026-12-04
+
+Updated spectral to 10.39.3 and updated dependencies:
+- Removed lodash
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:
