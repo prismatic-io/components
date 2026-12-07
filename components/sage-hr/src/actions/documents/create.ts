@@ -19,7 +19,7 @@ import {
   source,
   status,
 } from "../../inputs";
-import { generateForm } from "../../util";
+import { generateForm, requireNonEmptyList } from "../../util";
 
 export const createDocument = action({
   display: {
@@ -48,10 +48,11 @@ export const createDocument = action({
     context,
     { connectionInput, fileInput, file_name, employee_id, ...params },
   ) => {
+    const employeeIds = requireNonEmptyList(employee_id, "Employee IDs");
     const client = createClient(connectionInput, context.debug.enabled);
     const { data: fileData, contentType } = fileInput;
     const formData = generateForm(params);
-    employee_id.forEach((id) => {
+    employeeIds.forEach((id) => {
       formData.append("employee_id[]", id);
     });
     formData.append("file", fileData, { filename: file_name, contentType });

@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Updated the **Settings** input on the **Create Destination** and **Update Destination** actions to be optional; when left empty, **Create Destination** creates the destination with no settings and **Update Destination** keeps the destination's existing settings
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

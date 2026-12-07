@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Fixed the **Event Topic Subscription** trigger failing on deploy with an unclear TypeError when **Topics to Subscribe** was left empty; it now reports that at least one topic is required
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

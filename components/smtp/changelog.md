@@ -1,5 +1,11 @@
 ## Changelog
 
+### 2026-12-07
+
+Fixed empty recipient inputs on the **Send Email** action:
+- Fixed **To Address** being required when the recipients were given only in **Dynamic To Address** or the Cc and Bcc inputs; an email with no recipient in any of them now fails before connecting, with an error naming the recipient inputs
+- Fixed the step failing with a TypeError when **Cc Address** or **Bcc Address** was left empty
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

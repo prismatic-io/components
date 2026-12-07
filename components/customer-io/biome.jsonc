@@ -1,10 +1,10 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.1/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.5/schema.json",
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noParameterAssign": "error",
         "useAsConstAssertion": "error",
@@ -21,5 +21,14 @@
     }
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },
-  "files": { "includes": ["**", "!**/dist", "!**/npm-dist"] }
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/npm-dist",
+      "!**/*.md",
+      "!**/*.yml",
+      "!**/*.yaml"
+    ]
+  }
 }

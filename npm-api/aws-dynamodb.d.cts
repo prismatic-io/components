@@ -1,4 +1,3 @@
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "aws-dynamodb";
   documentationUrl: "https://prismatic.io/docs/components/aws-dynamodb/";
@@ -454,19 +453,19 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       queryParams: {
+        required: false;
         label: string;
         type: "string";
         collection: "keyvaluelist";
-        required: true;
         placeholder: string;
         example: string;
         comments: string;
       };
       queryParamTypes: {
+        required: false;
         label: string;
         type: "string";
         collection: "keyvaluelist";
-        required: true;
         model: {
           label: string;
           value: string;

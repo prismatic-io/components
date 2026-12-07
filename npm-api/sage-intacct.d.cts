@@ -1,7 +1,4 @@
-//#region node_modules/axios/index.d.ts
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "sage-intacct";
   public: true;
@@ -120,7 +117,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       objectNameInput: {
@@ -359,7 +356,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -388,7 +385,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -537,7 +534,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -771,7 +768,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -801,7 +798,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -830,7 +827,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -1013,7 +1010,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -1431,7 +1428,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -2017,7 +2014,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -3271,7 +3268,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {
@@ -4687,7 +4684,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        required: true;
+        required: false;
         clean: (fields: unknown) => string[];
       };
       recordNoInput: {

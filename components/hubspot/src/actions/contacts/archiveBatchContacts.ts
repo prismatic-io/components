@@ -2,7 +2,7 @@ import { action } from "@prismatic-io/spectral";
 import { getHubspotClient } from "../../client";
 import { archiveBatchContactsExamplePayload } from "../../examplePayloads";
 import { archiveBatchContactsInputs } from "../../inputs";
-import { getArrayOfObjectsWithKey } from "../../util";
+import { getArrayOfObjectsWithKey, requireNonEmptyList } from "../../util";
 import { hubspotPaths } from "../../constants";
 
 export const archiveBatchContacts = action({
@@ -19,7 +19,9 @@ export const archiveBatchContacts = action({
       timeout,
       debugRequest,
     });
-    const payload = { inputs: getArrayOfObjectsWithKey(contactIds, "id") };
+    const payload = {
+      inputs: getArrayOfObjectsWithKey(requireNonEmptyList(contactIds, "Contact Ids"), "id"),
+    };
     const { data } = await client.post(hubspotPaths.objects("contacts", "/batch/archive"), payload);
     return {
       data,

@@ -56,6 +56,10 @@ describe("toStringList", () => {
     expect(toStringList(null)).toBeUndefined();
     expect(toStringList(42)).toBeUndefined();
   });
+
+  test("undefined returns undefined", () => {
+    expect(toStringList(undefined)).toBeUndefined();
+  });
 });
 
 describe("toExpandList", () => {

@@ -1,12 +1,9 @@
-//#region src/types/paging.d.ts
 interface Paging {
   next: {
     after: string;
     link?: string;
   };
 }
-//#endregion
-//#region src/types/searchResponse.d.ts
 interface SearchResponse {
   total: number;
   results: Record<string, unknown>[];
@@ -16,13 +13,9 @@ interface SearchResponse {
     };
   };
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "hubspot";
   public: true;

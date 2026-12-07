@@ -30,7 +30,7 @@ export const fieldNames = input({
   placeholder: "Enter field name",
   type: "string",
   collection: "valuelist",
-  required: true,
+  required: false,
   comments: "The OData $select fields to include in the result. Leave empty to return all fields.",
   clean: toStringList,
 });

@@ -345,7 +345,7 @@ export const connectionInput = input({
 export const webhookEventsInput = input({
   label: "Events",
   type: "string",
-  required: true,
+  required: false,
   collection: "valuelist",
   model: webhookEvents.map((event) => ({ label: event, value: event })),
   comments: "The list of events that trigger the webhook to fire.",

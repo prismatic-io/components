@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Fixed **Create Document** and **Update Document** failing with a TypeError when **Employee IDs** was left empty; they now report that **Employee IDs** needs at least one value
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

@@ -10,6 +10,7 @@ import {
   createAppWebhookConfiguration,
   deleteAllAppSubscriptions,
   deleteAppSettings,
+  requireNonEmptyList,
   webhookPerformFunction,
 } from "../util";
 
@@ -30,6 +31,7 @@ export const eventTypeSubscription = trigger({
       context,
       { hubspotConnection, eventTypes, propertyChangeProperties, overwriteWebhookSettings },
     ) => {
+      const selectedEventTypes = requireNonEmptyList(eventTypes, "Event Types");
       const webhookUrl = context.webhookUrls[context.flow.name];
       const client = getHubspotClient(
         {
@@ -62,7 +64,7 @@ export const eventTypeSubscription = trigger({
 
         await createAppWebhookConfiguration(
           client,
-          eventTypes,
+          selectedEventTypes,
           appId,
           developerApiKey,
           webhookUrl,

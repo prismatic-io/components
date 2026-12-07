@@ -1,4 +1,3 @@
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "smtp";
   public: true;
@@ -21,7 +20,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         type: "string";
         collection: "valuelist";
-        required: true;
+        required: false;
         comments: string;
         clean: (emails: unknown) => (string | undefined)[];
       };
@@ -49,6 +48,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         collection: "valuelist";
         required: false;
         comments: string;
+        clean: (emails: unknown) => (string | undefined)[];
       };
       ccJson: {
         label: string;
@@ -66,6 +66,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         collection: "valuelist";
         required: false;
         comments: string;
+        clean: (emails: unknown) => (string | undefined)[];
       };
       bccJson: {
         label: string;

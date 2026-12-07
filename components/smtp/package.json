@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-smtp",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -31,12 +31,12 @@
     "format": "biome format --write .",
     "build": "npm run format && npm run lint && tsdown",
     "typecheck": "tsc --noEmit",
-    "test": "echo 'no tests'",
+    "test": "vitest run",
     "prepare": "npm run build",
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.39.3"
   },
   "dependencies": {
     "nodemailer": "^6.9.3"
@@ -48,7 +48,7 @@
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "10.39.3"
   },
   "author": ""
 }

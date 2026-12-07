@@ -53,7 +53,7 @@ export const updateItem = action({
       Key: key,
       UpdateExpression: query,
       ConditionExpression: conditionExpression,
-      ExpressionAttributeValues: convertDataType(queryParams, queryParamTypes),
+      ExpressionAttributeValues: convertDataType(queryParams ?? [], queryParamTypes ?? []),
     });
     const data = await client.send(command);
     return { data };
@@ -65,8 +65,8 @@ export const updateItem = action({
     rangeKeyValue,
     query,
     conditionExpression,
-    queryParams,
-    queryParamTypes,
+    queryParams: { ...queryParams, required: false },
+    queryParamTypes: { ...queryParamTypes, required: false },
     awsConnection: connectionInput,
   },
   examplePayload: updateItemExamplePayload,

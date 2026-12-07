@@ -70,6 +70,6 @@ export const updateWebhookInputs = {
   webhookId: getWebhookId(true, "The unique identifier for the webhook."),
   endpoint: getEndpoint(true, "URL of the webhook endpoint."),
   allEvents,
-  events,
+  events: { ...events, required: false },
   status: getStatus(true, "The status to set on the webhook, such as active."),
 };

@@ -11,6 +11,7 @@ import {
   getAllPaginatedData,
   getExistingWebhookIds,
   hasRepeatedString,
+  requireNonEmptyList,
   webhookPerformFunction,
 } from "../util";
 
@@ -33,13 +34,17 @@ export const eventTopicSubscription = trigger({
     context,
     { connectionInput, version, topicsToSubscribe, overwriteWebhookSettings },
   ) => {
+    const topics = requireNonEmptyList(
+      topicsToSubscribe,
+      "Topics to Subscribe",
+    );
     const client = createClient(
       connectionInput,
       version,
       context.debug.enabled,
     );
 
-    if (hasRepeatedString(topicsToSubscribe))
+    if (hasRepeatedString(topics))
       throw new Error("Cannot have repeated topics in the subscription list");
 
     const data = await getAllPaginatedData<WebhookData>(client, "/webhook");
@@ -58,7 +63,7 @@ export const eventTopicSubscription = trigger({
     );
 
     await Promise.all(
-      topicsToSubscribe.map((topic) =>
+      topics.map((topic) =>
         client.post(`/webhook`, {
           topic,
           subscription_url: webhookUrl,

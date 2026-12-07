@@ -1,18 +1,11 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/WebhookTopic.d.ts
 type WebhookTopic = "order_shipped" | "shipment_delivered" | "shipment_exception" | "shipment_onhold" | "shipment_cancelled";
-//#endregion
-//#region src/types/polling.d.ts
 interface ShipbobOrder extends Record<string, unknown> {
   id: number;
   created_date?: string;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "shipbob";
   public: true;

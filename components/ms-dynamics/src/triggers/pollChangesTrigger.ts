@@ -5,7 +5,7 @@ import { BATCH_SIZE } from "../constants";
 import { pollChangesTriggerExamplePayload } from "../examplePayloads";
 import { pollChangesInputs } from "../inputs";
 import type { DynamicsChangesObject, DynamicsRecord, PollingState } from "../types";
-import { paginateQueryEntities, resolvePollingRecordChanges } from "../util";
+import { paginateQueryEntities, resolvePollingRecordChanges, toTimestamp } from "../util";
 
 export const pollChangesTrigger = pollingTrigger({
   display: {
@@ -20,7 +20,7 @@ export const pollChangesTrigger = pollingTrigger({
     const pollState = context.polling.getState() as PollingState;
     const isBackfill = !pollState?.lastPolledAt && Boolean(params.lookBackDate);
     const lastPolledAt =
-      pollState?.lastPolledAt ?? (params.lookBackDate ? `${params.lookBackDate}T00:00:00Z` : now);
+      pollState?.lastPolledAt || (params.lookBackDate ? `${params.lookBackDate}T00:00:00Z` : now);
 
     const modifiedFilter = `modifiedon gt ${lastPolledAt}`;
     const filter = params.filterExpression
@@ -47,10 +47,8 @@ export const pollChangesTrigger = pollingTrigger({
     const updated: DynamicsRecord[] = [];
 
     for (const record of records) {
-      const createdAtDate =
-        typeof record.createdon === "string" ? new Date(record.createdon) : null;
-      const modifiedAtDate =
-        typeof record.modifiedon === "string" ? new Date(record.modifiedon) : null;
+      const createdAtDate = toTimestamp(record.createdon)?.date ?? null;
+      const modifiedAtDate = toTimestamp(record.modifiedon)?.date ?? null;
       const isNew = createdAtDate !== null && createdAtDate > lastPolledAtDate;
       const isUpdated = !isNew && (modifiedAtDate === null || modifiedAtDate > lastPolledAtDate);
 
@@ -59,14 +57,15 @@ export const pollChangesTrigger = pollingTrigger({
     }
 
     const totalMatched = created.length + updated.length;
-    const maxModifiedOn = records.length
-      ? records.reduce((max, r) => {
-          const mod = typeof r.modifiedon === "string" ? r.modifiedon : "";
-          return mod > max ? mod : max;
-        }, "")
-      : null;
+    let maxModifiedOn: { date: Date; iso: string } | null = null;
+    for (const record of records) {
+      const modified = toTimestamp(record.modifiedon);
+      if (modified && (!maxModifiedOn || modified.date > maxModifiedOn.date)) {
+        maxModifiedOn = modified;
+      }
+    }
 
-    context.polling.setState({ lastPolledAt: maxModifiedOn ?? now });
+    context.polling.setState({ lastPolledAt: maxModifiedOn?.iso ?? now });
 
     if (context.debug.enabled) {
       context.logger.debug(

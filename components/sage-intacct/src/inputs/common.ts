@@ -605,7 +605,7 @@ export const fieldsInput = input({
   comments: "Field to retrieve, use * for all fields",
   example: "*",
   placeholder: "Enter field names",
-  required: true,
+  required: false,
   clean: cleanFieldsList,
 });
 

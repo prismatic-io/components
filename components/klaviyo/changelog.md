@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Updated the **Excluded Audiences** input on the **Create Campaign** action to be optional, so a campaign can be created without excluding any lists or segments
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

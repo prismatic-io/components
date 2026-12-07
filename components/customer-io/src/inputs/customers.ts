@@ -1,15 +1,15 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanKeyValueList, cleanOptionalKeyValueList } from "../utils/clean";
+import { cleanOptionalKeyValueList } from "../utils/clean";
 import { connectionInput, id, region } from "./common";
 
 export const customerData = input({
   label: "Customer Data",
   type: "string",
   collection: "keyvaluelist",
-  required: true,
+  required: false,
   comments:
     "The key and value pairs that make up a customer record. The key must be a string, and the value can be a string, number, array, or object.",
-  clean: cleanKeyValueList,
+  clean: cleanOptionalKeyValueList,
 });
 
 export const eventData = input({

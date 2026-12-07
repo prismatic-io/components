@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/articleAttachments.d.ts
 interface ArticleAttachments {
   article_attachments: ArticleAttachment[];
 }
@@ -16,8 +13,6 @@ interface ArticleAttachment {
   inline: boolean;
   size: number;
 }
-//#endregion
-//#region src/types/articles.d.ts
 interface Article {
   author_id: number;
   body: string;
@@ -43,16 +38,12 @@ interface Article {
   vote_count?: number;
   vote_sum?: number;
 }
-//#endregion
-//#region src/types/categories.d.ts
 interface Category {
   description: string;
   id: number;
   locale: string;
   name: string;
 }
-//#endregion
-//#region src/types/pagination.d.ts
 interface Links {
   first: string;
   last: string;
@@ -69,8 +60,6 @@ type PaginatedResponse<T> = Record<string, T[]> & {
 } & {
   links: Links;
 };
-//#endregion
-//#region src/types/posts.d.ts
 interface Post {
   author_id?: number;
   closed?: boolean;
@@ -93,8 +82,6 @@ interface Post {
   vote_count?: number;
   vote_sum?: number;
 }
-//#endregion
-//#region src/types/sections.d.ts
 interface Section {
   id: number;
   description: string;
@@ -103,8 +90,6 @@ interface Section {
   position?: number;
   category_id?: number;
 }
-//#endregion
-//#region src/types/subscriptions.d.ts
 interface Subscription {
   content_id?: number;
   content_type?: string;
@@ -120,8 +105,6 @@ interface Subscription {
 interface SubscriptionResponse {
   subscription: Subscription;
 }
-//#endregion
-//#region src/types/topics.d.ts
 interface Topic {
   id: number;
   manageable_by?: string;
@@ -132,8 +115,6 @@ interface Topic {
   html_url?: string;
   url?: string;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "zendesk";
   public: true;
@@ -171,7 +152,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       events: {
         label: string;
         type: "string";
-        required: true;
+        required: false;
         collection: "valuelist";
         model: {
           label: string;

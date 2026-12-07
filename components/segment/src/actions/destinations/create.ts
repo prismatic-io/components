@@ -1,5 +1,6 @@
 import { action, util } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { getDestinationExamplePayload } from "../../examplePayloads";
 import {
   connectionInput,
   enabled,
@@ -9,7 +10,7 @@ import {
   settings,
   sourceId,
 } from "../../inputs";
-import { getDestinationExamplePayload } from "../../examplePayloads";
+import { cleanOptionalKeyValueList } from "../../util";
 
 export const createDestination = action({
   display: {
@@ -31,8 +32,10 @@ export const createDestination = action({
     },
     settings: {
       ...settings,
+      required: false,
+      clean: cleanOptionalKeyValueList,
       comments:
-        "An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata.",
+        "An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata. Leave empty to create the Destination with no settings.",
     },
   },
   perform: async (
@@ -47,7 +50,7 @@ export const createDestination = action({
         metadataId: metadataId || undefined,
         enabled: enabled === "" ? undefined : util.types.toBool(enabled),
         name: name || undefined,
-        settings: settings || undefined,
+        settings: settings ?? {},
       },
       {
         headers: {

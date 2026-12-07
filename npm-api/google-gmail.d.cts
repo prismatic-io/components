@@ -1,15 +1,10 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/interfaces/Attachment.d.ts
 interface Attachment {
   filename: string;
   content: Buffer;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-gmail";
   documentationUrl: "https://prismatic.io/docs/components/google-gmail/";
@@ -192,7 +187,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         dataSource: string;
-        required: true;
+        required: false;
         clean: (value: unknown) => string[];
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -698,7 +693,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         dataSource: string;
-        required: true;
+        required: false;
         clean: (value: unknown) => string[];
       };
       userId: {

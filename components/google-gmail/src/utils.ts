@@ -1,8 +1,10 @@
 import crypto from "node:crypto";
+import { gmail_v1 } from "@googleapis/gmail";
 import { type KeyValuePair, util } from "@prismatic-io/spectral";
 import type { Attachment } from "./interfaces/Attachment";
-import { gmail_v1 } from "@googleapis/gmail";
+
 import Gmail = gmail_v1.Gmail;
+
 import { MAX_HISTORY_ITEMS_PER_REQUEST, MAX_MESSAGES_PER_REQUEST } from "./constants";
 
 export const cleanAttachmentsData = (attachments: unknown): Attachment[] => {
@@ -56,6 +58,32 @@ export const cleanAttachmentsData = (attachments: unknown): Attachment[] => {
       content: bufferContent,
     };
   });
+};
+
+const parseLabelIdsString = (value: string): unknown => {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return [];
+  }
+  if (!trimmed.startsWith("[")) {
+    return [trimmed];
+  }
+  try {
+    return JSON.parse(trimmed);
+  } catch (error) {
+    throw new Error(`Label IDs is not a valid JSON array: ${error}`);
+  }
+};
+
+export const cleanLabelIdsInput = (value: unknown): string[] => {
+  if (value === undefined || value === null) {
+    return [];
+  }
+  const labelIds = typeof value === "string" ? parseLabelIdsString(value) : value;
+  if (!Array.isArray(labelIds)) {
+    throw new Error("Label IDs must be a list of label IDs.");
+  }
+  return labelIds.map((labelId: unknown) => util.types.toString(labelId));
 };
 
 export const cleanNumberInput = (value: unknown) =>

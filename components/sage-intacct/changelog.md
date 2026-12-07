@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Updated the **Field** input on **Query and List Records** and every Get action to be optional; leaving it empty returns all fields
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

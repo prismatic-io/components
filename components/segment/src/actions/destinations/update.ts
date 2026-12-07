@@ -1,5 +1,6 @@
 import { action, util } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { getDestinationExamplePayload } from "../../examplePayloads";
 import {
   connectionInput,
   destinationId,
@@ -8,7 +9,7 @@ import {
   region,
   settings,
 } from "../../inputs";
-import { getDestinationExamplePayload } from "../../examplePayloads";
+import { cleanOptionalKeyValueList } from "../../util";
 
 export const updateDestination = action({
   display: {
@@ -29,8 +30,10 @@ export const updateDestination = action({
     },
     settings: {
       ...settings,
+      required: false,
+      clean: cleanOptionalKeyValueList,
       comments:
-        "An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata.",
+        "An optional object that contains settings for the Destination based on the 'required' and 'advanced' settings present in the Destination metadata. Leave empty to keep the current settings.",
     },
   },
   perform: async (

@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Fixed the **Archive Batch Contacts** and **Archive Batch Engagement** actions and the **Event Type Subscription** trigger failing with a TypeError when the **Contact Ids**, **Engagement Ids** or **Event Types** input was empty; they now stop before calling HubSpot with an error naming the input that needs at least one value
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

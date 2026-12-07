@@ -1,5 +1,11 @@
 ## Changelog
 
+### 2026-12-07
+
+Updated the **New and Updated Records** polling trigger and the **Field Name** input:
+- Fixed the **New and Updated Records** polling trigger failing on every recurrence after one that found a changed record, and delivering new records as updated; deployed instances resume on their next recurrence with no reconfiguration
+- Updated the **Field Name** input on the **Get Attribute** and **Query Entities** actions to be optional; leave it empty to return all fields
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

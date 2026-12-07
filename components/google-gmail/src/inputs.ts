@@ -1,7 +1,7 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanNumberInput, cleanStringInput } from "./utils";
 import { ID_CONSTRAINTS_TEXT } from "./constants";
 import { lookBackDateClean } from "./util/polling";
+import { cleanLabelIdsInput, cleanNumberInput, cleanStringInput } from "./utils";
 
 export const connectionInput = input({
   label: "Connection",
@@ -49,11 +49,11 @@ export const labelIdsInput = input({
   collection: "valuelist",
   placeholder: "Select label IDs",
   comments:
-    "Gmail labels to filter notifications. System labels (INBOX, SENT, DRAFT, etc.) correspond to pre-defined elements in the Gmail interface.",
+    "Gmail labels to filter notifications. System labels (INBOX, SENT, DRAFT, etc.) correspond to pre-defined elements in the Gmail interface. Leave empty to watch every label.",
   example: '["INBOX", "IMPORTANT"]',
   dataSource: "selectLabel",
-  required: true,
-  clean: (value: unknown) => (value as unknown[]).map((val: unknown) => util.types.toString(val)),
+  required: false,
+  clean: cleanLabelIdsInput,
 });
 
 export const fetchAll = input({

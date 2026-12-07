@@ -19,7 +19,7 @@ const createPushNotification = action({
     const { data } = await client.users.watch({
       userId: userIdInput,
       requestBody: {
-        labelIds: labelIdsInput,
+        ...(labelIdsInput.length > 0 ? { labelIds: labelIdsInput } : {}),
         topicName: topicNameInput,
       },
     });

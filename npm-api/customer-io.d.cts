@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "customer-io";
   documentationUrl: "https://prismatic.io/docs/components/customer-io/";
@@ -74,9 +71,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "string";
         collection: "keyvaluelist";
-        required: true;
+        required: false;
         comments: string;
-        clean: (value: unknown) => Record<string, unknown>;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
       };
       cioConnection: {
         label: string;

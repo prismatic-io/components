@@ -3,8 +3,8 @@ export interface PollingState extends Record<string, unknown> {
 }
 
 export interface DynamicsRecord extends Record<string, unknown> {
-  createdon?: string;
-  modifiedon?: string;
+  createdon?: string | Date;
+  modifiedon?: string | Date;
 }
 
 export interface DynamicsChangesObject {

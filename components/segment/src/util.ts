@@ -1,3 +1,4 @@
+import { type KeyValuePair, util } from "@prismatic-io/spectral";
 import type { AxiosResponse } from "axios";
 import FormData from "form-data";
 
@@ -16,6 +17,13 @@ export const valueListInputClean = (value: unknown) => {
   }
   return undefined;
 };
+
+export const cleanOptionalKeyValueList = (
+  value: unknown,
+): Record<string, unknown> | undefined =>
+  Array.isArray(value) && value.length > 0
+    ? util.types.keyValPairListToObject(value as KeyValuePair<unknown>[])
+    : undefined;
 
 const validateDataType = (value: unknown) => {
   const type = typeof value;

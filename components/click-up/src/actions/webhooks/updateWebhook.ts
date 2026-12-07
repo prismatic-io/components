@@ -17,6 +17,9 @@ export const updateWebhook = action({
   examplePayload: updateWebhookExamplePayload,
   performSafety: "notAllowed",
   perform: async (context, { clickUpConnection, webhookId, endpoint, events, allEvents, status }) => {
+    if (!allEvents && (!events || events.length === 0)) {
+      throw new Error("Events must contain at least one event when All Events is off.");
+    }
     const client = createClickUpClient(clickUpConnection, context.debug.enabled);
     const body: UpdateWebhookBody = {
       endpoint,

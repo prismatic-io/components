@@ -89,7 +89,7 @@ const excludedAudiences = input({
   collection: "valuelist",
   example: "X7MYfE",
   placeholder: "Enter an audience ID",
-  required: true,
+  required: false,
   clean: cleanValueListInput,
 });
 

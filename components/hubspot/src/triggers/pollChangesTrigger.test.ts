@@ -240,30 +240,33 @@ describe("pollChangesTrigger perform", () => {
   test.each([
     ["state.cursor", "state"],
     ["paginationState", "payload"],
-  ])("keeps polledNoChanges false on the final round of a drain resumed via %s", async (_label, channel) => {
-    const cursor: PollingCursor = {
-      watermark: "2026-08-05T00:00:00.000Z",
-      windowStart: "2026-08-01T00:00:00.000Z",
-      windowEnd: "2026-08-10T00:00:00.000Z",
-      isBackfill: false,
-    };
-    const post = vi
-      .fn()
-      .mockResolvedValue(
-        searchPage([rec("a", "2026-08-06T00:00:00.000Z", "2026-08-06T00:00:00.000Z")]),
+  ])(
+    "keeps polledNoChanges false on the final round of a drain resumed via %s",
+    async (_label, channel) => {
+      const cursor: PollingCursor = {
+        watermark: "2026-08-05T00:00:00.000Z",
+        windowStart: "2026-08-01T00:00:00.000Z",
+        windowEnd: "2026-08-10T00:00:00.000Z",
+        isBackfill: false,
+      };
+      const post = vi
+        .fn()
+        .mockResolvedValue(
+          searchPage([rec("a", "2026-08-06T00:00:00.000Z", "2026-08-06T00:00:00.000Z")]),
+        );
+      mockedGetHubspotClient.mockReturnValue({ post } as never);
+      const { context } = createContext(channel === "state" ? { cursor } : {});
+
+      const result = await pollChangesTrigger.perform(
+        context,
+        (channel === "payload" ? { paginationState: cursor } : {}) as never,
+        baseParams({ showNewRecords: false, showUpdatedRecords: false }) as never,
       );
-    mockedGetHubspotClient.mockReturnValue({ post } as never);
-    const { context } = createContext(channel === "state" ? { cursor } : {});
 
-    const result = await pollChangesTrigger.perform(
-      context,
-      (channel === "payload" ? { paginationState: cursor } : {}) as never,
-      baseParams({ showNewRecords: false, showUpdatedRecords: false }) as never,
-    );
-
-    expect(result.payload.paginationState).toBeUndefined();
-    expect((result as unknown as PollResult).polledNoChanges).toBe(false);
-  });
+      expect(result.payload.paginationState).toBeUndefined();
+      expect((result as unknown as PollResult).polledNoChanges).toBe(false);
+    },
+  );
 
   test("resumes identically from paginationState and from state.cursor", async () => {
     const cursor: PollingCursor = {

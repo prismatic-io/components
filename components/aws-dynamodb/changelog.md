@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Updated the **Expression Attribute Values** and **Expression Attribute Value Types** inputs on the **Update Item** action to be optional, so update expressions that use no attribute values, such as REMOVE expressions, can leave them empty
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

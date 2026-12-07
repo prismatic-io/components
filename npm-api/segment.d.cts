@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "segment";
   public: true;
@@ -1853,13 +1850,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       settings: {
+        required: false;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
         comments: string;
         label: string;
         type: "string";
         collection: "keyvaluelist";
-        required: true;
         example: string;
-        clean: (value: unknown) => Record<string, unknown>;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -2018,13 +2015,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       settings: {
+        required: false;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
         comments: string;
         label: string;
         type: "string";
         collection: "keyvaluelist";
-        required: true;
         example: string;
-        clean: (value: unknown) => Record<string, unknown>;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;

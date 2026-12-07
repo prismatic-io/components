@@ -86,4 +86,26 @@ describe("updateWebhook", () => {
     expect(result).toEqual(updateWebhookExamplePayload);
     expect(req.body).toEqual({ endpoint: "https://hooks.example.com/clickup", events: "*", status: "active" });
   });
+
+  test("sends the listed events when All Events is off", async () => {
+    const req = mockClickUp("PUT", "/webhook/4b67ac88", 200, updateWebhookExamplePayload.data);
+    await run(updateWebhook, { ...params, allEvents: false });
+    expect(req.body).toEqual({
+      endpoint: "https://hooks.example.com/clickup",
+      events: ["taskCreated"],
+      status: "active",
+    });
+  });
+
+  test("sends events '*' when All Events is on and Events is empty", async () => {
+    const req = mockClickUp("PUT", "/webhook/4b67ac88", 200, updateWebhookExamplePayload.data);
+    await run(updateWebhook, { ...params, events: undefined });
+    expect(req.body).toMatchObject({ events: "*" });
+  });
+
+  test.each([[[]], [undefined]])("rejects %j Events with All Events off before any request", async (events) => {
+    await expect(run(updateWebhook, { ...params, allEvents: false, events })).rejects.toThrow(
+      "Events must contain at least one event when All Events is off."
+    );
+  });
 });

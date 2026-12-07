@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/inputs/entities.d.ts
 interface CreateAction {
   collection: string;
   action: "create";
@@ -22,8 +19,6 @@ interface DeleteAction {
   action: "delete";
   key: string;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-dynamics";
   public: true;
@@ -288,7 +283,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         type: "string";
         collection: "valuelist";
-        required: true;
+        required: false;
         comments: string;
         clean: (rawValue: unknown) => string[] | undefined;
       };
@@ -905,7 +900,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         type: "string";
         collection: "valuelist";
-        required: true;
+        required: false;
         comments: string;
         clean: (rawValue: unknown) => string[] | undefined;
       };

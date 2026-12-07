@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-07
+
+Updated the **Customer Data** input on the **Identify** action to be optional, so a customer can be created or updated with only its **ID**
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

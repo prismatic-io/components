@@ -1,12 +1,7 @@
-//#region src/types/timeTracking.d.ts
 type TagAction = "replace" | "add" | "remove";
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "click-up";
   public: true;
@@ -166,13 +161,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       events: {
+        required: boolean;
         label: string;
         type: "string";
         collection: "valuelist";
         placeholder: string;
         comments: string;
         example: string;
-        required: true;
         clean: (value: unknown) => string[] | undefined;
       };
       status: {

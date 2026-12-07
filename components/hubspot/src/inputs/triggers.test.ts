@@ -24,15 +24,12 @@ describe("lookBackDate", () => {
     expect(clean(" 2026-01-01 ")).toBe("2026-01-01T00:00:00.000Z");
   });
 
-  test.each([
-    "2026-01-01T00:00:00Z",
-    "2026-1-1",
-    "01/01/2026",
-    "last tuesday",
-    "20260101",
-  ])("rejects %s — only YYYY-MM-DD is accepted", (value) => {
-    expect(() => clean(value)).toThrow(/YYYY-MM-DD format/);
-  });
+  test.each(["2026-01-01T00:00:00Z", "2026-1-1", "01/01/2026", "last tuesday", "20260101"])(
+    "rejects %s — only YYYY-MM-DD is accepted",
+    (value) => {
+      expect(() => clean(value)).toThrow(/YYYY-MM-DD format/);
+    },
+  );
 
   test("rejects a date that does not exist on the calendar", () => {
     expect(() => clean("2026-02-31")).toThrow(/YYYY-MM-DD format/);

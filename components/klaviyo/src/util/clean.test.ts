@@ -56,6 +56,10 @@ describe("cleanValueListInput", () => {
     expect(cleanValueListInput("not-an-array")).toBeUndefined();
     expect(cleanValueListInput(null)).toBeUndefined();
   });
+
+  it("returns undefined for undefined", () => {
+    expect(cleanValueListInput(undefined)).toBeUndefined();
+  });
 });
 
 describe("cleanBooleanInput", () => {

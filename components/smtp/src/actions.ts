@@ -1,7 +1,7 @@
-import { createTransport } from "nodemailer";
 import { action, input, util } from "@prismatic-io/spectral";
-import { cleanAttachments, cleanEmailInput, cleanString } from "./util";
+import { createTransport } from "nodemailer";
 import { multipleAttachments } from "./inputs";
+import { cleanAttachments, cleanEmailInput, cleanString } from "./util";
 
 const joinEmailAddresses = (values: unknown[]) =>
   (values || []).map((value) => util.types.toString(value)).join(", ");
@@ -22,10 +22,10 @@ const sendEmail = action({
       example: "example@example.com",
       type: "string",
       collection: "valuelist",
-      required: true,
+      required: false,
       comments:
         "The destination for this email. The recipients to place on the To: line of the message.",
-      clean: (emails: unknown) => cleanEmailInput(emails, true),
+      clean: (emails: unknown) => cleanEmailInput(emails),
     }),
     toJson: input({
       label: "Dynamic To Address",
@@ -58,6 +58,7 @@ const sendEmail = action({
       required: false,
       comments:
         "The destination for this email. The recipients to place on the CC: line of the message.",
+      clean: (emails: unknown) => cleanEmailInput(emails),
     }),
     ccJson: input({
       label: "CC Address (JSON)",
@@ -81,6 +82,7 @@ const sendEmail = action({
       required: false,
       comments:
         "The destination for this email. The recipients to place on the BCC: line of the message.",
+      clean: (emails: unknown) => cleanEmailInput(emails),
     }),
     bccJson: input({
       label: "BCC Address (JSON)",
@@ -144,6 +146,16 @@ const sendEmail = action({
     multipleAttachments,
   },
   perform: async (context, params) => {
+    const to = [...new Set([...params.to, ...params.toJson])];
+    const cc = [...new Set([...params.cc, ...params.ccJson])];
+    const bcc = [...new Set([...params.bcc, ...params.bccJson])];
+
+    if (to.length === 0 && cc.length === 0 && bcc.length === 0) {
+      throw new Error(
+        "Send Email needs at least one recipient in To Address, Dynamic To Address, Cc Address, CC Address (JSON), Bcc Address or BCC Address (JSON).",
+      );
+    }
+
     const hasAuth =
       Boolean(params.connection.fields.username) ||
       Boolean(params.connection.fields.password);
@@ -177,10 +189,6 @@ const sendEmail = action({
           }
         : {}),
     });
-
-    const to = [...new Set([...params.to, ...params.toJson])];
-    const cc = [...new Set([...params.cc, ...params.ccJson])];
-    const bcc = [...new Set([...params.bcc, ...params.bccJson])];
 
     const result = await client.sendMail({
       to: joinEmailAddresses(to),

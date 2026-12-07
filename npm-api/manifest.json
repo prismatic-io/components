@@ -103,9 +103,9 @@
   },
   "aws-dynamodb": {
     "name": "@prismatic-io/components-aws-dynamodb",
-    "version": "0.3.1",
-    "build": "2409f81904d272a319b64f31a885e888e4b63911abca2685ec0f13abf8562024",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "47aea2ceb4df7b3d328e35acb71a068c8e6445c3f39cfcb452f7cc76dd72a90a",
+    "spectral": "^10.39.3"
   },
   "aws-glue": {
     "name": "@prismatic-io/components-aws-glue",
@@ -229,9 +229,9 @@
   },
   "click-up": {
     "name": "@prismatic-io/components-click-up",
-    "version": "0.3.1",
-    "build": "9b1b516f5ce44a48eadf9e8d4e6e753fb809faca98ec8a1f7dff5a647d85b761",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "8c02e291e772584df3d3e736d958f1a3d507b7f4f686ae8734ce3df00f271447",
+    "spectral": "^10.39.3"
   },
   "confluence": {
     "name": "@prismatic-io/components-confluence",
@@ -247,9 +247,9 @@
   },
   "customer-io": {
     "name": "@prismatic-io/components-customer-io",
-    "version": "0.3.2",
-    "build": "21a5965dc5616c95c1d1813376e989430ee361c723ee9b461b21a8ec0d772f99",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "35f19b18de654ae6da5479353154dd9cc76a50e5087a6787d8d1776400d3fccb",
+    "spectral": "^10.39.3"
   },
   "databricks": {
     "name": "@prismatic-io/components-databricks",
@@ -421,9 +421,9 @@
   },
   "google-gmail": {
     "name": "@prismatic-io/components-google-gmail",
-    "version": "0.3.1",
-    "build": "8d358a27467e6a2c2f68eab3abf88b74185eee0a45b7e7ae3467b1fa2cf72517",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "9c923dc960f926d3e6a72e8e0d82cfc16ca8312bb122d2b764e18e6c4717e68f",
+    "spectral": "^10.39.3"
   },
   "google-sheets": {
     "name": "@prismatic-io/components-google-sheets",
@@ -469,9 +469,9 @@
   },
   "hubspot": {
     "name": "@prismatic-io/components-hubspot",
-    "version": "0.1.1",
-    "build": "bf6fea00091a5f02041f5e6a84264fb57f1add4512adf8995a8e04a4a8d8f081",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "f06ff84f226e9acaeab16a9e313d0a605373c52424e4e7f24e807ac16b0af52d",
+    "spectral": "^10.39.3"
   },
   "imap": {
     "name": "@prismatic-io/components-imap",
@@ -511,9 +511,9 @@
   },
   "klaviyo": {
     "name": "@prismatic-io/components-klaviyo",
-    "version": "0.3.1",
-    "build": "9a9be16688d8b29cd947da35e1d167d2d5967836708870fa6d54d4d081b18624",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "4240ff158784dad10e8321840496d263db2fb764147447a87ca8f37a940ce8aa",
+    "spectral": "^10.39.3"
   },
   "ldap": {
     "name": "@prismatic-io/components-ldap",
@@ -577,9 +577,9 @@
   },
   "ms-dynamics": {
     "name": "@prismatic-io/components-ms-dynamics",
-    "version": "0.1.2",
-    "build": "d98e7bd25b4c6f81a577b148ed5c73bf1af36357a17497e34d56a2303ac5b85e",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "c672a308dc5c11f6807bc0e7d75ceae27d4c12c68610b4bf53900165814201f1",
+    "spectral": "^10.39.3"
   },
   "ms-entra-id": {
     "name": "@prismatic-io/components-ms-entra-id",
@@ -799,15 +799,15 @@
   },
   "sage-hr": {
     "name": "@prismatic-io/components-sage-hr",
-    "version": "0.3.2",
-    "build": "d3c0ec764a30180e243b7cd53404cab61d6737706fd4114c4be4a11f2bbd4adc",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "77af4ed601e6048f626bf4569e557d134a6546105f38f98efb0e87411137793c",
+    "spectral": "^10.39.3"
   },
   "sage-intacct": {
     "name": "@prismatic-io/components-sage-intacct",
-    "version": "0.3.1",
-    "build": "f586bb6b1ec5feda221a70bd5d49cfe487840783da5efa7c8f567c1b5fb68940",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "cfc8da60bcaba41d6e0eabbe4253eaa842944de35fb42f1b925da8ba7fcce271",
+    "spectral": "^10.39.3"
   },
   "salesforce": {
     "name": "@prismatic-io/components-salesforce",
@@ -847,9 +847,9 @@
   },
   "segment": {
     "name": "@prismatic-io/components-segment",
-    "version": "0.1.2",
-    "build": "5ca728b0ad512f80699dae7c2bacbbdb00154c3e8ac960a76a622f0fde6abfb9",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "76773bd550048c776f0b10be3e8eb99b2ab52a7142e90b832fef760160b1c999",
+    "spectral": "^10.39.3"
   },
   "sendgrid": {
     "name": "@prismatic-io/components-sendgrid",
@@ -883,9 +883,9 @@
   },
   "shipbob": {
     "name": "@prismatic-io/components-shipbob",
-    "version": "0.3.2",
-    "build": "6f577cc6e65ebdcae33e4fa57179cd8bbc7415383ff333ad4345de0794d9e053",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "8e428901a034be7009babe46e7c3d0f5096bd39627b3557be28c7a8c36e62c26",
+    "spectral": "^10.39.3"
   },
   "shipstation": {
     "name": "@prismatic-io/components-shipstation",
@@ -913,9 +913,9 @@
   },
   "smtp": {
     "name": "@prismatic-io/components-smtp",
-    "version": "0.1.1",
-    "build": "16ba563b3a96b65abf49551c5c5d5b466be631b75b18a902471f7ab0804beb6a",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "06386c20747f511dd3708f176b967a9146b6f6de1b75ff276f862684282e6df7",
+    "spectral": "^10.39.3"
   },
   "snowflake": {
     "name": "@prismatic-io/components-snowflake",
@@ -1027,9 +1027,9 @@
   },
   "zendesk": {
     "name": "@prismatic-io/components-zendesk",
-    "version": "0.1.1",
-    "build": "fdf4c8d0cfac945857d8a4f0f79642ca7273435fde3710f8ad786759f5a072e3",
-    "spectral": "^10.39.2"
+    "version": "0.2.0",
+    "build": "28758a14295a46c9f63ac36f81cde6bae5feef88206dce8c6bde865c6963df04",
+    "spectral": "^10.39.3"
   },
   "zendesk-sell": {
     "name": "@prismatic-io/components-zendesk-sell",
