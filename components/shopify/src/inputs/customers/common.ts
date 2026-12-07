@@ -1,5 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanCodeInput, cleanStringInput } from "../../util";
+import { cleanArrayCodeInput, cleanCodeInput, cleanStringInput } from "../../util";
 
 export const customerIdGql = input({
   label: "Customer",
@@ -225,5 +225,5 @@ export const metafields = input({
     null,
     2,
   ),
-  clean: cleanCodeInput,
+  clean: (value) => cleanArrayCodeInput(value, "Metafields"),
 });

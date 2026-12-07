@@ -1936,14 +1936,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       tags: {
-        clean: (value: unknown) => string[];
+        comments: string;
+        clean: (value: unknown) => string[] | undefined;
         label: string;
         type: "string";
         required: false;
         collection: "valuelist";
         example: string;
         placeholder: string;
-        comments: string;
       };
       taxExempt: {
         label: string;
@@ -2381,7 +2381,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             placeholder: string;
             example: string;
-            clean: (value: unknown) => object;
+            clean: (value: unknown) => unknown[];
           };
         };
       } & {

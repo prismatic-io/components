@@ -895,8 +895,8 @@
   },
   "shopify": {
     "name": "@prismatic-io/components-shopify",
-    "version": "0.2.0",
-    "build": "ac10f5dae26ab75c5f49defbae28b67d03bf208696387199f138538ae3f61fbc",
+    "version": "0.3.0",
+    "build": "8ccc8ada2b9ee0a3e335156ea5fbafa052d71df05938fda5dcd756fca076338c",
     "spectral": "^10.39.2"
   },
   "slack": {

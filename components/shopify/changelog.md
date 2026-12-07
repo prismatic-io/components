@@ -1,5 +1,12 @@
 ## Changelog
 
+### 2026-12-07
+
+Fixed **Update Customer** and **Create Customer** mishandling blank inputs:
+
+- Fixed **Update Customer** removing every tag from the customer when **Tags** was left blank; a blank **Tags** now keeps the customer's current tags
+- Fixed **Create Customer** failing with "Invalid array for Metafields input." when **Metafields** was left blank
+
 ### 2026-12-01
 
 Fixed credential logging in Debug Mode and several action defects, and updated the customer output schemas and the component description:

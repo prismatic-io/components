@@ -28,8 +28,19 @@ describe("Update Product tags", () => {
   test("an empty list is left out so the product keeps its tags", () => {
     expect(cleanOf(updateProductInputs.tags)([])).toBeUndefined();
   });
+});
 
-  test("matches Update Customer, which already leaves blank tags out", () => {
+describe("Update Customer tags", () => {
+  test("keeps every tag of the list", () => {
+    expect(cleanOf(updateCustomerInputs.tags)(["vip", "wholesale"])).toEqual(["vip", "wholesale"]);
+  });
+
+  test("a blank value is left out so the customer keeps its tags", () => {
     expect(cleanOf(updateCustomerInputs.tags)(undefined)).toBeUndefined();
+    expect(cleanOf(updateCustomerInputs.tags)("")).toBeUndefined();
+  });
+
+  test("an empty list is left out so the customer keeps its tags", () => {
+    expect(cleanOf(updateCustomerInputs.tags)([])).toBeUndefined();
   });
 });

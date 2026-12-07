@@ -23,7 +23,7 @@ export const createCustomer = action({
       email: util.types.toString(email),
       phone: additionalFields.phone,
       notes: util.types.toString(additionalFields.notes),
-      metafields: cleanArrayCodeInput(additionalFields.metafields, "Metafields"),
+      metafields: additionalFields.metafields,
       tags: cleanValueListInput(tags),
       taxExempt: util.types.toBool(additionalFields.taxExempt),
       addressListGql: (cleanArrayCodeInput(addressList, "AddressList") as RestAddress[]).map(

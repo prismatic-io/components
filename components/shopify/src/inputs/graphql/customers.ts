@@ -1,5 +1,5 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
-import { cleanArrayCodeInput, cleanStringInput, cleanValueListInput } from "../../util";
+import { cleanArrayCodeInput, cleanOptionalValueListInput, cleanStringInput } from "../../util";
 import {
   additionalFields,
   customerIdGql,
@@ -166,7 +166,9 @@ export const updateCustomerInputs = {
   notes,
   tags: input({
     ...tags,
-    clean: (value: unknown) => cleanValueListInput(value, true),
+    comments:
+      'Tags to apply to the customer. Each list item is one tag. Leave blank to keep the current tags; to remove every tag, set `{"tags": []}` in Additional Fields.',
+    clean: cleanOptionalValueListInput,
   }),
   taxExempt: input({
     ...taxExempt,
