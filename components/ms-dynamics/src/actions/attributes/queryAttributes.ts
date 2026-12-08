@@ -2,6 +2,7 @@ import { action, PerformSafety } from "@prismatic-io/spectral";
 import { createCrmClient } from "../../client";
 import { queryAttributesExamplePayload } from "../../examplePayloads";
 import { queryAttributesInputs } from "../../inputs";
+import { queryAttributesOutputSchema } from "../../outputSchemas";
 
 export const queryAttributes = action({
   display: {
@@ -10,6 +11,7 @@ export const queryAttributes = action({
   },
   inputs: queryAttributesInputs,
   examplePayload: queryAttributesExamplePayload,
+  outputSchema: queryAttributesOutputSchema,
   perform: async (context, params) => {
     const client = await createCrmClient(params.connection, context.debug.enabled);
 
@@ -24,4 +26,5 @@ export const queryAttributes = action({
     return { data: result };
   },
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => queryAttributesExamplePayload,
 });

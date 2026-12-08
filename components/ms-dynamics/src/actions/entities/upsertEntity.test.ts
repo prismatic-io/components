@@ -8,7 +8,13 @@ vi.mock("../../client", () => ({
   createCrmClient: vi.fn().mockResolvedValue({ upsert: mockUpsert }),
 }));
 
+import { upsertEntityInputs } from "../../inputs";
 import { upsertEntity } from "./upsertEntity";
+
+const blankKeys = (args: Record<string, unknown>) =>
+  Object.entries(args)
+    .filter(([, value]) => value === "" || value === null)
+    .map(([key]) => key);
 
 const conn = createMockConnection();
 const ctx = createMockContext();
@@ -39,5 +45,20 @@ describe("upsertEntity", () => {
         connection: conn,
       } as any)
     ).rejects.toThrow("Conflict");
+  });
+
+  test("omitted dynamicValues sends only the field values", async () => {
+    mockUpsert.mockResolvedValueOnce(upsertEntityExamplePayload.data);
+    await upsertEntity.perform(ctx, {
+      entityType: "accounts",
+      entityId: "id-1",
+      fieldValues: { name: "Contoso" },
+      dynamicValues: upsertEntityInputs.dynamicValues.clean(undefined),
+      connection: conn,
+    } as any);
+
+    const [request] = mockUpsert.mock.calls[0];
+    expect(request.data).toEqual({ name: "Contoso" });
+    expect(blankKeys(request)).toEqual([]);
   });
 });

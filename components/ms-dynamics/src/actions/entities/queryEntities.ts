@@ -3,6 +3,7 @@ import type { RetrieveMultipleRequest } from "dynamics-web-api";
 import { createCrmClient } from "../../client";
 import { queryEntitiesExamplePayload } from "../../examplePayloads";
 import { queryEntitiesInputs } from "../../inputs";
+import { queryEntitiesOutputSchema } from "../../outputSchemas";
 import { paginateQueryEntities } from "../../util";
 
 export const queryEntities = action({
@@ -12,6 +13,7 @@ export const queryEntities = action({
       "Queries Microsoft Dynamics 365 CRM entity records that satisfy the filter expression.",
   },
   examplePayload: queryEntitiesExamplePayload,
+  outputSchema: queryEntitiesOutputSchema,
   perform: async (
     context,
     {
@@ -63,4 +65,5 @@ export const queryEntities = action({
   },
   inputs: queryEntitiesInputs,
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => queryEntitiesExamplePayload,
 });

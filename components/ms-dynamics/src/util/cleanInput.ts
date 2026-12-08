@@ -1,6 +1,7 @@
 import { util } from "@prismatic-io/spectral";
 import type { Expand } from "dynamics-web-api";
 import { LOOK_BACK_DATE_PATTERN } from "../constants";
+import type { BatchedActions } from "../types";
 
 export const toOptionalString = (value: unknown): string | undefined =>
   value ? util.types.toString(value) : undefined;
@@ -73,3 +74,38 @@ export const toFilteredStringList = (rawValue: unknown): string[] | undefined =>
   }
   return rawValue.map((item) => util.types.toString(item)).filter(Boolean);
 };
+
+export function parseBatchedActions(actions: unknown): BatchedActions {
+  const parsedActions = util.types.toObject(actions);
+  if (!Array.isArray(parsedActions)) {
+    throw new Error("Batch Actions must be specified as a JSON or JavaScript array.");
+  }
+  for (const action of parsedActions) {
+    if (!action.collection) {
+      throw new Error(
+        `This action is missing a collection (contacts, leads, etc): ${JSON.stringify(action)}`
+      );
+    }
+    if (!["create", "update", "delete"].includes(action.action)) {
+      throw new Error(
+        `This action is missing an action type, or the action type doesn't match "create", "update", or "delete": ${JSON.stringify(
+          action
+        )}`
+      );
+    }
+    if (["update", "delete"].includes(action.action) && !action.key) {
+      throw new Error(
+        `This update or delete action is missing an entity key: ${JSON.stringify(action)}`
+      );
+    }
+    if (["create", "update"].includes(action.action) && !action.data) {
+      throw new Error(`This create or update action is missing data: ${JSON.stringify(action)}`);
+    }
+    if (action.reference !== undefined && !util.types.isString(action.reference)) {
+      throw new Error(
+        `This action has a reference that is not a string: ${JSON.stringify(action)}`
+      );
+    }
+  }
+  return util.types.toObject(actions) as BatchedActions;
+}

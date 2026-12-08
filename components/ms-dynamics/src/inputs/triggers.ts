@@ -19,7 +19,7 @@ const showNewRecords = input({
   type: "boolean",
   required: false,
   default: "true",
-  comments: "When enabled, newly created records will be included in the trigger output.",
+  comments: "When true, newly created records are included in the trigger output.",
   clean: util.types.toBool,
 });
 
@@ -28,8 +28,7 @@ const showUpdatedRecords = input({
   type: "boolean",
   required: false,
   default: "true",
-  comments:
-    "When enabled, records updated after the last poll will be included in the trigger output.",
+  comments: "When true, records updated after the last poll are included in the trigger output.",
   clean: util.types.toBool,
 });
 
@@ -44,7 +43,7 @@ const lookBackDate = input({
   clean: lookBackDateClean,
 });
 
-export const pollChangesInputs = {
+export const pollChangesTriggerInputs = {
   connection: connectionInput,
   entityType,
   lookBackDate,

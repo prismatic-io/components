@@ -5,9 +5,16 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["src/**/*", "*.js", "*.ts", "*.json"]
+    "includes": ["**", "!**/dist", "!**/npm-dist"]
   },
   "formatter": {
     "enabled": true,

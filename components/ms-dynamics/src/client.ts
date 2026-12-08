@@ -1,20 +1,16 @@
 import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
 import { createClient as createHttpClient } from "@prismatic-io/spectral/http";
 import { DynamicsWebApi } from "dynamics-web-api";
-
-const DATAVERSE_API_VERSION = "9.2";
+import { DATAVERSE_API_VERSION, URL_CHECK_TIMEOUT_MS } from "./constants";
 
 export const getWebApiUrl = async (connection: Connection, debug: boolean): Promise<string> => {
   const baseUrl = util.types.toString(connection.fields.webApiUrl);
   const client = createHttpClient({
     baseUrl,
     debug,
+    responseType: "json",
   });
-  const headResponse = await client.head(baseUrl, {
-    headers: {
-      timeout: 3000,
-    },
-  });
+  const headResponse = await client.head(baseUrl, { timeout: URL_CHECK_TIMEOUT_MS });
   if (headResponse.status !== 200) {
     throw new ConnectionError(
       connection,
@@ -34,6 +30,12 @@ export const createCrmClient = async (connection: Connection, debug: boolean) =>
     const accessToken = util.types.toString(
       (connection.token as { access_token?: unknown })?.access_token
     );
+    if (accessToken === "") {
+      throw new ConnectionError(
+        connection,
+        "The connection has no access token. Reconnect and try again."
+      );
+    }
     return { accessToken };
   };
 

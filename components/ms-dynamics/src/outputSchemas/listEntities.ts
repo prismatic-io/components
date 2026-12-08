@@ -17,7 +17,7 @@ export const listEntitiesOutputSchema = outputSchema({
         },
       },
       totalCount: { type: "integer" },
-      nextLink: { type: "string" },
+      nextLink: { type: ["string", "null"] },
       hasMore: { type: "boolean" },
     },
   },

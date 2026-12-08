@@ -31,7 +31,8 @@ export const fieldNames = input({
   type: "string",
   collection: "valuelist",
   required: false,
-  comments: "The OData $select fields to include in the result. Leave empty to return all fields.",
+  comments:
+    "The OData $select fields to include in the result, such as fullname or emailaddress1. Leave empty to return all fields.",
   clean: toStringList,
 });
 
@@ -42,7 +43,6 @@ export const entityId = input({
   required: true,
   comments: "The unique identifier (GUID) of the entity record to operate on.",
   example: "7d577253-3ef0-4a0a-bb7f-8335c2596e70",
-  dataSource: "entities",
   clean: util.types.toString,
 });
 
@@ -51,9 +51,10 @@ export const filterExpression = input({
   placeholder: "Enter OData filter expression",
   type: "string",
   required: false,
-  comments: "The filter expression used for querying entity collections.",
-  example: "Country_Region_Code eq 'ES' and Payment_Terms_Code eq '14 DAYS'",
-  clean: util.types.toString,
+  comments:
+    "The OData $filter expression that narrows the returned results, such as statecode eq 0 for active records.",
+  example: "statecode eq 0",
+  clean: toOptionalString,
 });
 
 export const nextPageId = input({
@@ -105,12 +106,12 @@ export const includeAllCustomRecordTypes = input({
   required: true,
   default: "true",
   comments:
-    "When true, will include all Custom Entity Types, even those not included in Record Type Name Filter.",
+    "When true, will include all Custom Entity Types, even those not included in Entity Type Filter.",
   clean: (value: unknown): boolean => util.types.toBool(value, true),
 });
 
 export const includeOnlyTopLevelRecordTypes = input({
-  label: "Include Only Top Level Record Types",
+  label: "Include Only Top Level Entity Types",
   type: "boolean",
   required: true,
   default: "false",

@@ -2,7 +2,8 @@ import { action, PerformSafety } from "@prismatic-io/spectral";
 import { createCrmClient } from "../../client";
 import { fetchXmlExamplePayload } from "../../examplePayloads";
 import { fetchXmlInputs } from "../../inputs";
-import { paginateFetchXml } from "../../util";
+import { fetchXmlOutputSchema } from "../../outputSchemas";
+import { paginateFetchXml, withFetchXmlPagingAnnotations } from "../../util";
 
 export const fetchXml = action({
   display: {
@@ -10,6 +11,7 @@ export const fetchXml = action({
     description: "Executes a Fetch XML query against the Microsoft Dynamics 365 CRM instance.",
   },
   examplePayload: fetchXmlExamplePayload,
+  outputSchema: fetchXmlOutputSchema,
   perform: async (
     context,
     {
@@ -23,13 +25,14 @@ export const fetchXml = action({
     }
   ) => {
     const { pageNumber, nextPageId } = pagination;
+    const query = xmlQuery.trim();
     const client = await createCrmClient(connection, context.debug.enabled);
 
     const executeFn = async (page?: number, cookie?: string) => {
       const result = await client.fetch({
         collection: entityType,
-        fetchXml: xmlQuery,
-        includeAnnotations,
+        fetchXml: query,
+        includeAnnotations: withFetchXmlPagingAnnotations(includeAnnotations),
         pageNumber: page,
         pagingCookie: cookie,
         impersonate: impersonateUserId,
@@ -43,7 +46,7 @@ export const fetchXml = action({
 
     const result = await client.fetch({
       collection: entityType,
-      fetchXml: xmlQuery,
+      fetchXml: query,
       includeAnnotations,
       pageNumber,
       pagingCookie: nextPageId,
@@ -53,4 +56,5 @@ export const fetchXml = action({
   },
   inputs: fetchXmlInputs,
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => fetchXmlExamplePayload,
 });

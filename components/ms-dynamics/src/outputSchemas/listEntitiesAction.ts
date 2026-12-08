@@ -1,4 +1,7 @@
 import { outputSchema } from "@prismatic-io/spectral";
+import { entityMetadataSchema } from "./metadata";
+
+const entityDetails = entityMetadataSchema.properties;
 
 export const listEntitiesActionOutputSchema = outputSchema({
   type: "actionOutput",
@@ -17,6 +20,16 @@ export const listEntitiesActionOutputSchema = outputSchema({
             pluralDisplayName: { type: "string" },
             isCustomEntity: { type: "boolean" },
             isChildEntity: { type: "boolean" },
+            description: { type: "string" },
+            ownershipType: entityDetails.OwnershipType,
+            isActivity: entityDetails.IsActivity,
+            isBusinessProcessEnabled: entityDetails.IsBusinessProcessEnabled,
+            isValidForAdvancedFind: entityDetails.IsValidForAdvancedFind,
+            isValidForQueue: entityDetails.IsValidForQueue,
+            entityColor: entityDetails.EntityColor,
+            iconLargeName: entityDetails.IconLargeName,
+            iconMediumName: entityDetails.IconMediumName,
+            iconSmallName: entityDetails.IconSmallName,
           },
         },
       },

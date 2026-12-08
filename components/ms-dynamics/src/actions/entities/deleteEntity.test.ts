@@ -11,18 +11,24 @@ import { deleteEntity } from "./deleteEntity";
 
 const conn = createMockConnection();
 const ctx = createMockContext();
+const ENTITY_ID = "f1a2b3c4-d5e6-4789-a012-3456789abcde";
 
 describe("deleteEntity", () => {
   afterEach(() => vi.clearAllMocks());
 
-  test("happy path returns empty object on success", async () => {
-    mockDeleteRecord.mockResolvedValueOnce({});
+  test("happy path returns the standard delete record", async () => {
+    mockDeleteRecord.mockResolvedValueOnce(true);
     const result = await deleteEntity.perform(ctx, {
       entityType: "accounts",
-      entityId: "f1a2b3c4-d5e6-4789-a012-3456789abcde",
+      entityId: ENTITY_ID,
       connection: conn,
     } as any);
-    expect(result.data).toEqual({});
+    expect(result.data).toEqual({
+      success: true,
+      id: ENTITY_ID,
+      message: "Entity deleted successfully",
+    });
+    expect(mockDeleteRecord).toHaveBeenCalledWith({ key: ENTITY_ID, collection: "accounts" });
   });
 
   test("error path surfaces the failure", async () => {

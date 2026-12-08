@@ -1,24 +1,28 @@
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-interface CreateAction {
+interface BatchItemBase {
   collection: string;
-  action: "create";
-  returnRepresentation?: boolean;
-  data: Record<string, unknown>;
+  reference?: string;
 }
-interface UpdateAction {
-  collection: string;
+interface CreateAction extends BatchItemBase {
+  action: "create";
+  data: Record<string, unknown>;
+  returnRepresentation?: boolean;
+}
+interface UpdateAction extends BatchItemBase {
   action: "update";
   key: string;
-  returnRepresentation?: boolean;
   data: Record<string, unknown>;
+  returnRepresentation?: boolean;
 }
-interface DeleteAction {
-  collection: string;
+interface DeleteAction extends BatchItemBase {
   action: "delete";
   key: string;
 }
+type BatchedAction = CreateAction | UpdateAction | DeleteAction;
+type BatchedActions = BatchedAction[];
+declare function parseBatchedActions(actions: unknown): BatchedActions;
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-dynamics";
   public: true;
@@ -70,24 +74,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
-      includeAnnotations: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: false;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      impersonateUserId: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: false;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       fetchAll: {
         label: string;
         type: "boolean";
@@ -120,6 +106,24 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         };
       } & {
         type: "structuredObject";
+      };
+      includeAnnotations: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: false;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      impersonateUserId: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: false;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: unknown;
@@ -287,33 +291,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         clean: (rawValue: unknown) => string[] | undefined;
       };
-      filterExpression: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: false;
-        comments: string;
-        example: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      orderByFieldNames: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        collection: "valuelist";
-        required: false;
-        comments: string;
-        clean: (rawValue: unknown) => string[] | undefined;
-      };
-      expandPropertyNames: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        collection: "valuelist";
-        required: false;
-        comments: string;
-        clean: (rawValue: unknown) => import("dynamics-web-api").Expand[] | undefined;
-      };
       fetchAll: {
         label: string;
         type: "boolean";
@@ -340,36 +317,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         clean: (value: unknown) => string | undefined;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
-    }>;
-    getEntity: import("@prismatic-io/spectral").ActionDefinition<{
-      entityType: {
+      filterExpression: {
         label: string;
         placeholder: string;
         type: "string";
-        required: true;
+        required: false;
         comments: string;
         example: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
       };
-      entityId: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      fieldNames: {
-        required: boolean;
+      orderByFieldNames: {
         label: string;
         placeholder: string;
         type: "string";
         collection: "valuelist";
+        required: false;
         comments: string;
         clean: (rawValue: unknown) => string[] | undefined;
       };
@@ -382,16 +344,63 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         clean: (rawValue: unknown) => import("dynamics-web-api").Expand[] | undefined;
       };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: unknown;
+    }>;
+    getEntity: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
         type: "connection";
         required: true;
         comments: string;
       };
+      entityType: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
+        dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      entityId: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fieldNames: {
+        required: boolean;
+        comments: string;
+        label: string;
+        placeholder: string;
+        type: "string";
+        collection: "valuelist";
+        clean: (rawValue: unknown) => string[] | undefined;
+      };
+      expandPropertyNames: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        collection: "valuelist";
+        required: false;
+        comments: string;
+        clean: (rawValue: unknown) => import("dynamics-web-api").Expand[] | undefined;
+      };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
     createEntity: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       entityType: {
         label: string;
         placeholder: string;
@@ -406,6 +415,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "data";
         required: false;
+        comments: string;
         clean: (value: unknown) => Record<string, unknown>;
       };
       fieldValues: {
@@ -416,12 +426,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (rawValue: unknown) => Record<string, unknown>;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -429,6 +433,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     updateEntity: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       entityType: {
         label: string;
         placeholder: string;
@@ -446,7 +456,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
         example: string;
-        dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       fieldValues: {
@@ -462,13 +471,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "data";
         required: false;
-        clean: (value: unknown) => Record<string, unknown>;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
         comments: string;
+        clean: (value: unknown) => Record<string, unknown>;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -476,36 +480,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     deleteEntity: import("@prismatic-io/spectral").ActionDefinition<{
-      entityType: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      entityId: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
       connection: {
         label: string;
         type: "connection";
         required: true;
         comments: string;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    upsertEntity: import("@prismatic-io/spectral").ActionDefinition<{
       entityType: {
         label: string;
         placeholder: string;
@@ -523,7 +503,39 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
         example: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
+    }>;
+    upsertEntity: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      entityType: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
         dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      entityId: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       fieldValues: {
@@ -539,13 +551,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "data";
         required: false;
-        clean: (value: unknown) => Record<string, unknown>;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
         comments: string;
+        clean: (value: unknown) => Record<string, unknown>;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -648,13 +655,22 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       actions: {
         label: string;
+        placeholder: string;
         comments: string;
         required: true;
         type: "code";
         language: "json";
-        clean: (actions: unknown) => (CreateAction | UpdateAction | DeleteAction)[];
+        clean: typeof parseBatchedActions;
         example: string;
         default: string;
+      };
+      continueOnError: {
+        label: string;
+        type: "boolean";
+        default: string;
+        required: false;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any[];
@@ -781,31 +797,31 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       entityId: {
+        comments: string;
+        dataSource: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
-        dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       attributeType: {
         required: boolean;
+        clean: (value: unknown) => string | undefined;
         label: string;
         placeholder: string;
         type: "string";
         comments: string;
         example: string;
-        clean: (value: unknown, defaultValue?: string) => string;
       };
       fieldNames: {
         required: boolean;
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         collection: "valuelist";
-        comments: string;
         clean: (rawValue: unknown) => string[] | undefined;
       };
       filterExpression: {
@@ -815,7 +831,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         example: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
       };
       expandPropertyNames: {
         label: string;
@@ -876,13 +892,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       entityId: {
+        comments: string;
+        dataSource: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
-        dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       attributeType: {
@@ -924,17 +940,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       entityId: {
+        comments: string;
+        dataSource: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
-        dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       attributeBody: {
         label: string;
+        placeholder: string;
         type: "code";
         language: "json";
         required: true;
@@ -953,17 +970,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       entityId: {
+        comments: string;
+        dataSource: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
-        dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       attributeBody: {
         label: string;
+        placeholder: string;
         type: "code";
         language: "json";
         required: true;
@@ -972,7 +990,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => object;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
     }>;
     listAttributesAction: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -982,23 +1004,23 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       entityId: {
+        comments: string;
+        dataSource: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
-        dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       attributeType: {
         required: boolean;
+        clean: (value: unknown) => string | undefined;
         label: string;
         placeholder: string;
         type: "string";
         comments: string;
         example: string;
-        clean: (value: unknown, defaultValue?: string) => string;
       };
       includeDetails: {
         label: string;
@@ -1264,11 +1286,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       entityId: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -1325,7 +1347,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         example: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
       };
       showNewRecords: {
         label: string;

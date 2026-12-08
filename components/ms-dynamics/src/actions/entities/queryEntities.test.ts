@@ -20,7 +20,13 @@ vi.mock("../../util", async (importOriginal) => {
   };
 });
 
+import { queryEntitiesInputs } from "../../inputs";
 import { queryEntities } from "./queryEntities";
+
+const blankKeys = (args: Record<string, unknown>) =>
+  Object.entries(args)
+    .filter(([, value]) => value === "" || value === null)
+    .map(([key]) => key);
 
 const conn = createMockConnection();
 const ctx = createMockContext();
@@ -64,5 +70,27 @@ describe("queryEntities", () => {
         connection: conn,
       } as any)
     ).rejects.toThrow("SDK error");
+  });
+
+  test("omitted optionals: no orderBy or expand, no page id, no filter", async () => {
+    mockRetrieveMultiple.mockResolvedValueOnce(queryEntitiesExamplePayload.data);
+    await queryEntities.perform(ctx, {
+      entityType: "accounts",
+      fieldNames: ["name"],
+      filterExpression: queryEntitiesInputs.filterExpression.clean(undefined),
+      orderByFieldNames: queryEntitiesInputs.orderByFieldNames.clean(undefined),
+      expandPropertyNames: queryEntitiesInputs.expandPropertyNames.clean(undefined),
+      recordsPerPage: 100,
+      nextPageId: queryEntitiesInputs.nextPageId.clean(undefined),
+      fetchAll: false,
+      connection: conn,
+    } as any);
+
+    const [request, pageId] = mockRetrieveMultiple.mock.calls[0];
+    expect(pageId).toBeUndefined();
+    expect(request).not.toHaveProperty("orderBy");
+    expect(request).not.toHaveProperty("expand");
+    expect(request.filter).toBeUndefined();
+    expect(blankKeys(request)).toEqual([]);
   });
 });

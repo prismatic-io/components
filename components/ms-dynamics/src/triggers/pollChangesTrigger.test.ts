@@ -1,5 +1,8 @@
+import { util } from "@prismatic-io/spectral";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createMockConnection } from "../testHelpers";
+import { BATCH_SIZE } from "../constants";
+import { pollChangesTriggerExamplePayload } from "../examplePayloads";
+import { createMockConnection, createMockContext } from "../testHelpers";
 import type { DynamicsChangesObject } from "../types";
 
 const getData = (result: { payload: { body: { data: unknown } } }) =>
@@ -75,7 +78,7 @@ describe("pollChangesTrigger", () => {
     );
 
     const newState = ctx.polling.getState();
-    expect(newState.lastPolledAt).toBe("2025-06-01T10:00:00.000Z");
+    expect(newState.lastPolledAt).toBe("2025-06-01T10:00:00Z");
     expect(getData(result).created).toHaveLength(1);
     expect(result.polledNoChanges).toBe(false);
   });
@@ -191,7 +194,7 @@ describe("pollChangesTrigger", () => {
       } as any
     );
 
-    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-15T14:00:00.000Z");
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-15T14:00:00Z");
   });
 
   test("a string timestamp with an offset is saved as a UTC cursor", async () => {
@@ -219,7 +222,43 @@ describe("pollChangesTrigger", () => {
       } as any
     );
 
-    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-16T12:00:00.000Z");
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-16T12:00:00Z");
+  });
+
+  test("reads Date timestamps, as dynamics-web-api returns them: classifies and advances the cursor", async () => {
+    mockRetrieveMultiple.mockResolvedValueOnce({
+      value: [
+        {
+          accountid: "new",
+          createdon: util.types.toDate("2025-05-10T08:00:00Z"),
+          modifiedon: util.types.toDate("2025-05-10T08:00:00Z"),
+        },
+        {
+          accountid: "changed",
+          createdon: util.types.toDate("2025-01-01T09:00:00Z"),
+          modifiedon: util.types.toDate("2025-05-15T14:00:00Z"),
+        },
+      ],
+    });
+
+    const ctx = createPollingContext({ lastPolledAt: "2025-05-01T00:00:00Z" });
+    const result = await pollChangesTrigger.perform(
+      ctx,
+      { body: {} } as any,
+      {
+        connection: conn,
+        entityType: "accounts",
+        lookBackDate: undefined,
+        filterExpression: undefined,
+        showNewRecords: true,
+        showUpdatedRecords: true,
+      } as any
+    );
+
+    const data = getData(result);
+    expect(data.created?.map((record) => record.accountid)).toEqual(["new"]);
+    expect(data.updated?.map((record) => record.accountid)).toEqual(["changed"]);
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-15T14:00:00Z");
   });
 
   test("initial sync seeds all records despite toggles=false", async () => {
@@ -294,10 +333,9 @@ describe("pollChangesTrigger", () => {
     expect(result.polledNoChanges).toBe(true);
   });
 
-  test("empty result falls back to now and returns polledNoChanges: true", async () => {
+  test("empty result keeps the stored cursor and returns polledNoChanges: true", async () => {
     mockRetrieveMultiple.mockResolvedValueOnce({ value: [] });
 
-    const before = new Date().toISOString();
     const ctx = createPollingContext({ lastPolledAt: "2025-05-01T00:00:00Z" });
     const result = await pollChangesTrigger.perform(
       ctx,
@@ -311,15 +349,118 @@ describe("pollChangesTrigger", () => {
         showUpdatedRecords: true,
       } as any
     );
-    const after = new Date().toISOString();
 
     expect(getData(result).created).toHaveLength(0);
     expect(getData(result).updated).toHaveLength(0);
     expect(result.polledNoChanges).toBe(true);
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-01T00:00:00Z");
+  });
 
-    const cursor = ctx.polling.getState().lastPolledAt as string;
-    expect(cursor >= before).toBe(true);
-    expect(cursor <= after).toBe(true);
+  test("cross-poll: the cursor from poll 1 drives the filter of poll 2, and an empty poll 2 keeps it", async () => {
+    const seed = "2025-05-01T00:00:00Z";
+    const params = {
+      connection: conn,
+      entityType: "accounts",
+      lookBackDate: undefined,
+      filterExpression: undefined,
+      showNewRecords: true,
+      showUpdatedRecords: true,
+    } as any;
+
+    mockRetrieveMultiple.mockResolvedValueOnce({
+      value: [
+        {
+          accountid: "a",
+          createdon: "2025-05-10T08:00:00Z",
+          modifiedon: "2025-05-10T08:00:00Z",
+        },
+        {
+          accountid: "b",
+          createdon: "2025-01-01T09:00:00Z",
+          modifiedon: "2025-05-12T09:00:00Z",
+        },
+      ],
+    });
+    mockRetrieveMultiple.mockResolvedValueOnce({ value: [] });
+
+    const ctx = createPollingContext({ lastPolledAt: seed });
+
+    const first = await pollChangesTrigger.perform(ctx, { body: {} } as any, params);
+    expect(mockRetrieveMultiple.mock.calls[0][0].filter).toBe(`modifiedon ge ${seed}`);
+    expect(first.polledNoChanges).toBe(false);
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-12T09:00:00Z");
+
+    const second = await pollChangesTrigger.perform(ctx, { body: {} } as any, params);
+    expect(mockRetrieveMultiple.mock.calls[1][0].filter).toBe("modifiedon ge 2025-05-12T09:00:00Z");
+    expect(second.polledNoChanges).toBe(true);
+    expect(getData(second)).toEqual({ created: [], updated: [] });
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-12T09:00:00Z");
+  });
+
+  test("cross-poll: a record saved in the cursor's second after poll 1 is delivered by poll 2, and nothing is delivered twice", async () => {
+    const params = {
+      connection: conn,
+      entityType: "accounts",
+      lookBackDate: undefined,
+      filterExpression: undefined,
+      showNewRecords: true,
+      showUpdatedRecords: true,
+    } as any;
+    const early = {
+      "@odata.etag": 'W/"101"',
+      accountid: "early",
+      createdon: util.types.toDate("2025-05-12T09:00:00Z"),
+      modifiedon: util.types.toDate("2025-05-12T09:00:00Z"),
+    };
+    const sameSecond = {
+      "@odata.etag": 'W/"102"',
+      accountid: "same-second",
+      createdon: util.types.toDate("2025-05-12T09:00:00Z"),
+      modifiedon: util.types.toDate("2025-05-12T09:00:00Z"),
+    };
+
+    mockRetrieveMultiple.mockResolvedValueOnce({ value: [early] });
+    mockRetrieveMultiple.mockResolvedValueOnce({ value: [early, sameSecond] });
+    mockRetrieveMultiple.mockResolvedValueOnce({ value: [early, sameSecond] });
+
+    const ctx = createPollingContext({ lastPolledAt: "2025-05-01T00:00:00Z" });
+
+    const first = await pollChangesTrigger.perform(ctx, { body: {} } as any, params);
+    expect(getData(first).created?.map((record) => record.accountid)).toEqual(["early"]);
+
+    const second = await pollChangesTrigger.perform(ctx, { body: {} } as any, params);
+    expect(mockRetrieveMultiple.mock.calls[1][0].filter).toBe("modifiedon ge 2025-05-12T09:00:00Z");
+    expect(getData(second).created?.map((record) => record.accountid)).toEqual(["same-second"]);
+    expect(getData(second).updated).toEqual([]);
+    expect(second.polledNoChanges).toBe(false);
+
+    const third = await pollChangesTrigger.perform(ctx, { body: {} } as any, params);
+    expect(getData(third)).toEqual({ created: [], updated: [] });
+    expect(third.polledNoChanges).toBe(true);
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-12T09:00:00Z");
+  });
+});
+
+describe("pollChangesTrigger batching declaration", () => {
+  test("declares valid resolver support, the batch size and resolveItems", () => {
+    expect(pollChangesTrigger.triggerResolverSupport).toBe("valid");
+    expect(pollChangesTrigger.batchConfig?.batchSize).toBe(BATCH_SIZE);
+    expect(pollChangesTrigger.triggerResolver?.resolveItems).toBeInstanceOf(Function);
+  });
+
+  test("resolveItems flattens created and updated records from a realistic payload", () => {
+    const { payload } = pollChangesTriggerExamplePayload;
+    const changes: DynamicsChangesObject = payload.body.data;
+
+    const items = pollChangesTrigger.triggerResolver?.resolveItems?.(createMockContext(), {
+      payload,
+    } as any);
+
+    expect(items).toEqual([
+      { changeType: "created", record: changes.created?.[0] },
+      { changeType: "updated", record: changes.updated?.[0] },
+    ]);
+    expect(items).toHaveLength(2);
   });
   test("Date-valued timestamps from the SDK classify records and advance the cursor", async () => {
     mockRetrieveMultiple.mockResolvedValueOnce({
@@ -353,7 +494,7 @@ describe("pollChangesTrigger", () => {
 
     expect(getData(result).created.map((r) => r.accountid)).toEqual(["new-1"]);
     expect(getData(result).updated.map((r) => r.accountid)).toEqual(["updated-1"]);
-    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-16T12:00:00.000Z");
+    expect(ctx.polling.getState().lastPolledAt).toBe("2025-05-16T12:00:00Z");
   });
 
   test("an empty saved cursor is treated as no state", async () => {
@@ -376,10 +517,10 @@ describe("pollChangesTrigger", () => {
         } as any
       );
 
-      expect(mockRetrieveMultiple.mock.calls[0][0].filter).toBe(
-        "modifiedon gt 2025-01-01T00:00:00Z"
+      expect(mockRetrieveMultiple.mock.lastCall?.[0].filter).toBe(
+        "modifiedon ge 2025-01-01T00:00:00Z"
       );
-      expect(ctx.polling.getState().lastPolledAt).toBe("2025-06-01T12:00:00.000Z");
+      expect(ctx.polling.getState().lastPolledAt).toBe("2025-01-01T00:00:00Z");
     } finally {
       vi.useRealTimers();
     }

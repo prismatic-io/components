@@ -577,8 +577,8 @@
   },
   "ms-dynamics": {
     "name": "@prismatic-io/components-ms-dynamics",
-    "version": "0.2.0",
-    "build": "c672a308dc5c11f6807bc0e7d75ceae27d4c12c68610b4bf53900165814201f1",
+    "version": "0.3.0",
+    "build": "c0506a3096e16e45823e38a9527587ee09471c84060393cacc3322a8c56307e3",
     "spectral": "^10.39.3"
   },
   "ms-entra-id": {

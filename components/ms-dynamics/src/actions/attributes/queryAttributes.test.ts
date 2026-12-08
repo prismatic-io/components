@@ -8,7 +8,13 @@ vi.mock("../../client", () => ({
   createCrmClient: vi.fn().mockResolvedValue({ retrieveAttributes: mockRetrieveAttributes }),
 }));
 
+import { queryAttributesInputs } from "../../inputs";
 import { queryAttributes } from "./queryAttributes";
+
+const blankKeys = (args: Record<string, unknown>) =>
+  Object.entries(args)
+    .filter(([, value]) => value === "" || value === null)
+    .map(([key]) => key);
 
 const conn = createMockConnection();
 const ctx = createMockContext();
@@ -41,5 +47,24 @@ describe("queryAttributes", () => {
         expandPropertyNames: undefined,
       } as any)
     ).rejects.toThrow("SDK error");
+  });
+
+  test("omitted optionals: select, expand, castType and filter are undefined", async () => {
+    mockRetrieveAttributes.mockResolvedValueOnce(queryAttributesExamplePayload.data);
+    await queryAttributes.perform(ctx, {
+      connection: conn,
+      entityId: "id-1",
+      attributeType: queryAttributesInputs.attributeType.clean(undefined),
+      fieldNames: queryAttributesInputs.fieldNames.clean(undefined),
+      filterExpression: queryAttributesInputs.filterExpression.clean(undefined),
+      expandPropertyNames: queryAttributesInputs.expandPropertyNames.clean(undefined),
+    } as any);
+
+    const [request] = mockRetrieveAttributes.mock.calls[0];
+    expect(request.select).toBeUndefined();
+    expect(request.expand).toBeUndefined();
+    expect(request.castType).toBeUndefined();
+    expect(request.filter).toBeUndefined();
+    expect(blankKeys(request)).toEqual([]);
   });
 });

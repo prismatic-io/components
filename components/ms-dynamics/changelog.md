@@ -1,14 +1,32 @@
 ## Changelog
 
+### 2026-12-08
+
+Added per-operation results to **Run Batch Operations**, plus fixes and updates across actions, the polling trigger and connections:
+
+- Added a **Continue On Error** input to **Run Batch Operations**; when enabled, operations run independently and the action returns one result per operation, and an optional `reference` on each batch item is returned with its result. Left off, the batch still runs as a single all-or-nothing transaction
+- Updated **Run Batch Operations** to report a failed batch with the first failing operation's message, HTTP status and Dynamics error code
+- Updated the **Delete Entity** and **Update Attribute** actions to return a record with `success`, `id` and `message` instead of `true`
+- Fixed **Update Attribute** reporting success when Dataverse rejected the update with 412 Precondition Failed
+- Fixed the **Entity ID** input on **Get Entity**, **Update Entity**, **Delete Entity** and **Upsert Entity** offering entity definition IDs instead of record IDs in its dropdown; the input is now a text field and saved values keep working
+- Fixed the **New and Updated Records** polling trigger reporting every record as updated and not advancing its polling position past the records it had delivered
+- Fixed **Run Fetch XML Query** with **Fetch All** returning the first page repeatedly when the query began with whitespace
+- Updated the **OAuth 2.0 Authorization Code** and **OAuth 2.0 Client Credentials** connections to time out the Web API URL check after 10 seconds and to fail with a clear connection error when no access token is present
+- Updated the component description and the **New and Updated Records** description to accurately reflect what they do
+- Added inline action calling support to 14 actions for improved example output during configuration
+- Added output schemas to 12 actions for improved field mapping during configuration
+
 ### 2026-12-07
 
 Updated the **New and Updated Records** polling trigger and the **Field Name** input:
+
 - Fixed the **New and Updated Records** polling trigger failing on every recurrence after one that found a changed record, and delivering new records as updated; deployed instances resume on their next recurrence with no reconfiguration
 - Updated the **Field Name** input on the **Get Attribute** and **Query Entities** actions to be optional; leave it empty to return all fields
 
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:
+
 - tsdown 0.23.7
 
 ### 2026-11-11
@@ -64,4 +82,3 @@ Added trigger documentation and global debug support across all actions for impr
 ### 2026-03-31
 
 Various modernizations and documentation updates.
-

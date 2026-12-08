@@ -12,7 +12,7 @@ export default component({
   display: {
     label: "Microsoft Dynamics 365",
     description:
-      "Query, create, update, and delete entity records and metadata in Microsoft Dynamics 365 (Dataverse Web API), including FetchXML queries and batch operations.",
+      "Query, create, update, and delete records and metadata in Microsoft Dynamics 365, run FetchXML queries and batch operations, and react to record changes with polling and webhook triggers.",
     iconPath: "icon.png",
     category: "Application Connectors",
   },

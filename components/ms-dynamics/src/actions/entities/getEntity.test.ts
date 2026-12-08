@@ -8,7 +8,13 @@ vi.mock("../../client", () => ({
   createCrmClient: vi.fn().mockResolvedValue({ retrieve: mockRetrieve }),
 }));
 
+import { getEntityInputs } from "../../inputs";
 import { getEntity } from "./getEntity";
+
+const blankKeys = (args: Record<string, unknown>) =>
+  Object.entries(args)
+    .filter(([, value]) => value === "" || value === null)
+    .map(([key]) => key);
 
 const conn = createMockConnection();
 const ctx = createMockContext();
@@ -39,5 +45,21 @@ describe("getEntity", () => {
         connection: conn,
       } as any)
     ).rejects.toThrow("Not Found");
+  });
+
+  test("omitted fieldNames and expandPropertyNames send no select or expand", async () => {
+    mockRetrieve.mockResolvedValueOnce(getEntityExamplePayload.data);
+    await getEntity.perform(ctx, {
+      entityType: "accounts",
+      entityId: "id-1",
+      fieldNames: getEntityInputs.fieldNames.clean(undefined),
+      expandPropertyNames: getEntityInputs.expandPropertyNames.clean(undefined),
+      connection: conn,
+    } as any);
+
+    const [request] = mockRetrieve.mock.calls[0];
+    expect(request.select).toBeUndefined();
+    expect(request).not.toHaveProperty("expand");
+    expect(blankKeys(request)).toEqual([]);
   });
 });

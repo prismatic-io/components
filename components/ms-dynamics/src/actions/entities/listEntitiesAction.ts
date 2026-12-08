@@ -70,4 +70,5 @@ export const listEntitiesAction = action({
     };
   },
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => listEntitiesActionExamplePayload,
 });

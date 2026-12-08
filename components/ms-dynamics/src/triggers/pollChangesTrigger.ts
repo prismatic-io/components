@@ -3,18 +3,18 @@ import type { RetrieveMultipleRequest } from "dynamics-web-api";
 import { createCrmClient } from "../client";
 import { BATCH_SIZE } from "../constants";
 import { pollChangesTriggerExamplePayload } from "../examplePayloads";
-import { pollChangesInputs } from "../inputs";
+import { pollChangesTriggerInputs } from "../inputs";
 import type { DynamicsChangesObject, DynamicsRecord, PollingState } from "../types";
-import { paginateQueryEntities, resolvePollingRecordChanges, toTimestamp } from "../util";
+import { paginateQueryEntities, planPollingChanges, resolvePollingRecordChanges } from "../util";
 
 export const pollChangesTrigger = pollingTrigger({
   display: {
     label: "New and Updated Records",
     description:
-      "Checks for new and updated records of a Microsoft Dynamics 365 entity type on a configured schedule.",
+      "Retrieves existing and ongoing records for a specified Microsoft Dynamics 365 entity type. Load history once, check for changes on a schedule, or both.",
   },
   examplePayload: pollChangesTriggerExamplePayload,
-  inputs: pollChangesInputs,
+  inputs: pollChangesTriggerInputs,
   perform: async (context, payload, params) => {
     const now = new Date().toISOString();
     const pollState = context.polling.getState() as PollingState;
@@ -22,7 +22,7 @@ export const pollChangesTrigger = pollingTrigger({
     const lastPolledAt =
       pollState?.lastPolledAt || (params.lookBackDate ? `${params.lookBackDate}T00:00:00Z` : now);
 
-    const modifiedFilter = `modifiedon gt ${lastPolledAt}`;
+    const modifiedFilter = `modifiedon ge ${lastPolledAt}`;
     const filter = params.filterExpression
       ? `(${params.filterExpression}) and (${modifiedFilter})`
       : modifiedFilter;
@@ -42,30 +42,19 @@ export const pollChangesTrigger = pollingTrigger({
     const { data } = await paginateQueryEntities(retrieveFn, true);
     const records = ((data as Record<string, unknown>)?.value ?? []) as DynamicsRecord[];
 
-    const lastPolledAtDate = new Date(lastPolledAt);
-    const created: DynamicsRecord[] = [];
-    const updated: DynamicsRecord[] = [];
-
-    for (const record of records) {
-      const createdAtDate = toTimestamp(record.createdon)?.date ?? null;
-      const modifiedAtDate = toTimestamp(record.modifiedon)?.date ?? null;
-      const isNew = createdAtDate !== null && createdAtDate > lastPolledAtDate;
-      const isUpdated = !isNew && (modifiedAtDate === null || modifiedAtDate > lastPolledAtDate);
-
-      if (isNew && (isBackfill || params.showNewRecords)) created.push(record);
-      else if (isUpdated && (isBackfill || params.showUpdatedRecords)) updated.push(record);
-    }
+    const { created, updated, nextState } = planPollingChanges(
+      records,
+      lastPolledAt,
+      pollState?.boundaryEtags,
+      {
+        created: isBackfill || params.showNewRecords,
+        updated: isBackfill || params.showUpdatedRecords,
+      }
+    );
 
     const totalMatched = created.length + updated.length;
-    let maxModifiedOn: { date: Date; iso: string } | null = null;
-    for (const record of records) {
-      const modified = toTimestamp(record.modifiedon);
-      if (modified && (!maxModifiedOn || modified.date > maxModifiedOn.date)) {
-        maxModifiedOn = modified;
-      }
-    }
 
-    context.polling.setState({ lastPolledAt: maxModifiedOn?.iso ?? now });
+    context.polling.setState(nextState);
 
     if (context.debug.enabled) {
       context.logger.debug(

@@ -1,8 +1,9 @@
 import type { TriggerPayload } from "@prismatic-io/spectral";
-import { API_BASE } from "./constants";
+import { API_BASE } from "../constants";
 
-const exampleAccount = {
-  "@odata.context": `${API_BASE}/$metadata#accounts/$entity`,
+const accountEntityContext = `${API_BASE}/$metadata#accounts/$entity`;
+
+const exampleAccountRow = {
   "@odata.etag": 'W/"123456789"',
   accountid: "f1a2b3c4-d5e6-4789-a012-3456789abcde",
   name: "Contoso Ltd.",
@@ -23,13 +24,14 @@ const exampleAccount = {
   _owningbusinessunit_value: "0a1b2c3d-4e5f-6789-abcd-ef0123456789",
 };
 
-export const getCurrentUserExamplePayload = {
-  data: {
-    "@odata.context": `${API_BASE}/$metadata#Microsoft.Dynamics.CRM.WhoAmIResponse`,
-    BusinessUnitId: "0a1b2c3d-4e5f-6789-abcd-ef0123456789",
-    UserId: "9b2f3c4d-1e2f-4a5b-8c9d-0e1f2a3b4c5d",
-    OrganizationId: "fedcba98-7654-3210-fedc-ba9876543210",
-  },
+const exampleAccount = {
+  "@odata.context": accountEntityContext,
+  ...exampleAccountRow,
+};
+
+const exampleAccountRecord = {
+  ...exampleAccount,
+  oDataContext: accountEntityContext,
 };
 
 export const listEntitiesExamplePayload = {
@@ -48,10 +50,12 @@ export const listEntitiesExamplePayload = {
 
 export const queryEntitiesExamplePayload = {
   data: {
+    "@odata.context": `${API_BASE}/$metadata#accounts`,
+    oDataContext: `${API_BASE}/$metadata#accounts`,
     value: [
-      exampleAccount,
+      exampleAccountRow,
       {
-        ...exampleAccount,
+        ...exampleAccountRow,
         accountid: "a2b3c4d5-e6f7-4890-b123-4567890bcdef",
         name: "Fabrikam, Inc.",
         accountnumber: "ACC-0002",
@@ -69,12 +73,12 @@ export const queryEntitiesExamplePayload = {
 };
 
 export const getEntityExamplePayload = {
-  data: exampleAccount,
+  data: exampleAccountRecord,
 };
 
 export const createEntityExamplePayload = {
   data: {
-    ...exampleAccount,
+    ...exampleAccountRecord,
     createdon: "2026-05-08T10:00:00Z",
     modifiedon: "2026-05-08T10:00:00Z",
   },
@@ -82,7 +86,7 @@ export const createEntityExamplePayload = {
 
 export const updateEntityExamplePayload = {
   data: {
-    ...exampleAccount,
+    ...exampleAccountRecord,
     name: "Contoso Ltd. (Updated)",
     telephone1: "+1-555-010-9999",
     modifiedon: "2026-05-08T11:30:00Z",
@@ -90,12 +94,16 @@ export const updateEntityExamplePayload = {
 };
 
 export const deleteEntityExamplePayload = {
-  data: {},
+  data: {
+    success: true,
+    id: exampleAccountRow.accountid,
+    message: "Entity deleted successfully",
+  },
 };
 
 export const upsertEntityExamplePayload = {
   data: {
-    ...exampleAccount,
+    ...exampleAccountRecord,
     createdon: "2026-05-08T10:00:00Z",
     modifiedon: "2026-05-08T10:00:00Z",
   },
@@ -116,7 +124,7 @@ export const batchEntityActionsExamplePayload = {
       name: "Batch Updated Account",
       modifiedon: "2026-05-08T12:00:01Z",
     },
-    {},
+    true,
   ],
 };
 
@@ -185,6 +193,7 @@ export const getEntityMetaDataExamplePayload = {
   data: {
     result: {
       "@odata.context": `${API_BASE}/$metadata#EntityDefinitions/$entity`,
+      oDataContext: `${API_BASE}/$metadata#EntityDefinitions/$entity`,
       MetadataId: "3a4b5c6d-7e8f-4901-b234-56789abcdef0",
       LogicalName: "account",
       SchemaName: "Account",
@@ -197,7 +206,11 @@ export const getEntityMetaDataExamplePayload = {
       IsActivity: false,
       IsBusinessProcessEnabled: true,
       IsValidForAdvancedFind: true,
-      IsValidForQueue: false,
+      IsValidForQueue: {
+        Value: false,
+        CanBeChanged: true,
+        ManagedPropertyLogicalName: "canmodifyqueuesettings",
+      },
       DisplayName: {
         UserLocalizedLabel: { Label: "Account", LanguageCode: 1033 },
         LocalizedLabels: [{ Label: "Account", LanguageCode: 1033 }],
@@ -217,177 +230,10 @@ export const getEntityMetaDataExamplePayload = {
   },
 };
 
-const exampleAttribute = {
-  "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
-  MetadataId: "6d7e8f90-1234-4567-b890-123456789abc",
-  LogicalName: "name",
-  SchemaName: "Name",
-  AttributeType: "String",
-  AttributeTypeName: { Value: "StringType" },
-  IsCustomAttribute: false,
-  IsPrimaryId: false,
-  IsPrimaryName: true,
-  IsValidForRead: true,
-  IsValidForCreate: true,
-  IsValidForUpdate: true,
-  RequiredLevel: { Value: "ApplicationRequired", CanBeChanged: true },
-  DisplayName: {
-    UserLocalizedLabel: { Label: "Account Name", LanguageCode: 1033 },
-    LocalizedLabels: [{ Label: "Account Name", LanguageCode: 1033 }],
-  },
-  Description: {
-    UserLocalizedLabel: { Label: "Type the company or business name.", LanguageCode: 1033 },
-    LocalizedLabels: [],
-  },
-  MaxLength: 160,
-};
-
-export const queryAttributesExamplePayload = {
-  data: {
-    value: [
-      exampleAttribute,
-      {
-        ...exampleAttribute,
-        MetadataId: "7e8f9012-3456-4789-bcde-23456789abcd",
-        LogicalName: "telephone1",
-        SchemaName: "Telephone1",
-        IsPrimaryName: false,
-        DisplayName: {
-          UserLocalizedLabel: { Label: "Main Phone", LanguageCode: 1033 },
-          LocalizedLabels: [],
-        },
-        Description: {
-          UserLocalizedLabel: { Label: "Type the main phone number.", LanguageCode: 1033 },
-          LocalizedLabels: [],
-        },
-        MaxLength: 50,
-      },
-    ],
-  },
-};
-
-export const getAttributeExamplePayload = {
-  data: exampleAttribute,
-};
-
-export const createAttributeExamplePayload = {
-  data: {
-    ...exampleAttribute,
-    MetadataId: "8f901234-5678-49ab-bcde-3456789abcde",
-    LogicalName: "new_customfield",
-    SchemaName: "new_CustomField",
-    IsCustomAttribute: true,
-    IsPrimaryName: false,
-    DisplayName: {
-      UserLocalizedLabel: { Label: "Custom Field", LanguageCode: 1033 },
-      LocalizedLabels: [{ Label: "Custom Field", LanguageCode: 1033 }],
-    },
-    Description: {
-      UserLocalizedLabel: { Label: "Custom field added via API.", LanguageCode: 1033 },
-      LocalizedLabels: [],
-    },
-    MaxLength: 100,
-  },
-};
-
-export const updateAttributeExamplePayload = {
-  data: {},
-};
-
-export const listAttributesActionExamplePayload = {
-  data: {
-    entityId: "3a4b5c6d-7e8f-4901-b234-56789abcdef0",
-    attributes: [
-      {
-        logicalName: "accountid",
-        displayName: "Account",
-        attributeType: "Uniqueidentifier",
-        description: "Unique identifier of the account.",
-        isCustomAttribute: false,
-        isPrimaryId: true,
-        isPrimaryName: false,
-        requiredLevel: "SystemRequired",
-        isValidForRead: true,
-        isValidForCreate: true,
-        isValidForUpdate: false,
-      },
-      {
-        logicalName: "name",
-        displayName: "Account Name",
-        attributeType: "String",
-        description: "Type the company or business name.",
-        isCustomAttribute: false,
-        isPrimaryId: false,
-        isPrimaryName: true,
-        requiredLevel: "ApplicationRequired",
-        isValidForRead: true,
-        isValidForCreate: true,
-        isValidForUpdate: true,
-      },
-      {
-        logicalName: "telephone1",
-        displayName: "Main Phone",
-        attributeType: "String",
-        description: "Type the main phone number.",
-        isCustomAttribute: false,
-        isPrimaryId: false,
-        isPrimaryName: false,
-        requiredLevel: "None",
-        isValidForRead: true,
-        isValidForCreate: true,
-        isValidForUpdate: true,
-      },
-    ],
-    totalCount: 3,
-    customAttributesCount: 0,
-    systemAttributesCount: 3,
-    attributesByType: {
-      Uniqueidentifier: 1,
-      String: 2,
-    },
-    primaryIdAttribute: "accountid",
-    primaryNameAttribute: "name",
-  },
-};
-
-export const fetchXmlExamplePayload = {
-  data: {
-    value: [
-      {
-        "@odata.etag": 'W/"123456789"',
-        accountid: exampleAccount.accountid,
-        name: exampleAccount.name,
-        revenue: exampleAccount.revenue,
-      },
-      {
-        "@odata.etag": 'W/"234567890"',
-        accountid: "a2b3c4d5-e6f7-4890-b123-4567890bcdef",
-        name: "Fabrikam, Inc.",
-        revenue: 12_750_000,
-      },
-    ],
-  },
-};
-
-export const rawRequestV2ExamplePayload = {
-  data: {
-    "@odata.context": `${API_BASE}/$metadata#accounts/$entity`,
-    accountid: exampleAccount.accountid,
-    name: exampleAccount.name,
-  },
-};
-
 export const selectEntityExamplePayload = {
   result: [
     { label: "Account", key: "70816501-edb9-4740-a16c-6a5efbc05d84" },
     { label: "Contact", key: "c4e9a276-67a4-4c2a-9f4e-3e4f6b8d1c2a" },
-  ],
-};
-
-export const selectAttributeExamplePayload = {
-  result: [
-    { label: "Account Name", key: "a1b2c3d4-e5f6-7890-abcd-ef1234567890" },
-    { label: "Email Address 1", key: "b2c3d4e5-f6a7-8901-bcde-f12345678901" },
   ],
 };
 
@@ -444,6 +290,9 @@ const dynamicsInputParameters = dynamicsBodyData.InputParameters;
 
 export const pollChangesTriggerExamplePayload = {
   payload: {
+    headers: {},
+    queryParameters: {},
+    rawBody: { data: null },
     body: {
       data: {
         created: [
@@ -471,6 +320,28 @@ export const pollChangesTriggerExamplePayload = {
         ],
       },
     },
+    pathFragment: "",
+    webhookUrls: {},
+    webhookApiKeys: {},
+    invokeUrl: "",
+    executionId: "RXhhbXBsZUV4ZWN1dGlvblJlc3VsdElk",
+    customer: { id: "testCustomerId", name: "Test Customer", externalId: "testExternalId" },
+    instance: { id: "testInstanceId", name: "Test Instance" },
+    user: {
+      id: "testUserId",
+      email: "user@example.com",
+      name: "Test User",
+      externalId: "testUserExternalId",
+    },
+    integration: {
+      id: "testIntegrationId",
+      name: "Test Integration",
+      versionSequenceId: "1",
+      externalVersion: "",
+    },
+    flow: { id: "testFlowId", name: "Test Flow", stableId: "testFlowStableId" },
+    startedAt: "2024-01-15T00:00:00.000Z",
+    globalDebug: false,
   } as unknown as TriggerPayload,
   polledNoChanges: false,
 };
@@ -529,6 +400,7 @@ export const dynamicsWebhookTriggerExamplePayload = {
     flow: {
       id: "Rmxvdzo4NzY1NDMyMS0xMjM0LTQ1NjctODlhYi1jZGVmMDEyMzQ1Njc=",
       name: "Account Created Webhook",
+      stableId: "8f3c2a1b-4d5e-4f6a-9b7c-0d1e2f3a4b5c",
     },
     startedAt: "2026-05-08T10:00:00Z",
     globalDebug: false,
@@ -543,78 +415,3 @@ export const dynamicsWebhookTriggerExamplePayload = {
   response: { statusCode: 200, contentType: "text/plain" },
   branch: "Event",
 };
-
-export const attributeBodyExample = {
-  AttributeType: "Money",
-  AttributeTypeName: {
-    Value: "MoneyType",
-  },
-  Description: {
-    "@odata.type": "Microsoft.Dynamics.CRM.Label",
-    LocalizedLabels: [
-      {
-        "@odata.type": "Microsoft.Dynamics.CRM.LocalizedLabel",
-        Label: "Enter the balance amount",
-        LanguageCode: 1033,
-      },
-    ],
-  },
-  DisplayName: {
-    "@odata.type": "Microsoft.Dynamics.CRM.Label",
-    LocalizedLabels: [
-      {
-        "@odata.type": "Microsoft.Dynamics.CRM.LocalizedLabel",
-        Label: "Balance",
-        LanguageCode: 1033,
-      },
-    ],
-  },
-  RequiredLevel: {
-    Value: "None",
-    CanBeChanged: true,
-    ManagedPropertyLogicalName: "canmodifyrequirementlevelsettings",
-  },
-  SchemaName: "new_Balance",
-  "@odata.type": "Microsoft.Dynamics.CRM.MoneyAttributeMetadata",
-  PrecisionSource: 2,
-};
-
-export const batchActionsExample = [
-  {
-    collection: "msevtmgt_events",
-    action: "update",
-    key: "00000000-0000-0000-0000-000000000002",
-    returnRepresentation: true,
-    data: {
-      msevtmgt_name: "Test Event 2",
-      msevtmgt_eventtype: "100000002",
-    },
-  },
-];
-
-export const batchActionsDefault = [
-  {
-    collection: "msevtmgt_events",
-    action: "create",
-    returnRepresentation: true,
-    data: {
-      msevtmgt_name: "Test Event 1",
-      msevtmgt_eventtype: "100000002",
-    },
-  },
-  {
-    collection: "msevtmgt_events",
-    action: "update",
-    key: "00000000-0000-0000-0000-000000000002",
-    returnRepresentation: true,
-    data: {
-      msevtmgt_name: "Test Event 2",
-      msevtmgt_eventtype: "100000002",
-    },
-  },
-  {
-    collection: "msevtmgt_events",
-    action: "delete",
-    key: "00000000-0000-0000-0000-000000000002",
-  },
-];

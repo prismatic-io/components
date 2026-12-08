@@ -14,7 +14,8 @@ export const clientCredentials = oauth2Connection({
       type: "string",
       required: true,
       shown: true,
-      comments: "The organization's Microsoft Dynamics 365 Web API URL.",
+      comments:
+        "The base URL of the Dynamics 365 environment, without the /api/data path. The environment's Web API endpoint is listed in Power Apps under **Settings > Developer resources**. See [View developer resources](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/view-download-developer-resources).",
       example: "https://REPLACE-ME.api.crm.dynamics.com/",
     },
     tokenUrl: {
@@ -44,7 +45,8 @@ export const clientCredentials = oauth2Connection({
       type: "string",
       required: true,
       shown: true,
-      comments: "Generated when registering an application in the Azure portal.",
+      comments:
+        "Generated when registering an application in the Azure portal. See [Register an application in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app).",
     },
     clientSecret: {
       label: "Client secret value",
@@ -52,7 +54,8 @@ export const clientCredentials = oauth2Connection({
       type: "password",
       required: true,
       shown: true,
-      comments: "Generated when registering an application in the Azure portal.",
+      comments:
+        "Generated when registering an application in the Azure portal. See [how to add a client secret](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials).",
     },
   },
 });

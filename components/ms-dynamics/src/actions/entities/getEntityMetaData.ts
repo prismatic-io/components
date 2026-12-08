@@ -3,6 +3,7 @@ import { createCrmClient } from "../../client";
 import { getEntityMetaDataExamplePayload } from "../../examplePayloads";
 import { getEntityMetaDataInputs } from "../../inputs";
 import { getEntityMetaDataOutputSchema } from "../../outputSchemas";
+import { escapeODataLiteral } from "../../util";
 
 export const getEntityMetaData = action({
   display: {
@@ -14,7 +15,9 @@ export const getEntityMetaData = action({
   perform: async (context, { entityType, connection, lookupField }) => {
     const client = await createCrmClient(connection, context.debug.enabled);
     const result = await client.retrieveEntity({
-      key: util.types.toBool(lookupField) ? `LogicalName='${entityType}'` : entityType,
+      key: util.types.toBool(lookupField)
+        ? `LogicalName='${escapeODataLiteral(entityType)}'`
+        : entityType,
     });
     return {
       data: {

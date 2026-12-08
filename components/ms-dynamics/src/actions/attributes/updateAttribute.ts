@@ -2,6 +2,7 @@ import { action, PerformSafety } from "@prismatic-io/spectral";
 import { createCrmClient } from "../../client";
 import { updateAttributeExamplePayload } from "../../examplePayloads";
 import { updateAttributeInputs } from "../../inputs";
+import { updateAttributeOutputSchema } from "../../outputSchemas";
 
 export const updateAttribute = action({
   display: {
@@ -10,15 +11,28 @@ export const updateAttribute = action({
   },
   inputs: updateAttributeInputs,
   examplePayload: updateAttributeExamplePayload,
+  outputSchema: updateAttributeOutputSchema,
   perform: async (context, params) => {
     const client = await createCrmClient(params.connection, context.debug.enabled);
 
-    const result = await client.updateAttribute({
+    const updated = await client.updateAttribute({
       entityKey: params.entityId,
       data: params.attributeBody,
     });
+    if (updated === false) {
+      throw new Error("The attribute was not updated: Dataverse answered 412 Precondition Failed.");
+    }
 
-    return { data: result };
+    const { MetadataId } = params.attributeBody as { MetadataId: string };
+
+    return {
+      data: {
+        success: true,
+        id: MetadataId,
+        message: "Attribute updated successfully",
+      },
+    };
   },
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => updateAttributeExamplePayload,
 });

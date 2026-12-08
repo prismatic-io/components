@@ -27,6 +27,16 @@ describe("getEntityMetaData", () => {
     expect(mockRetrieveEntity).toHaveBeenCalledWith({ key: "LogicalName='account'" });
   });
 
+  test("doubles a single quote in the logical name", async () => {
+    mockRetrieveEntity.mockResolvedValueOnce(getEntityMetaDataExamplePayload.data.result);
+    await getEntityMetaData.perform(ctx, {
+      entityType: "acc'ount",
+      connection: conn,
+      lookupField: true,
+    } as any);
+    expect(mockRetrieveEntity).toHaveBeenCalledWith({ key: "LogicalName='acc''ount'" });
+  });
+
   test("error path surfaces the failure", async () => {
     mockRetrieveEntity.mockRejectedValueOnce(new Error("Entity not found"));
     await expect(

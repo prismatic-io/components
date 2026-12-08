@@ -8,7 +8,13 @@ vi.mock("../../client", () => ({
   createCrmClient: vi.fn().mockResolvedValue({ retrieveAttribute: mockRetrieveAttribute }),
 }));
 
+import { getAttributeInputs } from "../../inputs";
 import { getAttribute } from "./getAttribute";
+
+const blankKeys = (args: Record<string, unknown>) =>
+  Object.entries(args)
+    .filter(([, value]) => value === "" || value === null)
+    .map(([key]) => key);
 
 const conn = createMockConnection();
 const ctx = createMockContext();
@@ -39,5 +45,20 @@ describe("getAttribute", () => {
         expandPropertyNames: undefined,
       } as any)
     ).rejects.toThrow("Attribute not found");
+  });
+
+  test("omitted expandPropertyNames sends no expand value", async () => {
+    mockRetrieveAttribute.mockResolvedValueOnce(getAttributeExamplePayload.data);
+    await getAttribute.perform(ctx, {
+      connection: conn,
+      entityId: "id-1",
+      attributeType: "attr-key",
+      fieldNames: ["LogicalName"],
+      expandPropertyNames: getAttributeInputs.expandPropertyNames.clean(undefined),
+    } as any);
+
+    const [request] = mockRetrieveAttribute.mock.calls[0];
+    expect(request.expand).toBeUndefined();
+    expect(blankKeys(request)).toEqual([]);
   });
 });

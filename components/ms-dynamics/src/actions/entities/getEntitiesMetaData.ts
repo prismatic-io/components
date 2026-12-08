@@ -69,4 +69,5 @@ export const getEntitiesMetaData = action({
     };
   },
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => getEntitiesMetaDataExamplePayload,
 });

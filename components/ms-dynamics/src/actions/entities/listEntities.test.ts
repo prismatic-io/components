@@ -63,4 +63,34 @@ describe("listEntities", () => {
       } as any)
     ).rejects.toThrow();
   });
+
+  test("omitted maxPageSize sends no Prefer header", async () => {
+    const scope = nock(API_BASE, { badheaders: ["prefer"] })
+      .get("/")
+      .reply(200, { value: [] });
+
+    await listEntities.perform(ctx, {
+      connection: conn,
+      fetchAll: false,
+      pagination: { maxPageSize: undefined, nextLink: undefined },
+    } as any);
+
+    expect(scope.isDone()).toBe(true);
+  });
+
+  test("maxPageSize 100 sends Prefer: odata.maxpagesize=100", async () => {
+    const scope = nock(API_BASE, {
+      reqheaders: { prefer: "odata.maxpagesize=100" },
+    })
+      .get("/")
+      .reply(200, { value: [] });
+
+    await listEntities.perform(ctx, {
+      connection: conn,
+      fetchAll: false,
+      pagination: { maxPageSize: 100, nextLink: undefined },
+    } as any);
+
+    expect(scope.isDone()).toBe(true);
+  });
 });

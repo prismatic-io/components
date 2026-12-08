@@ -2,6 +2,7 @@ import { action, PerformSafety } from "@prismatic-io/spectral";
 import { createCrmClient } from "../../client";
 import { createAttributeExamplePayload } from "../../examplePayloads";
 import { createAttributeInputs } from "../../inputs";
+import { createAttributeOutputSchema } from "../../outputSchemas";
 
 export const createAttribute = action({
   display: {
@@ -10,6 +11,7 @@ export const createAttribute = action({
   },
   inputs: createAttributeInputs,
   examplePayload: createAttributeExamplePayload,
+  outputSchema: createAttributeOutputSchema,
   perform: async (context, params) => {
     const client = await createCrmClient(params.connection, context.debug.enabled);
 
@@ -21,4 +23,5 @@ export const createAttribute = action({
     return { data: result };
   },
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => createAttributeExamplePayload,
 });

@@ -1,4 +1,9 @@
-import { paginateFetchXml, paginateListEntities, paginateQueryEntities } from "./pagination";
+import {
+  paginateFetchXml,
+  paginateListEntities,
+  paginateQueryEntities,
+  withFetchXmlPagingAnnotations,
+} from "./pagination";
 
 const contact1 = { fullname: "Yvonne McKay", contactid: "49b0be2e-d01c-ed11" };
 const contact2 = { fullname: "Susanna Stubberod", contactid: "4bb0be2e-d01c-ed11" };
@@ -94,12 +99,10 @@ describe("paginateFetchXml", () => {
   it("aggregates values across 2 pages with cookie", async () => {
     const page1 = {
       value: [contact1, contact2],
-      PagingInfo: { cookie: "pagingcookie=%3Ccookie%20page%3D%221%22%3E", nextPage: true },
+      "@Microsoft.Dynamics.CRM.morerecords": true,
+      PagingInfo: { cookie: "pagingcookie=%3Ccookie%20page%3D%221%22%3E", page: 1, nextPage: 2 },
     };
-    const page2 = {
-      value: [contact3, contact4],
-      PagingInfo: { cookie: undefined, nextPage: false },
-    };
+    const page2 = { value: [contact3, contact4] };
     const executeFn = vi.fn().mockResolvedValueOnce(page1).mockResolvedValueOnce(page2);
 
     const result = await paginateFetchXml(executeFn, true);
@@ -108,10 +111,11 @@ describe("paginateFetchXml", () => {
     expect(executeFn).toHaveBeenCalledTimes(2);
   });
 
-  it("stops when PagingInfo.nextPage is false", async () => {
+  it("stops when Dataverse reports no more records, even with a cookie", async () => {
     const page1 = {
       value: [contact1],
-      PagingInfo: { cookie: "somecookie", nextPage: false },
+      "@Microsoft.Dynamics.CRM.morerecords": false,
+      PagingInfo: { cookie: "somecookie", page: 1, nextPage: 2 },
     };
     const executeFn = vi.fn().mockResolvedValue(page1);
 
@@ -121,11 +125,8 @@ describe("paginateFetchXml", () => {
     expect(executeFn).toHaveBeenCalledTimes(1);
   });
 
-  it("stops when cookie is missing even if nextPage is true", async () => {
-    const page1 = {
-      value: [contact1],
-      PagingInfo: { cookie: undefined, nextPage: true },
-    };
+  it("stops when cookie is missing even if more records are reported", async () => {
+    const page1 = { value: [contact1], "@Microsoft.Dynamics.CRM.morerecords": true };
     const executeFn = vi.fn().mockResolvedValue(page1);
 
     const result = await paginateFetchXml(executeFn, true);
@@ -137,9 +138,17 @@ describe("paginateFetchXml", () => {
   it("increments page number on each iteration", async () => {
     const cookie1 = "pagingcookie=%3Ccookie%20page%3D%221%22%3E";
     const cookie2 = "pagingcookie=%3Ccookie%20page%3D%222%22%3E";
-    const page1 = { value: [contact1], PagingInfo: { cookie: cookie1, nextPage: true } };
-    const page2 = { value: [contact2], PagingInfo: { cookie: cookie2, nextPage: true } };
-    const page3 = { value: [contact3], PagingInfo: { nextPage: false } };
+    const page1 = {
+      value: [contact1],
+      "@Microsoft.Dynamics.CRM.morerecords": true,
+      PagingInfo: { cookie: cookie1, page: 1, nextPage: 2 },
+    };
+    const page2 = {
+      value: [contact2],
+      "@Microsoft.Dynamics.CRM.morerecords": true,
+      PagingInfo: { cookie: cookie2, page: 2, nextPage: 3 },
+    };
+    const page3 = { value: [contact3] };
     const executeFn = vi
       .fn()
       .mockResolvedValueOnce(page1)
@@ -153,17 +162,56 @@ describe("paginateFetchXml", () => {
     expect(executeFn).toHaveBeenNthCalledWith(3, 3, cookie2);
   });
 
+  it("stops without duplicating when Dataverse returns the same page again", async () => {
+    const page1 = {
+      value: [contact1, contact2],
+      "@Microsoft.Dynamics.CRM.morerecords": true,
+      PagingInfo: { cookie: "same-cookie", page: 1, nextPage: 2 },
+    };
+    const executeFn = vi.fn().mockResolvedValue(page1);
+
+    const result = await paginateFetchXml(executeFn, true);
+
+    expect(result).toEqual({ data: { value: [contact1, contact2] } });
+    expect(executeFn).toHaveBeenCalledTimes(2);
+  });
+
   it("stops after MAX_PAGES (100) iterations", async () => {
-    const makePage = () => ({
+    const makePage = (page = 1) => ({
       value: [contact1],
-      PagingInfo: { cookie: "somecookie", nextPage: true },
+      "@Microsoft.Dynamics.CRM.morerecords": true,
+      PagingInfo: { cookie: `cookie-for-page-${page}`, page, nextPage: page + 1 },
     });
-    const executeFn = vi.fn().mockImplementation(() => Promise.resolve(makePage()));
+    const executeFn = vi
+      .fn()
+      .mockImplementation((page?: number) => Promise.resolve(makePage(page)));
 
     const result = await paginateFetchXml(executeFn, true);
 
     expect(executeFn).toHaveBeenCalledTimes(101);
     expect((result.data as { value: unknown[] }).value).toHaveLength(100);
+  });
+});
+
+describe("withFetchXmlPagingAnnotations", () => {
+  it("requests both paging annotations when none were set", () => {
+    expect(withFetchXmlPagingAnnotations(undefined)).toBe(
+      "Microsoft.Dynamics.CRM.fetchxmlpagingcookie,Microsoft.Dynamics.CRM.morerecords"
+    );
+  });
+
+  it("keeps the builder's annotations and appends the missing paging ones", () => {
+    expect(
+      withFetchXmlPagingAnnotations(
+        "OData.Community.Display.V1.FormattedValue,Microsoft.Dynamics.CRM.morerecords"
+      )
+    ).toBe(
+      "OData.Community.Display.V1.FormattedValue,Microsoft.Dynamics.CRM.morerecords,Microsoft.Dynamics.CRM.fetchxmlpagingcookie"
+    );
+  });
+
+  it("leaves the all-annotations wildcard unchanged", () => {
+    expect(withFetchXmlPagingAnnotations("*")).toBe("*");
   });
 });
 

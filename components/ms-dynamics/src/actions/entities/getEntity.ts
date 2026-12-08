@@ -3,6 +3,7 @@ import type { RetrieveRequest } from "dynamics-web-api";
 import { createCrmClient } from "../../client";
 import { getEntityExamplePayload } from "../../examplePayloads";
 import { getEntityInputs } from "../../inputs";
+import { getEntityOutputSchema } from "../../outputSchemas";
 
 export const getEntity = action({
   display: {
@@ -10,6 +11,7 @@ export const getEntity = action({
     description: "Retrieves a single Microsoft Dynamics 365 CRM entity record.",
   },
   examplePayload: getEntityExamplePayload,
+  outputSchema: getEntityOutputSchema,
   perform: async (
     context,
     { entityId, entityType, fieldNames, expandPropertyNames, connection }

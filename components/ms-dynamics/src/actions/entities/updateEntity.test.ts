@@ -8,7 +8,13 @@ vi.mock("../../client", () => ({
   createCrmClient: vi.fn().mockResolvedValue({ update: mockUpdate }),
 }));
 
+import { updateEntityInputs } from "../../inputs";
 import { updateEntity } from "./updateEntity";
+
+const blankKeys = (args: Record<string, unknown>) =>
+  Object.entries(args)
+    .filter(([, value]) => value === "" || value === null)
+    .map(([key]) => key);
 
 const conn = createMockConnection();
 const ctx = createMockContext();
@@ -39,5 +45,20 @@ describe("updateEntity", () => {
         connection: conn,
       } as any)
     ).rejects.toThrow("Entity not found");
+  });
+
+  test("omitted dynamicValues sends only the field values", async () => {
+    mockUpdate.mockResolvedValueOnce(updateEntityExamplePayload.data);
+    await updateEntity.perform(ctx, {
+      entityType: "accounts",
+      entityId: "id-1",
+      fieldValues: { name: "Contoso" },
+      dynamicValues: updateEntityInputs.dynamicValues.clean(undefined),
+      connection: conn,
+    } as any);
+
+    const [request] = mockUpdate.mock.calls[0];
+    expect(request.data).toEqual({ name: "Contoso" });
+    expect(blankKeys(request)).toEqual([]);
   });
 });

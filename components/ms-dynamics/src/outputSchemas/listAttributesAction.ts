@@ -1,4 +1,5 @@
 import { outputSchema } from "@prismatic-io/spectral";
+import { attributeMetadataProperties } from "./metadata";
 
 export const listAttributesActionOutputSchema = outputSchema({
   type: "actionOutput",
@@ -22,13 +23,17 @@ export const listAttributesActionOutputSchema = outputSchema({
             isValidForRead: { type: "boolean" },
             isValidForCreate: { type: "boolean" },
             isValidForUpdate: { type: "boolean" },
+            schemaName: attributeMetadataProperties.SchemaName,
+            isSecured: attributeMetadataProperties.IsSecured,
+            isAuditEnabled: attributeMetadataProperties.IsAuditEnabled,
+            isValidForAdvancedFind: attributeMetadataProperties.IsValidForAdvancedFind,
           },
         },
       },
       totalCount: { type: "integer" },
       customAttributesCount: { type: "integer" },
       systemAttributesCount: { type: "integer" },
-      attributesByType: { type: "object" },
+      attributesByType: { type: "object", additionalProperties: { type: "integer" } },
       primaryIdAttribute: { type: "string" },
       primaryNameAttribute: { type: "string" },
     },

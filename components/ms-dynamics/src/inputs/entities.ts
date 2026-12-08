@@ -1,6 +1,12 @@
-import { input, type KeyValuePair, util } from "@prismatic-io/spectral";
-import { batchActionsDefault, batchActionsExample } from "../examplePayloads";
-import { toDynamicValues, toFilteredStringList } from "../util";
+import { input, type KeyValuePair, structuredObjectInput, util } from "@prismatic-io/spectral";
+import { batchActionsDefault, batchActionsExample } from "../constants";
+import {
+  parseBatchedActions,
+  toDynamicValues,
+  toFilteredStringList,
+  toOptionalNumber,
+  toOptionalString,
+} from "../util";
 import {
   connectionInput,
   defaultSelectedRecordTypes,
@@ -20,6 +26,8 @@ const dynamicValuesInput = input({
   label: "Dynamic Values",
   type: "data",
   required: false,
+  comments:
+    "An object of field names and values, usually a reference to a previous step's output, used as the record body. Entries in Field Value override matching keys here.",
   clean: toDynamicValues,
 });
 
@@ -39,7 +47,7 @@ const recordsPerPage = input({
   type: "string",
   required: true,
   default: "100",
-  comments: "The number of record to retrieve per page.",
+  comments: "The number of records to retrieve per page. Maximum: 5000.",
   example: "100",
   clean: util.types.toNumber,
 });
@@ -94,67 +102,57 @@ export const includeDetails = input({
   clean: util.types.toBool,
 });
 
+const maxPageSizeInput = input({
+  label: "Max Page Size",
+  placeholder: "Enter max page size",
+  type: "string",
+  required: false,
+  default: "5000",
+  comments: "Maximum number of entities to return per page (1-5000).",
+  example: "100",
+  clean: toOptionalNumber,
+});
+
+const nextLinkInput = input({
+  label: "Next Link",
+  placeholder: "Enter @odata.nextLink URL",
+  type: "string",
+  required: false,
+  comments: "The @odata.nextLink URL from a previous response to get the next page of results.",
+  clean: toOptionalString,
+});
+
+const listEntitiesPagination = structuredObjectInput({
+  label: "Pagination",
+  comments: "Max page size and next-link controls for paging through results.",
+  inputs: {
+    maxPageSize: maxPageSizeInput,
+    nextLink: nextLinkInput,
+  },
+});
+
 const batchActionsInput = input({
   label: "Batch Actions",
+  placeholder: "Enter batch actions JSON array",
   comments:
-    "A list of up to 1000 create, update or delete actions to perform. Each action must have a 'collection' and an 'action' (create, update or delete). Create or update actions must also have 'data' and can include a boolean 'returnRepresentation' which determines if the full record should be returned after being created or updated. Update or delete actions must also have an entity key.",
+    "A list of up to 1000 create, update or delete actions to perform. Each action must have a 'collection' and an 'action' (create, update or delete). Create or update actions must also have 'data' and can include a boolean 'returnRepresentation' which determines if the full record should be returned after being created or updated. Update or delete actions must also have an entity key. Any action can include a 'reference' string, which is returned with that action's result when Continue On Error is true.",
   required: true,
   type: "code",
   language: "json",
   clean: parseBatchedActions,
-  example: JSON.stringify(batchActionsExample),
+  example: JSON.stringify(batchActionsExample, null, 2),
   default: JSON.stringify(batchActionsDefault, null, 2),
 });
 
-export interface CreateAction {
-  collection: string;
-  action: "create";
-  returnRepresentation?: boolean;
-  data: Record<string, unknown>;
-}
-export interface UpdateAction {
-  collection: string;
-  action: "update";
-  key: string;
-  returnRepresentation?: boolean;
-  data: Record<string, unknown>;
-}
-export interface DeleteAction {
-  collection: string;
-  action: "delete";
-  key: string;
-}
-type BatchedActions = (CreateAction | UpdateAction | DeleteAction)[];
-
-function parseBatchedActions(actions: unknown): BatchedActions {
-  const parsedActions = util.types.toObject(actions);
-  if (!Array.isArray(parsedActions)) {
-    throw new Error("Batch Actions must be specified as a JSON or JavaScript array.");
-  }
-  for (const action of parsedActions) {
-    if (!action.collection) {
-      throw new Error(
-        `This action is missing a collection (contacts, leads, etc): ${JSON.stringify(action)}`
-      );
-    }
-    if (!["create", "update", "delete"].includes(action.action)) {
-      throw new Error(
-        `This action is missing an action type, or the action type doesn't match "create", "update", or "delete": ${JSON.stringify(
-          action
-        )}`
-      );
-    }
-    if (["update", "delete"].includes(action.action) && !action.key) {
-      throw new Error(
-        `This update or delete action is missing an entity key: ${JSON.stringify(action)}`
-      );
-    }
-    if (["create", "update"].includes(action.action) && !action.data) {
-      throw new Error(`This create or update action is missing data: ${JSON.stringify(action)}`);
-    }
-  }
-  return util.types.toObject(actions) as BatchedActions;
-}
+const continueOnError = input({
+  label: "Continue On Error",
+  type: "boolean",
+  default: "false",
+  required: false,
+  comments:
+    "When true, each operation runs independently and the batch continues past failures, returning one result per operation with its index, reference, action, collection, success, id, record and error. A create that returns the full record has its ID inside record, and id is null. When false, all operations run as a single transaction: if any operation fails, every operation is rolled back and the action fails.",
+  clean: util.types.toBool,
+});
 
 export const getEntitiesMetaDataInputs = {
   connection: connectionInput,
@@ -174,54 +172,59 @@ export const queryEntitiesInputs = {
   connection: connectionInput,
   entityType,
   fieldNames,
-  filterExpression,
-  orderByFieldNames,
-  expandPropertyNames,
   fetchAll,
   recordsPerPage,
   nextPageId,
+  filterExpression,
+  orderByFieldNames,
+  expandPropertyNames,
 };
 
 export const getEntityInputs = {
+  connection: connectionInput,
   entityType,
   entityId,
-  fieldNames: { ...fieldNames, required: false },
+  fieldNames: {
+    ...fieldNames,
+    required: false,
+    comments: `${fieldNames.comments} Leave empty to return all fields.`,
+  },
   expandPropertyNames,
-  connection: connectionInput,
 };
 
 export const createEntityInputs = {
+  connection: connectionInput,
   entityType,
   dynamicValues: dynamicValuesInput,
   fieldValues,
-  connection: connectionInput,
 };
 
 export const updateEntityInputs = {
+  connection: connectionInput,
   entityType,
   entityId,
   fieldValues,
   dynamicValues: dynamicValuesInput,
-  connection: connectionInput,
 };
 
 export const deleteEntityInputs = {
+  connection: connectionInput,
   entityType,
   entityId,
-  connection: connectionInput,
 };
 
 export const upsertEntityInputs = {
+  connection: connectionInput,
   entityType,
   entityId,
   fieldValues,
   dynamicValues: dynamicValuesInput,
-  connection: connectionInput,
 };
 
 export const batchEntityActionsInputs = {
   connection: connectionInput,
   actions: batchActionsInput,
+  continueOnError,
 };
 
 export const listEntitiesActionInputs = {
@@ -229,4 +232,10 @@ export const listEntitiesActionInputs = {
   includeCustom,
   includeOnlyTopLevel,
   includeDetails,
+};
+
+export const listEntitiesInputs = {
+  connection: connectionInput,
+  fetchAll,
+  pagination: listEntitiesPagination,
 };

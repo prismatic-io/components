@@ -19,17 +19,21 @@ export const listEntities = action({
     const { maxPageSize, nextLink } = pagination;
     const webApiUrl = await getWebApiUrl(connection, context.debug.enabled);
 
+    const headers: Record<string, string> = {
+      Authorization: getAuthorizationHeader(connection),
+      Accept: "application/json",
+      "OData-MaxVersion": "4.0",
+      "OData-Version": "4.0",
+    };
+    if (maxPageSize !== undefined) {
+      headers.Prefer = `odata.maxpagesize=${maxPageSize}`;
+    }
+
     const createPageClient = (url?: string) =>
       createHttpClient({
         baseUrl: url ? "" : webApiUrl,
         debug: context.debug.enabled,
-        headers: {
-          Authorization: getAuthorizationHeader(connection),
-          Accept: "application/json",
-          "OData-MaxVersion": "4.0",
-          "OData-Version": "4.0",
-          Prefer: `odata.maxpagesize=${maxPageSize}`,
-        },
+        headers,
       });
 
     try {
@@ -101,4 +105,5 @@ export const listEntities = action({
     }
   },
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => listEntitiesExamplePayload,
 });

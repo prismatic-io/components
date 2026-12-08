@@ -2,6 +2,7 @@ import { action, PerformSafety } from "@prismatic-io/spectral";
 import { createCrmClient } from "../../client";
 import { updateEntityExamplePayload } from "../../examplePayloads";
 import { updateEntityInputs } from "../../inputs";
+import { updateEntityOutputSchema } from "../../outputSchemas";
 
 export const updateEntity = action({
   display: {
@@ -9,6 +10,7 @@ export const updateEntity = action({
     description: "Updates a Microsoft Dynamics 365 CRM entity record.",
   },
   examplePayload: updateEntityExamplePayload,
+  outputSchema: updateEntityOutputSchema,
   perform: async (context, { entityType, entityId, dynamicValues, fieldValues, connection }) => {
     const client = await createCrmClient(connection, context.debug.enabled);
 
@@ -23,4 +25,5 @@ export const updateEntity = action({
   },
   inputs: updateEntityInputs,
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => updateEntityExamplePayload,
 });

@@ -1,3 +1,9 @@
+import { util } from "@prismatic-io/spectral";
+import {
+  FETCH_XML_MORE_RECORDS_ANNOTATION,
+  FETCH_XML_PAGING_COOKIE_ANNOTATION,
+} from "../constants";
+
 const MAX_PAGES = 100;
 
 export const paginateQueryEntities = async (
@@ -50,22 +56,26 @@ export const paginateFetchXml = async (
   let currentResult = result;
   let currentPage = pageNumber || 1;
   let pagesFetched = 0;
+  let previousCookie: string | undefined;
 
   while (pagesFetched < MAX_PAGES) {
     pagesFetched++;
+
+    const pagingInfo = currentResult?.PagingInfo as
+      | { cookie?: string; page?: number; nextPage?: number }
+      | undefined;
+    const cookie = pagingInfo?.cookie;
+    if (cookie !== undefined && cookie === previousCookie) break;
 
     const values = currentResult?.value;
     if (Array.isArray(values)) {
       allValues.push(...values);
     }
 
-    const pagingInfo = currentResult?.PagingInfo as
-      | { cookie?: string; nextPage?: boolean }
-      | undefined;
-    const cookie = pagingInfo?.cookie;
-    const hasMore = pagingInfo?.nextPage;
+    const hasMore = util.types.toBool(currentResult?.[`@${FETCH_XML_MORE_RECORDS_ANNOTATION}`]);
     if (!hasMore || !cookie) break;
 
+    previousCookie = cookie;
     currentPage++;
     currentResult = await executeFn(currentPage, cookie);
   }
@@ -103,4 +113,15 @@ export const paginateListEntities = async (
   }
 
   return { data: { value: allValues } };
+};
+
+export const withFetchXmlPagingAnnotations = (includeAnnotations?: string): string => {
+  if (includeAnnotations === "*") {
+    return includeAnnotations;
+  }
+  const requested = includeAnnotations ? includeAnnotations.split(",").map((a) => a.trim()) : [];
+  const missing = [FETCH_XML_PAGING_COOKIE_ANNOTATION, FETCH_XML_MORE_RECORDS_ANNOTATION].filter(
+    (annotation) => !requested.includes(annotation)
+  );
+  return [...requested, ...missing].join(",");
 };

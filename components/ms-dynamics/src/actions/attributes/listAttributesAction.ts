@@ -35,7 +35,7 @@ export const listAttributesAction = action({
 
     const response = await client.retrieveAttributes({
       entityKey: util.types.toString(entityId),
-      castType: util.types.toString(attributeType),
+      castType: attributeType,
       select: selectFields,
     });
 
@@ -93,4 +93,5 @@ export const listAttributesAction = action({
     };
   },
   performSafety: PerformSafety.NOT_ALLOWED,
+  examplePerform: async () => listAttributesActionExamplePayload,
 });
