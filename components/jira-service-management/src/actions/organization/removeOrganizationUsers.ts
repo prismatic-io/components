@@ -10,6 +10,7 @@ export const removeOrganizationUsers = action({
     description: "Removes users from an organization by accountId.",
   },
   inputs: removeOrganizationUsersInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, organizationId, accountIds }) => {
     const { client } = await createClient(connection, context.debug.enabled);
     await client.delete(`/organization/${organizationId}/user`, {
@@ -17,5 +18,6 @@ export const removeOrganizationUsers = action({
     });
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => removeOrganizationUsersExamplePayload,
   examplePayload: removeOrganizationUsersExamplePayload,
 });

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listOrganizationUsersExamplePayload } from "../../examplePayloads";
 import { listOrganizationUsersInputs } from "../../inputs";
+import { listOrganizationUsersOutputSchema } from "../../outputSchemas";
 import type { User } from "../../types";
 import { getPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listOrganizationUsers = action({
     description: "Returns users associated with an organization.",
   },
   inputs: listOrganizationUsersInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listOrganizationUsersOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, organizationId, pagination, fetchAll },
@@ -24,5 +30,6 @@ export const listOrganizationUsers = action({
     );
     return { data };
   },
+  examplePerform: async () => listOrganizationUsersExamplePayload,
   examplePayload: listOrganizationUsersExamplePayload,
 });

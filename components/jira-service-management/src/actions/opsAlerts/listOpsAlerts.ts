@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsManagementClient } from "../../client";
 import { listOpsAlertsExamplePayload } from "../../examplePayloads";
 import { listOpsAlertsInputs } from "../../inputs";
+import { listOpsAlertsOutputSchema } from "../../outputSchemas";
 import type { OpsAlertSummary } from "../../types";
 import { getOpsPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listOpsAlerts = action({
     description: "Returns alerts in JSM Ops, optionally filtered by query.",
   },
   inputs: listOpsAlertsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listOpsAlertsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -44,5 +50,6 @@ export const listOpsAlerts = action({
     );
     return { data };
   },
+  examplePerform: async () => listOpsAlertsExamplePayload,
   examplePayload: listOpsAlertsExamplePayload,
 });

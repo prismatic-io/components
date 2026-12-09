@@ -1,3 +1,4 @@
+import { util } from "@prismatic-io/spectral";
 import {
   createConnection,
   defaultTriggerPayload,
@@ -30,7 +31,7 @@ const exampleAlert = (
 const alertAt = (id: string, iso: string): OpsAlertSummary => ({
   ...exampleAlert,
   id,
-  createdAt: new Date(iso).getTime(),
+  createdAt: iso,
 });
 
 const oldAlert = alertAt("old", "2026-06-01T00:00:00.000Z");
@@ -77,7 +78,11 @@ const mockAlerts = (stored: OpsAlertSummary[]) => {
       const bound = lowerBound(query);
       return [
         200,
-        { values: stored.filter((a) => (a.createdAt as number) > bound) },
+        {
+          values: stored.filter(
+            (a) => util.types.toDate(a.createdAt).getTime() > bound,
+          ),
+        },
       ];
     });
   return queries;

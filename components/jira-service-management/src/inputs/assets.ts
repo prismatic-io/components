@@ -3,6 +3,7 @@ import { toOptionalNumber } from "../util";
 import {
   additionalFields,
   additionalQueryParams,
+  assetSchemaId,
   connection,
   fetchAll,
 } from "./common";
@@ -27,18 +28,6 @@ const assetObjectTypeId = input({
   placeholder: "Enter object type ID",
   example: "23",
   dataSource: "selectAssetObjectType",
-  clean: util.types.toString,
-});
-
-const assetSchemaId = input({
-  label: "Schema ID",
-  type: "string",
-  required: true,
-  comments:
-    "ID of the Assets object schema. Use the Select Schema data source or List Schemas action.",
-  placeholder: "Enter schema ID",
-  example: "1",
-  dataSource: "selectAssetSchema",
   clean: util.types.toString,
 });
 
@@ -89,7 +78,7 @@ const assetStartAt = input({
   type: "string",
   required: false,
   default: "0",
-  comments: "Index of the first result to return.",
+  comments: "Index of the first result to return. The first result is 0.",
   placeholder: "Enter startAt",
   example: "0",
   clean: toOptionalNumber,

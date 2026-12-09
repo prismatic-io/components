@@ -10,6 +10,7 @@ export const addServiceDeskOrganization = action({
     description: "Links an organization to the specified service desk.",
   },
   inputs: addServiceDeskOrganizationInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, serviceDeskId, organizationId }) => {
     const { client } = await createClient(connection, context.debug.enabled);
     await client.post(`/servicedesk/${serviceDeskId}/organization`, {
@@ -17,5 +18,6 @@ export const addServiceDeskOrganization = action({
     });
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => addServiceDeskOrganizationExamplePayload,
   examplePayload: addServiceDeskOrganizationExamplePayload,
 });

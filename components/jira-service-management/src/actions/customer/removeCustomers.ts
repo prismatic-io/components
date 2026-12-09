@@ -11,6 +11,7 @@ export const removeCustomers = action({
       "Removes one or more customers from the specified service desk by accountId.",
   },
   inputs: removeCustomersInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, serviceDeskId, accountIds }) => {
     const { client } = await createClient(
       connection,
@@ -23,5 +24,6 @@ export const removeCustomers = action({
     });
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => removeCustomersExamplePayload,
   examplePayload: removeCustomersExamplePayload,
 });

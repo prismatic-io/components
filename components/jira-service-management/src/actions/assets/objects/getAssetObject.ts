@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createAssetsClient } from "../../../client";
 import { getAssetObjectExamplePayload } from "../../../examplePayloads";
 import { getAssetObjectInputs } from "../../../inputs";
+import { getAssetObjectOutputSchema } from "../../../outputSchemas";
 
 export const getAssetObject = action({
   display: {
@@ -9,6 +10,11 @@ export const getAssetObject = action({
     description: "Returns a single Assets/CMDB object by ID.",
   },
   inputs: getAssetObjectInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: getAssetObjectOutputSchema,
+  }),
+  performSafety: "safe",
   perform: async (context, { connection, assetObjectId }) => {
     const { client } = await createAssetsClient(
       connection,

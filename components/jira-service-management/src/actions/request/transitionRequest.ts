@@ -10,6 +10,7 @@ export const transitionRequest = action({
     description: "Transitions a service request to a new status.",
   },
   inputs: transitionRequestInputs,
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, transitionId, commentOnTransition },
@@ -25,5 +26,6 @@ export const transitionRequest = action({
     await client.post(`/request/${issueIdOrKey}/transition`, body);
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => transitionRequestExamplePayload,
   examplePayload: transitionRequestExamplePayload,
 });

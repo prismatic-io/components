@@ -11,6 +11,7 @@ export const setOrganizationProperty = action({
       "Stores a custom JSON value against an organization under the specified property key.",
   },
   inputs: setOrganizationPropertyInputs,
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, organizationId, propertyKey, propertyValue },
@@ -22,5 +23,6 @@ export const setOrganizationProperty = action({
     );
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => setOrganizationPropertyExamplePayload,
   examplePayload: setOrganizationPropertyExamplePayload,
 });

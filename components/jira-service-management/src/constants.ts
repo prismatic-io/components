@@ -13,6 +13,7 @@ export const OPS_EVENTS_BASE_URL =
 
 export const OPS_API_HOST = "api.atlassian.com";
 export const OPS_API_PATH_PREFIX = "/jsm/ops/api";
+export const OPS_API_OAUTH2_SITE_PREFIX = "/ex/jira";
 
 export const ASSETS_API_HOST = "api.atlassian.com";
 
@@ -42,3 +43,11 @@ export const DEFAULT_OAUTH2_SCOPES = [
   "read:cmdb-attribute:jira",
   "offline_access",
 ] as const;
+
+export const ALERT_PRIORITY_OPTIONS = [
+  { label: "P1 — Critical", value: "P1" },
+  { label: "P2 — High", value: "P2" },
+  { label: "P3 — Moderate", value: "P3" },
+  { label: "P4 — Low", value: "P4" },
+  { label: "P5 — Informational", value: "P5" },
+];

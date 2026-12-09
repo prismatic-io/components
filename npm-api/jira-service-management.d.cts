@@ -1,8 +1,6 @@
-//#region node_modules/axios/index.d.ts
-type Method = "get" | "GET" | "delete" | "DELETE" | "head" | "HEAD" | "options" | "OPTIONS" | "post" | "POST" | "put" | "PUT" | "patch" | "PATCH" | "purge" | "PURGE" | "link" | "LINK" | "unlink" | "UNLINK";
-type ResponseType = "arraybuffer" | "blob" | "document" | "json" | "text" | "stream" | "formdata";
-//#endregion
-//#region npm-dist/.entry.d.ts
+type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
+type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
+type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "jira-service-management";
   public: true;
@@ -346,7 +344,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
-        readonly success: true;
+        id: string;
+        success: boolean;
+        message: string;
       };
     }>;
     listAssetSchemas: import("@prismatic-io/spectral").ActionDefinition<{
@@ -772,7 +772,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
-        readonly success: true;
+        id: string;
+        success: boolean;
+        message: string;
       };
     }>;
     acknowledgeOpsAlert: import("@prismatic-io/spectral").ActionDefinition<{
@@ -1697,7 +1699,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
-        readonly success: true;
+        id: string;
+        success: boolean;
+        message: string;
       };
     }>;
     listOrganizationUsers: import("@prismatic-io/spectral").ActionDefinition<{
@@ -2058,7 +2062,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
-        readonly success: true;
+        id: string;
+        success: boolean;
+        message: string;
       };
     }>;
     listRequests: import("@prismatic-io/spectral").ActionDefinition<{
@@ -2929,10 +2935,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       assetSchemaId: {
+        dataSource: undefined;
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         placeholder: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;

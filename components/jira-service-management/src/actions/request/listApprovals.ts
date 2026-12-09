@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listApprovalsExamplePayload } from "../../examplePayloads";
 import { listApprovalsInputs } from "../../inputs";
+import { listApprovalsOutputSchema } from "../../outputSchemas";
 import type { Approval } from "../../types";
 import { getPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listApprovals = action({
     description: "Returns the approvals for a service request.",
   },
   inputs: listApprovalsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listApprovalsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, pagination, fetchAll },
@@ -24,5 +30,6 @@ export const listApprovals = action({
     );
     return { data };
   },
+  examplePerform: async () => listApprovalsExamplePayload,
   examplePayload: listApprovalsExamplePayload,
 });

@@ -10,6 +10,7 @@ export const rawRequest = action({
       "Send raw HTTP request to the Jira Service Management REST API.",
   },
   inputs: rawRequestInputs,
+  performSafety: "notAllowed",
   perform: async ({ debug: { enabled: debug } }, { connection, ...rest }) => {
     const { client, baseUrl } = await createClient(connection, debug);
     const { data } = await sendRawRequest(

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { addAttachmentExamplePayload } from "../../examplePayloads";
 import { addAttachmentInputs } from "../../inputs";
+import { addAttachmentOutputSchema } from "../../outputSchemas";
 
 export const addAttachment = action({
   display: {
@@ -10,6 +11,11 @@ export const addAttachment = action({
       "Attaches a previously uploaded temporary file to a service request.",
   },
   inputs: addAttachmentInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: addAttachmentOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, attachmentTemporaryFileId },
@@ -22,5 +28,6 @@ export const addAttachment = action({
     });
     return { data };
   },
+  examplePerform: async () => addAttachmentExamplePayload,
   examplePayload: addAttachmentExamplePayload,
 });

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createAssetsClient } from "../../../client";
 import { createAssetObjectExamplePayload } from "../../../examplePayloads";
 import { createAssetObjectInputs } from "../../../inputs";
+import { createAssetObjectOutputSchema } from "../../../outputSchemas";
 
 export const createAssetObject = action({
   display: {
@@ -10,6 +11,11 @@ export const createAssetObject = action({
       "Creates a new Assets/CMDB object of the specified object type with the provided attributes.",
   },
   inputs: createAssetObjectInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: createAssetObjectOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, assetObjectTypeId, assetAttributes, additionalFields },
@@ -27,5 +33,6 @@ export const createAssetObject = action({
     const { data } = await client.post("/object/create", body);
     return { data };
   },
+  examplePerform: async () => createAssetObjectExamplePayload,
   examplePayload: createAssetObjectExamplePayload,
 });

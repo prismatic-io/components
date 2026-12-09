@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsManagementClient } from "../../client";
 import { getOpsScheduleExamplePayload } from "../../examplePayloads";
 import { getOpsScheduleInputs } from "../../inputs";
+import { getOpsScheduleOutputSchema } from "../../outputSchemas";
 
 export const getOpsSchedule = action({
   display: {
@@ -9,6 +10,11 @@ export const getOpsSchedule = action({
     description: "Returns a single Ops schedule by ID.",
   },
   inputs: getOpsScheduleInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: getOpsScheduleOutputSchema,
+  }),
+  performSafety: "safe",
   perform: async (context, { connection, scheduleId }) => {
     const { client } = await createOpsManagementClient(
       connection,

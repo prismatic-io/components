@@ -10,10 +10,12 @@ export const addOrganizationUsers = action({
     description: "Adds users to an organization by accountId.",
   },
   inputs: addOrganizationUsersInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, organizationId, accountIds }) => {
     const { client } = await createClient(connection, context.debug.enabled);
     await client.post(`/organization/${organizationId}/user`, { accountIds });
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => addOrganizationUsersExamplePayload,
   examplePayload: addOrganizationUsersExamplePayload,
 });

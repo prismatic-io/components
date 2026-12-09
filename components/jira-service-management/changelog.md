@@ -1,5 +1,15 @@
 ## Changelog
 
+### 2026-12-09
+
+Fixed an **OAuth 2.0** connection issue and improved action output and configuration:
+
+- Fixed the Ops alert and Ops schedule actions, the **New Ops Alerts** trigger, and the **Select Ops Schedule** data source failing with a 401 "scope does not match" error on the **OAuth 2.0** connection
+- Updated the **Delete Asset Object**, **Delete Ops Alert**, **Delete Organization**, and **Delete Organization Property** actions to return the deleted item's identifier and a confirmation message alongside the success flag
+- Added output schemas to 50 actions for improved field mapping during configuration
+- Added inline action calling support to 61 actions for improved example output during configuration
+- Updated the component description to better summarize what the component does
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

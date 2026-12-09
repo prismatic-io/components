@@ -10,6 +10,7 @@ export const createCustomer = action({
       "Creates a portal-only customer account, adds them to the specified service desk, and sends an invite email.",
   },
   inputs: createCustomerInputs,
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, serviceDeskId, customerEmail, customerFullName },
@@ -28,5 +29,12 @@ export const createCustomer = action({
     );
     return { data };
   },
+  examplePerform: async (_context, { customerEmail, customerFullName }) => ({
+    data: {
+      ...createCustomerExamplePayload.data,
+      emailAddress: customerEmail,
+      displayName: customerFullName,
+    },
+  }),
   examplePayload: createCustomerExamplePayload,
 });

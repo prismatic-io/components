@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listQueueIssuesExamplePayload } from "../../examplePayloads";
 import { listQueueIssuesInputs } from "../../inputs";
+import { listQueueIssuesOutputSchema } from "../../outputSchemas";
 import type { Issue } from "../../types";
 import { getPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listQueueIssues = action({
     description: "Returns the issues in a service desk queue.",
   },
   inputs: listQueueIssuesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listQueueIssuesOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, serviceDeskId, queueId, pagination, fetchAll },
@@ -28,5 +34,6 @@ export const listQueueIssues = action({
     );
     return { data };
   },
+  examplePerform: async () => listQueueIssuesExamplePayload,
   examplePayload: listQueueIssuesExamplePayload,
 });

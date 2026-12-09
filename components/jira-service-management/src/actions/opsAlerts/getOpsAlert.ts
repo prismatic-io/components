@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsManagementClient } from "../../client";
 import { getOpsAlertExamplePayload } from "../../examplePayloads";
 import { getOpsAlertInputs } from "../../inputs";
+import { getOpsAlertOutputSchema } from "../../outputSchemas";
 
 export const getOpsAlert = action({
   display: {
@@ -9,6 +10,11 @@ export const getOpsAlert = action({
     description: "Returns a single Ops alert by identifier.",
   },
   inputs: getOpsAlertInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: getOpsAlertOutputSchema,
+  }),
+  performSafety: "safe",
   perform: async (context, { connection, opsAlertId }) => {
     const { client } = await createOpsManagementClient(
       connection,

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsEventsClient } from "../../client";
 import { addIntegrationAlertNoteExamplePayload } from "../../examplePayloads";
 import { addIntegrationAlertNoteInputs } from "../../inputs";
+import { addIntegrationAlertNoteOutputSchema } from "../../outputSchemas";
 
 export const addIntegrationAlertNote = action({
   display: {
@@ -10,6 +11,11 @@ export const addIntegrationAlertNote = action({
       "Adds a note to an alert via the integration API. Returns an asynchronous request ID.",
   },
   inputs: addIntegrationAlertNoteInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: addIntegrationAlertNoteOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -35,5 +41,6 @@ export const addIntegrationAlertNote = action({
     );
     return { data };
   },
+  examplePerform: async () => addIntegrationAlertNoteExamplePayload,
   examplePayload: addIntegrationAlertNoteExamplePayload,
 });

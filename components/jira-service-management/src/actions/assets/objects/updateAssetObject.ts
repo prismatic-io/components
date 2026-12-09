@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createAssetsClient } from "../../../client";
 import { updateAssetObjectExamplePayload } from "../../../examplePayloads";
 import { updateAssetObjectInputs } from "../../../inputs";
+import { updateAssetObjectOutputSchema } from "../../../outputSchemas";
 
 export const updateAssetObject = action({
   display: {
@@ -10,6 +11,11 @@ export const updateAssetObject = action({
       "Updates an existing Assets/CMDB object with the supplied attributes.",
   },
   inputs: updateAssetObjectInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: updateAssetObjectOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -33,5 +39,6 @@ export const updateAssetObject = action({
     const { data } = await client.put(`/object/${assetObjectId}`, body);
     return { data };
   },
+  examplePerform: async () => updateAssetObjectExamplePayload,
   examplePayload: updateAssetObjectExamplePayload,
 });

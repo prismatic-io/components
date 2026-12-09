@@ -82,6 +82,18 @@ export const issueIdOrKey = input({
   clean: util.types.toString,
 });
 
+export const assetSchemaId = input({
+  label: "Schema ID",
+  type: "string",
+  required: true,
+  comments:
+    "ID of the Assets object schema. Use the Select Schema data source or List Schemas action.",
+  placeholder: "Enter schema ID",
+  example: "1",
+  dataSource: "selectAssetSchema",
+  clean: util.types.toString,
+});
+
 export const accountIds = input({
   label: "Account IDs",
   type: "code",

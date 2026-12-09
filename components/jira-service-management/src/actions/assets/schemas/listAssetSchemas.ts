@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createAssetsClient } from "../../../client";
 import { listAssetSchemasExamplePayload } from "../../../examplePayloads";
 import { listAssetSchemasInputs } from "../../../inputs";
+import { listAssetSchemasOutputSchema } from "../../../outputSchemas";
 import type { AssetSchema } from "../../../types";
 import { getAssetsPaginatedData } from "../../../util";
 
@@ -11,6 +12,11 @@ export const listAssetSchemas = action({
     description: "Returns all Assets/CMDB object schemas in the workspace.",
   },
   inputs: listAssetSchemasInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listAssetSchemasOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, fetchAll, assetPagination, additionalQueryParams },
@@ -33,5 +39,6 @@ export const listAssetSchemas = action({
     );
     return { data };
   },
+  examplePerform: async () => listAssetSchemasExamplePayload,
   examplePayload: listAssetSchemasExamplePayload,
 });

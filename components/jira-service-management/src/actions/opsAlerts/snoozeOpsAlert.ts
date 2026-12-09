@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsManagementClient } from "../../client";
 import { snoozeOpsAlertExamplePayload } from "../../examplePayloads";
 import { snoozeOpsAlertInputs } from "../../inputs";
+import { snoozeOpsAlertOutputSchema } from "../../outputSchemas";
 
 export const snoozeOpsAlert = action({
   display: {
@@ -9,6 +10,11 @@ export const snoozeOpsAlert = action({
     description: "Snoozes an Ops alert until the supplied ISO-8601 timestamp.",
   },
   inputs: snoozeOpsAlertInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: snoozeOpsAlertOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, opsAlertId, opsAlertSnoozeEndTime },
@@ -22,5 +28,6 @@ export const snoozeOpsAlert = action({
     });
     return { data };
   },
+  examplePerform: async () => snoozeOpsAlertExamplePayload,
   examplePayload: snoozeOpsAlertExamplePayload,
 });

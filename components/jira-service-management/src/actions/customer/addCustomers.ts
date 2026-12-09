@@ -11,6 +11,7 @@ export const addCustomers = action({
       "Adds one or more existing customers to the specified service desk by accountId.",
   },
   inputs: addCustomersInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, serviceDeskId, accountIds }) => {
     const { client } = await createClient(
       connection,
@@ -22,5 +23,6 @@ export const addCustomers = action({
     });
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => addCustomersExamplePayload,
   examplePayload: addCustomersExamplePayload,
 });

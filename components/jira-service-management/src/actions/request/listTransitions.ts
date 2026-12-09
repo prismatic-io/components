@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listTransitionsExamplePayload } from "../../examplePayloads";
 import { listTransitionsInputs } from "../../inputs";
+import { listTransitionsOutputSchema } from "../../outputSchemas";
 import type { Transition } from "../../types";
 import { getPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listTransitions = action({
     description: "Returns available status transitions for a service request.",
   },
   inputs: listTransitionsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listTransitionsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, pagination, fetchAll },
@@ -24,5 +30,6 @@ export const listTransitions = action({
     );
     return { data };
   },
+  examplePerform: async () => listTransitionsExamplePayload,
   examplePayload: listTransitionsExamplePayload,
 });

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listSlaExamplePayload } from "../../examplePayloads";
 import { listSlaInputs } from "../../inputs";
+import { listSlaOutputSchema } from "../../outputSchemas";
 import type { SlaInformation } from "../../types";
 import { getPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listSla = action({
     description: "Returns SLA information for a service request.",
   },
   inputs: listSlaInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listSlaOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, pagination, fetchAll },
@@ -24,5 +30,6 @@ export const listSla = action({
     );
     return { data };
   },
+  examplePerform: async () => listSlaExamplePayload,
   examplePayload: listSlaExamplePayload,
 });

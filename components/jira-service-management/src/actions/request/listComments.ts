@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listCommentsExamplePayload } from "../../examplePayloads";
 import { listCommentsInputs } from "../../inputs";
+import { listCommentsOutputSchema } from "../../outputSchemas";
 import type { Comment } from "../../types";
 import { getPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listComments = action({
     description: "Returns comments for a service request.",
   },
   inputs: listCommentsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listCommentsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, pagination, fetchAll },
@@ -24,5 +30,6 @@ export const listComments = action({
     );
     return { data };
   },
+  examplePerform: async () => listCommentsExamplePayload,
   examplePayload: listCommentsExamplePayload,
 });

@@ -1,4 +1,5 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
+import { ALERT_PRIORITY_OPTIONS } from "../constants";
 import { toOptionalArray, toOptionalNumber, toOptionalString } from "../util";
 import {
   additionalFields,
@@ -11,7 +12,8 @@ const opsAlertId = input({
   label: "Alert Identifier",
   type: "string",
   required: true,
-  comments: "The identifier of the alert.",
+  comments:
+    "The alert's ID (a UUID), as returned in the id field of List Ops Alerts.",
   placeholder: "Enter alert identifier",
   example: "70413a06-38d6-4c85-92b8-5ebc900d42e2",
   clean: util.types.toString,
@@ -33,7 +35,7 @@ const opsAlertOffset = input({
   type: "string",
   required: false,
   default: "0",
-  comments: "Index of the first result to return.",
+  comments: "Index of the first result to return. The first result is 0.",
   placeholder: "Enter offset",
   example: "0",
   clean: toOptionalNumber,
@@ -106,13 +108,7 @@ const opsAlertPriority = input({
   type: "string",
   required: false,
   default: "P3",
-  model: [
-    { label: "P1 — Critical", value: "P1" },
-    { label: "P2 — High", value: "P2" },
-    { label: "P3 — Moderate", value: "P3" },
-    { label: "P4 — Low", value: "P4" },
-    { label: "P5 — Informational", value: "P5" },
-  ],
+  model: ALERT_PRIORITY_OPTIONS,
   comments: "Priority level of the alert. Defaults to P3.",
   clean: toOptionalString,
 });

@@ -14,8 +14,8 @@ export const jsmOpsGenieKey = connection({
       required: true,
       shown: true,
       comments:
-        "GenieKey API key generated from a JSM Ops API integration. Find this under Operations > Integrations in your JSM project.",
-      example: "eb243592-faa2-4ba2-a551-1afdf565c889",
+        "GenieKey API key generated from a JSM Ops API integration. Find this under Operations > Integrations in the JSM project.",
+      example: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
     },
   },
 });

@@ -10,6 +10,7 @@ export const removeServiceDeskOrganization = action({
     description: "Unlinks an organization from the specified service desk.",
   },
   inputs: removeServiceDeskOrganizationInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, serviceDeskId, organizationId }) => {
     const { client } = await createClient(connection, context.debug.enabled);
     await client.delete(`/servicedesk/${serviceDeskId}/organization`, {
@@ -18,5 +19,6 @@ export const removeServiceDeskOrganization = action({
     });
     return { data: SUCCESS_RESPONSE };
   },
+  examplePerform: async () => removeServiceDeskOrganizationExamplePayload,
   examplePayload: removeServiceDeskOrganizationExamplePayload,
 });

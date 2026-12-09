@@ -11,6 +11,7 @@ export const uploadTemporaryFile = action({
       "Uploads a file as a temporary attachment for later use with Add Attachment.",
   },
   inputs: uploadTemporaryFileInputs,
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, serviceDeskId, fileContents, fileName },
@@ -36,5 +37,6 @@ export const uploadTemporaryFile = action({
     );
     return { data: data?.temporaryAttachments?.[0] ?? null };
   },
+  examplePerform: async () => uploadTemporaryFileExamplePayload,
   examplePayload: uploadTemporaryFileExamplePayload,
 });

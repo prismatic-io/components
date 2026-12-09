@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsEventsClient } from "../../client";
 import { createIntegrationAlertExamplePayload } from "../../examplePayloads";
 import { createIntegrationAlertInputs } from "../../inputs";
+import { createIntegrationAlertOutputSchema } from "../../outputSchemas";
 
 export const createIntegrationAlert = action({
   display: {
@@ -10,6 +11,11 @@ export const createIntegrationAlert = action({
       "Ingests a new alert into JSM Ops via the integration API. Returns an asynchronous request ID; use Get Integration Alert Request to check processing status.",
   },
   inputs: createIntegrationAlertInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: createIntegrationAlertOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -40,5 +46,6 @@ export const createIntegrationAlert = action({
     const { data } = await client.post("/alerts", body);
     return { data };
   },
+  examplePerform: async () => createIntegrationAlertExamplePayload,
   examplePayload: createIntegrationAlertExamplePayload,
 });

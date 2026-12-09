@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsEventsClient } from "../../client";
 import { closeIntegrationAlertExamplePayload } from "../../examplePayloads";
 import { closeIntegrationAlertInputs } from "../../inputs";
+import { closeIntegrationAlertOutputSchema } from "../../outputSchemas";
 
 export const closeIntegrationAlert = action({
   display: {
@@ -10,6 +11,11 @@ export const closeIntegrationAlert = action({
       "Closes (resolves) an alert via the integration API. Returns an asynchronous request ID.",
   },
   inputs: closeIntegrationAlertInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: closeIntegrationAlertOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -35,5 +41,6 @@ export const closeIntegrationAlert = action({
     );
     return { data };
   },
+  examplePerform: async () => closeIntegrationAlertExamplePayload,
   examplePayload: closeIntegrationAlertExamplePayload,
 });

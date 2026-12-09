@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { createPortalOnlyCustomerExamplePayload } from "../../examplePayloads";
 import { createPortalOnlyCustomerInputs } from "../../inputs";
+import { createPortalOnlyCustomerOutputSchema } from "../../outputSchemas";
 
 export const createPortalOnlyCustomer = action({
   display: {
@@ -10,6 +11,11 @@ export const createPortalOnlyCustomer = action({
       "Creates a portal-only customer account without linking them to a service desk.",
   },
   inputs: createPortalOnlyCustomerInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: createPortalOnlyCustomerOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (context, { connection, customerEmail, customerFullName }) => {
     const { client } = await createClient(
       connection,
@@ -22,5 +28,13 @@ export const createPortalOnlyCustomer = action({
     });
     return { data };
   },
+  examplePerform: async (_context, { customerEmail, customerFullName }) => ({
+    data: {
+      ...createPortalOnlyCustomerExamplePayload.data,
+      name: customerEmail,
+      emailAddress: customerEmail,
+      displayName: customerFullName,
+    },
+  }),
   examplePayload: createPortalOnlyCustomerExamplePayload,
 });

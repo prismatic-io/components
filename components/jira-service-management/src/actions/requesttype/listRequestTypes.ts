@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listRequestTypesExamplePayload } from "../../examplePayloads";
 import { listRequestTypesInputs } from "../../inputs";
+import { listRequestTypesOutputSchema } from "../../outputSchemas";
 import type { RequestType } from "../../types";
 import { getPaginatedData } from "../../util";
 
@@ -11,6 +12,11 @@ export const listRequestTypes = action({
     description: "Returns all request types for a service desk.",
   },
   inputs: listRequestTypesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listRequestTypesOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, serviceDeskId, pagination, fetchAll },
@@ -24,5 +30,6 @@ export const listRequestTypes = action({
     );
     return { data };
   },
+  examplePerform: async () => listRequestTypesExamplePayload,
   examplePayload: listRequestTypesExamplePayload,
 });

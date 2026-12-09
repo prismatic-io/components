@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsManagementClient } from "../../client";
 import { createOpsAlertExamplePayload } from "../../examplePayloads";
 import { createOpsAlertInputs } from "../../inputs";
+import { createOpsAlertOutputSchema } from "../../outputSchemas";
 
 export const createOpsAlert = action({
   display: {
@@ -10,6 +11,11 @@ export const createOpsAlert = action({
       "Creates a new alert in JSM Ops. Returns an asynchronous request ID; use Get Ops Alert to fetch the resulting alert once processed.",
   },
   inputs: createOpsAlertInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: createOpsAlertOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -37,5 +43,6 @@ export const createOpsAlert = action({
     const { data } = await client.post("/v1/alerts", body);
     return { data };
   },
+  examplePerform: async () => createOpsAlertExamplePayload,
   examplePayload: createOpsAlertExamplePayload,
 });

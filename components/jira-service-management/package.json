@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-jira-service-management",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -9,7 +9,7 @@
       "default": "./npm-dist/index.cjs"
     }
   },
-  "description": "Interact with the Jira Service Management API to manage service requests, issues, request types, queues, and approvals.",
+  "description": "Interact with the Jira Service Management API to manage service requests, issues, request types, queues, and approvals, and react to new service requests and Ops alerts with polling triggers.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -38,10 +38,10 @@
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.39.3"
   },
   "dependencies": {
-    "form-data": "4.0.0"
+    "form-data": "4.0.6"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.1",
@@ -50,10 +50,7 @@
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1",
+    "@prismatic-io/spectral": "^10.39.3",
     "atlassian-utils": "file:../../packages/atlassian-utils"
-  },
-  "overrides": {
-    "axios": "1.13.5"
   }
 }

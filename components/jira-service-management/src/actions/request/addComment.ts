@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { addCommentExamplePayload } from "../../examplePayloads";
 import { addCommentInputs } from "../../inputs";
+import { addCommentOutputSchema } from "../../outputSchemas";
 
 export const addComment = action({
   display: {
@@ -9,6 +10,11 @@ export const addComment = action({
     description: "Adds a comment to a service request.",
   },
   inputs: addCommentInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: addCommentOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, commentBody, publicComment },
@@ -20,5 +26,6 @@ export const addComment = action({
     });
     return { data };
   },
+  examplePerform: async () => addCommentExamplePayload,
   examplePayload: addCommentExamplePayload,
 });

@@ -1,6 +1,5 @@
 export * from "./assets";
 export * from "./common";
-export * from "./triggers";
 export * from "./customer";
 export * from "./dataSources";
 export * from "./integrationEvents";
@@ -12,3 +11,4 @@ export * from "./queue";
 export * from "./request";
 export * from "./requesttype";
 export * from "./servicedesk";
+export * from "./triggers";

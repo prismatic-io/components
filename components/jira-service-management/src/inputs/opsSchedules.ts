@@ -49,7 +49,7 @@ const scheduleOffset = input({
   type: "string",
   required: false,
   default: "0",
-  comments: "Index of the first result to return.",
+  comments: "Index of the first result to return. The first result is 0.",
   placeholder: "Enter offset",
   example: "0",
   clean: toOptionalNumber,

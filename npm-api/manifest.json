@@ -493,9 +493,9 @@
   },
   "jira-service-management": {
     "name": "@prismatic-io/components-jira-service-management",
-    "version": "0.1.1",
-    "build": "a46e735d02d9e4445d87e235676951407a18ae5d75ec80c476722921a7641097",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "b0e768f05a928a293cb9c213c90835ecca60bacb8129389be80d51c32b0fdce4",
+    "spectral": "^10.39.3"
   },
   "kafka": {
     "name": "@prismatic-io/components-kafka",

@@ -11,6 +11,7 @@ import {
   ASSETS_WORKSPACE_LOOKUP_PATH,
   EXPERIMENTAL_API_HEADER,
   OPS_API_HOST,
+  OPS_API_OAUTH2_SITE_PREFIX,
   OPS_API_PATH_PREFIX,
   OPS_EVENTS_BASE_URL,
 } from "./constants";
@@ -21,7 +22,7 @@ export const createClient = async (
   debug: boolean,
   useExperimentalApiHeader = false,
 ): Promise<{ client: HttpClient; baseUrl: string }> => {
-  const client = await createAtlassianClient(connection, {
+  const client = await createAtlassianClient<HttpClient>(connection, {
     keys: CONNECTION_KEYS,
     apiPath: API_PATH,
     debug,
@@ -38,7 +39,10 @@ export const createOpsManagementClient = async (
   debug: boolean,
 ): Promise<{ client: HttpClient; baseUrl: string }> => {
   const cloudId = await resolveAtlassianCloudId(connection);
-  const baseUrl = `https://${OPS_API_HOST}${OPS_API_PATH_PREFIX}/${cloudId}`;
+  const baseUrl =
+    connection.key === CONNECTION_KEYS.basic
+      ? `https://${OPS_API_HOST}${OPS_API_PATH_PREFIX}/${cloudId}`
+      : `https://${OPS_API_HOST}${OPS_API_OAUTH2_SITE_PREFIX}/${cloudId}${OPS_API_PATH_PREFIX}`;
   const client = createHttpClient({
     baseUrl,
     headers: {

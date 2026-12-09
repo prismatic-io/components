@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createOpsEventsClient } from "../../client";
 import { acknowledgeIntegrationAlertExamplePayload } from "../../examplePayloads";
 import { acknowledgeIntegrationAlertInputs } from "../../inputs";
+import { acknowledgeIntegrationAlertOutputSchema } from "../../outputSchemas";
 
 export const acknowledgeIntegrationAlert = action({
   display: {
@@ -10,6 +11,11 @@ export const acknowledgeIntegrationAlert = action({
       "Acknowledges an alert via the integration API. Returns an asynchronous request ID.",
   },
   inputs: acknowledgeIntegrationAlertInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: acknowledgeIntegrationAlertOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -35,5 +41,6 @@ export const acknowledgeIntegrationAlert = action({
     );
     return { data };
   },
+  examplePerform: async () => acknowledgeIntegrationAlertExamplePayload,
   examplePayload: acknowledgeIntegrationAlertExamplePayload,
 });

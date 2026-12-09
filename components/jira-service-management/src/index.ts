@@ -13,7 +13,7 @@ export default component({
   display: {
     label: "Jira Service Management",
     description:
-      "Interact with the Jira Service Management API to manage service requests, issues, request types, queues, and approvals.",
+      "Interact with the Jira Service Management API to manage service requests, issues, request types, queues, and approvals, and react to new service requests and Ops alerts with polling triggers.",
     iconPath: "icon.png",
     category: "Application Connectors",
   },

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createAssetsClient } from "../../../client";
 import { searchAssetObjectsExamplePayload } from "../../../examplePayloads";
 import { searchAssetObjectsInputs } from "../../../inputs";
+import { searchAssetObjectsOutputSchema } from "../../../outputSchemas";
 
 export const searchAssetObjects = action({
   display: {
@@ -10,6 +11,11 @@ export const searchAssetObjects = action({
       "Searches Assets/CMDB objects using AQL (Asset Query Language).",
   },
   inputs: searchAssetObjectsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: searchAssetObjectsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, assetQL, assetIncludeAttributes, assetPagination },
@@ -32,5 +38,6 @@ export const searchAssetObjects = action({
     );
     return { data };
   },
+  examplePerform: async () => searchAssetObjectsExamplePayload,
   examplePayload: searchAssetObjectsExamplePayload,
 });

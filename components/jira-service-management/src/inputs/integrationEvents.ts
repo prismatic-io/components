@@ -1,4 +1,5 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
+import { ALERT_PRIORITY_OPTIONS } from "../constants";
 import { toOptionalArray, toOptionalObject, toOptionalString } from "../util";
 import { connection } from "./common";
 
@@ -132,13 +133,7 @@ const alertPriority = input({
   type: "string",
   required: false,
   default: "P3",
-  model: [
-    { label: "P1 — Critical", value: "P1" },
-    { label: "P2 — High", value: "P2" },
-    { label: "P3 — Moderate", value: "P3" },
-    { label: "P4 — Low", value: "P4" },
-    { label: "P5 — Informational", value: "P5" },
-  ],
+  model: ALERT_PRIORITY_OPTIONS,
   comments: "Priority level of the alert. Defaults to P3.",
   clean: toOptionalString,
 });

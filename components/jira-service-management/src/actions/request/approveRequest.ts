@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { approveRequestExamplePayload } from "../../examplePayloads";
 import { approveRequestInputs } from "../../inputs";
+import { approveRequestOutputSchema } from "../../outputSchemas";
 
 export const approveRequest = action({
   display: {
@@ -10,6 +11,11 @@ export const approveRequest = action({
       "Approves or declines a pending approval on a service request.",
   },
   inputs: approveRequestInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: approveRequestOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     context,
     { connection, issueIdOrKey, approvalId, approvalDecision },
@@ -21,5 +27,6 @@ export const approveRequest = action({
     );
     return { data };
   },
+  examplePerform: async () => approveRequestExamplePayload,
   examplePayload: approveRequestExamplePayload,
 });

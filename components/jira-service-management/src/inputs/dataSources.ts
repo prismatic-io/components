@@ -1,19 +1,19 @@
-import { input, util } from "@prismatic-io/spectral";
-import { connection, issueIdOrKey, serviceDeskId } from "./common";
+import {
+  assetSchemaId,
+  connection,
+  issueIdOrKey,
+  serviceDeskId,
+} from "./common";
 
 const serviceDeskIdNoDs = { ...serviceDeskId, dataSource: undefined };
 const issueIdOrKeyNoDs = { ...issueIdOrKey, dataSource: undefined };
 
-const assetSchemaIdNoDs = input({
-  label: "Schema ID",
-  type: "string",
-  required: true,
+const assetSchemaIdNoDs = {
+  ...assetSchemaId,
+  dataSource: undefined,
   comments:
     "ID of the Assets object schema whose object types should be listed.",
-  placeholder: "Enter schema ID",
-  example: "1",
-  clean: util.types.toString,
-});
+};
 
 export const selectServiceDeskInputs = {
   connection,
