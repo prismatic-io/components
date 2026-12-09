@@ -4,7 +4,7 @@ export const imapConnection = onPremConnection({
   key: "imap",
   display: {
     label: "IMAP Connection",
-    description: "Provide the details of the IMAP server.",
+    description: "Authenticate using an IMAP username and password.",
   },
   inputs: {
     host: {
@@ -14,7 +14,8 @@ export const imapConnection = onPremConnection({
       required: true,
       clean: (param: unknown) => util.types.toString(param) || undefined,
       shown: true,
-      comments: "Provide the host address for the desired IMAP server.",
+      comments:
+        "The hostname of the IMAP server, without a protocol, such as imap.gmail.com. The email provider lists it in its IMAP settings.",
       example: "imap.example.com",
       onPremControlled: true,
     },
@@ -25,7 +26,8 @@ export const imapConnection = onPremConnection({
       required: true,
       clean: (param: unknown) => util.types.toNumber(param) || undefined,
       shown: true,
-      comments: "Provide the port for the desired IMAP server.",
+      comments:
+        "The port of the IMAP server: usually 993 for a secure connection, or 143 otherwise. The email provider lists it in its IMAP settings.",
       example: "993",
       default: "993",
       onPremControlled: true,
@@ -58,7 +60,7 @@ export const imapConnection = onPremConnection({
       shown: true,
       clean: (param: unknown) => util.types.toString(param) || undefined,
       comments:
-        "Provide the password for the given user. This value is required if secured is set to true.",
+        "Provide the password for the given user, or an app password if the server requires one. Leave it blank only for a server that authenticates the connection itself (PREAUTH).",
       example: "examplePassword",
     },
     minVersion: {

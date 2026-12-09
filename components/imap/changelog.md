@@ -1,5 +1,16 @@
 ## Changelog
 
+### 2026-12-09
+
+Fixed several actions reporting success when the IMAP server refused or dropped a change, and fields returned as empty objects:
+- Fixed **Add Flags**, **Set Flags**, and **Remove Flags From Message** reporting success when the server refused the change or silently dropped a flag; they now fail with an error naming the flags that are not valid IMAP flags (such as `two words` or `\Recent`) or, on **Add Flags** and **Set Flags**, that the mailbox does not store
+- Updated the **Flags** input to trim each flag and ignore blank entries; a **Flags** value with no flag in it now fails before connecting
+- Fixed **Delete Message**, **Search / List Mailbox Messages**, and **Append Message** returning `false` as a successful result when the server refused the request; they now fail with an error
+- Updated **Delete Message** to refuse a **Message UID** containing `*`, such as `1:*`, so one value can no longer delete every message in the mailbox; single UIDs, lists, and closed ranges are still accepted
+- Updated **Search / List Mailbox Messages** to fail when **Filter Options** is not a JSON object, instead of running a wider search than configured
+- Fixed **List Mailboxes** returning each mailbox's `flags` as an empty object; it now returns an array of flag names
+- Fixed **Download Message** returning each attachment's `headers` as an empty object; it now returns the attachment's headers
+
 ### 2026-12-02
 
 Added output schemas and inline action calling, and fixed defects in several actions and the **New Emails** polling trigger:

@@ -1,6 +1,12 @@
 import { describe, expect, test } from "vitest";
-import { searchMailboxInputs } from "./actions";
-import { content, flags, mailbox, messageIndex, path, range } from "./common";
+import { mailbox, path } from "./common";
+import {
+  content,
+  flags,
+  messageIndex,
+  range,
+  searchMailboxInputs,
+} from "./messages";
 import { newEmailsPollingTriggerInputs } from "./triggers";
 
 describe("optional string inputs cleaned with toOptionalString", () => {
@@ -9,11 +15,14 @@ describe("optional string inputs cleaned with toOptionalString", () => {
   test.each([
     ["from", from.clean],
     ["to", to.clean],
-  ])("%s keeps a value and turns an empty one into undefined", (_name, clean) => {
-    expect(clean("sender@example.com")).toBe("sender@example.com");
-    expect(clean("")).toBeUndefined();
-    expect(clean(undefined)).toBeUndefined();
-  });
+  ])(
+    "%s keeps a value and turns an empty one into undefined",
+    (_name, clean) => {
+      expect(clean("sender@example.com")).toBe("sender@example.com");
+      expect(clean("")).toBeUndefined();
+      expect(clean(undefined)).toBeUndefined();
+    },
+  );
 });
 
 describe("string inputs cleaned with util.types.toString", () => {
@@ -79,6 +88,7 @@ describe("flags clean", () => {
   test("casts a non-array value without validating it", () => {
     expect(flags.clean("\\Seen")).toBe("\\Seen");
     expect(flags.clean(["", "\\Seen"])).toEqual(["", "\\Seen"]);
+    expect(flags.clean([])).toEqual([]);
     expect(flags.clean(undefined)).toBeUndefined();
   });
 });
@@ -102,14 +112,17 @@ describe("trigger boolean inputs cleaned with util.types.toBool", () => {
   test.each([
     ["fetchContent", fetchContent.clean],
     ["markAsRead", markAsRead.clean],
-  ])("%s converts boolean strings and defaults empty to false", (_name, clean) => {
-    expect(clean("true")).toBe(true);
-    expect(clean(true)).toBe(true);
-    expect(clean("false")).toBe(false);
-    expect(clean(false)).toBe(false);
-    expect(clean("")).toBe(false);
-    expect(clean(undefined)).toBe(false);
-  });
+  ])(
+    "%s converts boolean strings and defaults empty to false",
+    (_name, clean) => {
+      expect(clean("true")).toBe(true);
+      expect(clean(true)).toBe(true);
+      expect(clean("false")).toBe(false);
+      expect(clean(false)).toBe(false);
+      expect(clean("")).toBe(false);
+      expect(clean(undefined)).toBe(false);
+    },
+  );
 
   test.each([
     ["fetchContent", fetchContent.clean],

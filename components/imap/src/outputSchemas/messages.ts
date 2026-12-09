@@ -7,7 +7,7 @@ export const setFlagsOutputSchema = { type: "boolean" as const };
 export const deleteMessageOutputSchema = { type: "boolean" as const };
 
 export const appendMessageOutputSchema = {
-  type: ["object", "boolean"],
+  type: "object",
   properties: {
     destination: { type: "string" },
     uidValidity: { type: "string" },
@@ -29,7 +29,7 @@ export const copyMessageOutputSchema = {
 };
 
 export const searchMailboxOutputSchema = {
-  type: ["array", "boolean", "null"],
+  type: "array",
   items: { type: "number" },
 };
 

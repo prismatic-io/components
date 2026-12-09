@@ -1,5 +1,5 @@
 import { connection } from "./common";
 
-export const listMailboxesDataSourceInputs = {
+export const selectMailboxInputs = {
   connection,
 };

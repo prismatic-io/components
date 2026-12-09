@@ -2,7 +2,7 @@ import { pollingTrigger } from "@prismatic-io/spectral";
 import { createClient } from "../client";
 import { DEFAULT_BATCH_SIZE } from "../constants";
 import { newEmailsPollingTriggerExamplePayload } from "../examplePayloads";
-import { newEmailsPollingTriggerInputs } from "../inputs/triggers";
+import { newEmailsPollingTriggerInputs } from "../inputs";
 import type {
   ImapChangesObject,
   ImapPollingState,

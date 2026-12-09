@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-imap",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -45,7 +45,7 @@
     "mailparser": "3.15.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
+    "@biomejs/biome": "2.6.5",
     "@types/node": "^26.6.4",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",

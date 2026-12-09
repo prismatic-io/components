@@ -12,57 +12,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     error: (error: unknown) => unknown;
   };
   actions: {
-    listMailboxes: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: ({
-        path: string;
-        pathAsListed: string;
-        parent: string[];
-        parentPath: string;
-        flags: Set<string>;
-        delimiter: string;
-        listed: boolean;
-        name: string;
-        subscribed: boolean;
-        specialUse?: undefined;
-      } | {
-        path: string;
-        pathAsListed: string;
-        parent: string[];
-        parentPath: string;
-        flags: Set<string>;
-        delimiter: string;
-        listed: boolean;
-        specialUse: string;
-        name: string;
-        subscribed: boolean;
-      })[];
-    }>;
-    getStatus: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      mailbox: {
-        label: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
     addFlags: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
@@ -109,10 +58,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       mailbox: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
@@ -182,28 +131,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         destination: string;
       };
     }>;
-    createMailbox: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      path: {
-        comments: string;
-        label: string;
-        type: "string";
-        required: true;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        path: string;
-        created: boolean;
-      };
-    }>;
     deleteMessage: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
@@ -221,11 +148,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       messageIndex: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
         example: string;
-        comments: string;
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -318,37 +245,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: boolean;
     }>;
-    renameMailbox: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      path: {
-        comments: string;
-        label: string;
-        type: "string";
-        required: true;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      newPath: {
-        label: string;
-        comments: string;
-        type: "string";
-        required: true;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        path: string;
-        newPath: string;
-      };
-    }>;
     searchMailbox: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
@@ -407,7 +303,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => object | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: false | number[] | undefined;
+      data: number[];
     }>;
     setFlags: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -446,6 +342,110 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: boolean;
+    }>;
+    createMailbox: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      path: {
+        comments: string;
+        label: string;
+        type: "string";
+        required: true;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        path: string;
+        created: boolean;
+      };
+    }>;
+    getStatus: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      mailbox: {
+        label: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listMailboxes: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: ({
+        path: string;
+        pathAsListed: string;
+        parent: string[];
+        parentPath: string;
+        flags: string[];
+        delimiter: string;
+        listed: boolean;
+        name: string;
+        subscribed: boolean;
+        specialUse?: undefined;
+      } | {
+        path: string;
+        pathAsListed: string;
+        parent: string[];
+        parentPath: string;
+        flags: string[];
+        delimiter: string;
+        listed: boolean;
+        specialUse: string;
+        name: string;
+        subscribed: boolean;
+      })[];
+    }>;
+    renameMailbox: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      path: {
+        comments: string;
+        label: string;
+        type: "string";
+        required: true;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      newPath: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: true;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        path: string;
+        newPath: string;
+      };
     }>;
   };
   triggers: {

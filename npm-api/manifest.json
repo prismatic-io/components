@@ -475,8 +475,8 @@
   },
   "imap": {
     "name": "@prismatic-io/components-imap",
-    "version": "0.4.0",
-    "build": "18be31a79cdafddfbd8036cee468564153daf1fd6d334b74e0f721f2598c4eb4",
+    "version": "0.5.0",
+    "build": "2d4006f0a3f4bb0d170ec351a903750db7c2fb7e4dd5518b73687a06877d5339",
     "spectral": "^10.39.3"
   },
   "intercom": {

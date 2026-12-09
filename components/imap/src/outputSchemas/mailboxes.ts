@@ -23,7 +23,7 @@ const mailboxListEntrySchema = {
     delimiter: { type: "string" },
     parent: { type: "array", items: { type: "string" } },
     parentPath: { type: "string" },
-    flags: { type: "object" },
+    flags: { type: "array", items: { type: "string" } },
     specialUse: { type: "string" },
     specialUseSource: { type: "string", enum: ["user", "extension", "name"] },
     listed: { type: "boolean" },

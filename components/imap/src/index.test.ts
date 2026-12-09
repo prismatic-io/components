@@ -1,15 +1,15 @@
-import { listMailboxes } from "./actions/listMailboxes";
-import { getStatus } from "./actions/getStatus";
-import { addFlags } from "./actions/addFlags";
-import { appendMessage } from "./actions/appendMessage";
-import { copyMessage } from "./actions/copyMessage";
-import { createMailbox } from "./actions/createMailbox";
-import { deleteMessage } from "./actions/deleteMessage";
-import { downloadMessage } from "./actions/downloadMessage";
-import { removeFlags } from "./actions/removeFlags";
-import { renameMailbox } from "./actions/renameMailbox";
-import { searchMailbox } from "./actions/searchMailbox";
-import { setFlags } from "./actions/setFlags";
+import { listMailboxes } from "./actions/mailboxes/listMailboxes";
+import { getStatus } from "./actions/mailboxes/getStatus";
+import { addFlags } from "./actions/messages/addFlags";
+import { appendMessage } from "./actions/messages/appendMessage";
+import { copyMessage } from "./actions/messages/copyMessage";
+import { createMailbox } from "./actions/mailboxes/createMailbox";
+import { deleteMessage } from "./actions/messages/deleteMessage";
+import { downloadMessage } from "./actions/messages/downloadMessage";
+import { removeFlags } from "./actions/messages/removeFlags";
+import { renameMailbox } from "./actions/mailboxes/renameMailbox";
+import { searchMailbox } from "./actions/messages/searchMailbox";
+import { setFlags } from "./actions/messages/setFlags";
 
 import { imapConnection } from "./connections";
 import { invoke, createConnection } from "@prismatic-io/spectral/testing";

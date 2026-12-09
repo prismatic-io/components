@@ -1,3 +1,3 @@
-import { listMailboxes } from "./listMailboxes";
+import { selectMailbox } from "./selectMailbox";
 
-export default { listMailboxes };
+export default { listMailboxes: selectMailbox };
