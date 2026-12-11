@@ -1,0 +1,30 @@
+To authenticate with Cisco Catalyst Center, a username, a password, and the appliance's base URL are required. The component exchanges those credentials for a session token that is valid for one hour, and refreshes it automatically.
+
+#### Prerequisites
+
+- A reachable Cisco Catalyst Center (formerly Cisco DNA Center) appliance
+- A Catalyst Center user account whose role grants API access. `OBSERVER-ROLE` is sufficient for the read actions; write actions such as adding a device, creating a site, or deploying a template require `NETWORK-ADMIN-ROLE` or `SUPER-ADMIN-ROLE`
+- Network access from the platform to the appliance over HTTPS, or an on-prem agent inside the appliance's private network (see On-Prem Connections below)
+
+#### Setup Steps
+
+1. Log in to the Catalyst Center web UI and confirm the intended account can sign in
+2. Note the address used to reach the UI. That same address is the API base URL, for example `https://catalyst.example.com`
+3. Confirm the account's role under **System > Users & Roles**. Choose the least privileged role that covers the actions the integration uses
+4. Check whether the appliance presents a certificate the environment trusts. Catalyst Center appliances commonly ship with a self-signed certificate
+
+#### Configure the Connection
+
+- Enter the **Base URL** of the appliance, without a trailing path
+- Enter the **Username** and **Password** of the Catalyst Center account
+- Turn on **Ignore SSL Errors** only if the appliance presents a certificate that cannot be verified. Leaving it off is strongly preferred, because disabling verification removes protection against an intercepted connection. The better fix is to install a trusted certificate on the appliance
+
+### On-Prem Connections
+
+To reach a Catalyst Center appliance on a private network, route this connection through the on-prem agent. The agent runs inside the network and makes only outbound connections (ports 22 and 443), so no inbound firewall ports need to be opened and the appliance does not need to be exposed to the internet.
+
+1. Install the on-prem agent on a machine with Docker inside the private network that can reach the appliance. Set **APP_HOST** to the appliance's hostname or IP address and **APP_PORT** to its HTTPS port (usually `443`). `localhost` and `127.0.0.1` refer to the agent's own container, so for a service on the same machine use `host.docker.internal`
+2. In the integration's config wizard, open this connection and select **Allow On-Prem Connections**
+3. When configuring the instance, turn on **Use On-Prem Connection** and select the on-prem agent's connection
+4. Enter the appliance's own address in **Base URL**, such as `https://catalyst.internal.example.com`, not the agent's address. Requests travel through the agent, but the TLS certificate is validated against this URL's hostname
+5. If the appliance's certificate cannot be verified, for example because it is self-signed, turn on **Ignore SSL Errors**. It applies through the agent exactly as it does on a direct connection

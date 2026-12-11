@@ -1,0 +1,33 @@
+:::note[Beta Component]
+This component is a work in progress and has not yet been verified against a live Cisco Catalyst Center account. It was built to current component standards and tested against mocked API responses to deliver the highest quality possible without live access. Beta components may receive changes that are not backwards compatible, so review the component changelog before upgrading to a new version. Feedback on functionality, and confirmation that actions work against a live account, is encouraged.
+:::
+
+[Cisco Catalyst Center](https://developer.cisco.com/docs/catalyst-center/) (formerly Cisco DNA Center) is a network management and automation platform for enterprise networks, providing device inventory, site hierarchy, configuration templates, and assurance monitoring.
+This component allows managing the device inventory, site hierarchy, tags, discovery jobs, and configuration templates, and reading client, network, and assurance health through the Catalyst Center Intent API.
+
+#### API Documentation
+
+This component was built using the following API references:
+
+- [Catalyst Center Platform APIs](https://developer.cisco.com/docs/catalyst-center/) for the Intent API surface
+- [Authentication](https://developer.cisco.com/docs/catalyst-center/authentication/) for the token exchange flow
+- [Asynchronous APIs](https://developer.cisco.com/docs/catalyst-center/asynchronous-api/) for the task-based response pattern
+
+#### Working With Asynchronous Operations
+
+Most write operations in Catalyst Center are asynchronous. Cisco is explicit that an accepted request does not mean the work succeeded, so a flow that treats the write action's response as the outcome will report success for operations that actually failed.
+
+Resolve the outcome with the matching status action:
+
+| Operation | Returns | Resolve with |
+| --- | --- | --- |
+| Add, delete, or resync a device; start or delete a discovery; create a tag; add tag members; run read-only commands | A task ID | **Get Task** |
+| Create a site, delete a site, assign devices to a site | An execution ID | **Get Execution Status** |
+| Deploy a template | A deployment ID | **Get Template Deployment Status** |
+| Initiate a path trace | A flow analysis ID | **Get Path Trace** |
+
+A task is finished once `endTime` is present. `isError` then reports whether it succeeded, and `failureReason` carries the cause when it did not.
+
+#### Pagination
+
+List actions expose **Fetch All** alongside **Offset** and **Limit**. Catalyst Center numbers records from 1 rather than 0, so the first record sits at offset 1. Most inventory endpoints accept a limit up to 500, but **Get Site Health** caps its limit at 50 and accepts only page-boundary offsets, meaning a multiple of the limit plus one.

@@ -1,0 +1,96 @@
+This trigger polls Cisco Catalyst Center for assurance issues that first occurred since the previous run.
+
+#### How It Works
+
+1. The trigger runs on the configured schedule
+2. It reads every page of the assurance issue list (`GET /dna/data/api/v1/assuranceIssues`) for the window between its cursor and now, filtered by the **Site ID**, **Priority** and **Issue Status** inputs when they are set
+3. An issue is emitted when its first occurrence falls inside the window. An issue that first occurred earlier and only recurred during the window is not emitted, so the trigger reports new issues rather than repeats
+4. The latest first occurrence observed is stored as the cursor for the next run
+
+**Initial sync**
+
+An initial sync seeds the flow with the issues that already exist. Set **Look-back Date** and the first recurrence reads every issue that first occurred on or after that date, emitting each one once. It ignores no inputs: **Site ID**, **Priority** and **Issue Status** decide which issues Catalyst Center returns rather than which ones the trigger emits, so the sync covers exactly the issues later recurrences would. Leave **Look-back Date** empty and the first recurrence reads only the 15-minute overlap described under Late Issues and Duplicates.
+
+Each recurrence's window ends at the moment it runs, and the cursor advances to the latest first occurrence the window returned, or with batching on to the latest one emitted, so the next recurrence resumes from there and nothing is lost. A recurrence that finds nothing new moves the cursor as described under Late Issues and Duplicates. No field in the payload marks the end of the sync. With batching off, the sync finishes in one recurrence. With batching on, a recurrence emits at most 1,000 issues, earliest first, and a larger backlog drains over several recurrences. Either way, a window of 25,000 issues or more fails that recurrence without moving the cursor, so no issue is skipped. Set a later Look-back Date to narrow the first window.
+
+**Site ID**, **Priority** and **Issue Status** apply to the sync and to every later recurrence.
+
+**Batching**
+
+Batching is enabled per flow on this trigger: each changed record is dispatched as its own
+execution, or grouped by the configured batch size. Batch size and batch concurrency can both be
+overridden per instance. Raising concurrency increases the request volume sent to Cisco Catalyst Center.
+
+To turn it on, select the flow's trigger, open the **Flow control** tab, and switch on **Enable
+Batching**. Under **Batch Size**, keep **Trigger default** or choose **Custom batch size**.
+**Batch Concurrency** is optional; leave it blank for no batch-level limit.
+
+With batching off, a downstream step reads the issue array from `payload.body.data`. With batching on, the trigger resolver replaces that array with individual items, each shaped `{ changeType, record }` where the issue itself sits under `record`, so `payload.body.data` no longer holds the array a step was reading. Any step reading the unbatched shape must be updated before batching is enabled. Because batching is enabled per flow, the change is scoped to that flow rather than to the component or to other flows using the same trigger.
+
+#### Requirements
+
+- The assurance issue list endpoint is part of the Data API documented from Catalyst Center 2.3.7. An appliance that does not serve it returns an error on the first run
+- Catalyst Center appliances usually present a self-signed certificate, which the connection rejects unless **Ignore SSL Errors** is enabled
+- The assurance issue list is rate limited to 50 requests per minute, and each page of 25 issues is one request. Each recurrence reads every issue in its window, so a window of more than about 1,250 issues, from a distant **Look-back Date** or a burst of new issues, can reach the limit whether batching is on or off. The trigger then waits a minute and retries the refused page, up to 3 times, so a large window usually makes a recurrence slower. A page still refused after the 3 retries fails the recurrence, and so does a window too large to read within the execution time limit. A recurrence saves its cursor only when it completes, so the next one starts again from the same point, and a first run that fails this way fails on every recurrence. Batching caps how many issues a recurrence emits, not how many it reads, and a later recurrence reads the issues not yet emitted again. A later **Look-back Date** keeps the first window small
+- A recurrence signs in once and keeps that session for its whole run. Catalyst Center sessions last one hour and a session is reused for up to 50 minutes, so a recurrence slowed by rate-limit retries can outlast its session and fail with a 401 error. The next recurrence signs in again
+
+#### Late Issues and Duplicates
+
+Catalyst Center can index an issue some time after it first occurs. Each run therefore reaches 15 minutes further back than its cursor, so an issue indexed up to 15 minutes late is still picked up. Issues in that overlap would otherwise be read twice, so the trigger remembers the IDs it has already emitted inside it and emits each issue once. An issue indexed more than 15 minutes after its first occurrence is not emitted.
+
+When a run finds no new issue, including when its window holds only issues already emitted, the cursor moves to at least 15 minutes before that run, so a quiet site does not make each window longer than the last.
+
+#### Returned Data
+
+With batching on, each execution receives one item, or a slice of items, in place of the array. Every item carries the issue under `record` alongside a `changeType` describing how it changed.
+
+<details>
+<summary>Example Batched Item (batching on)</summary>
+
+```json
+{
+  "changeType": "created",
+  "record": {
+    "issueId": "d0e1f2a3-b4c5-4678-9d0e-1f2a3b4c5d6e",
+    "name": "Interface GigabitEthernet1/0/1 is Down on Network Device 10.10.20.51",
+    "priority": "P2",
+    "severity": "HIGH",
+    "status": "active",
+    "category": "Connectivity",
+    "entityType": "network_device",
+    "entityId": "1f4b5c6d-7e8f-4a0b-9c1d-2e3f4a5b6c7d",
+    "siteId": "a1b2c3d4-e5f6-4708-9a0b-1c2d3e4f5a6b",
+    "siteName": "Building 24",
+    "firstOccurredTime": 1735689600000,
+    "mostRecentOccurredTime": 1735689600000
+  }
+}
+```
+
+</details>
+
+With batching off, new issues are available as an array at `payload.body.data`. When a run finds nothing, the trigger reports no changes and the flow does not execute.
+
+<details>
+<summary>Example Issue (batching off)</summary>
+
+```json
+{
+  "issueId": "d0e1f2a3-b4c5-4678-9d0e-1f2a3b4c5d6e",
+  "name": "Interface GigabitEthernet1/0/1 is Down on Network Device 10.10.20.51",
+  "priority": "P2",
+  "severity": "HIGH",
+  "status": "active",
+  "category": "Connectivity",
+  "entityType": "network_device",
+  "entityId": "1f4b5c6d-7e8f-4a0b-9c1d-2e3f4a5b6c7d",
+  "siteId": "a1b2c3d4-e5f6-4708-9a0b-1c2d3e4f5a6b",
+  "siteName": "Building 24",
+  "firstOccurredTime": 1735689600000,
+  "mostRecentOccurredTime": 1735689600000
+}
+```
+
+</details>
+
+Fields shown are representative. The full response object includes additional properties.

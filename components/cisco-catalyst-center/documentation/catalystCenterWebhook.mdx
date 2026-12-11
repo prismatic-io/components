@@ -1,0 +1,53 @@
+This trigger receives events pushed from [Cisco Catalyst Center](https://developer.cisco.com/docs/catalyst-center/) to the flow's webhook URL.
+
+#### How It Works
+
+1. Deploy the integration and copy the flow's webhook URL
+2. In Catalyst Center, create a webhook destination pointing at that URL, then subscribe the relevant events to it
+3. Catalyst Center posts each matching event to the flow as it occurs
+
+#### Configuring Catalyst Center
+
+Catalyst Center registers webhooks in two steps, both under **Platform > Developer Toolkit > Event Notifications**:
+
+1. **Create the destination.** Add a REST endpoint whose URL is the flow's webhook URL. This is also where custom headers are configured
+2. **Create the subscription.** Add a notification that binds the selected events to that destination
+
+#### Authenticating Requests
+
+Catalyst Center does **not** sign webhook payloads. There is no HMAC or signature header to verify, so a request cannot be cryptographically proven to have come from the appliance. The available protection is a shared secret sent on a custom header.
+
+Set a custom header on the webhook destination in Catalyst Center, then enter the same header name and value in this trigger's **Secret Header Name** and **Secret Value** inputs. The trigger compares the incoming value against the configured one and rejects any request that does not match.
+
+Leaving **Secret Value** blank accepts every request that reaches the URL. Do that only when the webhook URL is protected some other way, such as by network controls in front of the webhook endpoint.
+
+#### Returned Data
+
+The event record is available at `payload.body.data`. Catalyst Center's delivered body is not covered by its public API reference, so the record below reflects the event record shape rather than a captured delivery. Confirm the fields the flow depends on against a real event from the appliance before relying on them.
+
+<details>
+<summary>Example Event Record</summary>
+
+```json
+{
+  "version": "1.0.0",
+  "instanceId": "e1f2a3b4-c5d6-4789-8e0f-1a2b3c4d5e6f",
+  "eventId": "NETWORK-NON-FABRIC_WIRED-1-251",
+  "name": "Interface Down",
+  "namespace": "ASSURANCE",
+  "type": "NETWORK",
+  "category": "ALERT",
+  "severity": 2,
+  "timestamp": 1735689600000,
+  "source": "EXTERNAL",
+  "network": { "siteHierarchy": "Global/San Jose/Building 24" },
+  "details": {
+    "Device": "10.10.20.51",
+    "Type": "Network Device",
+    "Assurance_Issue_Priority": "P2",
+    "Assurance_Issue_Status": "active"
+  }
+}
+```
+
+</details>

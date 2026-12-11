@@ -227,6 +227,13 @@
     "build": "1ebac83d820fb84d1c7b8ce5840372257dbfa56f8f8088a97866b2c5f705caf5",
     "spectral": "^10.39.1"
   },
+  "cisco-catalyst-center": {
+    "name": "@prismatic-io/components-cisco-catalyst-center",
+    "version": "0.1.0",
+    "build": "7837aac106c0d5e535f8754a51d98c3f67818e48f99e0c6c54c896541db5b4da",
+    "spectral": "^10.39.3",
+    "firstVersionedAt": "2026-12-11T20:30:08.828Z"
+  },
   "click-up": {
     "name": "@prismatic-io/components-click-up",
     "version": "0.4.0",

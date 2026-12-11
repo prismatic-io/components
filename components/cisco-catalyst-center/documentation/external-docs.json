@@ -1,0 +1,14 @@
+[
+  {
+    "label": "API Docs",
+    "href": "https://developer.cisco.com/docs/catalyst-center/"
+  },
+  {
+    "label": "API Docs (Authentication)",
+    "href": "https://developer.cisco.com/docs/catalyst-center/authentication/"
+  },
+  {
+    "label": "API Docs (Asynchronous APIs)",
+    "href": "https://developer.cisco.com/docs/catalyst-center/asynchronous-api/"
+  }
+]
