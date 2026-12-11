@@ -36,6 +36,7 @@ const folderId = input({
     "The unique identifier of the folder in which the board will be created.",
   placeholder: "Enter Folder ID",
   example: "9876543",
+  dataSource: "selectFolder",
   clean: toOptionalNumber,
 });
 
@@ -50,7 +51,7 @@ const templateId = input({
   clean: toOptionalNumber,
 });
 
-const workspaceId = input({
+export const workspaceId = input({
   label: "Workspace ID",
   type: "string",
   required: false,
@@ -58,6 +59,7 @@ const workspaceId = input({
     "The unique identifier of the workspace where the board will be created.",
   placeholder: "Enter Workspace ID",
   example: "5566778",
+  dataSource: "selectWorkspace",
   clean: toOptionalNumber,
 });
 
@@ -74,10 +76,10 @@ export const getBoardInputs = {
 
 export const createBoardInputs = {
   connection: connectionInput,
+  workspaceId,
   boardName,
   boardKind,
   folderId,
-  workspaceId,
   templateId,
 };
 

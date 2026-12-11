@@ -1,5 +1,13 @@
 ## Changelog
 
+### 2026-12-11
+
+Added OAuth 2.1 authentication and dropdowns for column, workspace and folder IDs:
+
+- Added the **OAuth 2.1** connection with PKCE support for monday apps that use OAuth 2.1
+- Updated the **OAuth 2.0** connection label to **OAuth 2.0 (Deprecated)** to distinguish it from the new **OAuth 2.1** connection
+- Added the **Select Column**, **Select Workspace** and **Select Folder** data sources, which provide dropdowns for the **Column ID** input on **Get Items By Column Value** and the **Workspace ID** and **Folder ID** inputs on **Create Board**
+
 ### 2026-12-02
 
 Updated the Monday.com component:

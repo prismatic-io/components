@@ -3,8 +3,9 @@ import { OAuth2Type, oauth2Connection } from "@prismatic-io/spectral";
 export const oauth = oauth2Connection({
   key: "oauth",
   display: {
-    label: "OAuth 2.0",
-    description: "Authenticate using OAuth 2.0.",
+    label: "OAuth 2.0 (Deprecated)",
+    description:
+      "Authenticate using OAuth 2.0. For monday apps that do not use OAuth 2.1.",
   },
   oauth2Type: OAuth2Type.AuthorizationCode,
   inputs: {

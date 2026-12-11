@@ -9,6 +9,7 @@ const columnId = input({
   comments:
     "The ID of the column to filter by. For possible values see the [Monday.com column types reference](https://developer.monday.com/api-reference/reference/column-types-reference#supported-columns).",
   placeholder: "Enter Column ID",
+  dataSource: "selectColumn",
   clean: util.types.toString,
 });
 

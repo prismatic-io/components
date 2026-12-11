@@ -92,17 +92,15 @@ describe("verifyMondayJwt", () => {
     ).toThrow("signature does not match");
   });
 
-  it.each([
-    "none",
-    "HS512",
-    "RS256",
-    "constructor",
-  ])("rejects the %s algorithm", (alg) => {
-    const token = sign({ exp: NOW + 300 }, { alg });
-    expect(() => verifyMondayJwt(token, SECRET, NOW)).toThrow(
-      "the JWT algorithm is not allowed",
-    );
-  });
+  it.each(["none", "HS512", "RS256", "constructor"])(
+    "rejects the %s algorithm",
+    (alg) => {
+      const token = sign({ exp: NOW + 300 }, { alg });
+      expect(() => verifyMondayJwt(token, SECRET, NOW)).toThrow(
+        "the JWT algorithm is not allowed",
+      );
+    },
+  );
 
   it("never echoes the token's algorithm in its error", () => {
     const alg = `HS256\nINFO forged log line ${"x".repeat(1000)}`;

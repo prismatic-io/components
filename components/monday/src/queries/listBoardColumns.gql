@@ -1,0 +1,9 @@
+query ListBoardColumns($ids: [ID!]) {
+  boards(ids: $ids) {
+    columns {
+      id
+      title
+      type
+    }
+  }
+}

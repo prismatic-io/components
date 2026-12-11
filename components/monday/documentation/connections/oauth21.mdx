@@ -1,0 +1,23 @@
+Use this connection if the app uses OAuth 2.1. To check, open **OAuth & Permissions** in the Developer Center and go to the **Scopes** tab: if it reads "New monday.com apps use OAuth 2.1", or if the **New OAuth flow** toggle is enabled, the app uses OAuth 2.1. Otherwise, use the **OAuth 2.0 (Deprecated)** connection.
+
+#### Prerequisites
+
+- A monday account with developer access
+- Access to the [monday Developer Center](https://developer.monday.com/)
+
+#### Setup Steps
+
+1. Navigate to the [monday Developer Center](https://developer.monday.com/apps/) and create a new app
+2. In the app, open **OAuth & Permissions** and configure the OAuth settings:
+   - Add <OauthCallbackUrl /> as the **Redirect URL**
+3. On the **Scopes** tab, select the OAuth scopes required for the integration
+4. Open **General settings** and copy the **Client ID** and **Client Secret** from the **App credentials** tab
+5. For scope reference, see [monday's OAuth documentation](https://developer.monday.com/apps/docs/oauth#permission-scopes)
+
+#### Configure the Connection
+
+Create a connection of type **OAuth 2.1** and enter:
+
+- **Client ID**: The Client ID from the monday app
+- **Client Secret**: The Client Secret from the monday app
+- **Scopes**: The OAuth permission scopes required for the integration (space-separated). Refer to [monday's OAuth documentation](https://developer.monday.com/apps/docs/oauth#permission-scopes) for available scopes

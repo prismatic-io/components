@@ -137,6 +137,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         comments: string;
         placeholder: string;
+        dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       columnValue: {
@@ -237,6 +238,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      workspaceId: {
+        label: string;
+        type: "string";
+        required: false;
+        comments: string;
+        placeholder: string;
+        example: string;
+        dataSource: string;
+        clean: (value: unknown) => number | undefined;
+      };
       boardName: {
         label: string;
         type: "string";
@@ -266,15 +277,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         placeholder: string;
         example: string;
-        clean: (value: unknown) => number | undefined;
-      };
-      workspaceId: {
-        label: string;
-        type: "string";
-        required: false;
-        comments: string;
-        placeholder: string;
-        example: string;
+        dataSource: string;
         clean: (value: unknown) => number | undefined;
       };
       templateId: {
@@ -455,6 +458,60 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").Inputs>;
   };
   connections: (import("@prismatic-io/spectral").KeyedConnection<{
+    key: "oauth21";
+    display: {
+      label: string;
+      description: string;
+    };
+    oauth2Type: import("@prismatic-io/spectral").OAuth2Type.AuthorizationCode;
+    oauth2PkceMethod: import("@prismatic-io/spectral").OAuth2PkceMethod.S256;
+    inputs: {
+      authorizeUrl: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: true;
+        shown: false;
+        comments: string;
+        default: string;
+      };
+      tokenUrl: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: true;
+        shown: false;
+        comments: string;
+        default: string;
+      };
+      scopes: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: false;
+        shown: true;
+        comments: string;
+        example: string;
+        default: string;
+      };
+      clientId: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: true;
+        shown: true;
+        comments: string;
+      };
+      clientSecret: {
+        label: string;
+        placeholder: string;
+        type: "password";
+        required: true;
+        shown: true;
+        comments: string;
+      };
+    };
+  }, "oauth21"> | import("@prismatic-io/spectral").KeyedConnection<{
     key: "oauth";
     display: {
       label: string;
@@ -534,6 +591,42 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
+    selectColumn: import("@prismatic-io/spectral").DataSourceDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      boardId: {
+        dataSource: undefined;
+        label: string;
+        type: "string";
+        required: true;
+        comments: string;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown, defaultValue?: number) => number;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
+    selectFolder: import("@prismatic-io/spectral").DataSourceDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      workspaceId: {
+        comments: string;
+        dataSource: undefined;
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
     selectWebhook: import("@prismatic-io/spectral").DataSourceDefinition<{
       connection: {
         label: string;
@@ -550,6 +643,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         clean: (value: unknown, defaultValue?: number) => number;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
+    selectWorkspace: import("@prismatic-io/spectral").DataSourceDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
   };

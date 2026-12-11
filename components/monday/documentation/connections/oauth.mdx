@@ -1,4 +1,6 @@
-To use OAuth 2.0 authentication with Monday, [register a Monday app](https://developer.monday.com/apps/docs/oauth) in the Monday developer portal.
+Use this connection if the app uses the legacy OAuth 2.0 flow. To check, open **OAuth & Permissions** in the Developer Center and go to the **Scopes** tab: if the **New OAuth flow** toggle is present and disabled, the app uses legacy OAuth 2.0. If the tab reads "New monday.com apps use OAuth 2.1" or the toggle is enabled, use the **OAuth 2.1** connection instead.
+
+To use OAuth 2.0 authentication with monday, [register a monday app](https://developer.monday.com/apps/docs/oauth) in the monday developer portal.
 
 #### Prerequisites
 
@@ -16,7 +18,7 @@ To use OAuth 2.0 authentication with Monday, [register a Monday app](https://dev
 
 #### Configure the Connection
 
-Create a connection of type **OAuth 2.0** and enter:
+Create a connection of type **OAuth 2.0 (Deprecated)** and enter:
 
 - **Client ID**: The Client ID from the Monday app
 - **Client Secret**: The Client Secret from the Monday app

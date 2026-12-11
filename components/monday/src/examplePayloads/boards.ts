@@ -79,3 +79,25 @@ export const selectBoardExamplePayload = {
     { label: "Engineering Backlog", key: "2924980810" },
   ],
 };
+
+export const selectColumnExamplePayload = {
+  result: [
+    { label: "Due Date (date)", key: "date4" },
+    { label: "Name (name)", key: "name" },
+    { label: "Status (status)", key: "status" },
+  ],
+};
+
+export const selectWorkspaceExamplePayload = {
+  result: [
+    { label: "Engineering", key: "5566778" },
+    { label: "Marketing", key: "5566779" },
+  ],
+};
+
+export const selectFolderExamplePayload = {
+  result: [
+    { label: "Campaigns (Marketing)", key: "9876544" },
+    { label: "Sprints (Engineering)", key: "9876543" },
+  ],
+};

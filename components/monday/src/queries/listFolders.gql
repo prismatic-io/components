@@ -1,0 +1,10 @@
+query ListFolders($page: Int!, $workspaceIds: [ID]) {
+  folders(limit: 100, page: $page, workspace_ids: $workspaceIds) {
+    id
+    name
+    workspace {
+      id
+      name
+    }
+  }
+}

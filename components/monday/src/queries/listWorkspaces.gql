@@ -1,0 +1,6 @@
+query ListWorkspaces($page: Int!) {
+  workspaces(limit: 100, page: $page) {
+    id
+    name
+  }
+}
