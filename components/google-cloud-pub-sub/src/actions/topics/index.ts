@@ -1,8 +1,9 @@
-import { createTopic, setTopicIamPolicy } from "./create";
-import { deleteTopic } from "./delete";
-import { getTopic } from "./get";
-import { listTopics } from "./list";
-import { updateTopic } from "./update";
+import { createTopic } from "./createTopic";
+import { deleteTopic } from "./deleteTopic";
+import { getTopic } from "./getTopic";
+import { listTopics } from "./listTopics";
+import { setTopicIamPolicy } from "./setTopicIamPolicy";
+import { updateTopic } from "./updateTopic";
 
 export default {
   createTopic,

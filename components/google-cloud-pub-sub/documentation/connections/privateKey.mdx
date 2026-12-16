@@ -1,0 +1,24 @@
+The Private Key connection authenticates requests to Google Cloud Pub/Sub as a Google Cloud service account, using the client email and private key from the service account's JSON key file. No user consent screen is involved, so this connection suits server-to-server integrations.
+
+#### Prerequisites
+
+- A Google Cloud project with the Cloud Pub/Sub API enabled
+- Permission in that project to create service accounts, grant IAM roles and create service account keys
+
+#### Setup Steps
+
+1. In the Google Cloud console, open **IAM & Admin** > **Service Accounts** and [create a service account](https://docs.cloud.google.com/iam/docs/service-accounts-create) in the project.
+2. Grant the service account the [Pub/Sub IAM roles](https://docs.cloud.google.com/pubsub/docs/access-control) the integration requires, such as **Pub/Sub Editor** to manage topics and subscriptions and to publish and consume messages, or **Pub/Sub Admin** for full access.
+3. Open the service account, select the **Keys** tab, click **Add key** > **Create new key**, select **JSON** and click **Create**. The JSON key file downloads once and cannot be downloaded again. See [Create and delete service account keys](https://docs.cloud.google.com/iam/docs/keys-create-delete).
+
+#### Configure the Connection
+
+Create a connection of type **Google Pub/Sub Private Key** and enter the following values from the downloaded JSON key file:
+
+- **Client Email**: The value of the `client_email` field.
+- **Private Key**: The value of the `private_key` field, including the `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` lines.
+- **Project ID**: The value of the `project_id` field, or the ID of the project that contains the Pub/Sub resources.
+- **Scopes**: Keep the default value unless the integration requires different scopes:
+  ```
+  https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/pubsub
+  ```

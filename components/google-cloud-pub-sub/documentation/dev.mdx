@@ -1,33 +1,39 @@
-The Push Notifications service lets you to receive notifications that an order has been created. This is called "push" since Google will push
-notifications to you about events, such as orders, that happen on the Google side.
+#### Receiving Pub/Sub Messages with the PubSub Notification Trigger
 
-- The Content API's `pubsubnotificationsettings.update` receives the request and sends you back a `cloudTopicName`.
-- To configure additional Topics
-  - In the Google Cloud console, select the navigation menu scroll to the **Pub/Sub** page (Navigation Menu > More Products > Analytics > Pub/Sub)
-  - In the **Topics** page, click Create Topic
-    - In the window that opens, enter `MyTopic` in the **Topic ID** field.
-      - Leave the default values for the remaining options, and then click **Create**.
-      - You see the success message: `A new topic and a new subscription have been successfully created.`
-      - You have just created a topic called `MyTopic` and an associated default subscription `MyTopic-sub`.
-- You create a subscription for the topic and register the URL push endpoint with Cloud Pub/Sub.
-- To Configure Subscription go to Pub/Sub > Subscriptions
+The **PubSub Notification** trigger receives messages that Google Cloud Pub/Sub delivers through a [push subscription](https://docs.cloud.google.com/pubsub/docs/push). Pub/Sub sends each message as an HTTPS `POST` request to the flow's webhook URL. The trigger responds with a `200` status code, which acknowledges the message. Any other status code causes Pub/Sub to redeliver it.
 
-  - In the **Subscriptions** page, click **Create subscription**.
-  - Enter `MySub` in the Subscription ID field.
-  - For **Select a Cloud Pub/Sub topic**, select the `MyTopic` topic from the drop-down menu
-  - Leave the default values for the remaining options.
-  - Click Create
-    - You see the success message: `Subscription successfully added.`
-  - Click the Topics page and click `MyTopic`.
+#### Setting Up Push Delivery
 
-    - The `MySub` subscription is now attached to the topic
+1. Create a topic with the [Create Topic](#createtopic) action, or in the Google Cloud console under **Pub/Sub** > **Topics** by clicking **Create topic** and entering a **Topic ID**. See [Create a topic](https://docs.cloud.google.com/pubsub/docs/create-topic).
+2. Copy the webhook URL of the flow that uses the **PubSub Notification** trigger.
+3. Create a push subscription on the topic that points at that URL, using one of these options:
+   - The [Create Webhook Subscription](#createwebhooksubscription) action: enter the **Subscription Name** and **Topic**, and enter the flow's webhook URL in **Webhook URL**.
+   - The [Create Subscription](#createsubscription) action, with a **Push Config** whose `pushEndpoint` is the flow's webhook URL.
+   - The Google Cloud console: under **Pub/Sub** > **Subscriptions**, click **Create subscription**, enter a **Subscription ID**, select the topic, set **Delivery type** to **Push** and enter the flow's webhook URL in **Endpoint URL**. See [Create push subscriptions](https://docs.cloud.google.com/pubsub/docs/create-push-subscription).
 
-      `MyTopic`. Pub/Sub delivers all messages sent to
+Messages published to the topic from then on are delivered to the flow.
 
-      `MyTopic` to the `MySub` and `MyTopic-sub` subscriptions.
+#### Incoming Payload
 
-- Cloud Pub/Sub accepts your subscription and associates that `cloudTopicName` with your URL. When messages are published to that `cloudTopicName` (for example, your order notifications), they will be sent to your URL push endpoint.
+The push request body is a JSON object. The message content is in `message.data`, base64-encoded, and must be decoded before use. Each request also carries `message.messageId`, `message.publishTime`, any `message.attributes` set by the publisher, and the full name of the delivering `subscription`:
 
-Request
+```json
+{
+  "message": {
+    "attributes": { "orderId": "12347" },
+    "data": "eyJvcmRlcklkIjoiMTIzNDciLCJjdXN0b21lcklkIjoiNjc4OTIiLCJ0b3RhbCI6ODkuNX0=",
+    "messageId": "2070443601311540",
+    "publishTime": "2024-01-16T10:31:12.749Z"
+  },
+  "subscription": "projects/my-gcp-project-123456/subscriptions/webhook-subscriber"
+}
+```
 
-`PUT https://shoppingcontent.googleapis.com/content/v2.1/merchantId/pubsubnotificationsettings`
+#### Verifying Push Authentication
+
+A push subscription can be configured to send a signed authentication token with each request. See [Authentication for push subscriptions](https://docs.cloud.google.com/pubsub/docs/authenticate-push-subscriptions). When the subscription is configured to send an authentication token, the trigger can verify it through two optional inputs:
+
+- **Push Token Audience**: the audience configured on the push subscription. When set, requests whose token is missing, invalid, or issued for a different audience are rejected.
+- **Push Service Account Email**: the service account configured on the push subscription. When set, requests whose token was not signed for that service account are rejected. Use it together with **Push Token Audience**: without an audience, a token this service account signed for any other endpoint is also accepted.
+
+When both inputs are blank, the trigger accepts push requests without verification.

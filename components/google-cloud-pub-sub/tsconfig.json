@@ -8,7 +8,10 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "types": ["node"],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "isolatedModules": true
   },
   "include": ["src", ".spectral/*"]
 }

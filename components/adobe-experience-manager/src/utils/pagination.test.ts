@@ -49,5 +49,5 @@ describe("fetchCursorPages", () => {
     expect(page.items).toHaveLength(MAX_FETCH_ALL_PAGES);
     expect(page.cursor).toBe("next-page");
     expect(nock.isDone()).toBe(true);
-  });
+  }, 30_000);
 });

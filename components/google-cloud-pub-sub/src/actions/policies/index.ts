@@ -1,5 +1,5 @@
-import { getPolicy } from "./get";
-import { setPolicy } from "./set";
+import { getPolicy } from "./getPolicy";
+import { setPolicy } from "./setPolicy";
 
 export default {
   setPolicy,

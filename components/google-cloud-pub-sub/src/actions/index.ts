@@ -1,11 +1,11 @@
-import policies from "./policies";
-import rawRequest from "./rawRequest";
-import subscriptions from "./subscriptions";
-import topics from "./topics";
+import miscActions from "./misc";
+import policiesActions from "./policies";
+import subscriptionsActions from "./subscriptions";
+import topicsActions from "./topics";
 
 export default {
-  ...topics,
-  ...subscriptions,
-  ...policies,
-  rawRequest,
+  ...topicsActions,
+  ...subscriptionsActions,
+  ...policiesActions,
+  ...miscActions,
 };

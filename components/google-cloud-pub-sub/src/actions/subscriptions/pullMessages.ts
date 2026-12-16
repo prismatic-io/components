@@ -1,27 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
-import {
-  connectionInput,
-  maxMessages,
-  projectId,
-  returnImmediately,
-  subscription,
-  subscriptionNameOrFullFormat,
-} from "../../inputs";
+import { pullMessagesExamplePayload } from "../../examplePayloads";
+import { pullMessagesInputs } from "../../inputs";
+import { pullMessagesOutputSchema } from "../../outputSchemas";
 
 export const pullMessages = action({
   display: {
     label: "Pull Messages",
     description: "Pulls messages from the server.",
   },
-  inputs: {
-    connectionInput,
-    projectId,
-    subscription,
-    subscriptionNameOrFullFormat,
-    maxMessages,
-    returnImmediately,
-  },
+  inputs: pullMessagesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: pullMessagesOutputSchema,
+  }),
+  examplePayload: pullMessagesExamplePayload,
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -48,4 +42,5 @@ export const pullMessages = action({
       data,
     };
   },
+  examplePerform: async () => pullMessagesExamplePayload,
 });

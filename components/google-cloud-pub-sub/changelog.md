@@ -1,5 +1,22 @@
 ## Changelog
 
+### 2026-12-15
+
+Added new subscription and trigger options, output schemas and inline action calling, along with several fixes:
+
+- Added **Cloud Storage Config** to **Additional Fields** on **Create Subscription** and **Update Subscription** for delivering messages to a Cloud Storage bucket, and removed the output-only **Topic Message Retention Duration** and **State** fields from that group
+- Added an optional **Topic Name or Full Format** input to **Update Subscription**, so **Topic** accepts a full resource path as it does on **Create Subscription**; it defaults to **Topic Name Only**, the previous behavior
+- Added optional **Push Token Audience** and **Push Service Account Email** inputs to the **PubSub Notification** trigger to verify the signed token Google attaches to each push request; left blank, the trigger accepts requests without verification as before
+- Added output schemas to 16 actions for improved field mapping during configuration
+- Added inline action calling support to 16 actions for improved example output during configuration
+- Added setup documentation for the **Google Pub/Sub Private Key** connection
+- Updated the **Fetch Topics** and **Fetch Subscriptions** data sources to always list every topic or subscription in the project; they no longer take **Page Size** and **Page Token** inputs
+- Updated the **Fetch subscriptions** data source label to **Fetch Subscriptions**
+- Updated the **Topic** input on **Set Gmail IAM Policy for Topic** to a text field without a dropdown, since the action has no **Project ID** to list topics from
+- Updated the component description and the **PubSub Notification** description to accurately reflect what they do
+- Fixed **Raw Request** failing to authenticate with the **OAuth2** connection because it sent an invalid access token
+- Fixed JSON inputs such as **Labels**, **Push Config** and **Policy** ignoring a value mapped from an earlier step as an object
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

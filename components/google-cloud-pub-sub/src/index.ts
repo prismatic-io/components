@@ -2,7 +2,7 @@ import { component } from "@prismatic-io/spectral";
 import { handleErrors } from "@prismatic-io/spectral/http";
 import actions from "./actions";
 import connections from "./connections";
-import dataSources from "./datasources";
+import dataSources from "./dataSources";
 import triggers from "./triggers";
 
 export default component({
@@ -11,7 +11,8 @@ export default component({
   documentationUrl: "https://prismatic.io/docs/components/google-cloud-pub-sub/",
   display: {
     label: "Google Cloud Pub/Sub",
-    description: "Manage topics, subscriptions, and messages in Google Cloud Pub/Sub.",
+    description:
+      "Manage topics, subscriptions, and messages in Google Cloud Pub/Sub, and receive push notifications with a webhook trigger.",
     iconPath: "icon.png",
     category: "Application Connectors",
   },

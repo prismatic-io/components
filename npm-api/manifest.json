@@ -19,8 +19,8 @@
   },
   "adobe-experience-manager": {
     "name": "@prismatic-io/components-adobe-experience-manager",
-    "version": "0.3.1",
-    "build": "aabe6d6a310b4eb0c5dc88864e076a8d877e5723dc8199b9d1af292417c5f0dd",
+    "version": "0.3.2",
+    "build": "14b42f51bd533eee97bd6693aa374fd9c9640a7ffd6af5a9e57a143313d4d853",
     "spectral": "^10.39.1"
   },
   "adobe-io-events": {
@@ -392,8 +392,8 @@
   },
   "google-cloud-pub-sub": {
     "name": "@prismatic-io/components-google-cloud-pub-sub",
-    "version": "0.1.1",
-    "build": "e0af848fb8d91145f76b776bf845581788003aa38ab350f1f0bff9bb3c657d16",
+    "version": "0.2.0",
+    "build": "d0ab11a0fc397a4695a47cf0e1f382aa15854f915a3a8980dac40a47ae724737",
     "spectral": "^10.39.1"
   },
   "google-cloud-storage": {

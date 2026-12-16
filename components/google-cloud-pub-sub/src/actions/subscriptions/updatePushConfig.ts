@@ -1,26 +1,22 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
-import {
-  connectionInput,
-  projectId,
-  pushConfiguration,
-  subscription,
-  subscriptionNameOrFullFormat,
-} from "../../inputs";
+import { updatePushConfigExamplePayload } from "../../examplePayloads";
+import { updatePushConfigInputs } from "../../inputs";
+import { updatePushConfigOutputSchema } from "../../outputSchemas";
 
 export const updatePushConfig = action({
   display: {
     label: "Update Push Config",
     description:
-      "This may be used to change a push subscription to a pull one (signified by an empty PushConfig) or vice versa, or change the endpoint URL and other attributes of a push subscription.",
+      "Changes a push subscription to a pull subscription (signified by an empty push config) or vice versa, or updates the endpoint URL and other attributes of a push subscription.",
   },
-  inputs: {
-    connectionInput,
-    projectId,
-    subscription,
-    subscriptionNameOrFullFormat,
-    pushConfiguration,
-  },
+  inputs: updatePushConfigInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: updatePushConfigOutputSchema,
+  }),
+  examplePayload: updatePushConfigExamplePayload,
+  performSafety: "notAllowed",
   perform: async (
     _context,
     { connectionInput, projectId, subscription, pushConfiguration, subscriptionNameOrFullFormat },
@@ -43,4 +39,5 @@ export const updatePushConfig = action({
       data,
     };
   },
+  examplePerform: async () => updatePushConfigExamplePayload,
 });
