@@ -1,4 +1,5 @@
 export * from "./common";
+export * from "./dataSources";
 export * from "./datasets";
 export * from "./jobs";
 export * from "./misc";

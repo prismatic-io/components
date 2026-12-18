@@ -21,7 +21,7 @@ import {
 } from "./common";
 import { paginationFields } from "./pagination";
 
-export const all = input({
+const all = input({
   label: "All",
   type: "boolean",
   clean: util.types.toBool,
@@ -29,7 +29,7 @@ export const all = input({
   required: false,
 });
 
-export const storageBillingModel = input({
+const storageBillingModel = input({
   label: "Storage Billing Model",
   type: "string",
   clean: util.types.toString,
@@ -51,7 +51,7 @@ export const storageBillingModel = input({
   ],
 });
 
-export const maxTimeTravelHours = input({
+const maxTimeTravelHours = input({
   label: "Max Time Travel Hours",
   type: "string",
   clean: util.types.toString,
@@ -62,7 +62,7 @@ export const maxTimeTravelHours = input({
   required: false,
 });
 
-export const defaultTableExpirationMs = input({
+const defaultTableExpirationMs = input({
   label: "Default Table Expiration (ms)",
   type: "string",
   clean: util.types.toString,
@@ -73,7 +73,7 @@ export const defaultTableExpirationMs = input({
   required: false,
 });
 
-export const satisfiesPzs = input({
+const satisfiesPzs = input({
   label: "Satisfies PZS",
   type: "boolean",
   clean: util.types.toBool,
@@ -81,7 +81,7 @@ export const satisfiesPzs = input({
   required: false,
 });
 
-export const isCaseInsensitive = input({
+const isCaseInsensitive = input({
   label: "Is Case Insensitive",
   type: "boolean",
   clean: util.types.toBool,
@@ -90,7 +90,7 @@ export const isCaseInsensitive = input({
   required: false,
 });
 
-export const defaultPartitionExpirationMs = input({
+const defaultPartitionExpirationMs = input({
   label: "Default Partition Expiration (ms)",
   type: "string",
   clean: util.types.toString,
@@ -101,7 +101,7 @@ export const defaultPartitionExpirationMs = input({
   required: false,
 });
 
-export const datasetReference = input({
+const datasetReference = input({
   label: "Dataset Reference",
   type: "code",
   language: "json",
@@ -114,7 +114,7 @@ export const datasetReference = input({
   required: true,
 });
 
-export const access = input({
+const access = input({
   label: "Access",
   type: "code",
   language: "json",
@@ -151,7 +151,7 @@ export const access = input({
   required: false,
 });
 
-export const defaultEncryptionConfiguration = input({
+const defaultEncryptionConfiguration = input({
   label: "Default Encryption Configuration",
   type: "code",
   language: "json",
@@ -164,23 +164,7 @@ export const defaultEncryptionConfiguration = input({
   required: false,
 });
 
-export const linkedDatasetSource = input({
-  label: "Linked Dataset Source",
-  type: "code",
-  language: "json",
-  comments:
-    "Optional. The source dataset reference when the dataset is of type LINKED. For all other dataset types it is not set. This field cannot be updated once it is set. Any attempt to update this field using Update and Patch API Operations will be ignored.",
-  example: JSON.stringify({
-    sourceDataset: {
-      datasetId: "string",
-      projectId: "string",
-    },
-  }),
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const tags = input({
+const tags = input({
   label: "Tags",
   type: "code",
   language: "json",
@@ -198,7 +182,8 @@ export const tags = input({
 export const datasetAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
-  comments: "Additional optional fields.",
+  comments:
+    "Optional dataset properties such as encryption, access controls, labels, and table expiration settings.",
   inputs: {
     kind,
     etag,

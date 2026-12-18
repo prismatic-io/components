@@ -1,6 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { updateDatasetExamplePayload } from "../../examplePayloads";
 import { updateDatasetInputs } from "../../inputs";
+import { datasetOutputSchema } from "../../outputSchemas";
 
 export const updateDataset = action({
   display: {
@@ -8,7 +10,13 @@ export const updateDataset = action({
       "Updates information in an existing dataset. The update method replaces the entire dataset resource, whereas the patch method only replaces fields that are provided in the submitted dataset resource.",
     label: "Update Dataset",
   },
+  examplePayload: updateDatasetExamplePayload,
   inputs: updateDatasetInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: datasetOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -51,8 +59,7 @@ export const updateDataset = action({
         storageBillingModel: additionalFields.storageBillingModel || undefined,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof updateDatasetExamplePayload;
   },
+  examplePerform: async () => updateDatasetExamplePayload,
 });

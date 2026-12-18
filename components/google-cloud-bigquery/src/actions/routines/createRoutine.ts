@@ -1,13 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { createRoutineExamplePayload } from "../../examplePayloads";
 import { createRoutineInputs } from "../../inputs";
+import { routineOutputSchema } from "../../outputSchemas";
 
 export const createRoutine = action({
   display: {
     description: "Creates a new routine in the dataset.",
     label: "Create Routine",
   },
+  examplePayload: createRoutineExamplePayload,
   inputs: createRoutineInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: routineOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -43,8 +51,7 @@ export const createRoutine = action({
         sparkOptions: additionalFields.sparkOptions || undefined,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof createRoutineExamplePayload;
   },
+  examplePerform: async () => createRoutineExamplePayload,
 });

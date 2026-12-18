@@ -1,7 +1,9 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { listProjectsExamplePayload } from "../../examplePayloads";
 import { listProjectsInputs } from "../../inputs";
-import { paginateResults } from "../../utils/pagination";
+import { listProjectsOutputSchema } from "../../outputSchemas";
+import { paginateResults } from "../../util/pagination";
 
 export const listProjects = action({
   display: {
@@ -9,7 +11,13 @@ export const listProjects = action({
       "Lists projects to which the user has been granted any project role.",
     label: "List Projects",
   },
+  examplePayload: listProjectsExamplePayload,
   inputs: listProjectsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listProjectsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (_context, { connectionInput, pagination = {}, fetchAll }) => {
     const client = createClient(connectionInput);
     return await paginateResults(
@@ -22,4 +30,5 @@ export const listProjects = action({
       "projects",
     );
   },
+  examplePerform: async () => listProjectsExamplePayload,
 });

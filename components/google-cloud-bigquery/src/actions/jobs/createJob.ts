@@ -1,13 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { createJobExamplePayload } from "../../examplePayloads";
 import { createJobInputs } from "../../inputs";
+import { jobOutputSchema } from "../../outputSchemas";
 
 export const createJob = action({
   display: {
     description: "Starts a new asynchronous job.",
     label: "Create Job",
   },
+  examplePayload: createJobExamplePayload,
   inputs: createJobInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: jobOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -33,8 +41,7 @@ export const createJob = action({
         status: additionalFields.status || undefined,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof createJobExamplePayload;
   },
+  examplePerform: async () => createJobExamplePayload,
 });

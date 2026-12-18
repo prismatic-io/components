@@ -1,4 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
+import { inputs as httpClientInputs } from "@prismatic-io/spectral/http";
 import { connectionInput } from "./common";
 
 export const version = input({
@@ -13,15 +14,16 @@ export const version = input({
   required: false,
 });
 
-export const formatOptions = input({
-  label: "Format Options",
-  type: "boolean",
-  clean: util.types.toBool,
-  comments: "When true, applies output format adjustments.",
-  required: false,
-});
+const { debugRequest: _, ...httpInputs } = httpClientInputs;
 
 export const rawRequestInputs = {
   connection: connectionInput,
   version,
+  ...httpInputs,
+  url: {
+    ...httpInputs.url,
+    comments:
+      "Input the path only (/projects/{projectId}/jobs), The base URL is already included (https://bigquery.googleapis.com/bigquery/{version}). For example, to connect to https://bigquery.googleapis.com/bigquery/v2/projects/{projectId}/jobs, only /projects/{projectId}/jobs is entered in this field.",
+    example: "/projects/{projectId}/jobs",
+  },
 };

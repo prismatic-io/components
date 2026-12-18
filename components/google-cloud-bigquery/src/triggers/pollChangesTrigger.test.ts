@@ -1,5 +1,5 @@
 import type { BigQueryJobRecord } from "../types";
-import { resolvePollingRecordChanges } from "../utils/polling";
+import { resolvePollingRecordChanges } from "../util/polling";
 import { pollChangesTrigger } from "./pollChangesTrigger";
 
 const created: BigQueryJobRecord = {

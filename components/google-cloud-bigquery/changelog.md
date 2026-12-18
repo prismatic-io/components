@@ -1,5 +1,13 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the component with new capabilities and a data source fix:
+
+- Fixed the **Select Dataset** data source returning dataset IDs in the wrong format, which could cause actions to fail when using the selected value
+- Added inline action calling support across all actions for improved example output during configuration
+- Added output schemas across all actions for improved field mapping during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

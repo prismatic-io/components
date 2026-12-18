@@ -1,13 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { createDatasetExamplePayload } from "../../examplePayloads";
 import { createDatasetInputs } from "../../inputs";
+import { datasetOutputSchema } from "../../outputSchemas";
 
 export const createDataset = action({
   display: {
     description: "Creates a new empty dataset.",
     label: "Create Dataset",
   },
+  examplePayload: createDatasetExamplePayload,
   inputs: createDatasetInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: datasetOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     { connectionInput, projectId, datasetReference, additionalFields = {} },
@@ -43,8 +51,7 @@ export const createDataset = action({
         storageBillingModel: additionalFields.storageBillingModel || undefined,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof createDatasetExamplePayload;
   },
+  examplePerform: async () => createDatasetExamplePayload,
 });

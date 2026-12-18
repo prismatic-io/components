@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-google-cloud-bigquery",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -36,17 +36,17 @@
     "publish:platform": "npm run build && prism components:publish --no-confirm"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.39.3"
   },
   "dependencies": {
-    "googleapis": "^118.0.0"
+    "googleapis": "^190.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
+    "@biomejs/biome": "2.6.5",
     "@types/node": "^26",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.39.3"
   }
 }

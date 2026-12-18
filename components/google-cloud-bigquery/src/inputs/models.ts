@@ -17,7 +17,7 @@ import {
 } from "./common";
 import { paginationFields } from "./pagination";
 
-export const modelId = input({
+const modelId = input({
   label: "Model ID",
   type: "string",
   clean: util.types.toString,
@@ -28,7 +28,7 @@ export const modelId = input({
   dataSource: "selectModel",
 });
 
-export const defaultTrialId = input({
+const defaultTrialId = input({
   label: "Default Trial ID",
   type: "string",
   clean: util.types.toString,
@@ -37,7 +37,7 @@ export const defaultTrialId = input({
   required: false,
 });
 
-export const modelType = input({
+const modelType = input({
   label: "Model Type",
   type: "string",
   clean: util.types.toString,
@@ -76,7 +76,7 @@ export const modelType = input({
   ],
 });
 
-export const optimalTrialIds = input({
+const optimalTrialIds = input({
   label: "Optimal Trial IDs",
   type: "string",
   collection: "valuelist",
@@ -88,7 +88,7 @@ export const optimalTrialIds = input({
   clean: valueListInputClean,
 });
 
-export const modelReference = input({
+const modelReference = input({
   label: "Model Reference",
   type: "code",
   language: "json",
@@ -102,90 +102,63 @@ export const modelReference = input({
   required: true,
 });
 
-export const trainingRuns = input({
+const trainingRuns = input({
   label: "Training Runs",
   type: "code",
   language: "json",
   comments:
-    "Information for all training runs in increasing order of startTime.",
-  example:
-    "Reference to the Google docs for this input. An array of https://cloud.google.com/bigquery/docs/reference/rest/v2/models#trainingrun",
+    "Information for all training runs in increasing order of startTime. See [TrainingRun](https://cloud.google.com/bigquery/docs/reference/rest/v2/models#trainingrun).",
+  example: JSON.stringify([
+    { trainingOptions: { maxIterations: "20" }, startTime: "1609459200000" },
+  ]),
   clean: jsonInputClean,
   required: false,
 });
 
-export const featureColumns = input({
+const featureColumns = input({
   label: "Feature Columns",
   type: "code",
   language: "json",
   comments:
-    "Output only. Input feature columns for the model inference. If the model is trained with TRANSFORM clause, these are the input of the TRANSFORM clause.",
-  example:
-    "Reference to the Google docs for this input. An array of https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlField",
+    "Output only. Input feature columns for the model inference. If the model is trained with TRANSFORM clause, these are the input of the TRANSFORM clause. See [StandardSqlField](https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlField).",
+  example: JSON.stringify([
+    { name: "feature1", type: { typeKind: "FLOAT64" } },
+  ]),
   clean: jsonInputClean,
   required: false,
 });
 
-export const labelColumns = input({
+const labelColumns = input({
   label: "Label Columns",
   type: "code",
   language: "json",
   comments:
-    "Output only. Label columns that were used to train this model. The output of the model will have a 'predicted_' prefix to these columns.",
-  example:
-    "Reference to the Google docs for this input. An array of https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlField",
+    "Output only. Label columns that were used to train this model. The output of the model will have a 'predicted_' prefix to these columns. See [StandardSqlField](https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlField).",
+  example: JSON.stringify([{ name: "label", type: { typeKind: "INT64" } }]),
   clean: jsonInputClean,
   required: false,
 });
 
-export const transformColumns = input({
-  label: "Transform Columns",
-  type: "code",
-  language: "json",
-  comments:
-    "Output only. This field will be populated if a TRANSFORM clause was used to train a model. TRANSFORM clause (if used) takes featureColumns as input and outputs transformColumns. transformColumns then are used to train the model.",
-  example:
-    "Reference to the Google docs for this input. An array of https://cloud.google.com/bigquery/docs/reference/rest/v2/models#transformcolumn",
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const hparamSearchSpaces = input({
+const hparamSearchSpaces = input({
   label: "Hparam Search Spaces",
   type: "code",
   language: "json",
   comments:
-    "Output only. Trials of a hyperparameter tuning model sorted by trialId.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/models#hparamsearchspaces",
+    "Output only. Hyperparameter search spaces. See [HparamSearchSpaces](https://cloud.google.com/bigquery/docs/reference/rest/v2/models#hparamsearchspaces).",
+  example: JSON.stringify({ learnRateRange: { min: 0.01, max: 0.1 } }),
   clean: jsonInputClean,
   required: false,
 });
 
-export const hparamTrials = input({
+const hparamTrials = input({
   label: "Hparam Trials",
   type: "code",
   language: "json",
   comments:
-    "Output only. Trials of a hyperparameter tuning model sorted by trialId.",
-  example:
-    "Reference to the Google docs for this input. An array of https://cloud.google.com/bigquery/docs/reference/rest/v2/models#hparamtuningtrial",
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const remoteModelInfo = input({
-  label: "Remote Model Info",
-  type: "code",
-  language: "json",
-  comments: "Output only. Remote model info",
-  example: JSON.stringify({
-    connection: "string",
-    maxBatchingRows: "string",
-    endpoint: "string",
-    remoteServiceType:
-      "One of REMOTE_SERVICE_TYPE_UNSPECIFIED / CLOUD_AI_TRANSLATE_V3 / CLOUD_AI_VISION_V1 / CLOUD_AI_NATURAL_LANGUAGE_V1",
-  }),
+    "Output only. Trials of a hyperparameter tuning model sorted by trialId. See [HparamTuningTrial](https://cloud.google.com/bigquery/docs/reference/rest/v2/models#hparamtuningtrial).",
+  example: JSON.stringify([
+    { trialId: "1", status: "SUCCEEDED", trainingLoss: 0.45 },
+  ]),
   clean: jsonInputClean,
   required: false,
 });
@@ -193,7 +166,8 @@ export const remoteModelInfo = input({
 export const updateModelAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
-  comments: "Additional optional fields.",
+  comments:
+    "Optional model properties such as type, training runs, feature columns, and hyperparameter tuning details.",
   inputs: {
     etag,
     creationTime,

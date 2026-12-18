@@ -1,14 +1,22 @@
-import { action, util } from "@prismatic-io/spectral";
+import { action, outputSchema, util } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { listTablesExamplePayload } from "../../examplePayloads";
 import { listTablesInputs } from "../../inputs";
-import { paginateResults } from "../../utils/pagination";
+import { listTablesOutputSchema } from "../../outputSchemas";
+import { paginateResults } from "../../util/pagination";
 
 export const listTables = action({
   display: {
     description: "Lists all tables in the specified dataset.",
     label: "List Tables",
   },
+  examplePayload: listTablesExamplePayload,
   inputs: listTablesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listTablesOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     { connectionInput, datasetId, projectId, pagination = {}, fetchAll },
@@ -28,4 +36,5 @@ export const listTables = action({
       "tables",
     );
   },
+  examplePerform: async () => listTablesExamplePayload,
 });

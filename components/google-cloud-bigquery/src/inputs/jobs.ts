@@ -14,7 +14,7 @@ import {
 } from "./common";
 import { paginationFields, paginationFieldsWithStartIndex } from "./pagination";
 
-export const jobId = input({
+const jobId = input({
   label: "Job ID",
   type: "string",
   clean: util.types.toString,
@@ -25,7 +25,7 @@ export const jobId = input({
   dataSource: "selectJob",
 });
 
-export const allUsers = input({
+const allUsers = input({
   label: "All Users",
   type: "boolean",
   clean: util.types.toBool,
@@ -34,7 +34,7 @@ export const allUsers = input({
   required: false,
 });
 
-export const minCreationTime = input({
+const minCreationTime = input({
   label: "Min Creation Time",
   type: "string",
   clean: cleanString,
@@ -45,7 +45,7 @@ export const minCreationTime = input({
   required: false,
 });
 
-export const maxCreationTime = input({
+const maxCreationTime = input({
   label: "Max Creation Time",
   type: "string",
   clean: cleanString,
@@ -56,7 +56,7 @@ export const maxCreationTime = input({
   required: false,
 });
 
-export const parentJobId = input({
+const parentJobId = input({
   label: "Parent Job ID",
   type: "string",
   clean: cleanString,
@@ -67,7 +67,7 @@ export const parentJobId = input({
   required: false,
 });
 
-export const projection = input({
+const projection = input({
   label: "Projection",
   type: "string",
   clean: util.types.toString,
@@ -85,7 +85,7 @@ export const projection = input({
   ],
 });
 
-export const stateFilter = input({
+const stateFilter = input({
   label: "State Filter",
   type: "string",
   collection: "valuelist",
@@ -97,7 +97,7 @@ export const stateFilter = input({
   clean: valueListInputClean,
 });
 
-export const timeoutMs = input({
+const timeoutMs = input({
   label: "Timeout (ms)",
   type: "string",
   clean: util.types.toNumber,
@@ -108,7 +108,7 @@ export const timeoutMs = input({
   required: false,
 });
 
-export const dryRun = input({
+const dryRun = input({
   label: "Dry Run",
   type: "boolean",
   clean: util.types.toBool,
@@ -117,7 +117,7 @@ export const dryRun = input({
   required: false,
 });
 
-export const useQueryCache = input({
+const useQueryCache = input({
   label: "Use Query Cache",
   type: "boolean",
   clean: util.types.toBool,
@@ -127,7 +127,7 @@ export const useQueryCache = input({
   required: false,
 });
 
-export const useLegacySql = input({
+const useLegacySql = input({
   label: "Use Legacy SQL",
   type: "boolean",
   clean: util.types.toBool,
@@ -137,7 +137,7 @@ export const useLegacySql = input({
   required: false,
 });
 
-export const parameterMode = input({
+const parameterMode = input({
   label: "Parameter Mode",
   type: "string",
   clean: util.types.toString,
@@ -148,7 +148,7 @@ export const parameterMode = input({
   required: false,
 });
 
-export const userEmail = input({
+const userEmail = input({
   label: "User Email",
   type: "string",
   clean: util.types.toString,
@@ -158,18 +158,7 @@ export const userEmail = input({
   required: false,
 });
 
-export const principalSubject = input({
-  label: "Principal Subject",
-  type: "string",
-  clean: util.types.toString,
-  comments:
-    "Output only. [Full-projection-only] String representation of identity of requesting party. Populated for both first- and third-party identities. Only present for APIs that support third-party identities.",
-  example: "user:user@example.com",
-  placeholder: "Enter principal subject",
-  required: false,
-});
-
-export const maximumBytesBilled = input({
+const maximumBytesBilled = input({
   label: "Maximum Bytes Billed",
   type: "string",
   clean: util.types.toString,
@@ -180,7 +169,7 @@ export const maximumBytesBilled = input({
   required: false,
 });
 
-export const requestId = input({
+const requestId = input({
   label: "Request ID",
   type: "string",
   clean: util.types.toString,
@@ -191,7 +180,7 @@ export const requestId = input({
   required: false,
 });
 
-export const createSession = input({
+const createSession = input({
   label: "Create Session",
   type: "boolean",
   clean: util.types.toBool,
@@ -200,7 +189,7 @@ export const createSession = input({
   required: false,
 });
 
-export const query = input({
+const query = input({
   label: "Query",
   type: "string",
   clean: util.types.toString,
@@ -211,18 +200,20 @@ export const query = input({
   required: true,
 });
 
-export const configuration = input({
+const configuration = input({
   label: "Configuration",
   type: "code",
   language: "json",
-  comments: "Required. Describes the job configuration.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobconfiguration",
+  comments:
+    "Required. Describes the job configuration. See [JobConfiguration](https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobconfiguration).",
+  example: JSON.stringify({
+    query: { query: "SELECT 1", useLegacySql: false },
+  }),
   clean: jsonInputClean,
   required: true,
 });
 
-export const jobReference = input({
+const jobReference = input({
   label: "Job Reference",
   type: "code",
   language: "json",
@@ -237,19 +228,22 @@ export const jobReference = input({
   required: false,
 });
 
-export const statistics = input({
+const statistics = input({
   label: "Statistics",
   type: "code",
   language: "json",
   comments:
-    "Output only. Information about the job, including starting time and ending time of the job.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobstatistics",
+    "Output only. Information about the job, including starting time and ending time of the job. See [JobStatistics](https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobstatistics).",
+  example: JSON.stringify({
+    creationTime: "1640995200000",
+    startTime: "1640995205000",
+    endTime: "1640995210000",
+  }),
   clean: jsonInputClean,
   required: false,
 });
 
-export const status = input({
+const status = input({
   label: "Status",
   type: "code",
   language: "json",
@@ -276,7 +270,7 @@ export const status = input({
   required: false,
 });
 
-export const defaultDataset = input({
+const defaultDataset = input({
   label: "Default Dataset",
   type: "code",
   language: "json",
@@ -290,12 +284,12 @@ export const defaultDataset = input({
   required: false,
 });
 
-export const queryParameters = input({
+const queryParameters = input({
   label: "Query Parameters",
   type: "code",
   language: "json",
   comments:
-    "Optional. An array of query parameters for a query. Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/QueryParameter",
+    "Optional. An array of [query parameters](https://cloud.google.com/bigquery/docs/reference/rest/v2/QueryParameter) for a query.",
   example: JSON.stringify([
     {
       name: "name",
@@ -311,7 +305,7 @@ export const queryParameters = input({
   required: false,
 });
 
-export const connectionProperties = input({
+const connectionProperties = input({
   label: "Connection Properties",
   type: "code",
   language: "json",
@@ -343,7 +337,8 @@ export const listJobsFilters = structuredObjectInput({
 export const createJobAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
-  comments: "Additional optional fields.",
+  comments:
+    "Optional job metadata such as status, statistics, and resource identifiers.",
   inputs: {
     kind,
     etag,
@@ -358,7 +353,8 @@ export const createJobAdditionalFields = structuredObjectInput({
 export const queryJobAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
-  comments: "Additional optional fields.",
+  comments:
+    "Optional query settings such as caching, timeout, SQL dialect, parameters, and billing limits.",
   inputs: {
     kind,
     defaultDataset,

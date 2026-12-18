@@ -1,16 +1,13 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { connectionInput, projectId } from "../inputs";
+import { selectJobInputs } from "../inputs";
 
 export const selectJob = dataSource({
   display: {
     label: "Select Job",
     description: "A picklist of jobs in the specified project.",
   },
-  inputs: {
-    connection: connectionInput,
-    projectId: { ...projectId, dataSource: undefined },
-  },
+  inputs: selectJobInputs,
   perform: async (_context, { connection, projectId }) => {
     const client = createClient(connection);
     const { data } = await client.jobs.list({

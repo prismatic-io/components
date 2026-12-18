@@ -1,17 +1,13 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { connectionInput, datasetId, projectId } from "../inputs";
+import { tablesNamesInputs } from "../inputs";
 
 export const tablesNames = dataSource({
   display: {
     label: "Select Table",
     description: "A picklist of tables in the specified dataset.",
   },
-  inputs: {
-    connection: connectionInput,
-    projectId: { ...projectId, dataSource: undefined },
-    datasetId: { ...datasetId, dataSource: undefined },
-  },
+  inputs: tablesNamesInputs,
   perform: async (_context, { connection, projectId, datasetId }) => {
     const client = createClient(connection);
     const { data } = await client.tables.list({
@@ -19,11 +15,13 @@ export const tablesNames = dataSource({
       datasetId: datasetId || undefined,
     });
     if (data.tables) {
-      const result = data.tables?.map<Element>((table) => ({
-        label:
-          table?.friendlyName || table?.tableReference?.tableId || table.id,
-        key: table.id ? table.id.toString() : "",
-      }));
+      const result = data.tables
+        ?.map<Element>((table) => ({
+          label:
+            table?.friendlyName || table?.tableReference?.tableId || table.id,
+          key: table.tableReference?.tableId || table.id?.toString() || "",
+        }))
+        .sort((a, b) => ((a.label ?? "") < (b.label ?? "") ? -1 : 1));
       return { result };
     }
     return Promise.resolve({ result: [] });
@@ -31,8 +29,8 @@ export const tablesNames = dataSource({
   dataSourceType: "picklist",
   examplePayload: {
     result: [
-      { label: "John Locke", key: "650" },
-      { label: "John Doe", key: "47012" },
+      { label: "customers", key: "customers" },
+      { label: "orders", key: "orders" },
     ],
   },
 });

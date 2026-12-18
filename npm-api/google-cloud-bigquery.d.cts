@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-cloud-bigquery";
   public: true;
@@ -36,7 +33,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -140,6 +137,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             type: "string";
             clean: (value: unknown, defaultValue?: string) => string;
             comments: string;
+            example: string;
+            placeholder: string;
             required: false;
           };
           view: {
@@ -213,7 +212,39 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Table;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        tableReference: {
+          projectId: string;
+          datasetId: string;
+          tableId: string;
+        };
+        schema: {
+          fields: {
+            name: string;
+            type: string;
+            mode: string;
+          }[];
+        };
+        numBytes: string;
+        numLongTermBytes: string;
+        numRows: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        type: string;
+        location: string;
+        numTimeTravelPhysicalBytes: string;
+        numTotalLogicalBytes: string;
+        numActiveLogicalBytes: string;
+        numLongTermLogicalBytes: string;
+        numTotalPhysicalBytes: string;
+        numActivePhysicalBytes: string;
+        numLongTermPhysicalBytes: string;
+        numCurrentPhysicalBytes: string;
+      };
     }>;
     listTables: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -237,7 +268,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -287,16 +318,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
-      datasetId: {
-        required: true;
-        comments: string;
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        example: string;
-        placeholder: string;
-        dataSource: string;
-      };
       projectId: {
         required: true;
         comments: string;
@@ -307,12 +328,22 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         dataSource: string;
       };
+      datasetId: {
+        required: true;
+        comments: string;
+        label: string;
+        type: "string";
+        clean: (value: unknown) => string | undefined;
+        example: string;
+        placeholder: string;
+        dataSource: string;
+      };
       tableId: {
         required: true;
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -335,7 +366,39 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Table;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        tableReference: {
+          projectId: string;
+          datasetId: string;
+          tableId: string;
+        };
+        schema: {
+          fields: {
+            name: string;
+            type: string;
+            mode: string;
+          }[];
+        };
+        numBytes: string;
+        numLongTermBytes: string;
+        numRows: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        type: string;
+        location: string;
+        numTimeTravelPhysicalBytes: string;
+        numTotalLogicalBytes: string;
+        numActiveLogicalBytes: string;
+        numLongTermLogicalBytes: string;
+        numTotalPhysicalBytes: string;
+        numActivePhysicalBytes: string;
+        numLongTermPhysicalBytes: string;
+        numCurrentPhysicalBytes: string;
+      };
     }>;
     updateTable: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -349,7 +412,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -369,7 +432,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -472,6 +535,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             type: "string";
             clean: (value: unknown, defaultValue?: string) => string;
             comments: string;
+            example: string;
+            placeholder: string;
             required: false;
           };
           view: {
@@ -545,7 +610,39 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Table;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        tableReference: {
+          projectId: string;
+          datasetId: string;
+          tableId: string;
+        };
+        schema: {
+          fields: {
+            name: string;
+            type: string;
+            mode: string;
+          }[];
+        };
+        numBytes: string;
+        numLongTermBytes: string;
+        numRows: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        type: string;
+        location: string;
+        numTimeTravelPhysicalBytes: string;
+        numTotalLogicalBytes: string;
+        numActiveLogicalBytes: string;
+        numLongTermLogicalBytes: string;
+        numTotalPhysicalBytes: string;
+        numActivePhysicalBytes: string;
+        numLongTermPhysicalBytes: string;
+        numCurrentPhysicalBytes: string;
+      };
     }>;
     deleteTable: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -559,7 +656,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -579,13 +676,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: void;
+      data: {};
     }>;
     patchTable: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -599,7 +696,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -619,7 +716,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
         placeholder: string;
         dataSource: string;
@@ -722,6 +819,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             type: "string";
             clean: (value: unknown, defaultValue?: string) => string;
             comments: string;
+            example: string;
+            placeholder: string;
             required: false;
           };
           view: {
@@ -795,7 +894,39 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Table;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        tableReference: {
+          projectId: string;
+          datasetId: string;
+          tableId: string;
+        };
+        schema: {
+          fields: {
+            name: string;
+            type: string;
+            mode: string;
+          }[];
+        };
+        numBytes: string;
+        numLongTermBytes: string;
+        numRows: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        type: string;
+        location: string;
+        numTimeTravelPhysicalBytes: string;
+        numTotalLogicalBytes: string;
+        numActiveLogicalBytes: string;
+        numLongTermLogicalBytes: string;
+        numTotalPhysicalBytes: string;
+        numActivePhysicalBytes: string;
+        numLongTermPhysicalBytes: string;
+        numCurrentPhysicalBytes: string;
+      };
     }>;
     tableDataInsertAll: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -803,16 +934,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "connection";
         required: true;
         comments: string;
-      };
-      datasetId: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: true;
-        dataSource: string;
       };
       projectId: {
         label: string;
@@ -824,10 +945,20 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         dataSource: string;
       };
+      datasetId: {
+        label: string;
+        type: "string";
+        clean: (value: unknown) => string | undefined;
+        comments: string;
+        example: string;
+        placeholder: string;
+        required: true;
+        dataSource: string;
+      };
       tableId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -885,7 +1016,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$TableDataInsertAllResponse;
+      data: {
+        kind: string;
+      };
     }>;
     createRoutine: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -894,7 +1027,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
-      datasetId: {
+      projectId: {
         label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
@@ -904,10 +1037,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         dataSource: string;
       };
-      projectId: {
+      datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1060,7 +1193,30 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Routine;
+      data: {
+        kind: string;
+        etag: string;
+        routineReference: {
+          projectId: string;
+          datasetId: string;
+          routineId: string;
+        };
+        routineType: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        language: string;
+        arguments: {
+          name: string;
+          dataType: {
+            typeKind: string;
+          };
+        }[];
+        returnType: {
+          typeKind: string;
+        };
+        definitionBody: string;
+        description: string;
+      };
     }>;
     listRoutines: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1082,7 +1238,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1152,7 +1308,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
-      datasetId: {
+      projectId: {
         label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
@@ -1162,10 +1318,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         dataSource: string;
       };
-      projectId: {
+      datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1192,7 +1348,30 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Routine;
+      data: {
+        kind: string;
+        etag: string;
+        routineReference: {
+          projectId: string;
+          datasetId: string;
+          routineId: string;
+        };
+        routineType: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        language: string;
+        arguments: {
+          name: string;
+          dataType: {
+            typeKind: string;
+          };
+        }[];
+        returnType: {
+          typeKind: string;
+        };
+        definitionBody: string;
+        description: string;
+      };
     }>;
     updateRoutine: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1201,7 +1380,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
-      datasetId: {
+      projectId: {
         label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
@@ -1211,10 +1390,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         dataSource: string;
       };
-      projectId: {
+      datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1367,7 +1546,30 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Routine;
+      data: {
+        kind: string;
+        etag: string;
+        routineReference: {
+          projectId: string;
+          datasetId: string;
+          routineId: string;
+        };
+        routineType: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        language: string;
+        arguments: {
+          name: string;
+          dataType: {
+            typeKind: string;
+          };
+        }[];
+        returnType: {
+          typeKind: string;
+        };
+        definitionBody: string;
+        description: string;
+      };
     }>;
     deleteRoutine: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1376,7 +1578,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
-      datasetId: {
+      projectId: {
         label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
@@ -1386,10 +1588,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         dataSource: string;
       };
-      projectId: {
+      datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1407,7 +1609,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: void;
+      data: {};
     }>;
     getServiceAccount: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1427,7 +1629,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$GetServiceAccountResponse;
+      data: {
+        kind: string;
+        email: string;
+      };
     }>;
     listProjects: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1509,7 +1714,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Policy;
+      data: {
+        version: number;
+        etag: string;
+        bindings: {
+          role: string;
+          members: string[];
+        }[];
+      };
     }>;
     getPolicy: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1537,7 +1749,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Policy;
+      data: {
+        version: number;
+        etag: string;
+        bindings: {
+          role: string;
+          members: string[];
+        }[];
+      };
     }>;
     getModel: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1559,7 +1778,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1577,7 +1796,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Model;
+      data: {
+        kind: string;
+        modelReference: {
+          projectId: string;
+          datasetId: string;
+          modelId: string;
+        };
+        modelType: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        etag: string;
+        location: string;
+        friendlyName: string;
+        description: string;
+      };
     }>;
     listModels: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1599,7 +1832,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1664,7 +1897,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1682,7 +1915,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: void;
+      data: {};
     }>;
     updateModel: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -1704,7 +1937,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -1794,6 +2027,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             type: "string";
             clean: (value: unknown, defaultValue?: string) => string;
             comments: string;
+            example: string;
+            placeholder: string;
             required: false;
           };
           location: {
@@ -1891,7 +2126,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Model;
+      data: {
+        kind: string;
+        modelReference: {
+          projectId: string;
+          datasetId: string;
+          modelId: string;
+        };
+        modelType: string;
+        creationTime: string;
+        lastModifiedTime: string;
+        etag: string;
+        location: string;
+        friendlyName: string;
+        description: string;
+      };
     }>;
     rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
       url: {
@@ -2077,7 +2326,25 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$JobCancelResponse;
+      data: {
+        kind: string;
+        job: {
+          kind: string;
+          id: string;
+          jobReference: {
+            projectId: string;
+            jobId: string;
+            location: string;
+          };
+          status: {
+            state: string;
+            errorResult: {
+              reason: string;
+              message: string;
+            };
+          };
+        };
+      };
     }>;
     createJob: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -2187,7 +2454,55 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Job;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        user_email: string;
+        configuration: {
+          query: {
+            query: string;
+            destinationTable: {
+              projectId: string;
+              datasetId: string;
+              tableId: string;
+            };
+            writeDisposition: string;
+            priority: string;
+            useLegacySql: boolean;
+          };
+          jobType: string;
+        };
+        jobReference: {
+          projectId: string;
+          jobId: string;
+          location: string;
+        };
+        statistics: {
+          creationTime: string;
+          startTime: string;
+          endTime: string;
+          totalBytesProcessed: string;
+          query: {
+            totalBytesProcessed: string;
+            totalBytesBilled: string;
+            billingTier: number;
+            totalSlotMs: string;
+            cacheHit: boolean;
+            statementType: string;
+          };
+          totalSlotMs: string;
+          finalExecutionDurationMs: string;
+        };
+        status: {
+          state: string;
+        };
+        principal_subject: string;
+        jobCreationReason: {
+          code: string;
+        };
+      };
     }>;
     deleteJob: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -2226,7 +2541,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: void;
+      data: {};
     }>;
     getJob: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -2265,7 +2580,55 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Job;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        user_email: string;
+        configuration: {
+          query: {
+            query: string;
+            destinationTable: {
+              projectId: string;
+              datasetId: string;
+              tableId: string;
+            };
+            writeDisposition: string;
+            priority: string;
+            useLegacySql: boolean;
+          };
+          jobType: string;
+        };
+        jobReference: {
+          projectId: string;
+          jobId: string;
+          location: string;
+        };
+        statistics: {
+          creationTime: string;
+          startTime: string;
+          endTime: string;
+          totalBytesProcessed: string;
+          query: {
+            totalBytesProcessed: string;
+            totalBytesBilled: string;
+            billingTier: number;
+            totalSlotMs: string;
+            cacheHit: boolean;
+            statementType: string;
+          };
+          totalSlotMs: string;
+          finalExecutionDurationMs: string;
+        };
+        status: {
+          state: string;
+        };
+        principal_subject: string;
+        jobCreationReason: {
+          code: string;
+        };
+      };
     }>;
     getQueryJobResult: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -2349,7 +2712,31 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$GetQueryResultsResponse;
+      data: {
+        kind: string;
+        etag: string;
+        schema: {
+          fields: {
+            name: string;
+            type: string;
+            mode: string;
+          }[];
+        };
+        jobReference: {
+          projectId: string;
+          jobId: string;
+          location: string;
+        };
+        totalRows: string;
+        rows: {
+          f: {
+            v: string;
+          }[];
+        }[];
+        totalBytesProcessed: string;
+        jobComplete: boolean;
+        cacheHit: boolean;
+      };
     }>;
     listJobs: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -2635,7 +3022,42 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$QueryResponse;
+      data: {
+        kind: string;
+        schema: {
+          fields: {
+            name: string;
+            type: string;
+            mode: string;
+          }[];
+        };
+        jobReference: {
+          projectId: string;
+          jobId: string;
+          location: string;
+        };
+        totalRows: string;
+        rows: {
+          f: {
+            v: string;
+          }[];
+        }[];
+        totalBytesProcessed: string;
+        jobComplete: boolean;
+        cacheHit: boolean;
+        queryId: string;
+        jobCreationReason: {
+          code: string;
+        };
+        totalBytesBilled: string;
+        totalSlotMs: string;
+        location: string;
+        creationTime: string;
+        startTime: string;
+        endTime: string;
+        pageRowCount: string;
+        statementType: string;
+      };
     }>;
     createDataset: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -2863,7 +3285,31 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Dataset;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        datasetReference: {
+          datasetId: string;
+          projectId: string;
+        };
+        friendlyName: string;
+        access: ({
+          role: string;
+          specialGroup: string;
+          userByEmail?: undefined;
+        } | {
+          role: string;
+          userByEmail: string;
+          specialGroup?: undefined;
+        })[];
+        creationTime: string;
+        lastModifiedTime: string;
+        location: string;
+        type: string;
+        maxTimeTravelHours: string;
+      };
     }>;
     updateDataset: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -2885,7 +3331,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -3101,7 +3547,31 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Dataset;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        datasetReference: {
+          datasetId: string;
+          projectId: string;
+        };
+        friendlyName: string;
+        access: ({
+          role: string;
+          specialGroup: string;
+          userByEmail?: undefined;
+        } | {
+          role: string;
+          userByEmail: string;
+          specialGroup?: undefined;
+        })[];
+        creationTime: string;
+        lastModifiedTime: string;
+        location: string;
+        type: string;
+        maxTimeTravelHours: string;
+      };
     }>;
     getDataset: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -3123,7 +3593,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -3131,7 +3601,31 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("googleapis").bigquery_v2.Schema$Dataset;
+      data: {
+        kind: string;
+        etag: string;
+        id: string;
+        selfLink: string;
+        datasetReference: {
+          datasetId: string;
+          projectId: string;
+        };
+        friendlyName: string;
+        access: ({
+          role: string;
+          specialGroup: string;
+          userByEmail?: undefined;
+        } | {
+          role: string;
+          userByEmail: string;
+          specialGroup?: undefined;
+        })[];
+        creationTime: string;
+        lastModifiedTime: string;
+        location: string;
+        type: string;
+        maxTimeTravelHours: string;
+      };
     }>;
     listDatasets: import("@prismatic-io/spectral").ActionDefinition<{
       connectionInput: {
@@ -3224,7 +3718,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       datasetId: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -3232,16 +3726,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: void;
+      data: {};
     }>;
   };
   triggers: {
     myTrigger: import("@prismatic-io/spectral").TriggerDefinition<{}, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      payload: import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>;
-      response: {
-        statusCode: number;
-        contentType: string;
-      };
+      payload: import("@prismatic-io/spectral").TriggerPayload;
     }, import("@prismatic-io/spectral").Inputs>;
     pollChangesTrigger: import("@prismatic-io/spectral").PollingTriggerDefinition<{
       connectionInput: {
@@ -3428,7 +3918,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: undefined;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -3456,7 +3946,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: undefined;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;
@@ -3484,7 +3974,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: undefined;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         example: string;
         placeholder: string;

@@ -1,14 +1,22 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { listRoutinesExamplePayload } from "../../examplePayloads";
 import { listRoutinesInputs } from "../../inputs";
-import { paginateResults } from "../../utils/pagination";
+import { listRoutinesOutputSchema } from "../../outputSchemas";
+import { paginateResults } from "../../util/pagination";
 
 export const listRoutines = action({
   display: {
     description: "Lists all routines in the specified dataset.",
     label: "List Routines",
   },
+  examplePayload: listRoutinesExamplePayload,
   inputs: listRoutinesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listRoutinesOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -36,4 +44,5 @@ export const listRoutines = action({
       "routines",
     );
   },
+  examplePerform: async () => listRoutinesExamplePayload,
 });

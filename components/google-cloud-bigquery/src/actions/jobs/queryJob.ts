@@ -1,6 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { queryJobExamplePayload } from "../../examplePayloads";
 import { queryJobInputs } from "../../inputs";
+import { queryJobOutputSchema } from "../../outputSchemas";
 
 export const queryJob = action({
   display: {
@@ -8,7 +10,13 @@ export const queryJob = action({
       "Runs a BigQuery SQL query synchronously and returns query results if the query completes within a specified timeout.",
     label: "Query Job",
   },
+  examplePayload: queryJobExamplePayload,
   inputs: queryJobInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: queryJobOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     { connectionInput, projectId, query, maxResults, additionalFields = {} },
@@ -36,8 +44,7 @@ export const queryJob = action({
         createSession: additionalFields.createSession,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof queryJobExamplePayload;
   },
+  examplePerform: async () => queryJobExamplePayload,
 });

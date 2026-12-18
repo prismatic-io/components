@@ -18,7 +18,7 @@ import {
 } from "./common";
 import { tableListPaginationFields } from "./pagination";
 
-export const requirePartitionFilter = input({
+const requirePartitionFilter = input({
   label: "Require Partition Filter",
   type: "boolean",
   clean: util.types.toBool,
@@ -27,51 +27,7 @@ export const requirePartitionFilter = input({
   required: false,
 });
 
-export const numBytes = input({
-  label: "Num Bytes",
-  type: "string",
-  clean: cleanString,
-  comments:
-    "Output only. The size of this table in logical bytes, excluding any data in the streaming buffer.",
-  example: "1234567890",
-  placeholder: "Enter number of bytes",
-  required: false,
-});
-
-export const numLongTermBytes = input({
-  label: "Num Long Term Bytes",
-  type: "string",
-  clean: cleanString,
-  comments:
-    "Output only. The number of logical bytes in the table that are considered 'long-term storage'.",
-  example: "9876543210",
-  placeholder: "Enter number of long-term bytes",
-  required: false,
-});
-
-export const numRows = input({
-  label: "Num Rows",
-  type: "string",
-  clean: cleanString,
-  comments:
-    "Output only. The number of rows of data in this table, excluding any data in the streaming buffer.",
-  example: "1000000",
-  placeholder: "Enter number of rows",
-  required: false,
-});
-
-export const type = input({
-  label: "Type",
-  type: "string",
-  clean: cleanString,
-  comments:
-    "Output only. Describes the table type. The following values are supported:\n TABLE: A normal BigQuery table.\nVIEW: A virtual table defined by a SQL query. \nEXTERNAL: A table that references data stored in an external storage system, such as Google Cloud Storage. \nMATERIALIZED_VIEW: A precomputed view defined by a SQL query. \nSNAPSHOT: An immutable BigQuery table that preserves the contents of a base table at a particular time. See additional information on table snapshots. \nThe default value is TABLE.",
-  example: "TABLE",
-  placeholder: "Enter table type",
-  required: false,
-});
-
-export const maxStaleness = input({
+const maxStaleness = input({
   label: "Max Staleness",
   type: "string",
   clean: util.types.toString,
@@ -82,7 +38,7 @@ export const maxStaleness = input({
   required: false,
 });
 
-export const view = input({
+const view = input({
   label: "View",
   type: "string",
   clean: cleanString,
@@ -93,18 +49,23 @@ export const view = input({
   required: false,
 });
 
-export const schema = input({
+const schema = input({
   label: "Schema",
   type: "code",
   language: "json",
-  comments: "Optional. Describes the schema of this table.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#tableschema",
+  comments:
+    "Optional. Describes the schema of this table. See [TableSchema](https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#tableschema).",
+  example: JSON.stringify({
+    fields: [
+      { name: "id", type: "INTEGER", mode: "REQUIRED" },
+      { name: "name", type: "STRING", mode: "NULLABLE" },
+    ],
+  }),
   clean: jsonInputClean,
   required: false,
 });
 
-export const timePartitioning = input({
+const timePartitioning = input({
   label: "Time Partitioning",
   type: "code",
   language: "json",
@@ -119,7 +80,7 @@ export const timePartitioning = input({
   required: false,
 });
 
-export const rangePartitioning = input({
+const rangePartitioning = input({
   label: "Range Partitioning",
   type: "code",
   language: "json",
@@ -136,7 +97,7 @@ export const rangePartitioning = input({
   required: false,
 });
 
-export const clustering = input({
+const clustering = input({
   label: "Clustering",
   type: "code",
   language: "json",
@@ -149,11 +110,11 @@ export const clustering = input({
   required: false,
 });
 
-export const tableReference = input({
+const tableReference = input({
   label: "Table Reference",
   type: "code",
   language: "json",
-  comments: "Reference describing the ID of this routine.",
+  comments: "A reference that identifies the table.",
   example: JSON.stringify({
     projectId: "string",
     datasetId: "string",
@@ -163,7 +124,7 @@ export const tableReference = input({
   required: true,
 });
 
-export const tableView = input({
+const tableView = input({
   label: "View",
   type: "code",
   language: "json",
@@ -182,7 +143,7 @@ export const tableView = input({
   required: false,
 });
 
-export const materializedView = input({
+const materializedView = input({
   label: "Materialized View",
   type: "code",
   language: "json",
@@ -200,112 +161,16 @@ export const materializedView = input({
   required: false,
 });
 
-export const materializedViewStatus = input({
-  label: "Materialized View Status",
-  type: "code",
-  language: "json",
-  comments: "Optional. The materialized view status.",
-  example: JSON.stringify({
-    refreshWatermark: "string",
-    lastRefreshStatus: {
-      reason: "string",
-      location: "string",
-      debugInfo: "string",
-      message: "string",
-    },
-  }),
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const externalDataConfiguration = input({
+const externalDataConfiguration = input({
   label: "External Data Configuration",
   type: "code",
   language: "json",
   comments:
-    "Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. By defining these properties, the data source can then be queried as if it were a standard BigQuery table.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#externaldataconfiguration",
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const streamingBuffer = input({
-  label: "Streaming Buffer",
-  type: "code",
-  language: "json",
-  comments:
-    "Output only. Contains information regarding this table's streaming buffer, if one is present. This field will be absent if the table is not being streamed to or if there is no data in the streaming buffer.",
+    "Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. See [ExternalDataConfiguration](https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#externaldataconfiguration).",
   example: JSON.stringify({
-    estimatedBytes: "string",
-    estimatedRows: "string",
-    oldestEntryTime: "string",
-  }),
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const snapshotDefinition = input({
-  label: "Snapshot Definition",
-  type: "code",
-  language: "json",
-  comments:
-    "Output only. Contains information about the snapshot. This value is set via snapshot creation.",
-  example: JSON.stringify({
-    baseTableReference: {
-      projectId: "string",
-      datasetId: "string",
-      tableId: "string",
-    },
-    snapshotTime: "string",
-  }),
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const cloneDefinition = input({
-  label: "Clone Definition",
-  type: "code",
-  language: "json",
-  comments:
-    "Output only. Contains information about the clone. This value is set via the clone operation.",
-  example: JSON.stringify({
-    baseTableReference: {
-      projectId: "string",
-      datasetId: "string",
-      tableId: "string",
-    },
-    cloneTime: "string",
-  }),
-  clean: jsonInputClean,
-  required: false,
-});
-
-export const tableConstraints = input({
-  label: "Table Constraints",
-  type: "code",
-  language: "json",
-  comments: "Optional. Tables Primary Key and Foreign Key information",
-  example: JSON.stringify({
-    primaryKey: {
-      columns: ["string"],
-    },
-    foreignKeys: [
-      {
-        name: "string",
-        referencedTable: {
-          projectId: "string",
-          datasetId: "string",
-          tableId: "string",
-        },
-        columnReferences: [
-          {
-            referencingColumn: "string",
-            referencedColumn: "string",
-          },
-        ],
-      },
-    ],
+    sourceFormat: "CSV",
+    sourceUris: ["gs://bucket/data.csv"],
+    csvOptions: { skipLeadingRows: "1" },
   }),
   clean: jsonInputClean,
   required: false,
@@ -314,7 +179,8 @@ export const tableConstraints = input({
 export const tableAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
-  comments: "Additional optional fields.",
+  comments:
+    "Optional table properties such as schema, partitioning, clustering, encryption, and view definitions.",
   inputs: {
     kind,
     friendlyName,
@@ -373,15 +239,15 @@ export const deleteTableInputs = {
 
 export const getTableInputs = {
   connectionInput,
-  datasetId: input({
-    ...datasetId,
-    required: true,
-    comments: "Dataset ID of the requested table.",
-  }),
   projectId: input({
     ...projectId,
     required: true,
     comments: "Project ID of the requested table.",
+  }),
+  datasetId: input({
+    ...datasetId,
+    required: true,
+    comments: "Dataset ID of the requested table.",
   }),
   tableId: input({
     ...tableId,

@@ -11,7 +11,7 @@ import {
   fetchJobsSince,
   getJobCreationMs,
   resolvePollingRecordChanges,
-} from "../utils/polling";
+} from "../util/polling";
 
 export const pollChangesTrigger = pollingTrigger({
   display: {

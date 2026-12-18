@@ -1,13 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { patchTableExamplePayload } from "../../examplePayloads";
 import { patchTableInputs } from "../../inputs";
+import { tableOutputSchema } from "../../outputSchemas";
 
 export const patchTable = action({
   display: {
-    description: "Patch information in an existing table.",
+    description: "Patches information in an existing table.",
     label: "Patch Table",
   },
+  examplePayload: patchTableExamplePayload,
   inputs: patchTableInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: tableOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -47,8 +55,7 @@ export const patchTable = action({
         maxStaleness: additionalFields.maxStaleness || undefined,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof patchTableExamplePayload;
   },
+  examplePerform: async () => patchTableExamplePayload,
 });

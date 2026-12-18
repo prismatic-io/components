@@ -1,4 +1,4 @@
-import type { createClient } from "./client";
+import type { createClient } from "../client";
 
 export type BigQueryClient = ReturnType<typeof createClient>;
 

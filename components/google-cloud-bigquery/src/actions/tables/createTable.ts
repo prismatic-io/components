@@ -1,13 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { createTableExamplePayload } from "../../examplePayloads";
 import { createTableInputs } from "../../inputs";
+import { tableOutputSchema } from "../../outputSchemas";
 
 export const createTable = action({
   display: {
     description: "Creates a new, empty table in the dataset.",
     label: "Create Table",
   },
+  examplePayload: createTableExamplePayload,
   inputs: createTableInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: tableOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -45,8 +53,7 @@ export const createTable = action({
         maxStaleness: additionalFields.maxStaleness || undefined,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof createTableExamplePayload;
   },
+  examplePerform: async () => createTableExamplePayload,
 });

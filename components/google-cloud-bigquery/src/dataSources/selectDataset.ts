@@ -1,16 +1,13 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
-import { connectionInput, projectId } from "../inputs";
+import { selectDatasetInputs } from "../inputs";
 
 export const selectDataset = dataSource({
   display: {
     label: "Select Dataset",
     description: "A picklist of datasets in the specified project.",
   },
-  inputs: {
-    connection: connectionInput,
-    projectId: { ...projectId, dataSource: undefined },
-  },
+  inputs: selectDatasetInputs,
   perform: async (_context, { connection, projectId }) => {
     const client = createClient(connection);
     const { data } = await client.datasets.list({
@@ -23,7 +20,8 @@ export const selectDataset = dataSource({
             dataset?.friendlyName ||
             dataset?.datasetReference?.datasetId ||
             dataset.id,
-          key: dataset.id ? dataset.id.toString() : "",
+          key:
+            dataset.datasetReference?.datasetId || dataset.id?.toString() || "",
         }))
         .sort((a, b) => ((a.label ?? "") < (b.label ?? "") ? -1 : 1));
       return { result };
@@ -33,8 +31,8 @@ export const selectDataset = dataSource({
   dataSourceType: "picklist",
   examplePayload: {
     result: [
-      { label: "Analytics Dataset", key: "my-project:analytics_dataset" },
-      { label: "Sales Dataset", key: "my-project:sales_dataset" },
+      { label: "Analytics Dataset", key: "analytics_dataset" },
+      { label: "Sales Dataset", key: "sales_dataset" },
     ],
   },
 });

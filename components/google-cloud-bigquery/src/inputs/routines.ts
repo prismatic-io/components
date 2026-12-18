@@ -13,7 +13,7 @@ import {
 } from "./common";
 import { paginationFields } from "./pagination";
 
-export const routineId = input({
+const routineId = input({
   label: "Routine ID",
   type: "string",
   clean: util.types.toString,
@@ -24,7 +24,7 @@ export const routineId = input({
   dataSource: "selectRoutine",
 });
 
-export const readMask = input({
+const readMask = input({
   label: "Read Mask",
   type: "string",
   clean: cleanString,
@@ -35,7 +35,7 @@ export const readMask = input({
   required: false,
 });
 
-export const routineType = input({
+const routineType = input({
   label: "Routine Type",
   type: "string",
   clean: util.types.toString,
@@ -46,7 +46,7 @@ export const routineType = input({
   required: true,
 });
 
-export const definitionBody = input({
+const definitionBody = input({
   label: "Definition Body",
   type: "string",
   clean: util.types.toString,
@@ -57,7 +57,7 @@ export const definitionBody = input({
   required: true,
 });
 
-export const determinismLevel = input({
+const determinismLevel = input({
   label: "Determinism Level",
   type: "string",
   clean: util.types.toString,
@@ -68,7 +68,7 @@ export const determinismLevel = input({
   required: false,
 });
 
-export const language = input({
+const language = input({
   label: "Language",
   type: "string",
   clean: util.types.toString,
@@ -79,7 +79,7 @@ export const language = input({
   required: false,
 });
 
-export const importedLibraries = input({
+const importedLibraries = input({
   label: "Imported Libraries",
   type: "string",
   collection: "valuelist",
@@ -91,7 +91,7 @@ export const importedLibraries = input({
   clean: valueListInputClean,
 });
 
-export const routineReference = input({
+const routineReference = input({
   label: "Routine Reference",
   type: "code",
   language: "json",
@@ -105,42 +105,44 @@ export const routineReference = input({
   required: true,
 });
 
-export const argument = input({
+const argument = input({
   label: "Arguments",
   type: "code",
   language: "json",
-  comments: "Input/output argument of a function or a stored procedure.",
-  example:
-    "Reference to the Google docs for this input. An array of https://cloud.google.com/bigquery/docs/reference/rest/v2/routines#argument",
+  comments:
+    "Input/output argument of a function or a stored procedure. See [Argument](https://cloud.google.com/bigquery/docs/reference/rest/v2/routines#argument).",
+  example: JSON.stringify([
+    { name: "input_value", dataType: { typeKind: "INT64" } },
+  ]),
   clean: jsonInputClean,
   required: false,
 });
 
-export const returnType = input({
+const returnType = input({
   label: "Return Type",
   type: "code",
   language: "json",
   comments:
-    "Optional if language = 'SQL'; required otherwise. Cannot be set if routineType = 'TABLE_VALUED_FUNCTION'. If absent, the return type is inferred from definitionBody at query time in each query that references this routine. If present, then the evaluated result will be cast to the specified returned type at query time.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlDataType",
+    "Optional if language = 'SQL'; required otherwise. Cannot be set if routineType = 'TABLE_VALUED_FUNCTION'. If absent, the return type is inferred from definitionBody at query time. See [StandardSqlDataType](https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlDataType).",
+  example: JSON.stringify({ typeKind: "FLOAT64" }),
   clean: jsonInputClean,
   required: false,
 });
 
-export const returnTableType = input({
+const returnTableType = input({
   label: "Return Table Type",
   type: "code",
   language: "json",
   comments:
-    "Optional. Can be set only if routineType = 'TABLE_VALUED_FUNCTION'. If absent, the return table type is inferred from definitionBody at query time in each query that references this routine. If present, then the columns in the evaluated table result will be cast to match the column types specified in return table type, at query time.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlDataType",
+    "Optional. Can be set only if routineType = 'TABLE_VALUED_FUNCTION'. If absent, the return table type is inferred from definitionBody at query time. See [StandardSqlDataType](https://cloud.google.com/bigquery/docs/reference/rest/v2/StandardSqlDataType).",
+  example: JSON.stringify({
+    columns: [{ name: "output_col", type: { typeKind: "STRING" } }],
+  }),
   clean: jsonInputClean,
   required: false,
 });
 
-export const remoteFunctionOptions = input({
+const remoteFunctionOptions = input({
   label: "Remote Function Options",
   type: "code",
   language: "json",
@@ -159,7 +161,7 @@ export const remoteFunctionOptions = input({
   required: false,
 });
 
-export const sparkOptions = input({
+const sparkOptions = input({
   label: "Spark Options",
   type: "code",
   language: "json",
@@ -187,7 +189,8 @@ export const sparkOptions = input({
 export const routineAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
-  comments: "Additional optional fields.",
+  comments:
+    "Optional routine properties such as language, arguments, return type, and remote/Spark options.",
   inputs: {
     etag,
     argument,
@@ -209,8 +212,8 @@ export const routineAdditionalFields = structuredObjectInput({
 
 export const createRoutineInputs = {
   connectionInput,
-  datasetId,
   projectId,
+  datasetId,
   routineReference,
   routineType,
   definitionBody,
@@ -219,15 +222,15 @@ export const createRoutineInputs = {
 
 export const deleteRoutineInputs = {
   connectionInput,
-  datasetId,
   projectId,
+  datasetId,
   routineId,
 };
 
 export const getRoutineInputs = {
   connectionInput,
-  datasetId,
   projectId,
+  datasetId,
   readMask,
   routineId,
 };
@@ -244,8 +247,8 @@ export const listRoutinesInputs = {
 
 export const updateRoutineInputs = {
   connectionInput,
-  datasetId,
   projectId,
+  datasetId,
   routineReference,
   routineType,
   definitionBody,

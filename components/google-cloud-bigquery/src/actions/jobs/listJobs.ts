@@ -1,14 +1,22 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { listJobsExamplePayload } from "../../examplePayloads";
 import { listJobsInputs } from "../../inputs";
-import { paginateResults } from "../../utils/pagination";
+import { listJobsOutputSchema } from "../../outputSchemas";
+import { paginateResults } from "../../util/pagination";
 
 export const listJobs = action({
   display: {
-    description: "Lists all jobs that you started in the specified project.",
+    description: "Lists all jobs started in the specified project.",
     label: "List Jobs",
   },
+  examplePayload: listJobsExamplePayload,
   inputs: listJobsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listJobsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -38,4 +46,5 @@ export const listJobs = action({
       "jobs",
     );
   },
+  examplePerform: async () => listJobsExamplePayload,
 });

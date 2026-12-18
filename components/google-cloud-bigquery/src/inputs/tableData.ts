@@ -2,7 +2,7 @@ import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
 import { cleanString, jsonInputClean } from "../util";
 import { connectionInput, datasetId, kind, projectId, tableId } from "./common";
 
-export const skipInvalidRows = input({
+const skipInvalidRows = input({
   label: "Skip Invalid Rows",
   type: "boolean",
   clean: util.types.toBool,
@@ -11,7 +11,7 @@ export const skipInvalidRows = input({
   required: false,
 });
 
-export const ignoreUnknownValues = input({
+const ignoreUnknownValues = input({
   label: "Ignore Unknown Values",
   type: "boolean",
   clean: util.types.toBool,
@@ -20,34 +20,23 @@ export const ignoreUnknownValues = input({
   required: false,
 });
 
-export const templateSuffix = input({
+const templateSuffix = input({
   label: "Template Suffix",
   type: "string",
   clean: cleanString,
   comments:
-    "Optional. If specified, treats the destination table as a base template, and inserts the rows into an instance table named '{destination}{templateSuffix}'. BigQuery will manage creation of the instance table, using the schema of the base template table. \nSee https://cloud.google.com/bigquery/streaming-data-into-bigquery#template-tables for considerations when working with templates tables.",
+    "Optional. If specified, treats the destination table as a base template, and inserts the rows into an instance table named '{destination}{templateSuffix}'. BigQuery will manage creation of the instance table, using the schema of the base template table. See [template tables](https://cloud.google.com/bigquery/streaming-data-into-bigquery#template-tables) for considerations.",
   example: "_20240101",
   placeholder: "Enter template suffix",
   required: false,
 });
 
-export const traceId = input({
-  label: "Trace ID",
-  type: "string",
-  clean: cleanString,
-  comments:
-    "Unique request trace ID. Used for debugging purposes only. It is case-sensitive, limited to up to 36 ASCII characters. A UUID is recommended.",
-  example: "550e8400-e29b-41d4-a716-446655440000",
-  placeholder: "Enter trace ID",
-  required: false,
-});
-
-export const rows = input({
+const rows = input({
   label: "Rows",
   type: "code",
   language: "json",
   comments:
-    "The complete policy to be applied to the resource. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them.",
+    "An array of row objects to insert into the table. Each entry contains an optional insertId for deduplication and a json object with the row data.",
   example: JSON.stringify([
     {
       insertId: "string",
@@ -61,7 +50,8 @@ export const rows = input({
 export const tableDataInsertAllAdditionalFields = structuredObjectInput({
   label: "Additional Fields",
   required: false,
-  comments: "Additional optional fields.",
+  comments:
+    "Optional insert controls for row validation and template-table behavior.",
   inputs: {
     kind,
     skipInvalidRows,
@@ -72,8 +62,8 @@ export const tableDataInsertAllAdditionalFields = structuredObjectInput({
 
 export const tableDataInsertAllInputs = {
   connectionInput,
-  datasetId,
   projectId,
+  datasetId,
   tableId,
   rows,
   additionalFields: tableDataInsertAllAdditionalFields,

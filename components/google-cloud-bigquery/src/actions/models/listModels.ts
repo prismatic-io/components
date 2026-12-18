@@ -1,15 +1,22 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { listModelsExamplePayload } from "../../examplePayloads";
 import { listModelsInputs } from "../../inputs";
-import { paginateResults } from "../../utils/pagination";
+import { listModelsOutputSchema } from "../../outputSchemas";
+import { paginateResults } from "../../util/pagination";
 
 export const listModels = action({
   display: {
-    description:
-      "Lists all models in the specified dataset. Requires the READER dataset role. After retrieving the list of models, you can get information about a particular model by calling the models.get method.",
+    description: "Lists all models in the specified dataset.",
     label: "List Models",
   },
+  examplePayload: listModelsExamplePayload,
   inputs: listModelsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listModelsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     { connectionInput, projectId, datasetId, pagination = {}, fetchAll },
@@ -27,4 +34,5 @@ export const listModels = action({
       "models",
     );
   },
+  examplePerform: async () => listModelsExamplePayload,
 });

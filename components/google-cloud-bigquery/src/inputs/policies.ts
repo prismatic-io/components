@@ -2,7 +2,7 @@ import { input, util } from "@prismatic-io/spectral";
 import { cleanString, jsonInputClean } from "../util";
 import { connectionInput } from "./common";
 
-export const resource = input({
+const resource = input({
   label: "Resource",
   type: "string",
   clean: util.types.toString,
@@ -13,7 +13,7 @@ export const resource = input({
   required: true,
 });
 
-export const updateMask = input({
+const updateMask = input({
   label: "Update Mask",
   type: "string",
   clean: cleanString,
@@ -24,7 +24,7 @@ export const updateMask = input({
   required: false,
 });
 
-export const options = input({
+const options = input({
   label: "Options",
   type: "code",
   language: "json",
@@ -37,14 +37,21 @@ export const options = input({
   required: false,
 });
 
-export const policy = input({
+const policy = input({
   label: "Policy",
   type: "code",
   language: "json",
   comments:
-    "The complete policy to be applied to the resource. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them.",
-  example:
-    "Reference to the Google docs for this input. https://cloud.google.com/bigquery/docs/reference/rest/v2/Policy",
+    "The complete [Policy](https://cloud.google.com/bigquery/docs/reference/rest/v2/Policy) to be applied to the resource. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them.",
+  example: JSON.stringify({
+    version: 1,
+    bindings: [
+      {
+        role: "roles/bigquery.dataViewer",
+        members: ["user:alice@example.com"],
+      },
+    ],
+  }),
   clean: jsonInputClean,
   required: false,
 });

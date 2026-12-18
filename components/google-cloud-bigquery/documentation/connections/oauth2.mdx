@@ -6,7 +6,7 @@ The Google BigQuery component authenticates requests through the Google Cloud Pl
 
 #### Prerequisites
 
-- A Google Developer account is required - sign up at https://console.cloud.google.com/
+- A Google Developer account is required. Sign up at [Google Cloud Console](https://console.cloud.google.com/)
 
 #### Setup Steps
 
@@ -58,7 +58,7 @@ Google requires OAuth apps that request access to user data to pass a verificati
 
 Google OAuth apps pass through three stages before they are ready for production use.
 
-**Testing (unpublished):** The app is only accessible to users manually added as test users in the OAuth consent screen. Up to 100 test users are allowed — all other users receive an error. This is the expected state during initial development.
+**Testing (unpublished):** The app is only accessible to users manually added as test users in the OAuth consent screen. Up to 100 test users are allowed. All other users receive an error. This is the expected state during initial development.
 
 **Published, unverified:** After publishing the app, all Google users can authenticate. However, for sensitive scopes, users see a **"This app isn't verified"** warning. Users can proceed by clicking **Advanced** → **Go to [app name] (unsafe)**, but this warning reduces trust and may be blocked by organizations with strict Google Workspace policies.
 
@@ -77,6 +77,6 @@ The scopes used by this component are classified as **sensitive** by Google. Sub
 
 1. On the **OAuth consent screen**, click **Prepare for verification**
 2. Provide a privacy policy URL, authorized domain, and app logo
-3. Submit for review — Google typically responds within several weeks
+3. Submit for review. Google typically responds within several weeks
 
 Refer to [Google's OAuth consent screen documentation](https://support.google.com/cloud/answer/10311615) for the full verification requirements.

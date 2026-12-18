@@ -3,22 +3,26 @@ import type { TriggerPayload } from "@prismatic-io/spectral";
 export const getDatasetExamplePayload = {
   data: {
     kind: "bigquery#dataset",
+    etag: "sAf11CRbgfm4FrZ3ppsoWA==",
     id: "my-project:my_dataset",
+    selfLink:
+      "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/datasets/my_dataset",
     datasetReference: {
       datasetId: "my_dataset",
       projectId: "my-project",
     },
     friendlyName: "My Dataset",
-    description: "This is a sample dataset for analytics",
-    location: "US",
-    defaultTableExpirationMs: "3600000",
-    labels: {
-      environment: "production",
-      team: "analytics",
-    },
     access: [
       {
         role: "WRITER",
+        specialGroup: "projectWriters",
+      },
+      {
+        role: "OWNER",
+        specialGroup: "projectOwners",
+      },
+      {
+        role: "OWNER",
         userByEmail: "user@example.com",
       },
       {
@@ -26,22 +30,21 @@ export const getDatasetExamplePayload = {
         specialGroup: "projectReaders",
       },
     ],
-    creationTime: "1609459200000",
-    lastModifiedTime: "1640995200000",
-    etag: "abc123def456",
-    selfLink:
-      "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/datasets/my_dataset",
+    creationTime: "1689697288059",
+    lastModifiedTime: "1689701740611",
+    location: "US",
+    type: "DEFAULT",
+    maxTimeTravelHours: "168",
   },
 };
 
 export const createDatasetExamplePayload = getDatasetExamplePayload;
-
 export const updateDatasetExamplePayload = getDatasetExamplePayload;
 
 export const listDatasetsExamplePayload = {
   data: {
     kind: "bigquery#datasetList",
-    etag: "abc123def456",
+    etag: "+is6+MOneD1HzYu+ftAS8g==",
     datasets: [
       {
         kind: "bigquery#dataset",
@@ -52,6 +55,7 @@ export const listDatasetsExamplePayload = {
         },
         friendlyName: "My Dataset",
         location: "US",
+        type: "DEFAULT",
       },
       {
         kind: "bigquery#dataset",
@@ -60,11 +64,10 @@ export const listDatasetsExamplePayload = {
           datasetId: "analytics_dataset",
           projectId: "my-project",
         },
-        friendlyName: "Analytics Dataset",
         location: "US",
+        type: "DEFAULT",
       },
     ],
-    nextPageToken: "eyJwYWdlIjogMn0=",
   },
 };
 
@@ -75,25 +78,24 @@ export const deleteDatasetExamplePayload = {
 export const getTableExamplePayload = {
   data: {
     kind: "bigquery#table",
+    etag: "vmRA93b9OXWYg/tjI9yHtA==",
     id: "my-project:my_dataset.my_table",
+    selfLink:
+      "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/datasets/my_dataset/tables/my_table",
     tableReference: {
       projectId: "my-project",
       datasetId: "my_dataset",
       tableId: "my_table",
     },
-    friendlyName: "My Table",
-    description: "Sample table for user data",
-    type: "TABLE",
     schema: {
       fields: [
         {
-          name: "user_id",
-          type: "STRING",
+          name: "id",
+          type: "INTEGER",
           mode: "REQUIRED",
-          description: "Unique user identifier",
         },
         {
-          name: "email",
+          name: "name",
           type: "STRING",
           mode: "NULLABLE",
         },
@@ -102,51 +104,34 @@ export const getTableExamplePayload = {
           type: "TIMESTAMP",
           mode: "NULLABLE",
         },
-        {
-          name: "metadata",
-          type: "RECORD",
-          mode: "NULLABLE",
-          fields: [
-            {
-              name: "source",
-              type: "STRING",
-              mode: "NULLABLE",
-            },
-            {
-              name: "tags",
-              type: "STRING",
-              mode: "REPEATED",
-            },
-          ],
-        },
       ],
     },
-    numBytes: "1024000",
-    numLongTermBytes: "512000",
-    numRows: "1000",
-    creationTime: "1609459200000",
-    lastModifiedTime: "1640995200000",
-    expirationTime: "1672531200000",
+    numBytes: "74",
+    numLongTermBytes: "74",
+    numRows: "2",
+    creationTime: "1767900428786",
+    lastModifiedTime: "1767906304976",
+    type: "TABLE",
     location: "US",
-    labels: {
-      environment: "production",
-    },
-    etag: "abc123def456",
-    selfLink:
-      "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/datasets/my_dataset/tables/my_table",
+    numTimeTravelPhysicalBytes: "0",
+    numTotalLogicalBytes: "74",
+    numActiveLogicalBytes: "0",
+    numLongTermLogicalBytes: "74",
+    numTotalPhysicalBytes: "1670",
+    numActivePhysicalBytes: "0",
+    numLongTermPhysicalBytes: "1670",
+    numCurrentPhysicalBytes: "1670",
   },
 };
 
 export const createTableExamplePayload = getTableExamplePayload;
-
 export const updateTableExamplePayload = getTableExamplePayload;
-
 export const patchTableExamplePayload = getTableExamplePayload;
 
 export const listTablesExamplePayload = {
   data: {
     kind: "bigquery#tableList",
-    etag: "abc123def456",
+    etag: "+uUM2yZ1qee1IEYr4GIm6g==",
     tables: [
       {
         kind: "bigquery#table",
@@ -156,25 +141,11 @@ export const listTablesExamplePayload = {
           datasetId: "my_dataset",
           tableId: "my_table",
         },
-        friendlyName: "My Table",
         type: "TABLE",
-        creationTime: "1609459200000",
-      },
-      {
-        kind: "bigquery#table",
-        id: "my-project:my_dataset.users_table",
-        tableReference: {
-          projectId: "my-project",
-          datasetId: "my_dataset",
-          tableId: "users_table",
-        },
-        friendlyName: "Users Table",
-        type: "TABLE",
-        creationTime: "1612137600000",
+        creationTime: "1767900428786",
       },
     ],
-    totalItems: 2,
-    nextPageToken: "eyJwYWdlIjogMn0=",
+    totalItems: 1,
   },
 };
 
@@ -185,43 +156,53 @@ export const deleteTableExamplePayload = {
 export const getJobExamplePayload = {
   data: {
     kind: "bigquery#job",
+    etag: "Mv9Qlq+2SqgJ6coZwQInrg==",
     id: "my-project:US.job_abc123def456",
+    selfLink:
+      "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/jobs/job_abc123def456?location=US",
+    user_email: "user@example.com",
+    configuration: {
+      query: {
+        query: "SELECT 1 as test_col, 'hello' as greeting",
+        destinationTable: {
+          projectId: "my-project",
+          datasetId: "_anonymous",
+          tableId: "anon_result_table",
+        },
+        writeDisposition: "WRITE_TRUNCATE",
+        priority: "INTERACTIVE",
+        useLegacySql: false,
+      },
+      jobType: "QUERY",
+    },
     jobReference: {
       projectId: "my-project",
       jobId: "job_abc123def456",
       location: "US",
     },
-    status: {
-      state: "DONE",
-    },
-    configuration: {
-      query: {
-        query: "SELECT * FROM `my-project.my_dataset.my_table` LIMIT 100",
-        destinationTable: {
-          projectId: "my-project",
-          datasetId: "my_dataset",
-          tableId: "results_table",
-        },
-        useLegacySql: false,
-        priority: "INTERACTIVE",
-      },
-    },
     statistics: {
-      creationTime: "1640995200000",
-      startTime: "1640995205000",
-      endTime: "1640995210000",
-      totalBytesProcessed: "1024000",
+      creationTime: "1796770722728",
+      startTime: "1796770722791",
+      endTime: "1796770722920",
+      totalBytesProcessed: "0",
       query: {
-        totalBytesProcessed: "1024000",
-        totalBytesBilled: "10485760",
+        totalBytesProcessed: "0",
+        totalBytesBilled: "0",
+        billingTier: 0,
+        totalSlotMs: "4",
         cacheHit: false,
         statementType: "SELECT",
       },
+      totalSlotMs: "4",
+      finalExecutionDurationMs: "6",
     },
-    etag: "abc123def456",
-    selfLink:
-      "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/jobs/job_abc123def456",
-    user_email: "user@example.com",
+    status: {
+      state: "DONE",
+    },
+    principal_subject: "user:user@example.com",
+    jobCreationReason: {
+      code: "REQUESTED",
+    },
   },
 };
 
@@ -233,18 +214,13 @@ export const queryJobExamplePayload = {
     schema: {
       fields: [
         {
-          name: "user_id",
-          type: "STRING",
-          mode: "NULLABLE",
-        },
-        {
-          name: "email",
-          type: "STRING",
-          mode: "NULLABLE",
-        },
-        {
-          name: "total_orders",
+          name: "test_col",
           type: "INTEGER",
+          mode: "NULLABLE",
+        },
+        {
+          name: "greeting",
+          type: "STRING",
           mode: "NULLABLE",
         },
       ],
@@ -254,34 +230,43 @@ export const queryJobExamplePayload = {
       jobId: "job_abc123def456",
       location: "US",
     },
-    totalRows: "100",
+    totalRows: "1",
     rows: [
       {
-        f: [{ v: "user_001" }, { v: "user001@example.com" }, { v: "25" }],
-      },
-      {
-        f: [{ v: "user_002" }, { v: "user002@example.com" }, { v: "42" }],
+        f: [{ v: "1" }, { v: "hello" }],
       },
     ],
-    totalBytesProcessed: "1024000",
+    totalBytesProcessed: "0",
     jobComplete: true,
     cacheHit: false,
+    queryId: "job_abc123def456",
+    jobCreationReason: {
+      code: "REQUESTED",
+    },
+    totalBytesBilled: "0",
+    totalSlotMs: "4",
+    location: "US",
+    creationTime: "1796770722728",
+    startTime: "1796770722791",
+    endTime: "1796770722920",
+    pageRowCount: "1",
+    statementType: "SELECT",
   },
 };
 
 export const getQueryJobResultExamplePayload = {
   data: {
     kind: "bigquery#getQueryResultsResponse",
-    etag: "abc123def456",
+    etag: "HBo6vlmLtxGhYhfpIZRl+A==",
     schema: {
       fields: [
         {
-          name: "user_id",
-          type: "STRING",
+          name: "test_col",
+          type: "INTEGER",
           mode: "NULLABLE",
         },
         {
-          name: "email",
+          name: "greeting",
           type: "STRING",
           mode: "NULLABLE",
         },
@@ -292,17 +277,13 @@ export const getQueryJobResultExamplePayload = {
       jobId: "job_abc123def456",
       location: "US",
     },
-    totalRows: "1000",
+    totalRows: "1",
     rows: [
       {
-        f: [{ v: "user_001" }, { v: "user001@example.com" }],
-      },
-      {
-        f: [{ v: "user_002" }, { v: "user002@example.com" }],
+        f: [{ v: "1" }, { v: "hello" }],
       },
     ],
-    pageToken: "eyJwYWdlIjogMn0=",
-    totalBytesProcessed: "1024000",
+    totalBytesProcessed: "0",
     jobComplete: true,
     cacheHit: false,
   },
@@ -311,7 +292,7 @@ export const getQueryJobResultExamplePayload = {
 export const listJobsExamplePayload = {
   data: {
     kind: "bigquery#jobList",
-    etag: "abc123def456",
+    etag: "tAZvk1k2f2GY8yHaQF7how==",
     jobs: [
       {
         kind: "bigquery#job",
@@ -321,50 +302,30 @@ export const listJobsExamplePayload = {
           jobId: "job_abc123def456",
           location: "US",
         },
-        status: {
-          state: "DONE",
-        },
+        state: "DONE",
         configuration: {
           query: {
-            query: "SELECT * FROM `my-project.my_dataset.my_table`",
-          },
-        },
-        statistics: {
-          creationTime: "1640995200000",
-          startTime: "1640995205000",
-          endTime: "1640995210000",
-        },
-        user_email: "user@example.com",
-      },
-      {
-        kind: "bigquery#job",
-        id: "my-project:US.job_xyz789ghi012",
-        jobReference: {
-          projectId: "my-project",
-          jobId: "job_xyz789ghi012",
-          location: "US",
-        },
-        status: {
-          state: "RUNNING",
-        },
-        configuration: {
-          load: {
-            sourceUris: ["gs://bucket/data.csv"],
+            query: "SELECT * FROM my_dataset.my_table LIMIT 10",
             destinationTable: {
               projectId: "my-project",
               datasetId: "my_dataset",
-              tableId: "loaded_data",
+              tableId: "anon_table",
             },
           },
+          jobType: "QUERY",
+        },
+        status: {
+          state: "DONE",
         },
         statistics: {
-          creationTime: "1640995300000",
-          startTime: "1640995305000",
+          creationTime: "1796770722728",
+          startTime: "1796770722791",
+          endTime: "1796770722920",
+          totalBytesProcessed: "0",
         },
         user_email: "user@example.com",
       },
     ],
-    nextPageToken: "eyJwYWdlIjogMn0=",
   },
 };
 
@@ -386,11 +347,6 @@ export const cancelJobExamplePayload = {
           message: "Job execution was cancelled",
         },
       },
-      statistics: {
-        creationTime: "1640995200000",
-        startTime: "1640995205000",
-        endTime: "1640995215000",
-      },
     },
   },
 };
@@ -402,7 +358,6 @@ export const deleteJobExamplePayload = {
 export const tableDataInsertAllExamplePayload = {
   data: {
     kind: "bigquery#tableDataInsertAllResponse",
-    insertErrors: [],
   },
 };
 
@@ -417,38 +372,6 @@ export const getModelExamplePayload = {
     modelType: "LOGISTIC_REGRESSION",
     creationTime: "1609459200000",
     lastModifiedTime: "1640995200000",
-    trainingRuns: [
-      {
-        trainingOptions: {
-          maxIterations: "20",
-          learnRate: "0.1",
-        },
-        startTime: "1609459200000",
-        results: [
-          {
-            duration: "5000",
-            trainingLoss: "0.45",
-            evalLoss: "0.48",
-          },
-        ],
-      },
-    ],
-    featureColumns: [
-      {
-        name: "feature1",
-        type: "FLOAT64",
-      },
-      {
-        name: "feature2",
-        type: "STRING",
-      },
-    ],
-    labelColumns: [
-      {
-        name: "label",
-        type: "INT64",
-      },
-    ],
     etag: "abc123def456",
     location: "US",
     friendlyName: "My ML Model",
@@ -460,10 +383,10 @@ export const updateModelExamplePayload = getModelExamplePayload;
 
 export const listModelsExamplePayload = {
   data: {
-    kind: "bigquery#listModelsResponse",
     models: [
       {
         kind: "bigquery#model",
+        etag: "abc123def456",
         modelReference: {
           projectId: "my-project",
           datasetId: "my_dataset",
@@ -472,22 +395,11 @@ export const listModelsExamplePayload = {
         modelType: "LOGISTIC_REGRESSION",
         creationTime: "1609459200000",
         lastModifiedTime: "1640995200000",
+        location: "US",
         friendlyName: "My ML Model",
-      },
-      {
-        kind: "bigquery#model",
-        modelReference: {
-          projectId: "my-project",
-          datasetId: "my_dataset",
-          modelId: "regression_model",
-        },
-        modelType: "LINEAR_REGRESSION",
-        creationTime: "1612137600000",
-        lastModifiedTime: "1643673600000",
-        friendlyName: "Sales Prediction Model",
+        description: "Logistic regression model for user classification",
       },
     ],
-    nextPageToken: "eyJwYWdlIjogMn0=",
   },
 };
 
@@ -525,15 +437,14 @@ export const getRoutineExamplePayload = {
 };
 
 export const createRoutineExamplePayload = getRoutineExamplePayload;
-
 export const updateRoutineExamplePayload = getRoutineExamplePayload;
 
 export const listRoutinesExamplePayload = {
   data: {
-    kind: "bigquery#routineList",
     routines: [
       {
         kind: "bigquery#routine",
+        etag: "abc123def456",
         routineReference: {
           projectId: "my-project",
           datasetId: "my_dataset",
@@ -544,20 +455,7 @@ export const listRoutinesExamplePayload = {
         lastModifiedTime: "1640995200000",
         language: "SQL",
       },
-      {
-        kind: "bigquery#routine",
-        routineReference: {
-          projectId: "my-project",
-          datasetId: "my_dataset",
-          routineId: "aggregate_function",
-        },
-        routineType: "AGGREGATE_FUNCTION",
-        creationTime: "1612137600000",
-        lastModifiedTime: "1643673600000",
-        language: "JAVASCRIPT",
-      },
     ],
-    nextPageToken: "eyJwYWdlIjogMn0=",
   },
 };
 
@@ -568,36 +466,35 @@ export const deleteRoutineExamplePayload = {
 export const listProjectsExamplePayload = {
   data: {
     kind: "bigquery#projectList",
-    etag: "abc123def456",
+    etag: "d4oHCKeK8BBCYQ2TXQW1sQ==",
     projects: [
       {
         kind: "bigquery#project",
         id: "my-project",
+        numericId: "123456789012",
         projectReference: {
           projectId: "my-project",
         },
         friendlyName: "My Project",
-        numericId: "123456789012",
       },
       {
         kind: "bigquery#project",
         id: "analytics-project",
+        numericId: "234567890123",
         projectReference: {
           projectId: "analytics-project",
         },
         friendlyName: "Analytics Project",
-        numericId: "234567890123",
       },
     ],
     totalItems: 2,
-    nextPageToken: "eyJwYWdlIjogMn0=",
   },
 };
 
 export const getServiceAccountExamplePayload = {
   data: {
     kind: "bigquery#getServiceAccountResponse",
-    email: "123456789012-compute@developer.gserviceaccount.com",
+    email: "bq-123456789012@bigquery-encryption.iam.gserviceaccount.com",
   },
 };
 
@@ -622,9 +519,57 @@ export const setPolicyExamplePayload = getPolicyExamplePayload;
 
 export const rawRequestExamplePayload = {
   data: {
-    kind: "bigquery#genericResponse",
-    message: "Request completed successfully",
+    kind: "bigquery#queryResponse",
+    jobComplete: true,
+    totalRows: "0",
   },
+};
+
+export const pubsubNotificationExamplePayload = {
+  payload: {
+    headers: {
+      "content-type": "application/json",
+    },
+    queryParameters: {},
+    rawBody: {
+      data: '{"message":{"data":"eyJraW5kIjoiYmlncXVlcnkjam9iIiwiaWQiOiJteS1wcm9qZWN0OlVTLmpvYl9hYmMxMjMifQ==","messageId":"1234567890","publishTime":"2026-01-01T00:00:00Z"},"subscription":"projects/my-project/subscriptions/bigquery-events"}',
+      contentType: "application/json",
+    },
+    body: {
+      data: {
+        message: {
+          data: "eyJraW5kIjoiYmlncXVlcnkjam9iIiwiaWQiOiJteS1wcm9qZWN0OlVTLmpvYl9hYmMxMjMifQ==",
+          messageId: "1234567890",
+          publishTime: "2026-01-01T00:00:00Z",
+        },
+        subscription: "projects/my-project/subscriptions/bigquery-events",
+      },
+    },
+    pathFragment: "",
+    webhookUrls: {
+      "Webhook Flow": "https://hooks.example.com/trigger/EXAMPLE",
+    },
+    webhookApiKeys: {
+      "Webhook Flow": ["example-api-key"],
+    },
+    invokeUrl: "https://hooks.example.com/trigger/EXAMPLE",
+    executionId: "SW5zdGFuY2VFeGVjdXRpb246MTIzNDU=",
+    customer: {
+      id: "Q3VzdG9tZXI6MTIzNDU=",
+      externalId: "example-customer-external-id",
+      name: "Example Customer",
+    },
+    instance: {
+      id: "SW5zdGFuY2U6MTIzNDU=",
+      name: "Example Instance",
+    },
+    user: {
+      id: "VXNlcjoxMjM0NQ==",
+      externalId: "example-user-external-id",
+      name: "Example User",
+      email: "user@example.com",
+    },
+  } as unknown as TriggerPayload,
 };
 
 export const pollChangesExamplePayload = {

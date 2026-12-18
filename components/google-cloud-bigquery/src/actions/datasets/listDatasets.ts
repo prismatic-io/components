@@ -1,7 +1,9 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { listDatasetsExamplePayload } from "../../examplePayloads";
 import { listDatasetsInputs } from "../../inputs";
-import { paginateResults } from "../../utils/pagination";
+import { listDatasetsOutputSchema } from "../../outputSchemas";
+import { paginateResults } from "../../util/pagination";
 
 export const listDatasets = action({
   display: {
@@ -9,7 +11,13 @@ export const listDatasets = action({
       "Lists all datasets in the specified project to which the user has been granted the READER dataset role.",
     label: "List Datasets",
   },
+  examplePayload: listDatasetsExamplePayload,
   inputs: listDatasetsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listDatasetsOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     { connectionInput, projectId, all, filter, pagination = {}, fetchAll },
@@ -28,4 +36,5 @@ export const listDatasets = action({
       "datasets",
     );
   },
+  examplePerform: async () => listDatasetsExamplePayload,
 });

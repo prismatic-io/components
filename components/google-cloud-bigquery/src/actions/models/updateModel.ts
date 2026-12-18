@@ -1,13 +1,21 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { updateModelExamplePayload } from "../../examplePayloads";
 import { updateModelInputs } from "../../inputs";
+import { modelOutputSchema } from "../../outputSchemas";
 
 export const updateModel = action({
   display: {
-    description: "Patch specific fields in the specified model.",
+    description: "Patches specific fields in the specified model.",
     label: "Update Model",
   },
+  examplePayload: updateModelExamplePayload,
   inputs: updateModelInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: modelOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (
     _context,
     {
@@ -46,8 +54,7 @@ export const updateModel = action({
         optimalTrialIds: additionalFields.optimalTrialIds || undefined,
       },
     });
-    return {
-      data,
-    };
+    return { data } as typeof updateModelExamplePayload;
   },
+  examplePerform: async () => updateModelExamplePayload,
 });

@@ -1,22 +1,29 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { deleteDatasetExamplePayload } from "../../examplePayloads";
 import { deleteDatasetInputs } from "../../inputs";
+import { deleteDatasetOutputSchema } from "../../outputSchemas";
 
 export const deleteDataset = action({
   display: {
     description:
-      "Deletes the dataset specified by the datasetId value. Before you can delete a dataset, you must delete all its tables, either manually or by specifying deleteContents. Immediately after deletion, you can create another dataset with the same name.",
+      "Deletes the dataset specified by the datasetId value. All tables in the dataset must be deleted first, either manually or by specifying deleteContents. Immediately after deletion, another dataset with the same name can be created.",
     label: "Delete Dataset",
   },
+  examplePayload: deleteDatasetExamplePayload,
   inputs: deleteDatasetInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: deleteDatasetOutputSchema,
+  }),
+  performSafety: "notAllowed",
   perform: async (_context, { connectionInput, projectId, datasetId }) => {
     const client = createClient(connectionInput);
-    const { data } = await client.datasets.delete({
+    await client.datasets.delete({
       datasetId: datasetId || undefined,
       projectId: projectId || undefined,
     });
-    return {
-      data,
-    };
+    return { data: {} };
   },
+  examplePerform: async () => deleteDatasetExamplePayload,
 });

@@ -1,5 +1,10 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanString, jsonInputClean } from "../util";
+import {
+  cleanDatasetId,
+  cleanString,
+  cleanTableId,
+  jsonInputClean,
+} from "../util";
 
 export const connectionInput = input({
   label: "Connection",
@@ -22,7 +27,7 @@ export const projectId = input({
 export const datasetId = input({
   label: "Dataset ID",
   type: "string",
-  clean: util.types.toString,
+  clean: cleanDatasetId,
   comments: "The unique identifier for the dataset.",
   example: "my_dataset",
   placeholder: "Enter dataset ID",
@@ -33,7 +38,7 @@ export const datasetId = input({
 export const tableId = input({
   label: "Table ID",
   type: "string",
-  clean: util.types.toString,
+  clean: cleanTableId,
   comments: "The unique identifier for the table.",
   example: "my_table",
   placeholder: "Enter table ID",
@@ -115,7 +120,7 @@ export const etag = input({
 });
 
 export const id = input({
-  label: "ID",
+  label: "Resource ID",
   type: "string",
   clean: util.types.toString,
   comments:
@@ -130,7 +135,7 @@ export const selfLink = input({
   type: "string",
   clean: util.types.toString,
   comments:
-    "Output only. A URL that can be used to access the resource again. You can use this URL in Get or Update requests to the resource.",
+    "Output only. A URL that can be used to access the resource again in Get or Update requests.",
   example:
     "https://bigquery.googleapis.com/bigquery/v2/projects/my-project/datasets/my_dataset",
   placeholder: "Enter self link",
@@ -151,7 +156,7 @@ export const description = input({
   label: "Description",
   type: "string",
   clean: util.types.toString,
-  comments: "Optional. A descriptive name for the dataset.",
+  comments: "Optional. A user-provided description of the dataset.",
   example: "This dataset contains sales data",
   placeholder: "Enter description",
   required: false,
@@ -184,7 +189,7 @@ export const location = input({
   type: "string",
   clean: util.types.toString,
   comments:
-    "The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations.",
+    "The geographic location where the dataset should reside. See [supported locations](https://cloud.google.com/bigquery/docs/locations) for details.",
   example: "US",
   placeholder: "Enter location",
   required: false,
@@ -244,6 +249,8 @@ export const expirationTime = input({
   clean: util.types.toString,
   comments:
     "Optional. The time when this model expires, in milliseconds since the epoch. If not present, the model will persist indefinitely. Expired models will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created models.",
+  example: "1672531200000",
+  placeholder: "Enter expiration time in milliseconds",
   required: false,
 });
 
@@ -262,7 +269,7 @@ export const labels = input({
   type: "code",
   language: "json",
   comments:
-    "The labels associated with this dataset. You can use these to organize and group your datasets. You can set this property when inserting or updating a dataset. See Creating and Updating Dataset Labels for more information.",
+    "The labels associated with this dataset, used to organize and group datasets. Can be set when inserting or updating a dataset.",
   example: JSON.stringify({ name: "wrench", mass: "1.3kg", count: "3" }),
   clean: jsonInputClean,
   required: false,
