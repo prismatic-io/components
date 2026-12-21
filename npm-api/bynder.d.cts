@@ -1,4 +1,3 @@
-//#region src/types/index.d.ts
 interface PollState {
   itemsDone: string[];
   itemsFailed: string[];
@@ -27,19 +26,13 @@ interface User {
   name: string;
 }
 type OrderStatus = "IN_PROGRESS" | "CANCELED" | "FAILED" | "WAITING_FOR_PAYMENT" | "FOR_ORDER" | "IN_PRODUCTION" | "PRODUCTION_SUSPENDED" | "OUT_FOR_DELIVERY" | "FINISHED";
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/triggers.d.ts
 interface BynderRecord {
   id: string;
   [key: string]: unknown;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "bynder";
   public: true;
@@ -1692,11 +1685,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }>;
     deleteAsset: import("@prismatic-io/spectral").ActionDefinition<{
       id: {
+        comments: string;
         dataSource: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         placeholder: string;
         clean: (value: unknown) => string | undefined;

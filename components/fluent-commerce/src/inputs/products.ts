@@ -60,7 +60,7 @@ const gtin = input({
   example: "012345678905",
   placeholder: "Enter GTIN",
   clean: util.types.toString,
-  comments: "The global trade number of the product",
+  comments: "The global trade item number of the product",
 });
 
 const priceCurrency = input({

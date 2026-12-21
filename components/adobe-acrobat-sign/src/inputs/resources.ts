@@ -300,7 +300,7 @@ const searchStatus = input({
     };
   }),
   comments:
-    "A filter against the detailed status of the agreement asset. <strong>Note:</strong> PARTIAL and DRAFT agreements are not supported for search.",
+    "A filter against the detailed status of the agreement asset. **Note:** PARTIAL and DRAFT agreements are not supported for search.",
 });
 
 const subTypes = input({

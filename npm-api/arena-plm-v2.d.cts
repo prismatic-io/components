@@ -1,5 +1,3 @@
-//#endregion
-//#region src/actions/bom/createBomLine.d.ts
 declare const createBomLine: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -80,8 +78,6 @@ declare const createBomLine: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/createBomSubstitute.d.ts
 declare const createBomSubstitute: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -99,11 +95,11 @@ declare const createBomSubstitute: import("@prismatic-io/spectral").ActionDefini
     clean: (value: unknown, defaultValue?: string) => string;
   };
   bomLineGuid: {
+    comments: string;
     label: string;
     type: "string";
     required: true;
     placeholder: string;
-    comments: string;
     example: string;
     clean: (value: unknown, defaultValue?: string) => string;
   };
@@ -147,8 +143,6 @@ declare const createBomSubstitute: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/deleteBomLine.d.ts
 declare const deleteBomLine: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -180,8 +174,6 @@ declare const deleteBomLine: import("@prismatic-io/spectral").ActionDefinition<{
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/bom/deleteBomSubstitute.d.ts
 declare const deleteBomSubstitute: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -222,8 +214,6 @@ declare const deleteBomSubstitute: import("@prismatic-io/spectral").ActionDefini
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/bom/listBom.d.ts
 declare const listBom: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -251,8 +241,6 @@ declare const listBom: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/getBomLine.d.ts
 declare const getBomLine: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -297,8 +285,6 @@ declare const getBomLine: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/getBomSettings.d.ts
 declare const getBomSettings: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -318,8 +304,6 @@ declare const getBomSettings: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/getBomSubstitute.d.ts
 declare const getBomSubstitute: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -357,8 +341,6 @@ declare const getBomSubstitute: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/listBomSubstitutes.d.ts
 declare const listBomSubstitutes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -387,8 +369,6 @@ declare const listBomSubstitutes: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/updateBomLine.d.ts
 declare const updateBomLine: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -477,8 +457,6 @@ declare const updateBomLine: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/updateBomSettings.d.ts
 declare const updateBomSettings: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -512,8 +490,6 @@ declare const updateBomSettings: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/bom/updateBomSubstitute.d.ts
 declare const updateBomSubstitute: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -579,8 +555,6 @@ declare const updateBomSubstitute: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/categories/listBomAttributes.d.ts
 declare const listBomAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -651,8 +625,6 @@ declare const listBomAttributes: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/types/index.d.ts
 interface CategoryMinimalVo {
   guid: string;
   name?: string;
@@ -1051,8 +1023,6 @@ interface ArenaListResponse<T> {
   results: T[];
   count: number;
 }
-//#endregion
-//#region src/actions/categories/listCategories.d.ts
 declare const listCategories: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1125,8 +1095,6 @@ declare const listCategories: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: CategoryResponse;
 }>;
-//#endregion
-//#region src/actions/categories/listCategoryAttributes.d.ts
 declare const listCategoryAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1222,8 +1190,6 @@ declare const listCategoryAttributes: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/addItemToChange.d.ts
 declare const addItemToChange: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1325,8 +1291,6 @@ declare const addItemToChange: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/createChange.d.ts
 declare const createChange: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1461,8 +1425,6 @@ declare const createChange: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/createChangeFileAssociation.d.ts
 declare const createChangeFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1491,8 +1453,6 @@ declare const createChangeFileAssociation: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: FileAssociationVo;
 }>;
-//#endregion
-//#region src/actions/changes/createChangeImplementationFile.d.ts
 declare const createChangeImplementationFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1521,8 +1481,6 @@ declare const createChangeImplementationFile: import("@prismatic-io/spectral").A
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/createChangeImplementationTask.d.ts
 declare const createChangeImplementationTask: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1577,8 +1535,6 @@ declare const createChangeImplementationTask: import("@prismatic-io/spectral").A
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/createChangeImplementationTaskFile.d.ts
 declare const createChangeImplementationTaskFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1616,8 +1572,6 @@ declare const createChangeImplementationTaskFile: import("@prismatic-io/spectral
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/createChangeImplementationTaskNote.d.ts
 declare const createChangeImplementationTaskNote: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1669,8 +1623,6 @@ declare const createChangeImplementationTaskNote: import("@prismatic-io/spectral
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/createChangeMarkupFile.d.ts
 declare const createChangeMarkupFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1699,8 +1651,6 @@ declare const createChangeMarkupFile: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/deleteChange.d.ts
 declare const deleteChange: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1724,8 +1674,6 @@ declare const deleteChange: import("@prismatic-io/spectral").ActionDefinition<{
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/changes/deleteChangeFileAssociation.d.ts
 declare const deleteChangeFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1759,8 +1707,6 @@ declare const deleteChangeFileAssociation: import("@prismatic-io/spectral").Acti
     changeFileAssociationGuid: string;
   };
 }>;
-//#endregion
-//#region src/actions/changes/deleteChangeItemAssociation.d.ts
 declare const deleteChangeItemAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1778,11 +1724,11 @@ declare const deleteChangeItemAssociation: import("@prismatic-io/spectral").Acti
     clean: (value: unknown, defaultValue?: string) => string;
   };
   changeItemAssociationGuid: {
+    comments: string;
     label: string;
     type: "string";
     required: true;
     placeholder: string;
-    comments: string;
     example: string;
     clean: (value: unknown, defaultValue?: string) => string;
   };
@@ -1792,8 +1738,6 @@ declare const deleteChangeItemAssociation: import("@prismatic-io/spectral").Acti
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/changes/deleteChangeMarkupFile.d.ts
 declare const deleteChangeMarkupFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1825,8 +1769,6 @@ declare const deleteChangeMarkupFile: import("@prismatic-io/spectral").ActionDef
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/changes/listChangeAlerts.d.ts
 declare const listChangeAlerts: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1846,8 +1788,6 @@ declare const listChangeAlerts: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/getChangeByGuid.d.ts
 declare const getChangeByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1875,8 +1815,6 @@ declare const getChangeByGuid: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ChangeFullVo;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeCategoryItemAttributes.d.ts
 declare const listChangeCategoryItemAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1956,8 +1894,6 @@ declare const listChangeCategoryItemAttributes: import("@prismatic-io/spectral")
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeCategoryRoutings.d.ts
 declare const listChangeCategoryRoutings: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -1977,8 +1913,6 @@ declare const listChangeCategoryRoutings: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/getChangeFileAssociation.d.ts
 declare const getChangeFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2007,8 +1941,6 @@ declare const getChangeFileAssociation: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: FileAssociationVo;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeFileAssociations.d.ts
 declare const listChangeFileAssociations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2028,8 +1960,6 @@ declare const listChangeFileAssociations: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: FileAssociationVoResultRep;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeHistory.d.ts
 declare const listChangeHistory: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2049,8 +1979,6 @@ declare const listChangeHistory: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeImplementationFiles.d.ts
 declare const listChangeImplementationFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2070,8 +1998,6 @@ declare const listChangeImplementationFiles: import("@prismatic-io/spectral").Ac
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/getChangeImplementationTask.d.ts
 declare const getChangeImplementationTask: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2100,8 +2026,6 @@ declare const getChangeImplementationTask: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeImplementationTaskFiles.d.ts
 declare const listChangeImplementationTaskFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2130,8 +2054,6 @@ declare const listChangeImplementationTaskFiles: import("@prismatic-io/spectral"
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeImplementationTaskNotes.d.ts
 declare const listChangeImplementationTaskNotes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2160,8 +2082,6 @@ declare const listChangeImplementationTaskNotes: import("@prismatic-io/spectral"
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeImplementationTasks.d.ts
 declare const listChangeImplementationTasks: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2181,8 +2101,6 @@ declare const listChangeImplementationTasks: import("@prismatic-io/spectral").Ac
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/getChangeItemAssociation.d.ts
 declare const getChangeItemAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2211,8 +2129,6 @@ declare const getChangeItemAssociation: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeItems.d.ts
 declare const listChangeItems: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2232,8 +2148,6 @@ declare const listChangeItems: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChangeMarkupFiles.d.ts
 declare const listChangeMarkupFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2253,8 +2167,6 @@ declare const listChangeMarkupFiles: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listChanges.d.ts
 declare const listChanges: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2386,8 +2298,6 @@ declare const listChanges: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<ChangeCompactVo>;
 }>;
-//#endregion
-//#region src/actions/changes/listChangesAdministrators.d.ts
 declare const listChangesAdministrators: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2411,8 +2321,6 @@ declare const listChangesAdministrators: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/listNumberSequencePrefixes.d.ts
 declare const listNumberSequencePrefixes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2436,8 +2344,6 @@ declare const listNumberSequencePrefixes: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/updateChange.d.ts
 declare const updateChange: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2577,8 +2483,6 @@ declare const updateChange: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/updateChangeImplementationTask.d.ts
 declare const updateChangeImplementationTask: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2654,8 +2558,6 @@ declare const updateChangeImplementationTask: import("@prismatic-io/spectral").A
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/updateChangeImplementationTaskNote.d.ts
 declare const updateChangeImplementationTaskNote: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2716,8 +2618,6 @@ declare const updateChangeImplementationTaskNote: import("@prismatic-io/spectral
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/changes/updateChangeItemAssociation.d.ts
 declare const updateChangeItemAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2848,8 +2748,6 @@ declare const updateChangeItemAssociation: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/exports/createExport.d.ts
 declare const createExport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2867,8 +2765,6 @@ declare const createExport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region node_modules/axios/index.d.ts
 type AxiosHeaderValue = AxiosHeaders | string | string[] | number | boolean | null;
 type AxiosHeaderParameters = Record<string, string>;
 interface RawAxiosHeaders {
@@ -2926,8 +2822,6 @@ declare class AxiosHeaders {
   [Symbol.iterator](): IterableIterator<[string, AxiosHeaderValue]>;
 }
 type ContentType = AxiosHeaderValue | 'text/html' | 'text/plain' | 'multipart/form-data' | 'application/json' | 'application/x-www-form-urlencoded' | 'application/octet-stream';
-//#endregion
-//#region src/actions/exports/downloadExportRunFileContent.d.ts
 declare const downloadExportRunFileContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2970,8 +2864,6 @@ declare const downloadExportRunFileContent: import("@prismatic-io/spectral").Act
     size: number;
   };
 }>;
-//#endregion
-//#region src/actions/exports/getExport.d.ts
 declare const getExport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -2991,8 +2883,6 @@ declare const getExport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/exports/getExportRun.d.ts
 declare const getExportRun: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3021,8 +2911,6 @@ declare const getExportRun: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/exports/listExportRuns.d.ts
 declare const listExportRuns: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3101,8 +2989,6 @@ declare const listExportRuns: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/exports/listExports.d.ts
 declare const listExports: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3199,8 +3085,6 @@ declare const listExports: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/exports/getLatestCompletedExportRun.d.ts
 declare const getLatestCompletedExportRun: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3228,8 +3112,6 @@ declare const getLatestCompletedExportRun: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/exports/runExport.d.ts
 declare const runExport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3256,8 +3138,6 @@ declare const runExport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/createExtract.d.ts
 declare const createExtract: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3275,8 +3155,6 @@ declare const createExtract: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/deleteExtract.d.ts
 declare const deleteExtract: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3299,8 +3177,6 @@ declare const deleteExtract: import("@prismatic-io/spectral").ActionDefinition<{
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/extracts/downloadExtractRunFileContent.d.ts
 declare const downloadExtractRunFileContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3343,8 +3219,6 @@ declare const downloadExtractRunFileContent: import("@prismatic-io/spectral").Ac
     size: number;
   };
 }>;
-//#endregion
-//#region src/actions/extracts/getExtract.d.ts
 declare const getExtract: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3364,8 +3238,6 @@ declare const getExtract: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/getExtractRun.d.ts
 declare const getExtractRun: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3394,8 +3266,6 @@ declare const getExtractRun: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/listExtractRunFiles.d.ts
 declare const listExtractRunFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3424,8 +3294,6 @@ declare const listExtractRunFiles: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/listExtractRuns.d.ts
 declare const listExtractRuns: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3445,8 +3313,6 @@ declare const listExtractRuns: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/listExtracts.d.ts
 declare const listExtracts: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3516,8 +3382,6 @@ declare const listExtracts: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/extracts/getLatestCompletedExtractRun.d.ts
 declare const getLatestCompletedExtractRun: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3537,8 +3401,6 @@ declare const getLatestCompletedExtractRun: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/runExtract.d.ts
 declare const runExtract: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3565,8 +3427,6 @@ declare const runExtract: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/extracts/updateExtract.d.ts
 declare const updateExtract: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3593,8 +3453,6 @@ declare const updateExtract: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/changeFileCheckoutStatus.d.ts
 declare const changeFileCheckoutStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3619,8 +3477,6 @@ declare const changeFileCheckoutStatus: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/createFileCorrection.d.ts
 declare const createFileCorrection: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3679,8 +3535,6 @@ declare const createFileCorrection: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/createFileEdition.d.ts
 declare const createFileEdition: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3747,8 +3601,6 @@ declare const createFileEdition: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/createFileMarkup.d.ts
 declare const createFileMarkup: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3826,8 +3678,6 @@ declare const createFileMarkup: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/createFileWithContent.d.ts
 declare const createFileWithContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3917,8 +3767,6 @@ declare const createFileWithContent: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/deleteFile.d.ts
 declare const deleteFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3943,8 +3791,6 @@ declare const deleteFile: import("@prismatic-io/spectral").ActionDefinition<{
     statusCode: number;
   };
 }>;
-//#endregion
-//#region src/actions/files/downloadFileContent.d.ts
 declare const downloadFileContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -3969,8 +3815,6 @@ declare const downloadFileContent: import("@prismatic-io/spectral").ActionDefini
     size: number;
   };
 }>;
-//#endregion
-//#region src/actions/files/listFileAttributes.d.ts
 declare const listFileAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4041,8 +3885,6 @@ declare const listFileAttributes: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/getFileByGuid.d.ts
 declare const getFileByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4062,8 +3904,6 @@ declare const getFileByGuid: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: FileDetailVo;
 }>;
-//#endregion
-//#region src/actions/files/listFileCategories.d.ts
 declare const listFileCategories: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4123,8 +3963,6 @@ declare const listFileCategories: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/getFileCategoryAttributeDetails.d.ts
 declare const getFileCategoryAttributeDetails: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4165,8 +4003,6 @@ declare const getFileCategoryAttributeDetails: import("@prismatic-io/spectral").
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/listFileCategoryAttributes.d.ts
 declare const listFileCategoryAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4234,8 +4070,6 @@ declare const listFileCategoryAttributes: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/getFileCategoryDetails.d.ts
 declare const getFileCategoryDetails: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4255,8 +4089,6 @@ declare const getFileCategoryDetails: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/listFileCorrections.d.ts
 declare const listFileCorrections: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4276,8 +4108,6 @@ declare const listFileCorrections: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/listFileEditions.d.ts
 declare const listFileEditions: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4297,8 +4127,6 @@ declare const listFileEditions: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/listFileMarkups.d.ts
 declare const listFileMarkups: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4318,8 +4146,6 @@ declare const listFileMarkups: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/files/listFiles.d.ts
 declare const listFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4417,8 +4243,6 @@ declare const listFiles: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<FileFullVo>;
 }>;
-//#endregion
-//#region src/actions/files/getFileWatermarkContent.d.ts
 declare const getFileWatermarkContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4443,8 +4267,6 @@ declare const getFileWatermarkContent: import("@prismatic-io/spectral").ActionDe
     size: number;
   };
 }>;
-//#endregion
-//#region src/actions/files/updateFileContent.d.ts
 declare const updateFileContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4471,8 +4293,6 @@ declare const updateFileContent: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/createImport.d.ts
 declare const createImport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4490,8 +4310,6 @@ declare const createImport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/forceCompleteImport.d.ts
 declare const forceCompleteImport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4520,8 +4338,6 @@ declare const forceCompleteImport: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/getImport.d.ts
 declare const getImport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4541,8 +4357,6 @@ declare const getImport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/getImportRun.d.ts
 declare const getImportRun: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4571,8 +4385,6 @@ declare const getImportRun: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/getImportRunErrorContent.d.ts
 declare const getImportRunErrorContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4601,8 +4413,6 @@ declare const getImportRunErrorContent: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/getImportRunResultContent.d.ts
 declare const getImportRunResultContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4631,8 +4441,6 @@ declare const getImportRunResultContent: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/getImportRunSubmitContent.d.ts
 declare const getImportRunSubmitContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4661,8 +4469,6 @@ declare const getImportRunSubmitContent: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/listImportRuns.d.ts
 declare const listImportRuns: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4760,8 +4566,6 @@ declare const listImportRuns: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/imports/listImports.d.ts
 declare const listImports: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4874,8 +4678,6 @@ declare const listImports: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/imports/rerunImport.d.ts
 declare const rerunImport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4904,8 +4706,6 @@ declare const rerunImport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/runImport.d.ts
 declare const runImport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -4981,8 +4781,6 @@ declare const runImport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/imports/updateImport.d.ts
 declare const updateImport: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5009,8 +4807,6 @@ declare const updateImport: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/getEvent.d.ts
 declare const getEvent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5039,8 +4835,6 @@ declare const getEvent: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listEventAssociations.d.ts
 declare const listEventAssociations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5124,8 +4918,6 @@ declare const listEventAssociations: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/integrations/getEventItem.d.ts
 declare const getEventItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5163,8 +4955,6 @@ declare const getEventItem: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listEventItemGuids.d.ts
 declare const listEventItemGuids: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5204,8 +4994,6 @@ declare const listEventItemGuids: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listEventItems.d.ts
 declare const listEventItems: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5298,8 +5086,6 @@ declare const listEventItems: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/integrations/getIntegration.d.ts
 declare const getIntegration: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5319,8 +5105,6 @@ declare const getIntegration: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listIntegrationAdministrators.d.ts
 declare const listIntegrationAdministrators: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5340,8 +5124,6 @@ declare const listIntegrationAdministrators: import("@prismatic-io/spectral").Ac
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listIntegrationFilters.d.ts
 declare const listIntegrationFilters: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5361,8 +5143,6 @@ declare const listIntegrationFilters: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listIntegrations.d.ts
 declare const listIntegrations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5423,8 +5203,6 @@ declare const listIntegrations: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/integrations/listOutboundEventIntegrationAdministrators.d.ts
 declare const listOutboundEventIntegrationAdministrators: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5444,8 +5222,6 @@ declare const listOutboundEventIntegrationAdministrators: import("@prismatic-io/
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listOutboundEventIntegrationEvents.d.ts
 declare const listOutboundEventIntegrationEvents: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5522,8 +5298,6 @@ declare const listOutboundEventIntegrationEvents: import("@prismatic-io/spectral
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/integrations/listOutboundEventIntegrations.d.ts
 declare const listOutboundEventIntegrations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5585,8 +5359,6 @@ declare const listOutboundEventIntegrations: import("@prismatic-io/spectral").Ac
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/integrations/listOutboundEventIntegrationTriggers.d.ts
 declare const listOutboundEventIntegrationTriggers: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5606,8 +5378,6 @@ declare const listOutboundEventIntegrationTriggers: import("@prismatic-io/spectr
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/listOutboundEventResources.d.ts
 declare const listOutboundEventResources: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5711,8 +5481,6 @@ declare const listOutboundEventResources: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/integrations/updateEventItemReconciled.d.ts
 declare const updateEventItemReconciled: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5757,8 +5525,6 @@ declare const updateEventItemReconciled: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/updateOutboundEventReconciliation.d.ts
 declare const updateOutboundEventReconciliation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5794,8 +5560,6 @@ declare const updateOutboundEventReconciliation: import("@prismatic-io/spectral"
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/integrations/updateOutboundEventResourceReconciliation.d.ts
 declare const updateOutboundEventResourceReconciliation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5851,8 +5615,6 @@ declare const updateOutboundEventResourceReconciliation: import("@prismatic-io/s
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/changeItemLifecyclePhase.d.ts
 declare const changeItemLifecyclePhase: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -5907,8 +5669,6 @@ declare const changeItemLifecyclePhase: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemLifecycleChangeResponseVo;
 }>;
-//#endregion
-//#region src/actions/items/createItem.d.ts
 declare const createItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6077,8 +5837,6 @@ declare const createItem: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFullVo;
 }>;
-//#endregion
-//#region src/actions/items/createItemFileAssociation.d.ts
 declare const createItemFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6192,8 +5950,6 @@ declare const createItemFileAssociation: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFileVo;
 }>;
-//#endregion
-//#region src/actions/items/createItemFromJson.d.ts
 declare const createItemFromJson: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6347,8 +6103,6 @@ declare const createItemFromJson: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFullVo;
 }>;
-//#endregion
-//#region src/actions/items/createItemImage.d.ts
 declare const createItemImage: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6384,8 +6138,6 @@ declare const createItemImage: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/createItemNumberFormatField.d.ts
 declare const createItemNumberFormatField: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6412,8 +6164,6 @@ declare const createItemNumberFormatField: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/createItemNumberReservation.d.ts
 declare const createItemNumberReservation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6431,8 +6181,6 @@ declare const createItemNumberReservation: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/deleteItem.d.ts
 declare const deleteItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6457,8 +6205,6 @@ declare const deleteItem: import("@prismatic-io/spectral").ActionDefinition<{
     statusCode: number;
   };
 }>;
-//#endregion
-//#region src/actions/items/deleteItemFileAssociation.d.ts
 declare const deleteItemFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6492,8 +6238,6 @@ declare const deleteItemFileAssociation: import("@prismatic-io/spectral").Action
     itemFileAssociationGuid: string;
   };
 }>;
-//#endregion
-//#region src/actions/items/deleteItemImage.d.ts
 declare const deleteItemImage: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6516,8 +6260,6 @@ declare const deleteItemImage: import("@prismatic-io/spectral").ActionDefinition
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/items/getItemByGuid.d.ts
 declare const getItemByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6554,8 +6296,6 @@ declare const getItemByGuid: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFullVo;
 }>;
-//#endregion
-//#region src/actions/items/getItemFileAssociation.d.ts
 declare const getItemFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6584,8 +6324,6 @@ declare const getItemFileAssociation: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFileVo;
 }>;
-//#endregion
-//#region src/actions/items/listItemFileAssociations.d.ts
 declare const listItemFileAssociations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6605,8 +6343,6 @@ declare const listItemFileAssociations: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFileVoResultRep;
 }>;
-//#endregion
-//#region src/actions/items/listItemFutureChanges.d.ts
 declare const listItemFutureChanges: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6626,8 +6362,6 @@ declare const listItemFutureChanges: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/listItemHistory.d.ts
 declare const listItemHistory: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6647,8 +6381,6 @@ declare const listItemHistory: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/getItemImageContent.d.ts
 declare const getItemImageContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6672,8 +6404,6 @@ declare const getItemImageContent: import("@prismatic-io/spectral").ActionDefini
     size: any;
   };
 }>;
-//#endregion
-//#region src/actions/items/listItemLifecyclePhases.d.ts
 declare const listItemLifecyclePhases: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6684,8 +6414,6 @@ declare const listItemLifecyclePhases: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/getItemNumberFormatByGuid.d.ts
 declare const getItemNumberFormatByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6705,8 +6433,6 @@ declare const getItemNumberFormatByGuid: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/getItemNumberFormatField.d.ts
 declare const getItemNumberFormatField: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6735,8 +6461,6 @@ declare const getItemNumberFormatField: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/listItemNumberFormatFields.d.ts
 declare const listItemNumberFormatFields: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6756,8 +6480,6 @@ declare const listItemNumberFormatFields: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/listItemNumberFormats.d.ts
 declare const listItemNumberFormats: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6823,8 +6545,6 @@ declare const listItemNumberFormats: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/items/listItemNumberReservations.d.ts
 declare const listItemNumberReservations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6895,8 +6615,6 @@ declare const listItemNumberReservations: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/items/listItemRequirements.d.ts
 declare const listItemRequirements: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6907,8 +6625,6 @@ declare const listItemRequirements: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/getItemRevisions.d.ts
 declare const getItemRevisions: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -6928,8 +6644,6 @@ declare const getItemRevisions: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/listItems.d.ts
 declare const listItems: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7179,8 +6893,6 @@ declare const listItems: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<ItemFullVo>;
 }>;
-//#endregion
-//#region src/actions/items/listItemTrainingPlans.d.ts
 declare const listItemTrainingPlans: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7200,8 +6912,6 @@ declare const listItemTrainingPlans: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/listItemTrainingRecords.d.ts
 declare const listItemTrainingRecords: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7221,8 +6931,6 @@ declare const listItemTrainingRecords: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/listItemWhereUsed.d.ts
 declare const listItemWhereUsed: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7242,8 +6950,6 @@ declare const listItemWhereUsed: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/items/updateItem.d.ts
 declare const updateItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7403,8 +7109,6 @@ declare const updateItem: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFullVo;
 }>;
-//#endregion
-//#region src/actions/items/updateItemFileAssociation.d.ts
 declare const updateItemFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7448,8 +7152,6 @@ declare const updateItemFileAssociation: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ItemFileVo;
 }>;
-//#endregion
-//#region src/actions/lifecycle/changeLifecycleStatus.d.ts
 declare const changeLifecycleStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7530,8 +7232,6 @@ declare const changeLifecycleStatus: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ChangeLifecycleTransitionFullVo;
 }>;
-//#endregion
-//#region src/actions/quality/addQualityStepApprover.d.ts
 declare const addQualityStepApprover: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7589,8 +7289,6 @@ declare const addQualityStepApprover: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/changeQualityProcessStatus.d.ts
 declare const changeQualityProcessStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7651,8 +7349,6 @@ declare const changeQualityProcessStatus: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/createQualityProcess.d.ts
 declare const createQualityProcess: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7723,8 +7419,6 @@ declare const createQualityProcess: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/createQualityProcessStepAffected.d.ts
 declare const createQualityProcessStepAffected: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7770,8 +7464,6 @@ declare const createQualityProcessStepAffected: import("@prismatic-io/spectral")
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/createQualityProcessStepAffectedQuality.d.ts
 declare const createQualityProcessStepAffectedQuality: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7818,8 +7510,6 @@ declare const createQualityProcessStepAffectedQuality: import("@prismatic-io/spe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/createQualityProcessStepAffectedUrl.d.ts
 declare const createQualityProcessStepAffectedUrl: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7883,8 +7573,6 @@ declare const createQualityProcessStepAffectedUrl: import("@prismatic-io/spectra
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/deleteQualityProcess.d.ts
 declare const deleteQualityProcess: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7907,8 +7595,6 @@ declare const deleteQualityProcess: import("@prismatic-io/spectral").ActionDefin
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/quality/deleteQualityProcessStepAffected.d.ts
 declare const deleteQualityProcessStepAffected: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7949,8 +7635,6 @@ declare const deleteQualityProcessStepAffected: import("@prismatic-io/spectral")
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/quality/getQualityProcessByGuid.d.ts
 declare const getQualityProcessByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -7970,8 +7654,6 @@ declare const getQualityProcessByGuid: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcesses.d.ts
 declare const listQualityProcesses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8102,8 +7784,6 @@ declare const listQualityProcesses: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/quality/getQualityProcessNumberFormatByGuid.d.ts
 declare const getQualityProcessNumberFormatByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8123,8 +7803,6 @@ declare const getQualityProcessNumberFormatByGuid: import("@prismatic-io/spectra
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessNumberFormats.d.ts
 declare const listQualityProcessNumberFormats: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8135,8 +7813,6 @@ declare const listQualityProcessNumberFormats: import("@prismatic-io/spectral").
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessOwners.d.ts
 declare const listQualityProcessOwners: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8147,8 +7823,6 @@ declare const listQualityProcessOwners: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessStepAffected.d.ts
 declare const listQualityProcessStepAffected: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8177,8 +7851,6 @@ declare const listQualityProcessStepAffected: import("@prismatic-io/spectral").A
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/getQualityProcessStepAffectedByGuid.d.ts
 declare const getQualityProcessStepAffectedByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8216,8 +7888,6 @@ declare const getQualityProcessStepAffectedByGuid: import("@prismatic-io/spectra
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/getQualityProcessStepAttributeGroupByGuid.d.ts
 declare const getQualityProcessStepAttributeGroupByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8237,8 +7907,6 @@ declare const getQualityProcessStepAttributeGroupByGuid: import("@prismatic-io/s
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessStepAttributeGroups.d.ts
 declare const listQualityProcessStepAttributeGroups: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8249,8 +7917,6 @@ declare const listQualityProcessStepAttributeGroups: import("@prismatic-io/spect
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessStepAttributes.d.ts
 declare const listQualityProcessStepAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8301,8 +7967,6 @@ declare const listQualityProcessStepAttributes: import("@prismatic-io/spectral")
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/getQualityProcessStepByGuid.d.ts
 declare const getQualityProcessStepByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8339,8 +8003,6 @@ declare const getQualityProcessStepByGuid: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessSteps.d.ts
 declare const listQualityProcessSteps: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8360,8 +8022,6 @@ declare const listQualityProcessSteps: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessTemplateAttributeGroups.d.ts
 declare const listQualityProcessTemplateAttributeGroups: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8381,8 +8041,6 @@ declare const listQualityProcessTemplateAttributeGroups: import("@prismatic-io/s
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessTemplateAttributes.d.ts
 declare const listQualityProcessTemplateAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8442,8 +8100,6 @@ declare const listQualityProcessTemplateAttributes: import("@prismatic-io/spectr
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/getQualityProcessTemplateByGuid.d.ts
 declare const getQualityProcessTemplateByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8463,8 +8119,6 @@ declare const getQualityProcessTemplateByGuid: import("@prismatic-io/spectral").
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityProcessTemplates.d.ts
 declare const listQualityProcessTemplates: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8491,8 +8145,6 @@ declare const listQualityProcessTemplates: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/listQualityStepDecisions.d.ts
 declare const listQualityStepDecisions: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8521,8 +8173,6 @@ declare const listQualityStepDecisions: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/submitQualityStepDecision.d.ts
 declare const submitQualityStepDecision: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8579,8 +8229,6 @@ declare const submitQualityStepDecision: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/updateQualityProcess.d.ts
 declare const updateQualityProcess: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8608,8 +8256,6 @@ declare const updateQualityProcess: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/updateQualityProcessStep.d.ts
 declare const updateQualityProcessStep: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8646,8 +8292,6 @@ declare const updateQualityProcessStep: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/quality/updateQualityProcessStepAffected.d.ts
 declare const updateQualityProcessStepAffected: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8693,8 +8337,6 @@ declare const updateQualityProcessStepAffected: import("@prismatic-io/spectral")
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/addEvaluationIssueResponse.d.ts
 declare const addEvaluationIssueResponse: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8731,8 +8373,6 @@ declare const addEvaluationIssueResponse: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/addItemToRequest.d.ts
 declare const addItemToRequest: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8769,8 +8409,6 @@ declare const addItemToRequest: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/attachFileToRequest.d.ts
 declare const attachFileToRequest: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8799,8 +8437,6 @@ declare const attachFileToRequest: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/changeEvaluationIssueStatus.d.ts
 declare const changeEvaluationIssueStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8849,8 +8485,6 @@ declare const changeEvaluationIssueStatus: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/changeRequestStatus.d.ts
 declare const changeRequestStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -8934,8 +8568,6 @@ declare const changeRequestStatus: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/createRequest.d.ts
 declare const createRequest: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9045,8 +8677,6 @@ declare const createRequest: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/createRequestEvaluationIssue.d.ts
 declare const createRequestEvaluationIssue: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9082,8 +8712,6 @@ declare const createRequestEvaluationIssue: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/createRequestMarkupFile.d.ts
 declare const createRequestMarkupFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9112,8 +8740,6 @@ declare const createRequestMarkupFile: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/deleteRequest.d.ts
 declare const deleteRequest: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9136,8 +8762,6 @@ declare const deleteRequest: import("@prismatic-io/spectral").ActionDefinition<{
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requests/deleteRequestMarkupFile.d.ts
 declare const deleteRequestMarkupFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9169,8 +8793,6 @@ declare const deleteRequestMarkupFile: import("@prismatic-io/spectral").ActionDe
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requests/listEvaluationIssueResponses.d.ts
 declare const listEvaluationIssueResponses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9199,8 +8821,6 @@ declare const listEvaluationIssueResponses: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/getRequestByGuid.d.ts
 declare const getRequestByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9228,8 +8848,6 @@ declare const getRequestByGuid: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestAdministrators.d.ts
 declare const listRequestAdministrators: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9240,8 +8858,6 @@ declare const listRequestAdministrators: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestChanges.d.ts
 declare const listRequestChanges: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9261,8 +8877,6 @@ declare const listRequestChanges: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestEvaluationIssues.d.ts
 declare const listRequestEvaluationIssues: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9282,8 +8896,6 @@ declare const listRequestEvaluationIssues: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestEvaluatorGroups.d.ts
 declare const listRequestEvaluatorGroups: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9294,8 +8906,6 @@ declare const listRequestEvaluatorGroups: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestFiles.d.ts
 declare const listRequestFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9315,8 +8925,6 @@ declare const listRequestFiles: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestItemAttributes.d.ts
 declare const listRequestItemAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9387,8 +8995,6 @@ declare const listRequestItemAttributes: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestItems.d.ts
 declare const listRequestItems: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9408,8 +9014,6 @@ declare const listRequestItems: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestMarkupFiles.d.ts
 declare const listRequestMarkupFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9429,8 +9033,6 @@ declare const listRequestMarkupFiles: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestNumberSequencePrefixes.d.ts
 declare const listRequestNumberSequencePrefixes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9441,8 +9043,6 @@ declare const listRequestNumberSequencePrefixes: import("@prismatic-io/spectral"
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestNumberSequences.d.ts
 declare const listRequestNumberSequences: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9466,8 +9066,6 @@ declare const listRequestNumberSequences: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestQualityProcesses.d.ts
 declare const listRequestQualityProcesses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9487,8 +9085,6 @@ declare const listRequestQualityProcesses: import("@prismatic-io/spectral").Acti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequestStatusChangeAttributes.d.ts
 declare const listRequestStatusChangeAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9499,8 +9095,6 @@ declare const listRequestStatusChangeAttributes: import("@prismatic-io/spectral"
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requests/listRequests.d.ts
 declare const listRequests: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9619,8 +9213,6 @@ declare const listRequests: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/requests/removeFileFromRequest.d.ts
 declare const removeFileFromRequest: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9652,8 +9244,6 @@ declare const removeFileFromRequest: import("@prismatic-io/spectral").ActionDefi
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requests/updateRequest.d.ts
 declare const updateRequest: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9755,8 +9345,6 @@ declare const updateRequest: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/addRequirementChild.d.ts
 declare const addRequirementChild: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9785,8 +9373,6 @@ declare const addRequirementChild: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/addRequirementFile.d.ts
 declare const addRequirementFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9815,8 +9401,6 @@ declare const addRequirementFile: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/addRequirementQuality.d.ts
 declare const addRequirementQuality: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9854,8 +9438,6 @@ declare const addRequirementQuality: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/addRequirementTicket.d.ts
 declare const addRequirementTicket: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9884,8 +9466,6 @@ declare const addRequirementTicket: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/addRequirementTrace.d.ts
 declare const addRequirementTrace: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9956,8 +9536,6 @@ declare const addRequirementTrace: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/changeRequirementStatus.d.ts
 declare const changeRequirementStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -9985,8 +9563,6 @@ declare const changeRequirementStatus: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/createRequirement.d.ts
 declare const createRequirement: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10080,8 +9656,6 @@ declare const createRequirement: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/deleteRequirement.d.ts
 declare const deleteRequirement: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10104,8 +9678,6 @@ declare const deleteRequirement: import("@prismatic-io/spectral").ActionDefiniti
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requirements/deleteRequirementTrace.d.ts
 declare const deleteRequirementTrace: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10137,8 +9709,6 @@ declare const deleteRequirementTrace: import("@prismatic-io/spectral").ActionDef
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requirements/getRequirement.d.ts
 declare const getRequirement: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10158,8 +9728,6 @@ declare const getRequirement: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementChildren.d.ts
 declare const listRequirementChildren: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10191,8 +9759,6 @@ declare const listRequirementChildren: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/getRequirementFileAssociation.d.ts
 declare const getRequirementFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10221,8 +9787,6 @@ declare const getRequirementFileAssociation: import("@prismatic-io/spectral").Ac
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementFiles.d.ts
 declare const listRequirementFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10242,8 +9806,6 @@ declare const listRequirementFiles: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementHistory.d.ts
 declare const listRequirementHistory: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10263,8 +9825,6 @@ declare const listRequirementHistory: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/getRequirementParent.d.ts
 declare const getRequirementParent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10284,8 +9844,6 @@ declare const getRequirementParent: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementQuality.d.ts
 declare const listRequirementQuality: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10305,8 +9863,6 @@ declare const listRequirementQuality: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/getRequirementQualityAssociation.d.ts
 declare const getRequirementQualityAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10335,8 +9891,6 @@ declare const getRequirementQualityAssociation: import("@prismatic-io/spectral")
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementRelationshipTypes.d.ts
 declare const listRequirementRelationshipTypes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10347,8 +9901,6 @@ declare const listRequirementRelationshipTypes: import("@prismatic-io/spectral")
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirements.d.ts
 declare const listRequirements: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10496,8 +10048,6 @@ declare const listRequirements: import("@prismatic-io/spectral").ActionDefinitio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/requirements/getRequirementTemplate.d.ts
 declare const getRequirementTemplate: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10517,8 +10067,6 @@ declare const getRequirementTemplate: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementTemplateAttributes.d.ts
 declare const listRequirementTemplateAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10570,8 +10118,6 @@ declare const listRequirementTemplateAttributes: import("@prismatic-io/spectral"
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementTemplates.d.ts
 declare const listRequirementTemplates: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10598,8 +10144,6 @@ declare const listRequirementTemplates: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/getRequirementTicketAssociation.d.ts
 declare const getRequirementTicketAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10628,8 +10172,6 @@ declare const getRequirementTicketAssociation: import("@prismatic-io/spectral").
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementTickets.d.ts
 declare const listRequirementTickets: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10649,8 +10191,6 @@ declare const listRequirementTickets: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/getRequirementTrace.d.ts
 declare const getRequirementTrace: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10679,8 +10219,6 @@ declare const getRequirementTrace: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/listRequirementTraces.d.ts
 declare const listRequirementTraces: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10719,8 +10257,6 @@ declare const listRequirementTraces: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/removeRequirementChild.d.ts
 declare const removeRequirementChild: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10752,8 +10288,6 @@ declare const removeRequirementChild: import("@prismatic-io/spectral").ActionDef
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requirements/removeRequirementFileAssociation.d.ts
 declare const removeRequirementFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10785,8 +10319,6 @@ declare const removeRequirementFileAssociation: import("@prismatic-io/spectral")
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requirements/removeRequirementQualityAssociation.d.ts
 declare const removeRequirementQualityAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10818,8 +10350,6 @@ declare const removeRequirementQualityAssociation: import("@prismatic-io/spectra
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requirements/removeRequirementTicketAssociation.d.ts
 declare const removeRequirementTicketAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10851,8 +10381,6 @@ declare const removeRequirementTicketAssociation: import("@prismatic-io/spectral
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/requirements/updateRequirement.d.ts
 declare const updateRequirement: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10937,8 +10465,6 @@ declare const updateRequirement: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/requirements/updateRequirementTrace.d.ts
 declare const updateRequirementTrace: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -10983,8 +10509,6 @@ declare const updateRequirementTrace: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/settings/listApiUsages.d.ts
 declare const listApiUsages: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11048,8 +10572,6 @@ declare const listApiUsages: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/settings/listRecentActivityExports.d.ts
 declare const listRecentActivityExports: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11113,8 +10635,6 @@ declare const listRecentActivityExports: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/settings/listRecentActivityFileAccesses.d.ts
 declare const listRecentActivityFileAccesses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11178,8 +10698,6 @@ declare const listRecentActivityFileAccesses: import("@prismatic-io/spectral").A
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/settings/listRecentActivityReportRuns.d.ts
 declare const listRecentActivityReportRuns: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11243,8 +10761,6 @@ declare const listRecentActivityReportRuns: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/settings/listRecentActivityUserAccesses.d.ts
 declare const listRecentActivityUserAccesses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11308,8 +10824,6 @@ declare const listRecentActivityUserAccesses: import("@prismatic-io/spectral").A
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/suppliers/createSourcingRelationship.d.ts
 declare const createSourcingRelationship: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11388,8 +10902,6 @@ declare const createSourcingRelationship: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/createSupplier.d.ts
 declare const createSupplier: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11483,8 +10995,6 @@ declare const createSupplier: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierFullVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/createSupplierAddress.d.ts
 declare const createSupplierAddress: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11493,11 +11003,11 @@ declare const createSupplierAddress: import("@prismatic-io/spectral").ActionDefi
     comments: string;
   };
   supplierGuid: {
+    comments: string;
     label: string;
     type: "string";
     required: true;
     placeholder: string;
-    comments: string;
     example: string;
     clean: (value: unknown, defaultValue?: string) => string;
   };
@@ -11593,8 +11103,6 @@ declare const createSupplierAddress: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierAddressCompactVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/createSupplierFileAssociation.d.ts
 declare const createSupplierFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11623,8 +11131,6 @@ declare const createSupplierFileAssociation: import("@prismatic-io/spectral").Ac
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: FileAssociationVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/createSupplierItem.d.ts
 declare const createSupplierItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11732,8 +11238,6 @@ declare const createSupplierItem: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/createSupplierItemFile.d.ts
 declare const createSupplierItemFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11848,8 +11352,6 @@ declare const createSupplierItemFile: import("@prismatic-io/spectral").ActionDef
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/createSupplierPhoneNumber.d.ts
 declare const createSupplierPhoneNumber: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11905,8 +11407,6 @@ declare const createSupplierPhoneNumber: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierPhoneNumberVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/deleteSourcingRelationship.d.ts
 declare const deleteSourcingRelationship: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11941,8 +11441,6 @@ declare const deleteSourcingRelationship: import("@prismatic-io/spectral").Actio
     statusCode: number;
   };
 }>;
-//#endregion
-//#region src/actions/suppliers/deleteSupplier.d.ts
 declare const deleteSupplier: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -11966,8 +11464,6 @@ declare const deleteSupplier: import("@prismatic-io/spectral").ActionDefinition<
     supplierGuid: string;
   };
 }>;
-//#endregion
-//#region src/actions/suppliers/deleteSupplierAddress.d.ts
 declare const deleteSupplierAddress: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12001,8 +11497,6 @@ declare const deleteSupplierAddress: import("@prismatic-io/spectral").ActionDefi
     addressGuid: string;
   };
 }>;
-//#endregion
-//#region src/actions/suppliers/deleteSupplierFileAssociation.d.ts
 declare const deleteSupplierFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12036,8 +11530,6 @@ declare const deleteSupplierFileAssociation: import("@prismatic-io/spectral").Ac
     supplierFileAssociationGuid: string;
   };
 }>;
-//#endregion
-//#region src/actions/suppliers/deleteSupplierItem.d.ts
 declare const deleteSupplierItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12061,8 +11553,6 @@ declare const deleteSupplierItem: import("@prismatic-io/spectral").ActionDefinit
     guid: string;
   };
 }>;
-//#endregion
-//#region src/actions/suppliers/deleteSupplierPhoneNumber.d.ts
 declare const deleteSupplierPhoneNumber: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12096,8 +11586,6 @@ declare const deleteSupplierPhoneNumber: import("@prismatic-io/spectral").Action
     phoneNumberGuid: string;
   };
 }>;
-//#endregion
-//#region src/actions/suppliers/listSourcingRelationships.d.ts
 declare const listSourcingRelationships: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12117,8 +11605,6 @@ declare const listSourcingRelationships: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierAddresses.d.ts
 declare const listSupplierAddresses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12138,8 +11624,6 @@ declare const listSupplierAddresses: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierAddressCompactVoResultRep;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierApprovalStatuses.d.ts
 declare const listSupplierApprovalStatuses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12201,8 +11685,6 @@ declare const listSupplierApprovalStatuses: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/suppliers/getSupplierByGuid.d.ts
 declare const getSupplierByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12230,8 +11712,6 @@ declare const getSupplierByGuid: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierFullVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierFileAssociations.d.ts
 declare const listSupplierFileAssociations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12251,8 +11731,6 @@ declare const listSupplierFileAssociations: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: FileAssociationVoResultRep;
 }>;
-//#endregion
-//#region src/actions/suppliers/getSupplierItemByGuid.d.ts
 declare const getSupplierItemByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12280,8 +11758,6 @@ declare const getSupplierItemByGuid: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierItemCompliance.d.ts
 declare const listSupplierItemCompliance: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12301,8 +11777,6 @@ declare const listSupplierItemCompliance: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/getSupplierItemFileContent.d.ts
 declare const getSupplierItemFileContent: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12332,8 +11806,6 @@ declare const getSupplierItemFileContent: import("@prismatic-io/spectral").Actio
   data: Buffer<any>;
   contentType: string;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierItemFiles.d.ts
 declare const listSupplierItemFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12353,8 +11825,6 @@ declare const listSupplierItemFiles: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierItemRequirements.d.ts
 declare const listSupplierItemRequirements: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12365,8 +11835,6 @@ declare const listSupplierItemRequirements: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierItemSourcing.d.ts
 declare const listSupplierItemSourcing: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12386,8 +11854,6 @@ declare const listSupplierItemSourcing: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierItems.d.ts
 declare const listSupplierItems: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12466,8 +11932,6 @@ declare const listSupplierItems: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierPhoneNumbers.d.ts
 declare const listSupplierPhoneNumbers: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12487,8 +11951,6 @@ declare const listSupplierPhoneNumbers: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierPhoneNumberVoResultRep;
 }>;
-//#endregion
-//#region src/actions/suppliers/getSupplierQualityProcessAssociation.d.ts
 declare const getSupplierQualityProcessAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12517,8 +11979,6 @@ declare const getSupplierQualityProcessAssociation: import("@prismatic-io/spectr
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: QualityAssociationVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSupplierQualityProcessAssociations.d.ts
 declare const listSupplierQualityProcessAssociations: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12538,8 +11998,6 @@ declare const listSupplierQualityProcessAssociations: import("@prismatic-io/spec
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ChangeQualityAssociationVoResultRep;
 }>;
-//#endregion
-//#region src/actions/suppliers/listSuppliers.d.ts
 declare const listSuppliers: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12602,8 +12060,6 @@ declare const listSuppliers: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: QueryResultRepSupplierFullVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/updateSourcingRelationship.d.ts
 declare const updateSourcingRelationship: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12700,8 +12156,6 @@ declare const updateSourcingRelationship: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/updateSupplier.d.ts
 declare const updateSupplier: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12804,8 +12258,6 @@ declare const updateSupplier: import("@prismatic-io/spectral").ActionDefinition<
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierFullVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/updateSupplierAddress.d.ts
 declare const updateSupplierAddress: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -12923,8 +12375,6 @@ declare const updateSupplierAddress: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierAddressCompactVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/updateSupplierFileAssociation.d.ts
 declare const updateSupplierFileAssociation: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13040,8 +12490,6 @@ declare const updateSupplierFileAssociation: import("@prismatic-io/spectral").Ac
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: FileAssociationVo;
 }>;
-//#endregion
-//#region src/actions/suppliers/updateSupplierItem.d.ts
 declare const updateSupplierItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13149,8 +12597,6 @@ declare const updateSupplierItem: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/suppliers/updateSupplierPhoneNumber.d.ts
 declare const updateSupplierPhoneNumber: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13215,8 +12661,6 @@ declare const updateSupplierPhoneNumber: import("@prismatic-io/spectral").Action
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: SupplierPhoneNumberVo;
 }>;
-//#endregion
-//#region src/actions/tickets/addTicketChange.d.ts
 declare const addTicketChange: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13245,8 +12689,6 @@ declare const addTicketChange: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/addTicketFile.d.ts
 declare const addTicketFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13283,8 +12725,6 @@ declare const addTicketFile: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/addTicketItem.d.ts
 declare const addTicketItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13320,8 +12760,6 @@ declare const addTicketItem: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/addTicketQualityProcess.d.ts
 declare const addTicketQualityProcess: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13359,8 +12797,6 @@ declare const addTicketQualityProcess: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/addTicketReference.d.ts
 declare const addTicketReference: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13389,8 +12825,6 @@ declare const addTicketReference: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/changeTicketStatus.d.ts
 declare const changeTicketStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13426,8 +12860,6 @@ declare const changeTicketStatus: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/createTicket.d.ts
 declare const createTicket: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13496,8 +12928,6 @@ declare const createTicket: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/deleteTicket.d.ts
 declare const deleteTicket: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13520,8 +12950,6 @@ declare const deleteTicket: import("@prismatic-io/spectral").ActionDefinition<{
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/tickets/getTicketByGuid.d.ts
 declare const getTicketByGuid: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13541,8 +12969,6 @@ declare const getTicketByGuid: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/listTicketChanges.d.ts
 declare const listTicketChanges: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13562,8 +12988,6 @@ declare const listTicketChanges: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/listTicketFiles.d.ts
 declare const listTicketFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13583,8 +13007,6 @@ declare const listTicketFiles: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/listTicketItems.d.ts
 declare const listTicketItems: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13604,8 +13026,6 @@ declare const listTicketItems: import("@prismatic-io/spectral").ActionDefinition
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/listTicketQualityProcesses.d.ts
 declare const listTicketQualityProcesses: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13625,8 +13045,6 @@ declare const listTicketQualityProcesses: import("@prismatic-io/spectral").Actio
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/listTicketReferences.d.ts
 declare const listTicketReferences: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13646,8 +13064,6 @@ declare const listTicketReferences: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/listTickets.d.ts
 declare const listTickets: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13726,8 +13142,6 @@ declare const listTickets: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/tickets/listTicketTemplateAttributes.d.ts
 declare const listTicketTemplateAttributes: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13779,8 +13193,6 @@ declare const listTicketTemplateAttributes: import("@prismatic-io/spectral").Act
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/listTicketTemplates.d.ts
 declare const listTicketTemplates: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13807,8 +13219,6 @@ declare const listTicketTemplates: import("@prismatic-io/spectral").ActionDefini
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/tickets/removeTicketChange.d.ts
 declare const removeTicketChange: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13840,8 +13250,6 @@ declare const removeTicketChange: import("@prismatic-io/spectral").ActionDefinit
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/tickets/removeTicketFile.d.ts
 declare const removeTicketFile: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13873,8 +13281,6 @@ declare const removeTicketFile: import("@prismatic-io/spectral").ActionDefinitio
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/tickets/removeTicketItem.d.ts
 declare const removeTicketItem: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13906,8 +13312,6 @@ declare const removeTicketItem: import("@prismatic-io/spectral").ActionDefinitio
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/tickets/removeTicketQualityProcess.d.ts
 declare const removeTicketQualityProcess: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13939,8 +13343,6 @@ declare const removeTicketQualityProcess: import("@prismatic-io/spectral").Actio
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/tickets/removeTicketReference.d.ts
 declare const removeTicketReference: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -13972,8 +13374,6 @@ declare const removeTicketReference: import("@prismatic-io/spectral").ActionDefi
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/tickets/updateTicket.d.ts
 declare const updateTicket: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14066,8 +13466,6 @@ declare const updateTicket: import("@prismatic-io/spectral").ActionDefinition<{
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/addFileToTrainingPlan.d.ts
 declare const addFileToTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14104,8 +13502,6 @@ declare const addFileToTrainingPlan: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/addItemToTrainingPlan.d.ts
 declare const addItemToTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14134,8 +13530,6 @@ declare const addItemToTrainingPlan: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/addQualityToTrainingPlan.d.ts
 declare const addQualityToTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14173,8 +13567,6 @@ declare const addQualityToTrainingPlan: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/addUserToTrainingPlan.d.ts
 declare const addUserToTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14212,8 +13604,6 @@ declare const addUserToTrainingPlan: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/changeTrainingPlanStatus.d.ts
 declare const changeTrainingPlanStatus: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14254,8 +13644,6 @@ declare const changeTrainingPlanStatus: import("@prismatic-io/spectral").ActionD
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/listTrainingManagers.d.ts
 declare const listTrainingManagers: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14266,8 +13654,6 @@ declare const listTrainingManagers: import("@prismatic-io/spectral").ActionDefin
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: UserCompactVoResultRep;
 }>;
-//#endregion
-//#region src/actions/training/listTrainingPlanFiles.d.ts
 declare const listTrainingPlanFiles: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14287,8 +13673,6 @@ declare const listTrainingPlanFiles: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/listTrainingPlanItems.d.ts
 declare const listTrainingPlanItems: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14308,8 +13692,6 @@ declare const listTrainingPlanItems: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/listTrainingPlanQuality.d.ts
 declare const listTrainingPlanQuality: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14329,8 +13711,6 @@ declare const listTrainingPlanQuality: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/listTrainingPlanRecords.d.ts
 declare const listTrainingPlanRecords: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14350,8 +13730,6 @@ declare const listTrainingPlanRecords: import("@prismatic-io/spectral").ActionDe
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/listTrainingPlans.d.ts
 declare const listTrainingPlans: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14451,8 +13829,6 @@ declare const listTrainingPlans: import("@prismatic-io/spectral").ActionDefiniti
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: ArenaListResponse<unknown>;
 }>;
-//#endregion
-//#region src/actions/training/listTrainingPlanUsers.d.ts
 declare const listTrainingPlanUsers: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14472,8 +13848,6 @@ declare const listTrainingPlanUsers: import("@prismatic-io/spectral").ActionDefi
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/training/removeFileFromTrainingPlan.d.ts
 declare const removeFileFromTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14505,8 +13879,6 @@ declare const removeFileFromTrainingPlan: import("@prismatic-io/spectral").Actio
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/training/removeItemFromTrainingPlan.d.ts
 declare const removeItemFromTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14538,8 +13910,6 @@ declare const removeItemFromTrainingPlan: import("@prismatic-io/spectral").Actio
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/training/removeQualityFromTrainingPlan.d.ts
 declare const removeQualityFromTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14571,8 +13941,6 @@ declare const removeQualityFromTrainingPlan: import("@prismatic-io/spectral").Ac
     message: string;
   };
 }>;
-//#endregion
-//#region src/actions/training/updateTrainingPlan.d.ts
 declare const updateTrainingPlan: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14628,8 +13996,6 @@ declare const updateTrainingPlan: import("@prismatic-io/spectral").ActionDefinit
 }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
   data: any;
 }>;
-//#endregion
-//#region src/actions/misc/rawRequest.d.ts
 declare const rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
   connection: {
     label: string;
@@ -14723,8 +14089,6 @@ declare const rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
 declare namespace index_d_exports {
   export { addEvaluationIssueResponse, addFileToTrainingPlan, addItemToChange, addItemToRequest, addItemToTrainingPlan, addQualityStepApprover, addQualityToTrainingPlan, addRequirementChild, addRequirementFile, addRequirementQuality, addRequirementTicket, addRequirementTrace, addTicketChange, addTicketFile, addTicketItem, addTicketQualityProcess, addTicketReference, addUserToTrainingPlan, attachFileToRequest, changeEvaluationIssueStatus, changeFileCheckoutStatus, changeItemLifecyclePhase, changeLifecycleStatus, changeQualityProcessStatus, changeRequestStatus, changeRequirementStatus, changeTicketStatus, changeTrainingPlanStatus, createBomLine, createBomSubstitute, createChange, createChangeFileAssociation, createChangeImplementationFile, createChangeImplementationTask, createChangeImplementationTaskFile, createChangeImplementationTaskNote, createChangeMarkupFile, createExport, createExtract, createFileCorrection, createFileEdition, createFileMarkup, createFileWithContent, createImport, createItem, createItemFileAssociation, createItemFromJson, createItemImage, createItemNumberFormatField, createItemNumberReservation, createQualityProcess, createQualityProcessStepAffected, createQualityProcessStepAffectedQuality, createQualityProcessStepAffectedUrl, createRequest, createRequestEvaluationIssue, createRequestMarkupFile, createRequirement, createSourcingRelationship, createSupplier, createSupplierAddress, createSupplierFileAssociation, createSupplierItem, createSupplierItemFile, createSupplierPhoneNumber, createTicket, deleteBomLine, deleteBomSubstitute, deleteChange, deleteChangeFileAssociation, deleteChangeItemAssociation, deleteChangeMarkupFile, deleteExtract, deleteFile, deleteItem, deleteItemFileAssociation, deleteItemImage, deleteQualityProcess, deleteQualityProcessStepAffected, deleteRequest, deleteRequestMarkupFile, deleteRequirement, deleteRequirementTrace, deleteSourcingRelationship, deleteSupplier, deleteSupplierAddress, deleteSupplierFileAssociation, deleteSupplierItem, deleteSupplierPhoneNumber, deleteTicket, downloadExportRunFileContent, downloadExtractRunFileContent, downloadFileContent, forceCompleteImport, getBomLine, getBomSettings, getBomSubstitute, getChangeByGuid, getChangeFileAssociation, getChangeImplementationTask, getChangeItemAssociation, getEvent, getEventItem, getExport, getExportRun, getExtract, getExtractRun, getFileByGuid, getFileCategoryAttributeDetails, getFileCategoryDetails, getFileWatermarkContent, getImport, getImportRun, getImportRunErrorContent, getImportRunResultContent, getImportRunSubmitContent, getIntegration, getItemByGuid, getItemFileAssociation, getItemImageContent, getItemNumberFormatByGuid, getItemNumberFormatField, getItemRevisions, getLatestCompletedExportRun, getLatestCompletedExtractRun, getQualityProcessByGuid, getQualityProcessNumberFormatByGuid, getQualityProcessStepAffectedByGuid, getQualityProcessStepAttributeGroupByGuid, getQualityProcessStepByGuid, getQualityProcessTemplateByGuid, getRequestByGuid, getRequirement, getRequirementFileAssociation, getRequirementParent, getRequirementQualityAssociation, getRequirementTemplate, getRequirementTicketAssociation, getRequirementTrace, getSupplierByGuid, getSupplierItemByGuid, getSupplierItemFileContent, getSupplierQualityProcessAssociation, getTicketByGuid, listApiUsages, listBom, listBomAttributes, listBomSubstitutes, listCategories, listCategoryAttributes, listChangeAlerts, listChangeCategoryItemAttributes, listChangeCategoryRoutings, listChangeFileAssociations, listChangeHistory, listChangeImplementationFiles, listChangeImplementationTaskFiles, listChangeImplementationTaskNotes, listChangeImplementationTasks, listChangeItems, listChangeMarkupFiles, listChanges, listChangesAdministrators, listEvaluationIssueResponses, listEventAssociations, listEventItemGuids, listEventItems, listExportRuns, listExports, listExtractRunFiles, listExtractRuns, listExtracts, listFileAttributes, listFileCategories, listFileCategoryAttributes, listFileCorrections, listFileEditions, listFileMarkups, listFiles, listImportRuns, listImports, listIntegrationAdministrators, listIntegrationFilters, listIntegrations, listItemFileAssociations, listItemFutureChanges, listItemHistory, listItemLifecyclePhases, listItemNumberFormatFields, listItemNumberFormats, listItemNumberReservations, listItemRequirements, listItemTrainingPlans, listItemTrainingRecords, listItemWhereUsed, listItems, listNumberSequencePrefixes, listOutboundEventIntegrationAdministrators, listOutboundEventIntegrationEvents, listOutboundEventIntegrationTriggers, listOutboundEventIntegrations, listOutboundEventResources, listQualityProcessNumberFormats, listQualityProcessOwners, listQualityProcessStepAffected, listQualityProcessStepAttributeGroups, listQualityProcessStepAttributes, listQualityProcessSteps, listQualityProcessTemplateAttributeGroups, listQualityProcessTemplateAttributes, listQualityProcessTemplates, listQualityProcesses, listQualityStepDecisions, listRecentActivityExports, listRecentActivityFileAccesses, listRecentActivityReportRuns, listRecentActivityUserAccesses, listRequestAdministrators, listRequestChanges, listRequestEvaluationIssues, listRequestEvaluatorGroups, listRequestFiles, listRequestItemAttributes, listRequestItems, listRequestMarkupFiles, listRequestNumberSequencePrefixes, listRequestNumberSequences, listRequestQualityProcesses, listRequestStatusChangeAttributes, listRequests, listRequirementChildren, listRequirementFiles, listRequirementHistory, listRequirementQuality, listRequirementRelationshipTypes, listRequirementTemplateAttributes, listRequirementTemplates, listRequirementTickets, listRequirementTraces, listRequirements, listSourcingRelationships, listSupplierAddresses, listSupplierApprovalStatuses, listSupplierFileAssociations, listSupplierItemCompliance, listSupplierItemFiles, listSupplierItemRequirements, listSupplierItemSourcing, listSupplierItems, listSupplierPhoneNumbers, listSupplierQualityProcessAssociations, listSuppliers, listTicketChanges, listTicketFiles, listTicketItems, listTicketQualityProcesses, listTicketReferences, listTicketTemplateAttributes, listTicketTemplates, listTickets, listTrainingManagers, listTrainingPlanFiles, listTrainingPlanItems, listTrainingPlanQuality, listTrainingPlanRecords, listTrainingPlanUsers, listTrainingPlans, rawRequest, removeFileFromRequest, removeFileFromTrainingPlan, removeItemFromTrainingPlan, removeQualityFromTrainingPlan, removeRequirementChild, removeRequirementFileAssociation, removeRequirementQualityAssociation, removeRequirementTicketAssociation, removeTicketChange, removeTicketFile, removeTicketItem, removeTicketQualityProcess, removeTicketReference, rerunImport, runExport, runExtract, runImport, submitQualityStepDecision, updateBomLine, updateBomSettings, updateBomSubstitute, updateChange, updateChangeImplementationTask, updateChangeImplementationTaskNote, updateChangeItemAssociation, updateEventItemReconciled, updateExtract, updateFileContent, updateImport, updateItem, updateItemFileAssociation, updateOutboundEventReconciliation, updateOutboundEventResourceReconciliation, updateQualityProcess, updateQualityProcessStep, updateQualityProcessStepAffected, updateRequest, updateRequirement, updateRequirementTrace, updateSourcingRelationship, updateSupplier, updateSupplierAddress, updateSupplierFileAssociation, updateSupplierItem, updateSupplierPhoneNumber, updateTicket, updateTrainingPlan };
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "arena-plm-v2";
   public: true;

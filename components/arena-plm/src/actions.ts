@@ -24,7 +24,7 @@ const rawRequest = action({
     url: {
       ...rawRequestInputs.url,
       comments:
-        "Input the path only (/v1/items), The base URL is already included (https://api.arenasolutions.com). For example, to connect to https://api.arenasolutions.com/v1/items, only /v1/items is entered in this field.",
+        "Input the path only (/v1/items). The base URL is already included (https://api.arenasolutions.com). For example, to connect to https://api.arenasolutions.com/v1/items, only /v1/items is entered in this field.",
       example: "/v1/items",
     },
   },

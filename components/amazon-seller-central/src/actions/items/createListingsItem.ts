@@ -8,7 +8,7 @@ export const createListingsItem = action({
   display: {
     label: "Create Listings Item",
     description:
-      "Creates a new or fully-updates an existing listings item for a selling partner.",
+      "Creates a new or fully updates an existing listings item for a selling partner.",
   },
   examplePayload: createListingsItemExamplePayload,
   inputs: createListingsItemInputs,

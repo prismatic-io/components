@@ -61,7 +61,7 @@ export const frequencyPenalty = input({
 export const maxTokens = input({
   label: "Max Tokens",
   comments:
-    "Integer between 1 and 8192. The maximum number of tokens that can be generated in the chat completion." +
+    "Integer between 1 and 8192. The maximum number of tokens that can be generated in the chat completion. " +
     "The total length of input tokens and generated tokens is limited by the model's context length. If max_tokens is not specified, the default value 4096 is used.",
   type: "string",
   required: false,
@@ -128,7 +128,7 @@ export const stream = input({
 export const includeUsage = input({
   label: "Include Usage",
   comments:
-    "Only set this when you set stream: When true, an additional chunk will be streamed before the data: [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array. All other chunks will also include a usage field, but with a null value.",
+    "Only set this when you set stream: true. When true, an additional chunk will be streamed before the data: [DONE] message. The usage field on this chunk shows the token usage statistics for the entire request, and the choices field will always be an empty array. All other chunks will also include a usage field, but with a null value.",
   type: "boolean",
   required: false,
   clean: util.types.toBool,

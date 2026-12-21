@@ -6,7 +6,7 @@ const transactionList = input({
   label: "Transaction List",
   type: "code",
   language: "json",
-  comments: "The transactions to add to the report.",
+  comments: "The expenses to create.",
   placeholder: "Enter transactions as JSON",
   example: JSON.stringify(
     [

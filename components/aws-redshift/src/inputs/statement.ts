@@ -111,7 +111,7 @@ export const getStatementResult = input({
   type: "boolean",
   required: false,
   comments:
-    "When true, waits for the statement to finish executing and returns its result set. Only SELECT statements produce result rows. <strong>Note:</strong> long-running statements may cause a timeout.",
+    "When true, waits for the statement to finish executing and returns its result set. Only SELECT statements produce result rows. **Note:** long-running statements may cause a timeout.",
   example: "true",
   default: "true",
   clean: util.types.toBool,
@@ -166,7 +166,7 @@ export const getStatementResultInputs = {
   awsConnection,
   statementId: {
     ...statementId,
-    comments: `${statementId.comments} <strong>Note:</strong> Only statements that return results are supported.`,
+    comments: `${statementId.comments} **Note:** Only statements that return results are supported.`,
   },
   awsRegion,
   nextToken,

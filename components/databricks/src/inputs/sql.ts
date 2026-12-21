@@ -17,6 +17,6 @@ export const sqlParametersInput = input({
   language: "json",
   required: false,
   comments:
-    'The parameters to use in the SQL statement. This should represent an array of objects, and each object should have a name and value. For example, [{ "name": "my_name", "value": "the name" }',
+    'The parameters to use in the SQL statement. This should represent an array of objects, and each object should have a name and value. For example, [{ "name": "my_name", "value": "the name" }]',
   clean: (value) => (value ? util.types.toObject(value) : undefined),
 });

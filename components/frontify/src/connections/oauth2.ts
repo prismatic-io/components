@@ -59,7 +59,7 @@ export const oauth2 = oauth2Connection({
       label: "State",
       type: "string",
       comments:
-        "The state is a parameter controlled by you and used to preserves some state objects set by the client in the Authorization request and makes it available to the client in the response.",
+        "The state is a parameter controlled by you and used to preserve some state objects set by the client in the Authorization request and make it available to the client in the response.",
       example: "testStateA@s432!",
     },
   },

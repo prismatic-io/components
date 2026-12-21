@@ -19,7 +19,7 @@ export const invokeArgs = input({
   type: "string",
   required: false,
   comments:
-    "The payload to send the lambda function. This can be a JSON string or object that can be serialized into JSON.",
+    "The payload to send to the Lambda function. This can be a JSON string or object that can be serialized into JSON.",
   example: `{"firstKey":"firstValue","secondKey":"secondValue"}`,
 });
 

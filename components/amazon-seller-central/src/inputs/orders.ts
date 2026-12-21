@@ -383,7 +383,7 @@ const carrierName = input({
   required: false,
   placeholder: "Enter carrier name",
   comments:
-    "Carrier name that will deliver the package. <strong>Important:</strong> Required when carrierCode is 'Others'.",
+    "Carrier name that will deliver the package. **Important:** Required when carrierCode is 'Others'.",
   example: "Amazon Logistics",
   clean: util.types.toString,
 });

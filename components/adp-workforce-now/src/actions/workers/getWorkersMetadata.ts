@@ -7,7 +7,7 @@ import { getWorkersMetadataOutputSchema } from "../../outputSchemas";
 export const getWorkersMetadata = action({
   display: {
     label: "Get Worker Metadata",
-    description: "Retrieves a meta on workers",
+    description: "Retrieves metadata on workers",
   },
   inputs: getWorkersMetadataInputs,
   performSafety: "safe",

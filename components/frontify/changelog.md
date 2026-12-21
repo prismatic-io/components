@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-12-01
 
 Fixed debug logging, folder pagination and duplicate trigger output, and added inline action calling support and output schemas:

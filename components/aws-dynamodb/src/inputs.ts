@@ -100,7 +100,7 @@ export const rangeKeyValue = input({
   example: "Acme Inc",
   placeholder: "Enter sort key value",
   comments:
-    "The value of the optional range key (sort key) to match. <strong>Required</strong> if your table has a range key.",
+    "The value of the optional range key (sort key) to match. **Required** if your table has a range key.",
   clean: toOptionalString,
 });
 

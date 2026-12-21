@@ -14,7 +14,7 @@ export const rawRequestInputs = {
   ...httpInputsWithoutDebug,
   url: {
     ...httpClientInputs.url,
-    comments: `Input the path only (/Login.json), The base URL is already included (${ApiUrls.Production}). For example, to connect to ${ApiUrls.Production}/Login.json, only /Login.json is entered in this field.`,
+    comments: `Input the path only (/Login.json). The base URL is already included (${ApiUrls.Production}). For example, to connect to ${ApiUrls.Production}/Login.json, only /Login.json is entered in this field.`,
     example: "/Login.json",
   },
 };

@@ -19,7 +19,7 @@ export const copyFile = action({
     sourcePath: {
       ...sourcePath,
       comments:
-        "Source file's path. e.g: '/Folder1/fole.ext or '/Bucket/Folder1/file.ext'",
+        "Source file's path. e.g., '/Folder1/file.ext' or '/Bucket/Folder1/file.ext'",
     },
     destinationPath: {
       ...destinationPath,

@@ -17,7 +17,7 @@ const fileContents = input({
   type: "data",
   required: true,
   comments:
-    "The contents to write to a file. This can be a string of text, it can be binary data that was generated in a previous step.",
+    "The contents to write to a file. This can be a string of text or binary data that was generated in a previous step.",
   example: "My File Contents",
   clean: util.types.toData,
 });

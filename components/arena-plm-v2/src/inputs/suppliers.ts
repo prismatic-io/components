@@ -605,7 +605,10 @@ export const createSupplierInputs = {
 
 export const createSupplierAddressInputs = {
   connection: connectionInput,
-  supplierGuid: supplierGuidInput,
+  supplierGuid: {
+    ...supplierGuidInput,
+    comments: "GUID of the supplier to add the address to.",
+  },
   label: addressLabelInput,
   address,
   isPrimary: isPrimaryAddressInput,

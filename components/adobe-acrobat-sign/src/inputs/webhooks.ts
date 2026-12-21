@@ -131,7 +131,7 @@ const webhookResourceId = input({
   placeholder: "Enter Resource ID",
   example: "3AAABLblqZhBf0aJb0XZqz5vXy8g3V9R3qQx6",
   comments:
-    "ID of the resource type for which you want to create webhook. Provide agreementId if webhook needs to be created for an agreement. Similarly, widgetId if webhook needs to be created for a web form, megaSignId if webhook needs to be created for a bulk send and libraryDocumentId if webhook needs to be created for a library document. <strong>Note:</strong> Only specify if scope is 'RESOURCE'.",
+    "ID of the resource type for which you want to create webhook. Provide agreementId if webhook needs to be created for an agreement. Similarly, widgetId if webhook needs to be created for a web form, megaSignId if webhook needs to be created for a bulk send and libraryDocumentId if webhook needs to be created for a library document. **Note:** Only specify if scope is 'RESOURCE'.",
   clean: cleanFunctionForString,
 });
 
@@ -150,7 +150,7 @@ const webhookResourceType = input({
     },
   ),
   comments:
-    "The type of resource being accessed. <strong>Note:</strong> Only specify if scope is Resource.",
+    "The type of resource being accessed. **Note:** Only specify if scope is Resource.",
 });
 
 export const webhookStatus = input({

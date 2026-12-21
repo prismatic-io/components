@@ -43,7 +43,7 @@ export const splitDocument = action({
       required: false,
       comments:
         "Result path of the document after the operation. If this parameter " +
-        "is ommited then result of the operation will be saved as the source document.",
+        "is omitted then result of the operation will be saved as the source document.",
     },
     folder: {
       ...folderPath,

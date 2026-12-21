@@ -87,7 +87,7 @@ export const SellerOrderId = input({
   required: false,
   placeholder: "Enter seller order ID",
   comments:
-    "An order identifier that is specified by the seller. Used to select only the orders that match the order identifier. <strong>Important:</strong> If SellerOrderId is specified, then FulfillmentChannels, OrderStatuses, PaymentMethod, LastUpdatedAfter, LastUpdatedBefore, and BuyerEmail cannot be specified.",
+    "An order identifier that is specified by the seller. Used to select only the orders that match the order identifier. **Important:** If SellerOrderId is specified, then FulfillmentChannels, OrderStatuses, PaymentMethod, LastUpdatedAfter, LastUpdatedBefore, and BuyerEmail cannot be specified.",
   example: "ORDER-12345",
   clean: util.types.toString,
 });

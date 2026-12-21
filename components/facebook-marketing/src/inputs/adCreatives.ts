@@ -37,7 +37,7 @@ const urlTags = input({
   label: "URL Tags",
   type: "string",
   required: false,
-  comments: "Provide an string for the URL tags on the given adCreative.",
+  comments: "Provide a string for the URL tags on the given adCreative.",
   example: "key1=val1&key2=val2",
   placeholder: "key1=val1&key2=val2",
   clean: cleanString,

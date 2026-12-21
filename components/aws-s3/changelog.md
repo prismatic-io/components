@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-12-03
 
 Added object version targeting to two actions, fixed **Webhook** trigger test runs and the **List Objects** action, and updated inline calls to four list actions:

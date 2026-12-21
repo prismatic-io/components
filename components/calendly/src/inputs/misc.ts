@@ -227,7 +227,7 @@ export const rawRequestInputs = {
   ...httpRawInputs,
   url: {
     ...httpRawInputs.url,
-    comments: `Input the path only (/users/me), The base URL is already included (${LIVE_API_URL}). For example, to connect to ${LIVE_API_URL}/users/me, only /users/me is entered in this field.`,
+    comments: `Input the path only (/users/me). The base URL is already included (${LIVE_API_URL}). For example, to connect to ${LIVE_API_URL}/users/me, only /users/me is entered in this field.`,
     example: "/users/me",
   },
 };

@@ -39,7 +39,7 @@ const webhookUrl = input({
   required: true,
   example: "https://hooks.example.com/trigger/abc123",
   comments:
-    "The URL that Jira will POST webhook events to. Typically reference a flow's URL from the trigger payload.",
+    "The URL that Jira will POST webhook events to. Typically, use a reference to a flow's URL from the trigger payload.",
   clean: util.types.toString,
 });
 

@@ -24,7 +24,7 @@ export const accessKeySecretPair = connection({
       required: true,
       shown: true,
       comments:
-        "AWS IAM Secret Access Key paired with the Access Key ID. <strong>Important:</strong> This value is only shown once when created in the [AWS IAM Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html).",
+        "AWS IAM Secret Access Key paired with the Access Key ID. **Important:** This value is only shown once when created in the [AWS IAM Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html).",
       example: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
     },
   },

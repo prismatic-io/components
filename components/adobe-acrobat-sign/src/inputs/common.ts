@@ -56,7 +56,7 @@ export const externalId = input({
   placeholder: "Enter External ID",
   example: "EXT-2024-001",
   comments:
-    "Case-sensitive External ID for which you would like to retrieve agreement information. ExternalId is passed in the call to the agreement creation API. <strong>Note:</strong> The externalId value is visible to all participants through the API, so should not be used to contain a sensitive token.",
+    "Case-sensitive External ID for which you would like to retrieve agreement information. ExternalId is passed in the call to the agreement creation API. **Note:** The externalId value is visible to all participants through the API, so should not be used to contain a sensitive token.",
   clean: util.types.toString,
 });
 

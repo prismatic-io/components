@@ -126,7 +126,7 @@ const throughputInput = input({
   example: "400",
   placeholder: "Enter throughput in Request Units per second",
   comments:
-    "The provisioned throughput for the collection in Request Units per second. <strong>Note:</strong> Serverless collections do not support setting throughput.",
+    "The provisioned throughput for the collection in Request Units per second. **Note:** Serverless collections do not support setting throughput.",
   clean: toOptionalString,
 });
 
@@ -225,7 +225,7 @@ export const rawRequestInputs = {
   url: {
     ...rawRequestInputsFromHttp.url,
     comments:
-      "Input the path only (/dbs/myDatabase/colls/myCollection), The base URL is already included. For example, to connect to `https://your-cosmos-account.documents.azure.com/dbs/myDatabase/colls/myCollection`, only `/dbs/myDatabase/colls/myCollection` is entered in this field.",
+      "Input the path only (/dbs/myDatabase/colls/myCollection). The base URL is already included. For example, to connect to `https://your-cosmos-account.documents.azure.com/dbs/myDatabase/colls/myCollection`, only `/dbs/myDatabase/colls/myCollection` is entered in this field.",
     example: "/dbs/myDatabase/colls/myCollection",
   },
 };

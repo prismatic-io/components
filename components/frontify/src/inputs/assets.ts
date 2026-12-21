@@ -124,7 +124,7 @@ export const createAssetInputs = {
   directory: input({
     label: "Directory",
     comments:
-      "An array of strings representing the directory, if a folder does not exist, it is created. Important: Cannot be used in conjunction with parentId that is from a Folder.",
+      "An array of strings representing the directory. If a folder does not exist, it is created. Important: Cannot be used in conjunction with parentId that is from a Folder.",
     example: "My Folder",
     placeholder: "Enter folder name",
     collection: "valuelist",

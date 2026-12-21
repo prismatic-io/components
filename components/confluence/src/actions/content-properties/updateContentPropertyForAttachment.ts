@@ -7,7 +7,7 @@ import { getContentPropertyExamplePayload as updateContentPropertyForAttachmentE
 export const updateContentPropertyForAttachment = action({
   display: {
     label: "Update Content Property for Attachment",
-    description: "Update a content property for attachment by its id.",
+    description: "Update a content property for an attachment by its ID.",
   },
   inputs: updateContentPropertyForAttachmentInputs,
   outputSchema: outputSchema({

@@ -33,7 +33,7 @@ export const createCampaign = action({
     },
     bodyData: {
       ...bodyData,
-      comments: "Additional data to update the campaign",
+      comments: "Additional data to create the campaign",
       example: JSON.stringify(
         {
           dateStart: "2021-01-01T00:00:00Z",

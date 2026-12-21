@@ -9,7 +9,7 @@ export const rawRequestInputs = {
   ...httpInputsWithoutDebug,
   url: {
     ...httpClientInputs.url,
-    comments: `Input the path only (/spaces), The base URL is already included (${API_BASE_URL}). For example, to connect to ${API_BASE_URL}/spaces, only /spaces is entered in this field.`,
+    comments: `Input the path only (/spaces). The base URL is already included (${API_BASE_URL}). For example, to connect to ${API_BASE_URL}/spaces, only /spaces is entered in this field.`,
     example: "/spaces",
     placeholder: "/spaces",
   },

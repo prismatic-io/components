@@ -129,7 +129,7 @@ export const prefix = input({
   type: "string",
   required: false,
   comments:
-    "A string to use for filtering the list results. Only those queues whose name begins with the specified string are returned. <strong>Case-sensitive</strong>.",
+    "A string to use for filtering the list results. Only those queues whose name begins with the specified string are returned. **Case-sensitive**.",
   example: "MyQueue",
   placeholder: "Enter a prefix to filter the list results",
   clean: cleanStringInput,
@@ -188,7 +188,7 @@ export const maxResults = input({
   example: "1",
   placeholder: "Enter a number for the max results",
   comments:
-    "The maximum number of results to return. <strong>Must be between 1 and 1000</strong>.",
+    "The maximum number of results to return. **Must be between 1 and 1000**.",
   clean: cleanIntInput,
 });
 

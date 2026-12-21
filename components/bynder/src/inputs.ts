@@ -466,7 +466,7 @@ export const format = input({
 });
 
 export const quality = input({
-  label: "Format",
+  label: "Quality",
   type: "string",
   required: false,
   comments:
@@ -491,7 +491,7 @@ export const type = input({
 });
 
 export const options = input({
-  label: "Format",
+  label: "Options",
   type: "boolean",
   required: false,
   comments:

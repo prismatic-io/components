@@ -202,7 +202,7 @@ export const listDataSetsInputs = {
         ...offset,
         required: false,
         comments:
-          "The offset of the DataSet ID to begin list of users within the response.",
+          "The offset of the DataSet ID to begin list of DataSets within the response.",
       }),
     },
   }),

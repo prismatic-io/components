@@ -24,7 +24,7 @@ export const feedTypes = input({
   type: "string",
   placeholder: "Enter feed types",
   comments:
-    "List of feed types used to filter feeds. When feedTypes is provided, the other filter parameters (processingStatuses, marketplaceIds, createdSince, createdUntil) and pageSize may also be provided. <strong>Important:</strong> Either feedTypes or nextToken is required.",
+    "List of feed types used to filter feeds. When feedTypes is provided, the other filter parameters (processingStatuses, marketplaceIds, createdSince, createdUntil) and pageSize may also be provided. **Important:** Either feedTypes or nextToken is required.",
   collection: "valuelist",
   example: "POST_PRODUCT_DATA",
   clean: valueListStringInputClean,

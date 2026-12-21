@@ -17,7 +17,7 @@ export const createFolderInputs = {
   }),
   name: input({
     label: "Name",
-    comments: "The display name of the new folder.",
+    comments: "The new display name of the folder.",
     example: "My Folder",
     placeholder: "Enter folder name",
     type: "string",

@@ -618,7 +618,10 @@ export const deleteChangeFileAssociationInputs = {
 export const deleteChangeItemAssociationInputs = {
   connection: connectionInput,
   changeGuid: changeGuidInput,
-  changeItemAssociationGuid: changeItemAssociationGuidInput,
+  changeItemAssociationGuid: {
+    ...changeItemAssociationGuidInput,
+    comments: "GUID of the change-item association to delete.",
+  },
 };
 
 export const deleteChangeMarkupFileInputs = {

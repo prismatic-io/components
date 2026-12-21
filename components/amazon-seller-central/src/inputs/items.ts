@@ -7,7 +7,7 @@ const identifiers = input({
   type: "string",
   placeholder: "Enter product identifiers",
   comments:
-    "List of product identifiers to search the Amazon catalog for. <strong>Important:</strong> Cannot be used with keywords.",
+    "List of product identifiers to search the Amazon catalog for. **Important:** Cannot be used with keywords.",
   collection: "valuelist",
   required: false,
   clean: valueListStringInputClean,
@@ -19,7 +19,7 @@ const identifiersType = input({
   type: "string",
   placeholder: "Select identifier type",
   comments:
-    "Type of product identifiers to search the Amazon catalog for. <strong>Important:</strong> Required when identifiers are provided.",
+    "Type of product identifiers to search the Amazon catalog for. **Important:** Required when identifiers are provided.",
   model: [
     {
       label: "ASIN",
@@ -125,7 +125,7 @@ const sellerId = input({
   type: "string",
   placeholder: "Enter seller ID",
   comments:
-    "A selling partner identifier, such as a seller account or vendor code. <strong>Important:</strong> Required when identifiersType is SKU.",
+    "A selling partner identifier, such as a seller account or vendor code. **Important:** Required when identifiersType is SKU.",
   required: false,
   clean: util.types.toString,
   example: "A2EXAMPLE123456",
@@ -136,7 +136,7 @@ const keywords = input({
   type: "string",
   placeholder: "Enter keywords",
   comments:
-    "List of words to search the Amazon catalog for. <strong>Important:</strong> Cannot be used with identifiers.",
+    "List of words to search the Amazon catalog for. **Important:** Cannot be used with identifiers.",
   collection: "valuelist",
   required: false,
   clean: valueListStringInputClean,
@@ -148,7 +148,7 @@ const brandNames = input({
   type: "string",
   placeholder: "Enter brand names",
   comments:
-    "List of brand names to limit the search for keywords-based queries. <strong>Important:</strong> Cannot be used with identifiers.",
+    "List of brand names to limit the search for keywords-based queries. **Important:** Cannot be used with identifiers.",
   collection: "valuelist",
   required: false,
   clean: valueListStringInputClean,
@@ -160,7 +160,7 @@ const classificationsIds = input({
   type: "string",
   placeholder: "Enter classification IDs",
   comments:
-    "List of classification identifiers to limit the search for keywords-based queries. <strong>Important:</strong> Cannot be used with identifiers.",
+    "List of classification identifiers to limit the search for keywords-based queries. **Important:** Cannot be used with identifiers.",
   collection: "valuelist",
   required: false,
   clean: valueListStringInputClean,
@@ -173,7 +173,7 @@ const keywordsLocale = input({
   required: false,
   placeholder: "Enter keywords locale",
   comments:
-    "The language of the keywords provided for keywords-based queries. Defaults to the primary locale of the marketplace. <strong>Important:</strong> Cannot be used with identifiers.",
+    "The language of the keywords provided for keywords-based queries. Defaults to the primary locale of the marketplace. **Important:** Cannot be used with identifiers.",
   example: "en_US",
   clean: util.types.toString,
 });

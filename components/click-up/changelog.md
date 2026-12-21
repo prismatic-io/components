@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-12-07
 
 Fixed the **Update Webhook** action requiring at least one **Event** when **All Events** is on; with **All Events** off, an empty **Event** list now returns an error before any request is sent

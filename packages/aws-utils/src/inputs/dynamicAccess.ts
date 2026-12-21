@@ -30,7 +30,7 @@ export const dynamicSessionToken = input({
   required: false,
   clean: (value) => util.types.toString(value) || undefined,
   comments:
-    "Use this input to authenticate with AWS if you are using a OPTIONAL dynamically-generated session token.",
+    "Use this input to authenticate with AWS if you are using a dynamically-generated session token.",
 });
 
 export const dynamicAccessAllInputs = {

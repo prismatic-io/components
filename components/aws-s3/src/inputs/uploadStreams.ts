@@ -8,7 +8,7 @@ const uploadIdInput = input({
   required: true,
   placeholder: "Enter upload stream ID",
   comments:
-    "The ID of the upload stream to write to. Generate this with the 'Create Stream' action.",
+    "The ID of the upload stream to write to. Generate this with the 'Create Upload Stream' action.",
   clean: util.types.toString,
 });
 

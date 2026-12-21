@@ -10,6 +10,7 @@ export const deleteAsset = action({
   inputs: {
     id: {
       ...id,
+      comments: "The ID of the resource to delete",
       dataSource: "selectAsset",
     },
     connection,

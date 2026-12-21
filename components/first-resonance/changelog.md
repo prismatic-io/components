@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Import Purchase Order from Quickbooks** action label to **Import Purchase Order from QuickBooks**
+
 ### 2026-12-01
 
 Fixed debug mode logging, with related updates:

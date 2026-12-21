@@ -19,7 +19,7 @@ export const rawRequest = action({
     url: {
       ...httpClientInputs.url,
       example:
-        "Input the path only (/v4/media/), The base URL is already included (https://your-bynder-domain/api/). For example, to connect to https://your-bynder-domain/api/v4/media/, only /v4/media/ is entered in this field. e.g. /v4/media/",
+        "Input the path only (/v4/media/). The base URL is already included (https://your-bynder-domain/api/). For example, to connect to https://your-bynder-domain/api/v4/media/, only /v4/media/ is entered in this field. e.g. /v4/media/",
       placeholder: "/v4/media/",
     },
   },

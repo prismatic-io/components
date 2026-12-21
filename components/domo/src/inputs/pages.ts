@@ -26,7 +26,7 @@ export const parentId = input({
 export const locked = input({
   label: "Locked",
   comments:
-    "When true, restricts other users the ability to make edits to page or its content.",
+    "When true, prevents other users from editing the page or its content.",
   type: "string",
   required: false,
   default: "",

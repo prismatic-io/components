@@ -59,7 +59,7 @@ export const convertPdfToHtml = action({
       required: false,
       comments:
         "The name of the document inside Aspose. (Note: this input is required when " +
-        "the file to convert in located in an Aspose storage.)",
+        "the file to convert is located in an Aspose storage.)",
     },
     documentType: {
       ...format,

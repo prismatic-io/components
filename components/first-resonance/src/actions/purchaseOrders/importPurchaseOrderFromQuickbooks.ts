@@ -5,8 +5,8 @@ import { createPurchaseOrderFromQuickbooksInputs } from "../../inputs/purchaseOr
 
 export const importPurchaseOrderFromQuickbooks = action({
   display: {
-    label: "Import Purchase Order from Quickbooks",
-    description: "Creates a Purchase Order from Quickbooks.",
+    label: "Import Purchase Order from QuickBooks",
+    description: "Creates a Purchase Order from QuickBooks.",
   },
   examplePayload: importPurchaseOrderFromQuickbooksExamplePayload,
   inputs: createPurchaseOrderFromQuickbooksInputs,

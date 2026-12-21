@@ -5,13 +5,13 @@ import { connection, id } from "../../inputs";
 export const closeCampaign = action({
   display: {
     label: "Close Campaign",
-    description: "Delete an existing campaign",
+    description: "Close an existing campaign",
   },
   inputs: {
     id: {
       ...id,
       label: "Campaign ID",
-      comments: "The ID of the campaign to delete",
+      comments: "The ID of the campaign to close",
       dataSource: "selectCampaign",
     },
     connection,

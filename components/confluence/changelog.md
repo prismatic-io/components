@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the documentation and updated input descriptions and examples
+
 ### 2026-12-01
 
 Fixed credentials appearing in debug logs and updated output schemas and descriptions:

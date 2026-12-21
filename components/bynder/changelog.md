@@ -1,5 +1,11 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input labels that did not match the inputs they control:
+- Updated the **Format** input label on the **Generate Dynamic Asset Transformation** action to **Quality**
+- Updated the **Format** input label on the **List Metaproperties** action to **Options**
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

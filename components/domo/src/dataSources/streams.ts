@@ -32,13 +32,13 @@ const streams = dataSource({
       ...limit,
       required: false,
       comments:
-        "The amount of Stream to return in the list. The default is 50 and the maximum is 500.",
+        "The number of streams to return in the list. The default is 50 and the maximum is 500.",
     }),
     offset: input({
       ...offset,
       required: false,
       comments:
-        "The offset of the Stream ID to begin list of users within the response.",
+        "The offset of the Stream ID to begin list of streams within the response.",
     }),
   },
 });

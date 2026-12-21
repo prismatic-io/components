@@ -9,7 +9,7 @@ export const rawRequestInputs = {
   url: {
     ...rawRequestHttpInputs.url,
     comments:
-      "Input the path only (/goals), The base URL is already included (https://app.asana.com/api/1.0). For example, to connect to https://app.asana.com/api/1.0/goals, only /goals is entered in this field.",
+      "Input the path only (/goals). The base URL is already included (https://app.asana.com/api/1.0). For example, to connect to https://app.asana.com/api/1.0/goals, only /goals is entered in this field.",
     example: "/goals",
   },
 };

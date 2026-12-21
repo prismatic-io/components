@@ -13,7 +13,7 @@ import {
 export const getTopic = action({
   display: {
     label: "Get Topic",
-    description: "Gets all the topics in a namespace",
+    description: "Gets the specified topic",
   },
   examplePayload: getTopicExamplePayload,
   perform: async (

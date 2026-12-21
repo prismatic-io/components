@@ -22,7 +22,7 @@ export const rawRequest = action({
     ...rawRequestInputs,
     url: {
       ...rawRequestInputs.url,
-      comments: `Input the path only (/{consumer_org_id}/providers), The base URL is already included (${API_BASE_URL}), Authorization and x-api-key headers are already included. For example, to connect to ${API_BASE_URL}/{consumer_org_id}/providers, only /{consumer_org_id}/providers is entered in this field.`,
+      comments: `Input the path only (/{consumer_org_id}/providers). The base URL is already included (${API_BASE_URL}), Authorization and x-api-key headers are already included. For example, to connect to ${API_BASE_URL}/{consumer_org_id}/providers, only /{consumer_org_id}/providers is entered in this field.`,
       example: "/{consumer_org_id}/providers",
     },
   },

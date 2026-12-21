@@ -33,7 +33,7 @@ const gitRef = input({
   required: true,
   clean: cleanString,
   comments:
-    'The name of the fully qualified reference (ie: "refs/heads/master")',
+    'The name of the fully qualified reference (e.g., "refs/heads/master")',
 });
 
 const gitSha = input({

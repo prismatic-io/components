@@ -133,7 +133,10 @@ export const createBomLineInputs = {
 export const createBomSubstituteInputs = {
   connection: connectionInput,
   itemGuid: itemGuidInput,
-  bomLineGuid: bomLineGuidInput,
+  bomLineGuid: {
+    ...bomLineGuidInput,
+    comments: "GUID of the BOM line to add the substitute to.",
+  },
   bomItemGuid: bomItemGuidInput,
   quantity: bomQuantityInput,
   notes: bomNotesInput,
