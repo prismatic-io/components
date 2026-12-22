@@ -25,6 +25,6 @@ export const deleteCellRangeInputs = {
     comments:
       "The ID or name of the worksheet that contains the cells to delete.",
   },
-  address,
+  address: { ...address, comments: "The address of the range to delete." },
   shift,
 };

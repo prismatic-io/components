@@ -68,8 +68,7 @@ export const serverName = input({
   type: "string",
   required: false,
   example: "Production01",
-  comments:
-    "Filter by a specific server name. <strong>Note:</strong> This is a partial match search - 'MyServer' will match 'MyServer', 'MyServer Production', and 'MyServer Test'.",
+  comments: "The name of the server.",
 });
 
 export const serverColor = input({
@@ -433,7 +432,7 @@ export const messagesInput = input({
   example:
     '[{"From": "sender@example.com", "To": "receiver@example.com", "TemplateId": 12345, "TemplateModel": {"fizz": "buzz"}}]',
   comments:
-    "The list of templates to send. Please note that we accept up to 500 messages per API call.",
+    "The list of messages to send. Please note that we accept up to 500 messages per API call.",
   clean: (messagesInput) => {
     const parsedInput = util.types.isJSON(util.types.toString(messagesInput))
       ? JSON.parse(util.types.toString(messagesInput))
@@ -458,7 +457,7 @@ export const deliveryType = input({
   example: "Live",
   placeholder: "Select delivery type",
   comments:
-    "The type of environment for your server. Options: Live, Sandbox. Defaults to Live. <strong>Important:</strong> This cannot be changed after the server is created.",
+    "The type of environment for your server. Options: Live, Sandbox. Defaults to Live. **Important:** This cannot be changed after the server is created.",
   default: "Live",
 });
 

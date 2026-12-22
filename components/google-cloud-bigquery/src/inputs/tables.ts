@@ -208,12 +208,12 @@ export const createTableInputs = {
   datasetId: input({
     ...datasetId,
     required: true,
-    comments: "Dataset ID of the table to update.",
+    comments: "Dataset ID of the table to create.",
   }),
   projectId: input({
     ...projectId,
     required: true,
-    comments: "Project ID of the table to update.",
+    comments: "Project ID of the table to create.",
   }),
   additionalFields: tableAdditionalFields,
 };

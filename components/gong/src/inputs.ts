@@ -415,7 +415,7 @@ export const callIds = input({
   collection: "valuelist",
   required: false,
   comments:
-    "List of calls Ids to be filtered. If not supplied, returns all calls between fromDateTime and toDateTime.",
+    "List of call IDs to be filtered. If not supplied, returns all calls between fromDateTime and toDateTime.",
   default: ["000xxx"],
   clean: valueListInputClean,
   example: "7782342274025937895",
@@ -551,7 +551,7 @@ export const eventTimestamp = input({
   required: true,
   clean: util.types.toString,
   comments:
-    "The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC);",
+    "The date and time when the event happened in the ISO-8601 format (e.g., '2021-08-01T02:30:00+05:00' or '2021-08-01T08:00:00Z', where Z stands for UTC).",
   example: "2018-02-18T02:30:00-07:00",
   placeholder: "2018-02-18T02:30:00-07:00",
 });
@@ -583,7 +583,7 @@ export const contentUrl = input({
   required: false,
   clean: util.types.toString,
   comments:
-    "The url of the content that was viewed in the reporting system. This is the url that is was accessed by the viewer.",
+    "The URL of the content that was viewed in the reporting system. This is the URL that was accessed by the viewer.",
   example: "https://example.com/doc_123456789",
   placeholder: "https://example.com/document",
 });

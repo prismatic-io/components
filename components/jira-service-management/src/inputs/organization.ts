@@ -134,5 +134,9 @@ export const setOrganizationPropertyInputs = {
 export const deleteOrganizationPropertyInputs = {
   connection,
   organizationId,
-  propertyKey,
+  propertyKey: {
+    ...propertyKey,
+    comments:
+      "The key identifying the custom property to delete from the organization.",
+  },
 };

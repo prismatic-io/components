@@ -22,7 +22,7 @@ export const rawRequestInputs = {
   url: {
     ...httpRawRequestInputs.url,
     comments:
-      "Input the path only (/projects/{projectId}/topics), The base URL is already included (https://pubsub.googleapis.com/{version}). For example, to connect to https://pubsub.googleapis.com/v1/projects/{projectId}/topics, only /projects/{projectId}/topics is entered in this field.",
+      "Input the path only (/projects/{projectId}/topics). The base URL is already included (https://pubsub.googleapis.com/{version}). For example, to connect to https://pubsub.googleapis.com/v1/projects/{projectId}/topics, only /projects/{projectId}/topics is entered in this field.",
     example: "/projects/{projectId}/topics",
   },
 };

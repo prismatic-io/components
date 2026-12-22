@@ -1,15 +1,10 @@
-//#region src/interfaces.d.ts
 interface Part {
   PartNumber: string;
   ETag: string;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-cloud-storage";
   documentationUrl: "https://prismatic.io/docs/components/google-cloud-storage/";
@@ -51,11 +46,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       destinationBucketName: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;

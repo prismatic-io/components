@@ -7,7 +7,7 @@ import { fetchAllOrderReturns } from "../../../../util/fetchAllOrderReturns";
 
 export const listReturnsOrders = action({
   display: {
-    label: "List Orders Returns (Legacy v2.1)",
+    label: "List Order Returns (Legacy v2.1)",
     description: "Lists order returns in the Merchant Center account.",
   },
   inputs: listReturnsOrdersInputs,
@@ -30,7 +30,7 @@ export const listReturnsOrders = action({
     },
   ) => {
     context.logger.warn(
-      "'List Orders Returns' is deprecated as Google is retiring the Orders endpoints in the Content API.",
+      "'List Order Returns' is deprecated as Google is retiring the Orders endpoints in the Content API.",
     );
 
     const client = createClient(connectionInput);

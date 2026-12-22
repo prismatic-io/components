@@ -49,7 +49,7 @@ const searchableProperties = input({
   collection: "valuelist",
   required: false,
   comments:
-    "Names of properties that will be indexed for this object type in by HubSpot's product search.",
+    "Names of properties that will be indexed for this object type by HubSpot's product search.",
   default: ["000xxx"],
   clean: valueListInputClean,
   example: "my_object_property",

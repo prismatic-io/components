@@ -8,7 +8,7 @@ import { arrayToCommaString, getStatusValue } from "../../util";
 export const updateWebhookSubscription = action({
   display: {
     label: "Update Webhook Subscription",
-    description: "Update an existing webhook subscription settings",
+    description: "Update the settings of an existing webhook subscription",
   },
   perform: async (
     context,

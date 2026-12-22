@@ -6,7 +6,7 @@ import { publishExamplePayload } from "./examplePayloads";
 export const publish = action({
   display: {
     label: "Publish Message",
-    description: "Publish a message to a MQTT topic.",
+    description: "Publish a message to an MQTT topic.",
   },
   examplePayload: publishExamplePayload,
   perform: async (context, { mqttConnection, topicName, message }) => {

@@ -7,7 +7,7 @@ import { deleteAllEventHooksFN } from "../../util/eventHooks";
 export const deleteAllEventHooks = action({
   display: {
     label: "Delete All Event Hooks",
-    description: "Delete an event hook by ID.",
+    description: "Delete all event hooks.",
   },
   inputs: deleteAllEventHooksInputs,
   perform: async (context, { connection, eventHookUrl }) => {

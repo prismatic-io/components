@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "pagerduty";
   documentationUrl: "https://prismatic.io/docs/components/pagerduty/";
@@ -1564,6 +1561,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       statuses: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
@@ -1573,7 +1571,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           value: string;
         }[];
         clean: (value: unknown) => string[];
-        comments: string;
       };
       sortBy: {
         label: string;
@@ -1655,12 +1652,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       alert: {
+        comments: string;
         label: string;
         type: "code";
         language: "json";
         required: true;
         clean: (value: unknown) => object;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;

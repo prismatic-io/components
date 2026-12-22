@@ -7,7 +7,7 @@ import type { GraphListResponse, Subscription } from "../../types";
 
 export const deleteSubscriptions = action({
   display: {
-    label: "Delete All Instanced Subscriptions",
+    label: "Delete All Instance Subscriptions",
     description: "Deletes all existing subscriptions for this instance.",
   },
   inputs: deleteSubscriptionsInputs,

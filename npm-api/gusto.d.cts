@@ -1,10 +1,7 @@
-//#region src/util/pagination.d.ts
 interface CursorEventItem {
   uuid: string;
   [key: string]: unknown;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type AxiosHeaderValue = AxiosHeaders | string | string[] | number | boolean | null;
 type AxiosHeaderParameters = Record<string, string>;
 interface RawAxiosHeaders {
@@ -64,7 +61,7 @@ declare class AxiosHeaders {
 type ContentType = AxiosHeaderValue | 'text/html' | 'text/plain' | 'multipart/form-data' | 'application/json' | 'application/x-www-form-urlencoded' | 'application/octet-stream';
 type CommonResponseHeadersList = 'Server' | 'Content-Type' | 'Content-Length' | 'Cache-Control' | 'Content-Encoding';
 type CommonResponseHeaderKey = CommonResponseHeadersList | Lowercase<CommonResponseHeadersList>;
-type RawCommonResponseHeaders = { [Key in CommonResponseHeaderKey]: AxiosHeaderValue } & {
+type RawCommonResponseHeaders = { [Key in CommonResponseHeaderKey]: AxiosHeaderValue; } & {
   'set-cookie': string[];
 };
 type RawAxiosResponseHeaders = Partial<RawAxiosHeaders & RawCommonResponseHeaders>;
@@ -72,8 +69,6 @@ type AxiosResponseHeaders = RawAxiosResponseHeaders & AxiosHeaders;
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/examplePayloads/employees.d.ts
 declare const findEmployeeByEmailExamplePayload: {
   data: {
     data: {
@@ -174,8 +169,6 @@ declare const findEmployeeByEmailExamplePayload: {
     headers: Record<string, string>;
   };
 };
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "gusto";
   public: true;
@@ -229,11 +222,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "connection";
       };
       webhookSubscriptionUuid: {
+        comments: string;
         label: string;
         required: true;
         type: "string";
         placeholder: string;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };

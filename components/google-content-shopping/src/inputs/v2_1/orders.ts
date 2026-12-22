@@ -115,7 +115,7 @@ const returnMethodType = input({
   label: "Return Method Type",
   type: "string",
   clean: toOptionalString,
-  comments: "The way of the package being returned.",
+  comments: "How the package is being returned.",
   example: "SHIP_TO_MERCHANT",
   placeholder: "Enter Return Method Type",
   required: false,

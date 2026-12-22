@@ -7,7 +7,7 @@ import { editGCSPipelineExamplePayload } from "../../examplePayloads";
 export const editGCSPipeline = action({
   display: {
     label: "Edit GCS Pipeline",
-    description: "This request edit the params for an export pipeline.",
+    description: "This request edits the params for an export pipeline.",
   },
   inputs: editGCSPipelineInputs,
   performSafety: "notAllowed",

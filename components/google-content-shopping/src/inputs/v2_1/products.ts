@@ -995,7 +995,7 @@ const shoppingAdsExcludedCountries = input({
   collection: "valuelist",
   required: false,
   comments:
-    "products.list of country codes (ISO 3166-1 alpha-2) to exclude the offer from Shopping Ads destination. Countries from this list are removed from countries configured in MC feed settings.",
+    "List of country codes (ISO 3166-1 alpha-2) to exclude the offer from Shopping Ads destination. Countries from this list are removed from countries configured in MC feed settings.",
   example: "FR",
   placeholder: "Enter Country Codes",
   clean: valueListInputClean,

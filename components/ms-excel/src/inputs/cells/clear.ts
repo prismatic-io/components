@@ -24,6 +24,6 @@ export const clearCellInputs = {
     comments:
       "The ID or name of the worksheet that contains the cells to clear.",
   },
-  address,
+  address: { ...address, comments: "The address of the range to clear." },
   applyTo,
 };

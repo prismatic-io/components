@@ -375,11 +375,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       fieldNames: {
         required: boolean;
-        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         collection: "valuelist";
+        comments: string;
         clean: (rawValue: unknown) => string[] | undefined;
       };
       expandPropertyNames: {
@@ -817,11 +817,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       fieldNames: {
         required: boolean;
-        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         collection: "valuelist";
+        comments: string;
         clean: (rawValue: unknown) => string[] | undefined;
       };
       filterExpression: {

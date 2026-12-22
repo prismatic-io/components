@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Sale Shipment ID** input label on the **Get Sales Shipment** action to **Sales Shipment ID**
+
 ### 2026-12-02
 
 Fixed webhook subscription handling and several request failures, and updated action results, metadata and inputs:

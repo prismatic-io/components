@@ -53,7 +53,7 @@ export const editUser = action({
       ...email,
       required: false,
       comments:
-        "The user element must contain one of ‘employee_id’, 'email’, or 'user_id’, but not more than one. If included, this cannot be blank, nor can it match any other email for a user in this organization.",
+        "The user element must contain one of 'employee_id', 'email', or 'user_id', but not more than one. If included, this cannot be blank, nor can it match any other email for a user in this organization.",
     },
     employee_id: {
       ...employee_id,

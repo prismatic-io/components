@@ -198,7 +198,7 @@ const getMessageDetails = input({
   type: "boolean",
   required: false,
   comments:
-    "When true, includes the message details in the response. <b>This will increase response time.</b>",
+    "When true, includes the message details in the response. **This will increase response time.**",
   default: "false",
   clean: util.types.toBool,
 });

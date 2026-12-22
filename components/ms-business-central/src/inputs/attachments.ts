@@ -78,5 +78,8 @@ export const updateAttachmentInputs = {
 export const deleteAttachmentInputs = {
   connection: connectionInput,
   companyId,
-  attachmentId,
+  attachmentId: {
+    ...attachmentId,
+    comments: "The ID of the attachment to delete.",
+  },
 };

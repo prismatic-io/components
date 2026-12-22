@@ -187,7 +187,6 @@ export const getEntityInputs = {
   fieldNames: {
     ...fieldNames,
     required: false,
-    comments: `${fieldNames.comments} Leave empty to return all fields.`,
   },
   expandPropertyNames,
 };

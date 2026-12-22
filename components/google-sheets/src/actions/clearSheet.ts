@@ -6,7 +6,7 @@ import { worksheetWithTitle, worksheetProperties } from "../util";
 export const clearSheet = action({
   display: {
     label: "Clear Worksheet",
-    description: "Clear all data in the a Worksheet",
+    description: "Clear all data in a worksheet",
   },
   perform: async (_context, { spreadsheetId, title, connection }) => {
     const client = await createClient(spreadsheetId, connection);

@@ -47,7 +47,7 @@ export const documentUpdate = input({
 export const documentList = input({
   label: "Documents",
   comments:
-    "For each item, provide a document ( Javascript Object ) to be inserted into the collection.",
+    "For each item, provide a document (JavaScript object) to be inserted into the collection.",
   type: "data",
   required: true,
   collection: "valuelist",

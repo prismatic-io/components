@@ -26,7 +26,7 @@ const pipelineIdRequired = input({
   label: "Pipeline ID",
   type: "string",
   required: true,
-  comments: "The ID of the pipeline to add stage to.",
+  comments: "The ID of the pipeline to add the stage to.",
   example: "123",
   placeholder: "Enter Pipeline ID",
   clean: util.types.toNumber,
@@ -37,7 +37,7 @@ const pipelineIdOptional = input({
   type: "string",
   required: false,
   clean: cleanNumber,
-  comments: "The ID of the pipeline to add stage to.",
+  comments: "The ID of the pipeline to add the stage to.",
   example: "123",
   placeholder: "Enter Pipeline ID",
 });
@@ -73,7 +73,7 @@ const rottenDays = input({
   type: "string",
   required: false,
   clean: cleanNumber,
-  comments: "The number of days the deals not updated in this stage would become rotten.",
+  comments: "The number of days after which deals not updated in this stage become rotten.",
   example: "30",
   placeholder: "Enter number of days",
 });

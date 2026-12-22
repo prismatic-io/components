@@ -8,7 +8,7 @@ import { fetchAllWithPagination } from "../utils/fetchAllWithPagination";
 export const selectEvent = dataSource({
   display: {
     label: "Select Event",
-    description: "Select a event from a list of events.",
+    description: "Select an event from a list of events.",
   },
   dataSourceType: "picklist",
   perform: async (context, { connection, ...configVars }) => {

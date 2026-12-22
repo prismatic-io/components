@@ -5,6 +5,6 @@ export const includeLineItems = input({
   type: "boolean",
   required: false,
   default: "false",
-  comments: "Include additional lineitems invoice properties.",
+  comments: "Include additional line items invoice properties.",
   clean: util.types.toBool,
 });

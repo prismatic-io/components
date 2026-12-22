@@ -8,7 +8,7 @@ import { KlaviyoApi } from "../../constants";
 import type { AdditionalFieldsProfile, FieldsProfile } from "../../types";
 export const listListProfiles = action({
   display: {
-    label: "List List Profiles",
+    label: "List Profiles in List",
     description: "Get all profiles within a list with the given list ID.",
   },
   performSafety: "notAllowed",

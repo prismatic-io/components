@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Microsoft Entra ID** input label on the **Get Directory Audit** action to **Audit Log ID**, which is the ID it takes
+
 ### 2026-12-02
 
 Updated the **Resource Change** trigger and the user and group list actions:

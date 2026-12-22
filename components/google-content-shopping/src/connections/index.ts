@@ -35,7 +35,7 @@ export const googleConnection = oauth2Connection({
       type: "string",
       required: true,
       comments:
-        'Space-separated OAuth permission scopes. See <a href="https://developers.google.com/identity/protocols/oauth2/scopes#content">Google Content API scopes documentation</a> for available scopes.',
+        "Space-separated OAuth permission scopes. See [Google Content API scopes documentation](https://developers.google.com/identity/protocols/oauth2/scopes#content) for available scopes.",
       default: "https://www.googleapis.com/auth/content",
     },
     clientId: {

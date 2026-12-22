@@ -4,7 +4,7 @@ import { connection, guId } from "../../inputs";
 
 export const submitProject = action({
   display: {
-    label: "Submit Product To Workflow",
+    label: "Submit Project To Workflow",
     description: "Submit an existing project to a given workflow",
   },
   perform: async (context, params) => {

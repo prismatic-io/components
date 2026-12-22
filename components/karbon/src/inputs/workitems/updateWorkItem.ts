@@ -18,7 +18,7 @@ const deadlineDate = input({
   label: "Deadline Date",
   type: "string",
   comments:
-    "The deadline of the workitem as ISO8601 formated datestamp or timestamp",
+    "The deadline of the workitem as ISO8601 formatted datestamp or timestamp",
   required: false,
   example: "2022-01-30",
   placeholder: "2022-01-30",

@@ -72,7 +72,7 @@ export const listIncidentAlerts = action({
     offset,
     total,
     alertKey,
-    statuses,
+    statuses: { ...statuses, comments: "The statuses to filter alerts by." },
     sortBy: sortByAlert,
     include: includeAlert,
   },

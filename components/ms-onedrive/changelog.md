@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Delete All Instanced Subscriptions** action label to **Delete All Instance Subscriptions**
+
 ### 2026-11-30
 
 Fixed file paths, search text, and user IDs that contain special characters, and updated the **Drive Subscription** trigger and several actions:

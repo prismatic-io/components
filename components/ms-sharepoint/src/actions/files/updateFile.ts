@@ -8,7 +8,7 @@ import { updateFileOutputSchema } from "../../outputSchemas";
 export const updateFile = action({
   display: {
     label: "Update File",
-    description: "Update a file to the specified drive.",
+    description: "Update a file in the specified drive.",
   },
   inputs: updateFileInputs,
   performSafety: "notAllowed",

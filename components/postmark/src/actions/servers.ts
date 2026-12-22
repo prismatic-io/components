@@ -117,7 +117,11 @@ export const listServers = action({
   },
   inputs: {
     postmarkConnection: connectionInput,
-    serverName: serverName,
+    serverName: {
+      ...serverName,
+      comments:
+        "Filter by a specific server name. **Note:** This is a partial match search - 'MyServer' will match 'MyServer', 'MyServer Production', and 'MyServer Test'.",
+    },
     fetchAll,
     count: count,
     offset: offset,

@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-11-30
 
 Updated the component to handle empty inputs and shared-drive files correctly:

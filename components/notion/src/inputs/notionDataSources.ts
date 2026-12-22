@@ -122,5 +122,9 @@ export const createDataSourceInputs = {
   databaseId: databaseIdInput,
   properties: dataSourcePropertiesInput,
   title: databaseTitle,
-  icon,
+  icon: {
+    ...icon,
+    comments:
+      "The icon of the new data source. Either an [emoji object](https://developers.notion.com/reference/emoji-object) or an [external file object](https://developers.notion.com/reference/file-object).",
+  },
 };

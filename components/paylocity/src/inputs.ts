@@ -28,7 +28,7 @@ export const employeeId = input({
   label: "Employee ID",
   type: "string",
   required: true,
-  comments: "The id of the employee to retrieve.",
+  comments: "The id of the employee.",
   example: "kjU72LCJexvrqL7G4TMHHN",
   clean: util.types.toString,
   dataSource: "selectEmployee",
@@ -273,7 +273,7 @@ export const environment = input({
   type: "string",
   required: true,
   shown: true,
-  comments: "The environment to use for the Paylocity apis",
+  comments: "The environment to use for the Paylocity APIs",
   model: environments,
 });
 

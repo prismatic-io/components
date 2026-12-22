@@ -2317,10 +2317,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
       location: {
+        comments: string;
         label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         example: string;
         placeholder: string;
         required: false;

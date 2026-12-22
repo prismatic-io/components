@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-19
+
+Updated input descriptions and examples
+
 ### 2026-12-18
 
 Updated the component with new capabilities and a data source fix:

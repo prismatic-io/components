@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-11-19
 
 Updated to Gusto API version 2026-06-15. Version 2026-02-01 reaches end of life on June 15, 2027.

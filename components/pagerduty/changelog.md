@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the documentation and updated input descriptions and examples
+
 ### 2026-11-20
 
 Fixed the **Send Event** action unconditionally logging the event payload to execution logs

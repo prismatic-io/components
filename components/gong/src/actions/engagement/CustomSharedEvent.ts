@@ -55,7 +55,7 @@ export const customSharedEvent = action({
       ...contentUrl,
       required: true,
       comments:
-        "The url of the content that was shared in the reporting system. This is the url that is was accessed by the viewer.",
+        "The URL of the content that was shared in the reporting system. This is the URL that was accessed by the viewer.",
     },
     contentTitle: {
       ...contentTitle,

@@ -30,7 +30,7 @@ export const customActionEvent = action({
   display: {
     label: "Custom Action Event",
     description:
-      "Push engagement events into Gong and display them as events in Gong's activity timeline, when a content is engaged by an external participant (for example, a contract was 'signed' by the prospect)",
+      "Push engagement events into Gong and display them as events in Gong's activity timeline, when content is engaged by an external participant (for example, a contract was 'signed' by the prospect)",
   },
   perform: async (context, { connection, ...params }) => {
     const client = createClient(connection, context.debug.enabled);

@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the documentation and updated input descriptions and examples
+
 ### 2026-11-30
 
 Fixed special-character searches, added the **Search Items by Drive** action, and updated item path handling, **Raw Request**, and **List Shared Documents**:

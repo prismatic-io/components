@@ -5855,8 +5855,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       attachmentId: {
-        label: string;
         comments: string;
+        label: string;
         type: "string";
         required: true;
         placeholder: string;

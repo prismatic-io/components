@@ -47,7 +47,7 @@ export default {
   connection,
   contactkey: input({
     ...contactkey,
-    comments: `${contactkey.comments} to update the Contact for.`,
+    comments: "The Contact key of the contact to update.",
   }),
   firstName: input({ ...firstName, required: false }),
   lastName: input({ ...lastName, required: false }),

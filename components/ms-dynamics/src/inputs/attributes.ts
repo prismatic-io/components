@@ -42,7 +42,6 @@ export const queryAttributesInputs = {
   fieldNames: {
     ...fieldNames,
     required: false,
-    comments: `${fieldNames.comments} Leave empty to return all fields.`,
   },
   filterExpression,
   expandPropertyNames,

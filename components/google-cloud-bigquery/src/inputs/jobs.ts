@@ -377,7 +377,11 @@ export const cancelJobInputs = {
   connectionInput,
   projectId,
   jobId,
-  location,
+  location: input({
+    ...location,
+    comments:
+      "The geographic location where the job runs. See https://docs.cloud.google.com/bigquery/docs/locations for supported locations.",
+  }),
 };
 
 export const createJobInputs = {

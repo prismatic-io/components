@@ -232,7 +232,7 @@ export const partUploads = input({
 	language: "json",
 	required: true,
 	comments:
-		"A JSON array of part uploads. Each part must have a partNumber and etag property. <strong>Note:</strong> Parts less than 5 MiB that are not the final part will result in a 400 Bad Request error.",
+		"A JSON array of part uploads. Each part must have a partNumber and etag property. **Note:** Parts less than 5 MiB that are not the final part will result in a 400 Bad Request error.",
 	example: JSON.stringify([completeMultipartUploadExampleInput], null, 2),
 	clean: cleanUploads,
 });

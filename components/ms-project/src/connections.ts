@@ -59,7 +59,7 @@ export const oauth = oauth2Connection({
       example: "https://example.sharepoint.com",
       required: true,
       comments:
-        "The Project Web App Sharepoint Site domain. This is the same value that is supplied for the resource argument of the Token URL.",
+        "The Project Web App SharePoint Site domain. This is the same value that is supplied for the resource argument of the Token URL.",
     },
   },
 });

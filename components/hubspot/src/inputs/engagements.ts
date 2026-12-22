@@ -39,7 +39,7 @@ const associationsJson = input({
   type: "code",
   language: "json",
   required: true,
-  comments: "To create and associate a task with existing records.",
+  comments: "To create and associate an engagement with existing records.",
   example: JSON.stringify(
     [
       {
@@ -86,7 +86,7 @@ const associations = input({
   collection: "valuelist",
   required: false,
   comments:
-    "List of object types to retrieve associated IDs for. If the specified association do not exist, it will be ignored.",
+    "List of object types to retrieve associated IDs for. If the specified association does not exist, it will be ignored.",
   example: "contact",
   clean: valueListInputClean,
 });
@@ -152,7 +152,7 @@ export const getEngagementInputs = {
     ...propertiesToReturn,
     label: "Property With History To Return",
     comments:
-      "A property to be returned along with it's history of previous values. If the specified property is not present on the requested object, it will be ignored.",
+      "A property to be returned along with its history of previous values. If the specified property is not present on the requested object, it will be ignored.",
   },
   associations,
   idProperty,

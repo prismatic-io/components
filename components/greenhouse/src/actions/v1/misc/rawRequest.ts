@@ -21,7 +21,7 @@ export const rawRequest = action({
     ...rawRequestInputs,
     url: {
       ...rawRequestInputs.url,
-      comments: `Input the path only (/jobs), The base URL is already included (${HARVEST_BASE_URL}/{version}). For example, to connect to ${HARVEST_BASE_URL}/v1/jobs, only /jobs is entered in this field.`,
+      comments: `Input the path only (/jobs). The base URL is already included (${HARVEST_BASE_URL}/{version}). For example, to connect to ${HARVEST_BASE_URL}/v1/jobs, only /jobs is entered in this field.`,
       example: "/jobs",
     },
   },

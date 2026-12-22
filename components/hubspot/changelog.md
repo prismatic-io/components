@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Recurring Billing Monthly Rate** input label on the **Create Line Item** and **Update Line Item** actions to **Recurring Billing Frequency**, which is the setting it controls
+
 ### 2026-12-07
 
 Fixed the **Archive Batch Contacts** and **Archive Batch Engagement** actions and the **Event Type Subscription** trigger failing with a TypeError when the **Contact Ids**, **Engagement Ids** or **Event Types** input was empty; they now stop before calling HubSpot with an error naming the input that needs at least one value

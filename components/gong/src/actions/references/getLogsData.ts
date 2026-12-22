@@ -28,7 +28,11 @@ export const getLogsDataByTypeAndTimeRange = action({
     connection,
     cursor,
     logType,
-    fromDateTime,
+    fromDateTime: {
+      ...fromDateTime,
+      comments:
+        "The time from which to retrieve log records, in the ISO-8601 format (e.g., '2018-02-18T02:30:00-07:00' or '2018-02-18T08:00:00Z', where Z stands for UTC).",
+    },
     toDateTime: {
       ...toDateTime,
       comments:

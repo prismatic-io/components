@@ -13,7 +13,7 @@ import { objectToFormData } from "../../util";
 export const updatePayEntry = action({
   display: {
     label: "Update Pay Entry",
-    description: "Update an Pay Entry Import",
+    description: "Update a Pay Entry Import",
   },
   inputs: {
     connectionInput,

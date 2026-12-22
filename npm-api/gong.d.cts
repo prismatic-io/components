@@ -1,15 +1,10 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types.d.ts
 interface GongRecord {
   id: string;
   [key: string]: unknown;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "gong";
   public: true;
@@ -814,11 +809,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       fromDateTime: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         example: string;
         placeholder: string;
       };
@@ -1672,11 +1667,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       workspaceId: {
         required: true;
+        comments: string;
         dataSource: any;
         label: string;
         type: "string";
         clean: (value: unknown) => string | undefined;
-        comments: string;
         example: string;
         placeholder: string;
       };

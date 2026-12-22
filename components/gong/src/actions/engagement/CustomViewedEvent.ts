@@ -31,7 +31,7 @@ export const customViewedEvent = action({
   display: {
     label: "Custom Viewed Event",
     description:
-      "Push engagement events into Gong and display them as events in Gong's activity timeline, when a Gong user shares content with external participants (for example, a contract was “shared” by the account executive with his prospects)",
+      "Push engagement events into Gong and display them as events in Gong's activity timeline, when content is viewed by an external participant (for example, a contract was “viewed” by a prospect)",
   },
   perform: async (context, { connection, ...params }) => {
     const client = createClient(connection, context.debug.enabled);
@@ -50,13 +50,13 @@ export const customViewedEvent = action({
       ...contentId,
       required: true,
       comments:
-        "The id of the content that was shared in the reporting system.",
+        "The id of the content that was viewed in the reporting system.",
     },
     contentUrl: {
       ...contentUrl,
       required: true,
       comments:
-        "The url of the content that was shared in the reporting system. This is the url that is was accessed by the viewer.",
+        "The URL of the content that was viewed in the reporting system. This is the URL that was accessed by the viewer.",
     },
     contentTitle: {
       ...contentTitle,

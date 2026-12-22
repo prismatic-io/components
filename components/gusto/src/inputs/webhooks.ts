@@ -112,7 +112,10 @@ export const updateWebhookSubscriptionInputs = {
 
 export const deleteWebhookSubscriptionInputs = {
   connection: connectionInput,
-  webhookSubscriptionUuid: webhookSubscriptionUuidInput,
+  webhookSubscriptionUuid: input({
+    ...webhookSubscriptionUuidInput,
+    comments: "The unique identifier of the webhook subscription to delete.",
+  }),
 };
 
 const paginationInputs = structuredObjectInput({

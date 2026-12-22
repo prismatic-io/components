@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the documentation and updated input descriptions and examples
+
 ### 2026-12-07
 
 Updated the **Label ID** input on the **Create Push Notification (Watch Request)** action and the **Managed Push Notification Events** trigger to be optional; leaving it empty now watches every label

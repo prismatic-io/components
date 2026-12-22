@@ -55,7 +55,7 @@ const quantity = input({
 });
 
 const recurringBillingFrequency = input({
-  label: "Recurring Billing Monthly Rate",
+  label: "Recurring Billing Frequency",
   type: "string",
   required: false,
   comments:

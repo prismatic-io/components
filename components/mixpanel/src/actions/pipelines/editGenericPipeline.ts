@@ -7,7 +7,7 @@ import { getFallbackConnectionToken } from "../../util";
 export const editGenericPipeline = action({
   display: {
     label: "Edit Generic Pipeline",
-    description: "This request edit the params for an export pipeline.",
+    description: "This request edits the params for an export pipeline.",
   },
   inputs: editGenericPipelineInputs,
   performSafety: "notAllowed",

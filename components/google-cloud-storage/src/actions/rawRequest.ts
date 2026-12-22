@@ -15,7 +15,7 @@ const rawRequest = action({
 		url: {
 			...rawRequestInputs.url,
 			comments:
-				"Input the path only (/storage/v1/b/[BUCKET_NAME]/o/[OBJECT_NAME]), The base URL is already included (https://storage.googleapis.com).",
+				"Input the path only (/storage/v1/b/[BUCKET_NAME]/o/[OBJECT_NAME]). The base URL is already included (https://storage.googleapis.com).",
 			example: "/storage/v1/b/[BUCKET_NAME]/o/[OBJECT_NAME]",
 		},
 	},

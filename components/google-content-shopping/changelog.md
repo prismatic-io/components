@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **List Orders Returns (Legacy v2.1)** action label to **List Order Returns (Legacy v2.1)**
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

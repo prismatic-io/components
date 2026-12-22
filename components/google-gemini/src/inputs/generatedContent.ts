@@ -156,7 +156,10 @@ export const generateTextInputs = {
 };
 
 export const generateImageInputs = {
-  model,
+  model: {
+    ...model,
+    comments: "The name of the model to generate the image with.",
+  },
   prompt: {
     ...prompt,
     comments: "Text prompt that typically describes the images to output.",

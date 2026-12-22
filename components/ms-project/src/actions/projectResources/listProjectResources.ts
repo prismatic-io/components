@@ -4,7 +4,7 @@ import { connection, guId } from "../../inputs";
 
 export const listProjectResources = action({
   display: {
-    label: "list Project Resources",
+    label: "List Project Resources",
     description: "List all resources in an existing project",
   },
   perform: async (context, params) => {

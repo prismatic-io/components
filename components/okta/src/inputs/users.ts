@@ -460,6 +460,7 @@ export const resetUserPasswordInputs = {
   },
   sendEmail: {
     ...sendEmail,
+    comments: "When true, sends a password reset email to the user.",
     required: true,
     default: "true",
   },

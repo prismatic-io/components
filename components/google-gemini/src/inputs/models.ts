@@ -18,7 +18,11 @@ const pagination = structuredObjectInput({
 
 export const getModelInfoInputs = {
   connection,
-  modelName: model,
+  modelName: {
+    ...model,
+    comments:
+      "The name of the model to get information about (e.g., 'gemini-pro', 'gemini-pro-vision').",
+  },
 };
 
 export const listModelsInputs = {

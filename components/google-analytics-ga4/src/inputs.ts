@@ -146,7 +146,7 @@ export const rawRequestInputs = {
   url: {
     ...restInputs.url,
     comments:
-      "Input the path only (/accounts), the base URL comes from the Base URL input. For example, to connect to the selected base URL followed by /accounts, only /accounts is entered in this field.",
+      "Input the path only (/accounts). The base URL comes from the Base URL input. For example, to connect to the selected base URL followed by /accounts, only /accounts is entered in this field.",
     example: "/accounts",
   },
 };

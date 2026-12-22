@@ -100,7 +100,7 @@ export const additionalFields = input({
   language: "json",
   required: false,
   comments:
-    "Any additional request-body fields not covered above, including nested collections (e.g. addresses, attachments). Provided as JSON and merged into the request body.",
+    "Any additional request-body fields not covered above. Provided as JSON and merged into the request body.",
   placeholder: "Enter additional fields as JSON",
   example: JSON.stringify({ addresses: [{ AddressLine1: "123 Main St" }] }, null, 2),
   clean: cleanOptionalObject,

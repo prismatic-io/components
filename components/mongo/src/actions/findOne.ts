@@ -18,7 +18,7 @@ const findOne = action({
   display: {
     label: "Find One",
     description:
-      "Retrieve one document in a collection that match a query. If no document is found, an error is thrown.",
+      "Retrieve one document in a collection that matches a query. If no document is found, an error is thrown.",
   },
   perform: async (
     context,

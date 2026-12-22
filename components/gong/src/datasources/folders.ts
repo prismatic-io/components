@@ -23,6 +23,7 @@ export const folders = dataSource({
     workspaceId: {
       ...workspaceId,
       required: true,
+      comments: "The identifier of the workspace whose folders to list.",
       dataSource: undefined,
     },
   },

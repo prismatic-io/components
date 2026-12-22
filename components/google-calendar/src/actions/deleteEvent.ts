@@ -6,7 +6,7 @@ import { parseReturn } from "../parseReturn";
 export const deleteEvent = action({
   display: {
     label: "Delete Event",
-    description: "Delete an event by an Id",
+    description: "Delete an event by ID",
   },
   perform: async (_context, params) => {
     const { config, ...base } = await createClient({

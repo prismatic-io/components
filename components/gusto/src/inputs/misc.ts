@@ -10,7 +10,7 @@ export const rawRequestInputs = {
   url: {
     ...rest.url,
     comments:
-      "Input the path only (/provision), The base URL is already included (https://api.gusto.com/v1). For example, to connect to https://api.gusto.com/v1/provision, only /provision is entered in this field.",
+      "Input the path only (/provision). The base URL is already included (https://api.gusto.com/v1). For example, to connect to https://api.gusto.com/v1/provision, only /provision is entered in this field.",
     example: "/provision",
   },
 };

@@ -15,7 +15,7 @@ export const rawRequestInputs = {
   url: {
     ...httpRawRequestInputs.url,
     comments:
-      "Input the path only (/files), The base URL is already included (https://www.googleapis.com/drive/v3). For example, to connect to https://www.googleapis.com/drive/v3/files, only /files is entered in this field.",
+      "Input the path only (/files). The base URL is already included (https://www.googleapis.com/drive/v3). For example, to connect to https://www.googleapis.com/drive/v3/files, only /files is entered in this field.",
     example: "/files",
   },
 };

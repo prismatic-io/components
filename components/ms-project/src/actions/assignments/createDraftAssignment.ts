@@ -13,7 +13,7 @@ import {
 export const createDraftAssignment = action({
   display: {
     label: "Create Draft Assignment",
-    description: "Create a new assignment in a given draft product",
+    description: "Create a new assignment in a given draft project",
   },
   perform: async (context, params) => {
     const client = createProjectsClient(

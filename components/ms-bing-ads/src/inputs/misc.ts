@@ -86,7 +86,7 @@ export const rawRestRequestInputs: {
   ...rawHttpInputs,
   url: {
     ...rawHttpInputs.url,
-    comments: `Input the path only (/Campaigns/QueryByAccountId), The base URL is already included (${REST_BASE_URL}). For example, to connect to ${REST_BASE_URL}/Campaigns/QueryByAccountId, only /Campaigns/QueryByAccountId is entered in this field.`,
+    comments: `Input the path only (/Campaigns/QueryByAccountId). The base URL is already included (${REST_BASE_URL}). For example, to connect to ${REST_BASE_URL}/Campaigns/QueryByAccountId, only /Campaigns/QueryByAccountId is entered in this field.`,
     example: "/Campaigns/QueryByAccountId",
   },
 };

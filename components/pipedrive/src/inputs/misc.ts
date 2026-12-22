@@ -9,7 +9,7 @@ export const rawRequestInputs = {
   ...rawRequestHttpInputs,
   url: {
     ...rawRequestHttpInputs.url,
-    comments: `Input the path only (/files), The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}/files, only /files is entered in this field.`,
+    comments: `Input the path only (/files). The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}/files, only /files is entered in this field.`,
     example: "/files",
   },
   connection: connectionInput,

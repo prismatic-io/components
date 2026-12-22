@@ -2,7 +2,7 @@ import { input, util } from "@prismatic-io/spectral";
 import { companyId, connectionInput, fetchAll, odataQueryParams } from "./common";
 
 const saleShipmentId = input({
-  label: "Sale Shipment ID",
+  label: "Sales Shipment ID",
   comments: "The unique identifier of the sales shipment to retrieve.",
   type: "string",
   required: true,

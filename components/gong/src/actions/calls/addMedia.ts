@@ -7,7 +7,7 @@ export const addMedia = action({
   display: {
     label: "Add Call Media",
     description:
-      "Adds a call media, recorded by a telephony system (PBX) or other media recording facility.",
+      "Adds call media, recorded by a telephony system (PBX) or other media recording facility.",
   },
   inputs: {
     connection,

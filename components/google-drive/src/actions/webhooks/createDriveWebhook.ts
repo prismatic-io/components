@@ -10,7 +10,7 @@ import { isMyDrive } from "../../util";
 export const createDriveWebhook = action({
   display: {
     label: "Create Webhook for Drive",
-    description: "Create a webhook to receive notifications of changes with a Google Drive",
+    description: "Create a webhook to receive notifications of changes to a Google Drive",
   },
   inputs: createDriveWebhookInputs,
   outputSchema: outputSchema({

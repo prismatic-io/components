@@ -71,7 +71,7 @@ export const model = input({
   type: "string",
   required: true,
   comments:
-    "The name of the model to get information about (e.g., 'gemini-pro', 'gemini-pro-vision').",
+    "The name of the model to use (e.g., 'gemini-pro', 'gemini-pro-vision').",
   example: "gemini-pro",
   dataSource: "selectModel",
   clean: util.types.toString,

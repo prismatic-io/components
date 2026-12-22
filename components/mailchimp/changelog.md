@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-11-30
 
 Fixed debug logs exposing the connection credential and several request defects, and improved action configuration:

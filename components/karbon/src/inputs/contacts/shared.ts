@@ -2,7 +2,7 @@ import { input } from "@prismatic-io/spectral";
 import { cleanStringInput } from "../../utils";
 
 export const contactkey = input({
-  label: "Contactkey",
+  label: "Contact Key",
   comments: "The Contact key.",
   type: "string",
   required: true,

@@ -320,7 +320,7 @@ const updateLargeIconValue = input({
 const updateIsFeatured = input({
   label: "Is Featured",
   comments:
-    "Update whether the app is featured. Featured apps are displayed prominently in the Company Portal.\u200B",
+    "Update whether the app is featured. Featured apps are displayed prominently in the Company Portal.",
   type: "boolean",
   required: true,
   default: "false",
@@ -330,7 +330,7 @@ const updateIsFeatured = input({
 const updatePrivacyInformationUrl = input({
   label: "Privacy Information URL",
   comments:
-    "Update the URL that links to the privacy information for the app. The privacy information URL will be visible to users in Company Portal.\u200B",
+    "Update the URL that links to the privacy information for the app. The privacy information URL will be visible to users in Company Portal.",
   type: "string",
   placeholder: "Enter privacy information URL",
   example: "https://example.com/privacyInformationUrl/",
@@ -341,7 +341,7 @@ const updatePrivacyInformationUrl = input({
 const updateInformationUrl = input({
   label: "Information URL",
   comments:
-    "Update the URL that links to more information about the app. This URL will be visible to users in Company Portal.\u200B",
+    "Update the URL that links to more information about the app. This URL will be visible to users in Company Portal.",
   type: "string",
   placeholder: "Enter information URL",
   example: "https://example.com/informationUrl/",
@@ -363,7 +363,7 @@ const updateOwner = input({
 const updateDeveloper = input({
   label: "Developer",
   comments:
-    "Update the developer of the app. This information will be visible to users in Company Portal.\u200B",
+    "Update the developer of the app. This information will be visible to users in Company Portal.",
   type: "string",
   placeholder: "Enter developer name",
   example: "Microsoft",

@@ -78,7 +78,7 @@ export const rawRequestV2Inputs = {
     ...httpRawRequestInputs.url,
     example: "/api/data/v9.2/accounts?$select=name",
     comments:
-      "Input the path only (/api/data/v9.2/accounts?$select=name), The base URL is already included (https://my-org.api.crm.dynamics.com). For example, to connect to https://my-org.api.crm.dynamics.com/api/data/v9.2/accounts?$select=name, only /api/data/v9.2/accounts?$select=name is entered in this field.",
+      "Input the path only (/api/data/v9.2/accounts?$select=name). The base URL is already included (https://my-org.api.crm.dynamics.com). For example, to connect to https://my-org.api.crm.dynamics.com/api/data/v9.2/accounts?$select=name, only /api/data/v9.2/accounts?$select=name is entered in this field.",
   },
 };
 

@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/notion.d.ts
 interface NotionPage {
   id: string;
   object: string;
@@ -11,8 +8,6 @@ interface NotionPage {
   last_edited_time: string;
   [key: string]: unknown;
 }
-//#endregion
-//#region src/types/triggers.d.ts
 interface PagesChangesObject {
   newPages?: NotionPage[];
   updatedPages?: NotionPage[];
@@ -25,8 +20,6 @@ interface DataSourceItemsChangesObject {
   newItems?: NotionPage[];
   updatedItems?: NotionPage[];
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "notion";
   public: true;
@@ -464,6 +457,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
       icon: {
+        comments: string;
         type: "code";
         label: string;
         language: "json";
@@ -471,7 +465,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         clean: (value: unknown) => object | undefined;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -718,6 +711,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       icon: {
+        comments: string;
         type: "code";
         label: string;
         language: "json";
@@ -725,7 +719,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         clean: (value: unknown) => object | undefined;
-        comments: string;
       };
       description: {
         label: string;
@@ -738,6 +731,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       cover: {
+        comments: string;
         type: "code";
         label: string;
         language: "json";
@@ -745,7 +739,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         clean: (value: unknown) => object | undefined;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;

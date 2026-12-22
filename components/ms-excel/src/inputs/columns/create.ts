@@ -28,6 +28,7 @@ export const createColumnInputs = {
   },
   columnId: {
     ...columnId,
+    label: "Column Index",
     comments:
       "Specifies the relative position of the new column. The previous column at this position is shifted to the right. The index value should be equal to or less than the last column's index value, so it can't be used to append a column at the end of the table. Zero-indexed.",
     required: false,

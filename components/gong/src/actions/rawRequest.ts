@@ -19,7 +19,7 @@ const rawRequest = action({
     url: {
       ...httpInputsWithoutDebug.url,
       example:
-        "Input the path only (/v2/users), The base URL is already included (https://us-6852.app.gong.io/). For example, to connect to https://us-6852.app.gong.io/v2/users, only /v2/users is entered in this field.",
+        "Input the path only (/v2/users). The base URL is already included (https://us-6852.app.gong.io/). For example, to connect to https://us-6852.app.gong.io/v2/users, only /v2/users is entered in this field.",
     },
   },
   perform: async (context, { connection, ...httpClientInputs }) => {

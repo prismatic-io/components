@@ -23,7 +23,7 @@ export const rawRequestInputs = {
   url: {
     ...httpInputs.url,
     comments:
-      "Input the path only (/projects/{projectId}/jobs), The base URL is already included (https://bigquery.googleapis.com/bigquery/{version}). For example, to connect to https://bigquery.googleapis.com/bigquery/v2/projects/{projectId}/jobs, only /projects/{projectId}/jobs is entered in this field.",
+      "Input the path only (/projects/{projectId}/jobs). The base URL is already included (https://bigquery.googleapis.com/bigquery/{version}). For example, to connect to https://bigquery.googleapis.com/bigquery/v2/projects/{projectId}/jobs, only /projects/{projectId}/jobs is entered in this field.",
     example: "/projects/{projectId}/jobs",
   },
 };

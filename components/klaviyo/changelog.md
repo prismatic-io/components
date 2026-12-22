@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **List List Profiles** action label to **List Profiles in List**
+
 ### 2026-12-07
 
 Updated the **Excluded Audiences** input on the **Create Campaign** action to be optional, so a campaign can be created without excluding any lists or segments

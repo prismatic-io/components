@@ -24,7 +24,10 @@ export const updateIncidentAlert = action({
     connection: connectionInput,
     id: incidentId,
     alertId: incidentAlertId,
-    alert: alertsToUpdate,
+    alert: {
+      ...alertsToUpdate,
+      comments: "The JSON alert object, including the parameters to update.",
+    },
   },
   examplePayload: updateIncidentAlertExamplePayload,
 });

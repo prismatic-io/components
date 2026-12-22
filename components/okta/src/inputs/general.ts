@@ -23,7 +23,7 @@ export const q = input({
   label: "Query",
   type: "string",
   comments:
-    "Searches for apps with name or label properties that starts with the q value using the startsWith operation.",
+    "Searches for apps with name or label properties that start with the q value using the startsWith operation.",
   required: false,
   example: "Okta",
   placeholder: "Enter a query string",

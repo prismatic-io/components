@@ -17,7 +17,7 @@ export const googleConnection = oauth2Connection({
       type: "string",
       required: true,
       shown: false,
-      comments: "The OAuth 2.0 Authorization URL for Google Calendar",
+      comments: "The OAuth 2.0 Authorization URL for Google Analytics",
       default: "https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent",
     },
     tokenUrl: {

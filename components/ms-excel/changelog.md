@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Column ID** input label on the **Create Column** action to **Column Index**, which is the position it sets
+
 ### 2026-12-04
 
 - Updated node-xlsx from 0.17.1 to 0.25.0, resolving two high-severity vulnerabilities (CVE-2023-30533, GHSA-5pgg-2g8v-p4x9) in the transitive xlsx dependency

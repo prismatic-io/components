@@ -1,5 +1,12 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated action and input labels:
+- Updated the **Submit Product To Workflow** action label to **Submit Project To Workflow**
+- Updated the **list Project Resources** and **list Draft Project Resources** action labels to **List Project Resources** and **List Draft Project Resources**
+- Updated the **Finish Date** input label on the **Create Draft Assignment** action to **Assignment Finish Date**, matching **Assignment Start Date**
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

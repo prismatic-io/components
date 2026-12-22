@@ -276,7 +276,7 @@ const returnImmediately = input({
   type: "boolean",
   clean: util.types.toBool,
   comments:
-    "When true, the system responds immediately even if no messages are available. <strong>Warning:</strong> Setting this to true adversely impacts performance and is discouraged.",
+    "When true, the system responds immediately even if no messages are available. **Warning:** Setting this to true adversely impacts performance and is discouraged.",
   required: false,
   default: "false",
 });
@@ -392,7 +392,11 @@ export const updateSubscriptionInputs = {
     comments:
       "The name of the topic from which this subscription is receiving messages. The value of this field will be _deleted-topic_ if the topic has been deleted.",
   },
-  topicNameOrFullFormat: { ...topicNameOrFullFormat, required: false, default: "false" },
+  topicNameOrFullFormat: {
+    ...topicNameOrFullFormat,
+    required: false,
+    default: "false",
+  },
   subscriptionNameOrFullFormat,
   updateMask,
   additionalFields: subscriptionAdditionalFields,

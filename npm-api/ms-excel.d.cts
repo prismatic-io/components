@@ -1708,10 +1708,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
       columnId: {
+        label: string;
         comments: string;
         required: boolean;
         clean: (value: unknown) => string | undefined;
-        label: string;
         type: "string";
         example: string;
         placeholder: string;
@@ -1818,8 +1818,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       address: {
-        label: string;
         comments: string;
+        label: string;
         type: "string";
         required: true;
         example: string;
@@ -1875,8 +1875,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       address: {
-        label: string;
         comments: string;
+        label: string;
         type: "string";
         required: true;
         example: string;

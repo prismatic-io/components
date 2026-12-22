@@ -154,7 +154,7 @@ export const properties = input({
   ),
   clean: cleanObject,
   comments:
-    "The values of the page's properties. <strong>Important:</strong> If the parent is a database, the schema must match the parent database's properties. If the parent is a page, only 'title' is valid. [Learn more](https://developers.notion.com/reference/page-property-values)",
+    "The values of the page's properties. **Important:** If the parent is a database, the schema must match the parent database's properties. If the parent is a page, only 'title' is valid. [Learn more](https://developers.notion.com/reference/page-property-values)",
 });
 
 export const children = input({
@@ -260,5 +260,5 @@ export const parent = input({
   ),
   clean: cleanObject,
   comments:
-    'The parent where the new page is inserted. <strong>For page parents:</strong> {"type": "page_id", "page_id": "..."}. <strong>For database parents (recommended):</strong> {"type": "data_source_id", "data_source_id": "..."}. Legacy format {"database_id": "..."} is supported for single-source databases.',
+    'The parent where the new page is inserted. **For page parents:** {"type": "page_id", "page_id": "..."}. **For database parents (recommended):** {"type": "data_source_id", "data_source_id": "..."}. Legacy format {"database_id": "..."} is supported for single-source databases.',
 });

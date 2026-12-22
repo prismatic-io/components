@@ -99,7 +99,7 @@ export const parentId = input({
 });
 
 export const assignmentFinishDate = input({
-  label: "Finish Date",
+  label: "Assignment Finish Date",
   type: "string",
   required: false,
   example: "2021-11-04T20:29:49.305Z",

@@ -137,7 +137,7 @@ export const propertiesWithHistory = input({
   type: "string",
   collection: "valuelist",
   required: false,
-  comments: "A list of properties to read by.",
+  comments: "Properties to return with their history.",
   clean: valueListInputClean,
 });
 

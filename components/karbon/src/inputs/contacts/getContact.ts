@@ -15,7 +15,7 @@ export default {
   connection,
   contactkey: input({
     ...contactkey,
-    comments: `${contactkey.comments} to get the Contact for.`,
+    comments: "The Contact key of the contact to get.",
   }),
   expandBusinessCards,
 };

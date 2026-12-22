@@ -19,7 +19,7 @@ const rawRequest = action({
     ...httpInputsWithoutDebug,
     url: {
       ...httpClientInputs.url,
-      comments: `Input the path only (/users), The base URL is already included (${baseUrl}). For example, to connect to ${baseUrl}/users, only /users is entered in this field.`,
+      comments: `Input the path only (/users). The base URL is already included (${baseUrl}). For example, to connect to ${baseUrl}/users, only /users is entered in this field.`,
       example: "/users",
     },
   },

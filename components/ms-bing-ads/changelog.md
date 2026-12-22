@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-12-04
 
 Updated spectral to 10.39.3 and updated dependencies:

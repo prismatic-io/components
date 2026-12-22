@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-12-08
 
 Added per-operation results to **Run Batch Operations**, plus fixes and updates across actions, the polling trigger and connections:

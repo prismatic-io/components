@@ -40,7 +40,7 @@ export const rawRequest = action({
     ...rawRequestInputs,
     url: {
       ...rawRequestInputs.url,
-      comments: `Input the path only (/v3/ClientGroups), The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}/v3/ClientGroups, only /v3/ClientGroups is entered in this field.`,
+      comments: `Input the path only (/v3/ClientGroups). The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}/v3/ClientGroups, only /v3/ClientGroups is entered in this field.`,
       example: "/v3/ClientGroups",
       placeholder: "/v3/ClientGroups",
     },

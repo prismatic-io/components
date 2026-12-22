@@ -13,7 +13,7 @@ export const listImagesInputs = {
 const imageUrl = input({
   label: "Image URL",
   comments:
-    "An existing image url to import the image from. A base-64 encoded data URI (`data:image/...`) is also accepted. Supported image formats: jpeg,png,gif. Maximum image size: 5MB. Use this field or File Data.",
+    "An existing image URL to import the image from. A base-64 encoded data URI (`data:image/...`) is also accepted. Supported image formats: jpeg,png,gif. Maximum image size: 5MB. Use this field or File Data.",
   type: "string",
   example: "https://example.com/image.jpg",
   placeholder: "Enter an image URL",

@@ -12,7 +12,7 @@ import { worksheetWithTitle, ensureRowMap, worksheetProperties } from "../util";
 export const updateRows = action({
   display: {
     label: "Update Rows",
-    description: "Update call values of rows in a Worksheet",
+    description: "Update cell values of rows in a Worksheet",
   },
   perform: async (
     _context,

@@ -19,7 +19,10 @@ export const completeMultipartUpload = action({
 		partUploads,
 		fileName,
 		uploadId,
-		destinationBucketName,
+		destinationBucketName: {
+			...destinationBucketName,
+			comments: "The name of the bucket containing the multipart upload.",
+		},
 		connection: connectionInput,
 	},
 	perform: async (

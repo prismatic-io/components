@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Contactkey** input label on the **Get Contact** and **Update a Contact** actions to **Contact Key**
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

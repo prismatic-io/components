@@ -183,7 +183,7 @@ const webhookEventTypes = input({
   default: ["card-created", "card-updated"],
   placeholder: "Select event types",
   comments:
-    "Select which event types should trigger the webhook. <strong>Important:</strong> Max 10 event types can be selected.",
+    "Select which event types should trigger the webhook. **Important:** Max 10 event types can be selected.",
   clean: asStringArray,
 });
 
@@ -296,7 +296,7 @@ export const getFolderItemsInputs = {
   folderId,
   fetchAll: {
     ...fetchAll,
-    comments: "Turn on to fetch more than 50 folders.",
+    comments: "Turn on to fetch more than 50 items.",
   },
 };
 
@@ -454,7 +454,7 @@ const email = input({
   type: "string",
   required: true,
   comments:
-    "The user's email address. <strong>Important:</strong> Must be an existing Guru user.",
+    "The user's email address. **Important:** Must be an existing Guru user.",
   example: "john.doe@example.com",
   placeholder: "Enter email address",
   clean: util.types.toString,
@@ -644,7 +644,7 @@ export const rawRequestInputs: {
   ...destructuredInputs,
   url: {
     ...destructuredInputs.url,
-    comments: `Input the path only (/cards), The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}/cards, only /cards is entered in this field.`,
+    comments: `Input the path only (/cards). The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}/cards, only /cards is entered in this field.`,
     example: "/cards",
   },
 };

@@ -16,7 +16,7 @@ export const msIntuneClientCredentials = oauth2Connection({
       required: true,
       shown: true,
       comments:
-        "The OAuth 2.0 Token URL for Microsoft Intune. <strong>Important:</strong> Replace **<YOUR_TENANT_ID>** with the Azure AD tenant ID. Find the tenant ID in Azure Portal > Azure Active Directory > Overview.",
+        "The OAuth 2.0 Token URL for Microsoft Intune. **Important:** Replace **<YOUR_TENANT_ID>** with the Azure AD tenant ID. Find the tenant ID in Azure Portal > Azure Active Directory > Overview.",
       default:
         "https://login.microsoftonline.com/**<YOUR_TENANT_ID>**/oauth2/v2.0/token",
     },

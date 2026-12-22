@@ -107,9 +107,17 @@ export const updatedCreateDatabaseInputs = {
   parent: createDatabaseParentInput,
   title: databaseTitle,
   initialDataSourceProperties: initialDataSourcePropertiesInput,
-  icon,
+  icon: {
+    ...icon,
+    comments:
+      "The icon of the new database. Either an [emoji object](https://developers.notion.com/reference/emoji-object) or an [external file object](https://developers.notion.com/reference/file-object).",
+  },
   description: descriptionInput,
-  cover: coverImage,
+  cover: {
+    ...coverImage,
+    comments:
+      "The cover image of the new database, represented as a [file object](https://developers.notion.com/reference/file-object).",
+  },
 };
 
 export const updatedUpdateDatabaseInputs = {

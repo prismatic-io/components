@@ -35,7 +35,7 @@ export const rawRequest = action({
     url: {
       ...rawRequestInputs.url,
       comments:
-        "Input the path only (/organizers), The base URL is " +
+        "Input the path only (/organizers). The base URL is " +
         "already included. For example," +
         " in order to send a webinar request, " +
         "only /organizer/{organizerKey}/webinars is entered in this field.",

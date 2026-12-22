@@ -10,7 +10,7 @@ export const rawRequestInputs = {
   url: {
     ...rawHttpInputs.url,
     comments:
-      "Input the path only (/{merchantId}/accounts), The base URL is already included (https://shoppingcontent.googleapis.com/content/{version}). For example, to connect to https://shoppingcontent.googleapis.com/content/v2.1/{merchantId}/accounts, only /{merchantId}/accounts is entered in this field.",
+      "Input the path only (/{merchantId}/accounts). The base URL is already included (https://shoppingcontent.googleapis.com/content/{version}). For example, to connect to https://shoppingcontent.googleapis.com/content/v2.1/{merchantId}/accounts, only /{merchantId}/accounts is entered in this field.",
     example: "/{merchantId}/accounts",
   },
 };

@@ -17,7 +17,7 @@ const odataAuditParams = {
 };
 
 const microsoftEntraId = input({
-  label: "Microsoft Entra ID",
+  label: "Audit Log ID",
   example: "705c034c-034c-705c-4c03-5c704c035c70",
   placeholder: "Enter audit log ID",
   comments:

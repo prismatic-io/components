@@ -2052,10 +2052,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: number) => number;
       };
       propertyKey: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         placeholder: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;

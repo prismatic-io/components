@@ -64,7 +64,7 @@ export const rawRequestInputs = {
   url: {
     ...rawRequestHttpInputs.url,
     comments:
-      "Input the path only (/import), The base URL is going to defined in the previous input. For example, to connect to https://api.mixpanel.com/import, only /import is entered in this field and https://api.mixpanel.com/ is entered in the 'Base URL' field.",
+      "Input the path only (/import). The base URL is going to be defined in the previous input. For example, to connect to https://api.mixpanel.com/import, only /import is entered in this field and https://api.mixpanel.com/ is entered in the 'Base URL' field.",
     example: "/import",
   },
 };

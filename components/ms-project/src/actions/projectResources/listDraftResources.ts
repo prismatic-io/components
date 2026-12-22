@@ -5,7 +5,7 @@ import { connection, guId, pageNumber, pageSize } from "../../inputs";
 
 export const listDraftProjectResources = action({
   display: {
-    label: "list Draft Project Resources",
+    label: "List Draft Project Resources",
     description: "List all resources in a draft project",
   },
   perform: async (context, params) => {

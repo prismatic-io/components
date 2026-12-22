@@ -95,7 +95,7 @@ const numberFormat = input({
 const values = input({
   label: "Values",
   comments:
-    "Represents the raw values of the specified range. The data returned could be of type string, number, or a Boolean. Cell that contains an error returns the error string.",
+    "Represents the raw values of the specified range. The data returned could be of type string, number, or a Boolean. A cell that contains an error returns the error string.",
   type: "code",
   language: "json",
   required: false,

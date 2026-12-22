@@ -1,4 +1,3 @@
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-gemini";
   documentationUrl: "https://prismatic.io/docs/components/google-gemini/";
@@ -82,10 +81,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       modelName: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
@@ -188,10 +187,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }>;
     generateImage: import("@prismatic-io/spectral").ActionDefinition<{
       model: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;

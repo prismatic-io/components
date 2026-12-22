@@ -6,7 +6,7 @@ import { connection, pageNumber, pageSize, queryString } from "../../inputs";
 export const listProjects = action({
   display: {
     label: "List Projects",
-    description: "List all the projects in a given sharepoint site",
+    description: "List all the projects in a given SharePoint site",
   },
   perform: async (context, params) => {
     const client = createProjectsClient(

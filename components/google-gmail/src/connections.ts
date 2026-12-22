@@ -37,7 +37,7 @@ export const gmailOauth = oauth2Connection({
       type: "string",
       required: true,
       comments:
-        'Space-separated list of OAuth permission scopes. See <a href="https://developers.google.com/gmail/api/auth/scopes">Gmail API Scopes documentation</a> for available scopes.',
+        "Space-separated list of OAuth permission scopes. See [Gmail API Scopes documentation](https://developers.google.com/gmail/api/auth/scopes) for available scopes.",
       default: "https://mail.google.com/ https://www.googleapis.com/auth/pubsub",
       example:
         "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send",
@@ -92,7 +92,7 @@ export const gmailServiceAccountAuth = connection({
       type: "string",
       required: true,
       comments:
-        'Space-separated list of OAuth permission scopes. See <a href="https://developers.google.com/gmail/api/auth/scopes">Gmail API Scopes documentation</a> for available scopes.',
+        "Space-separated list of OAuth permission scopes. See [Gmail API Scopes documentation](https://developers.google.com/gmail/api/auth/scopes) for available scopes.",
       default: "https://mail.google.com/ https://www.googleapis.com/auth/pubsub",
       example:
         "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send",

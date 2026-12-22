@@ -19,7 +19,7 @@ import {
 const sendMessage = action({
   display: {
     label: "Send Message",
-    description: "Create a message to a Conversation",
+    description: "Send a message to a conversation",
   },
   perform: async (context, params) => {
     const client = createClient(

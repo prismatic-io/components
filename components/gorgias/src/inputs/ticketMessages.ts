@@ -106,7 +106,7 @@ const from_agent = input({
 const message_id = input({
   label: "Message ID",
   comments:
-    "ID of the message on the service that send the message.It can be the ID of an email, a Messenger message, a Facebook comment, etc...",
+    "ID of the message on the service that sent the message. It can be the ID of an email, a Messenger message, a Facebook comment, etc...",
   type: "string",
   required: false,
   clean: toStr,

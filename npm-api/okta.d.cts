@@ -1,4 +1,3 @@
-//#region src/interfaces/user.d.ts
 interface User {
   id: string;
   status: string;
@@ -44,8 +43,6 @@ interface UserType {
   lastUpdated: string;
   default: boolean;
 }
-//#endregion
-//#region src/interfaces/policies.d.ts
 interface Policy {
   type: string;
   id: string;
@@ -70,8 +67,6 @@ interface Rules {
 interface Hints$1 {
   allow: string[];
 }
-//#endregion
-//#region src/interfaces/general.d.ts
 interface Realm {
   id: string;
   created: string;
@@ -88,13 +83,9 @@ interface Profile$1 {
   realmType: string;
   domains: string[];
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/interfaces/group.d.ts
 interface Group {
   id: string;
   created: string;
@@ -122,8 +113,6 @@ interface Profile {
   name: string;
   description: string;
 }
-//#endregion
-//#region src/interfaces/webhook.d.ts
 interface Webhook {
   id: string;
   status: string;
@@ -188,8 +177,6 @@ interface EventHookDeletion {
   id: string;
   deleted: boolean;
 }
-//#endregion
-//#region src/interfaces/application.d.ts
 interface Application {
   id: string;
   orn: string;
@@ -402,8 +389,6 @@ interface Visibility {
 interface FluffyAppLinks {
   testorgone_customsaml20app_1_link: boolean;
 }
-//#endregion
-//#region src/interfaces/polling.d.ts
 interface SystemLogEvent {
   uuid: string;
   published: string;
@@ -416,8 +401,6 @@ interface SystemLogsCursor extends Record<string, unknown> {
   next: string;
   filter?: string;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "okta-management-api";
   public: true;
@@ -1228,11 +1211,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       sendEmail: {
+        comments: string;
         required: boolean;
         default: string;
         label: string;
         type: "boolean";
-        comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       revokeSessions: {

@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-12-09
 
 Fixed an **OAuth 2.0** connection issue and improved action output and configuration:

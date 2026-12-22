@@ -6,7 +6,7 @@ import { listTablesExamplePayload } from "../examplePayloads";
 export const listTables = action({
   display: {
     label: "List Tables",
-    description: "Returns a list of tables tables within the specified dataset from 'My Workspace'",
+    description: "Returns a list of tables within the specified dataset from 'My Workspace'",
   },
   perform: async (context, params) => {
     const client = createClient({ connection: params.connection }, context.debug.enabled);

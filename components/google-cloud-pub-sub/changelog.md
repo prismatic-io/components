@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input descriptions and examples
+
 ### 2026-12-15
 
 Added new subscription and trigger options, output schemas and inline action calling, along with several fixes:
