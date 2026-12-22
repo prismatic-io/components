@@ -15,7 +15,7 @@ export const oauth = oauth2Connection({
       required: true,
       shown: false,
       default: "https://rest.tsheets.com/api/v1/authorize",
-      comments: "The OAuth 2.0 Authorization URL for Quickbooks Time",
+      comments: "The OAuth 2.0 Authorization URL for QuickBooks Time",
     },
     tokenUrl: {
       label: "Token URL",
@@ -24,7 +24,7 @@ export const oauth = oauth2Connection({
       required: true,
       shown: false,
       default: "https://rest.tsheets.com/api/v1/grant",
-      comments: "The OAuth 2.0 Token URL for Quickbooks Time",
+      comments: "The OAuth 2.0 Token URL for QuickBooks Time",
     },
     scopes: {
       label: "Scopes",
@@ -32,7 +32,7 @@ export const oauth = oauth2Connection({
       type: "string",
       required: false,
       shown: false,
-      comments: "Space separated OAuth 2.0 permission scopes for Quickbooks Time",
+      comments: "Space separated OAuth 2.0 permission scopes for QuickBooks Time",
       default: "",
     },
     clientId: {
@@ -41,7 +41,7 @@ export const oauth = oauth2Connection({
       type: "string",
       required: true,
       shown: true,
-      comments: "Client Identifier of your app for Quickbooks Time",
+      comments: "Client Identifier of your app for QuickBooks Time",
     },
     clientSecret: {
       label: "Client Secret",
@@ -49,7 +49,7 @@ export const oauth = oauth2Connection({
       type: "password",
       required: true,
       shown: true,
-      comments: "Client Secret of your app for Quickbooks Time",
+      comments: "Client Secret of your app for QuickBooks Time",
     },
   },
 });

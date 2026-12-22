@@ -222,24 +222,24 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
       date: {
-        comments: string;
         label: string;
+        comments: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
         required: false;
         example: string;
       };
       date_from: {
-        comments: string;
         label: string;
+        comments: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
         required: false;
         example: string;
       };
       date_to: {
-        comments: string;
         label: string;
+        comments: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
         required: false;
@@ -266,17 +266,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
       time_from: {
+        label: string;
         comments: string;
         example: string;
-        label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
         required: false;
       };
       time_to: {
+        label: string;
         comments: string;
         example: string;
-        label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
         required: false;
@@ -429,17 +429,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       start_date: {
         label: string;
+        comments: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         required: false;
         example: string;
       };
       end_date: {
         label: string;
+        comments: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         required: false;
         example: string;
       };
@@ -512,17 +512,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       start_date: {
         label: string;
+        comments: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         required: false;
         example: string;
       };
       end_date: {
         label: string;
+        comments: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         required: false;
         example: string;
       };
@@ -1306,10 +1306,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
       category_id: {
+        comments: string;
         label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         required: false;
         example: string;
       };
@@ -1455,10 +1455,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
       };
       category_id: {
+        comments: string;
         label: string;
         type: "string";
         clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
         required: false;
         example: string;
       };

@@ -137,7 +137,7 @@ const discountDays = input({
 
 const triangularTransaction = input({
   label: "Triangular Transaction",
-  comments: "Indicates whether the transaction is triangluted.",
+  comments: "Indicates whether the transaction is triangulated.",
   type: "boolean",
   required: false,
   default: "false",

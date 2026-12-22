@@ -325,7 +325,7 @@ const locationAssignedAccountNoDisplayedOnCheckStubInput = input({
 const oneTimeVendorInput = input({
   label: "One Time",
   comments:
-    "One time. Use false for No, true for Yes. If you want to simplify your vendor list page by displaying only your regularly-used vendors, we recommend you select this option for vendors that you use only once or just occasionally. These vendors will not appear in the vendor list page unless you click Include one-time use at the top of the list page, in which case, you'll see all your vendors regardless of frequently of use.",
+    "One time. Use false for No, true for Yes. If you want to simplify your vendor list page by displaying only your regularly-used vendors, we recommend you select this option for vendors that you use only once or just occasionally. These vendors will not appear in the vendor list page unless you click Include one-time use at the top of the list page, in which case, you'll see all your vendors regardless of frequency of use.",
   type: "string",
   required: false,
   clean: util.types.toString,

@@ -99,7 +99,7 @@ export const invoiceLines = input({
   }
 ]`,
   comments:
-    "Provide a list of javascript objects, each containing information of an an invoice line item.",
+    "Provide a list of JavaScript objects, each containing information of an invoice line item.",
   required: true,
 });
 
@@ -331,7 +331,7 @@ export const bankAccountId = input({
   label: "Bank Account Id",
   type: "string",
   example: "example-9489210",
-  comments: "Provide a value for the postal code.",
+  comments: "Provide the ID of the bank account.",
   required: false,
 });
 
@@ -355,7 +355,7 @@ export const accountName = input({
 export const isMainAddress = input({
   label: "Is Main Address",
   type: "boolean",
-  comments: "This flag will determine if this is the contacts main address.",
+  comments: "This flag will determine if this is the contact's main address.",
   required: false,
 });
 
@@ -403,7 +403,7 @@ export const gifiCode = input({
   label: "Gifi Code",
   type: "string",
   example: "NA",
-  comments: "Provide a value for The General Index of Financial Information.",
+  comments: "Provide a value for the General Index of Financial Information.",
   required: false,
 });
 

@@ -36,7 +36,7 @@ const keys = input({
   label: "Keys",
   type: "string",
   comments:
-    "A key or comma-separated list (123,456) of keys (RECORDNO's) to delete",
+    "A key or comma-separated list (123,456) of keys (RECORDNOs) to delete",
   example: "123",
   placeholder: "Enter record number",
   required: true,

@@ -21,8 +21,16 @@ export const updateProject = action({
     id: project_id,
     name: project_name,
     code: project_code,
-    start_date: { ...date, label: "Start Date" },
-    end_date: { ...date, label: "End Date" },
+    start_date: {
+      ...date,
+      label: "Start Date",
+      comments: "Start date of the project; format: YYYY-MM-DD",
+    },
+    end_date: {
+      ...date,
+      label: "End Date",
+      comments: "End date of the project; format: YYYY-MM-DD",
+    },
     limit_total_hours,
     max_limit_total_hours,
   },

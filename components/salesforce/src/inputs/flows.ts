@@ -95,7 +95,7 @@ const prefixInput = input({
   type: "string",
   required: true,
   comments:
-    "Sets a prefix to the Flow Name and Outbound Messages created. Must start with a letter, can contain letters, numbers, underscores, and be at most 15 characters.",
+    "Sets a prefix to the Flow Name and Outbound Messages created. Must start with a letter, can contain letters, numbers, and underscores, and be at most 15 characters.",
   example: "Acme_Services",
   placeholder: "Enter prefix",
   clean: sanitizePrefix,
@@ -169,7 +169,10 @@ export const flowOutboundMessageTriggerInputs = {
   triggerOn: triggerOnInput,
   fields: fieldsInput,
   flowMetadata: flowMetadataInput,
-  filterFormula: { ...filterFormulaInput, example: "ISCHANGED(Email) && NOT(ISBLANK(Email))" },
+  filterFormula: {
+    ...filterFormulaInput,
+    example: "ISCHANGED(Email) && NOT(ISBLANK(Email))",
+  },
   connection: connectionInput,
 };
 
@@ -182,7 +185,10 @@ export const subscribeToRecordChangesInputs = {
   fields: fieldsInput,
   dynamicFields: dynamicFieldsInput,
   flowMetadata: flowMetadataInput,
-  filterFormula: { ...filterFormulaInput, example: "ISCHANGED(Email) && NOT(ISBLANK(Email))" },
+  filterFormula: {
+    ...filterFormulaInput,
+    example: "ISCHANGED(Email) && NOT(ISBLANK(Email))",
+  },
   connection: connectionInput,
 };
 

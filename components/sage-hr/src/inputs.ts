@@ -24,7 +24,7 @@ export const employee_ids = input({
   collection: "valuelist",
   required: true,
   comments:
-    "Employee Identifier; also accepts and array of integers to share with multiple employees",
+    "Employee Identifier; also accepts an array of integers to share with multiple employees",
   default: ["000xxx"],
   clean: valueListInputClean,
   example: "123213",
@@ -194,7 +194,7 @@ export const work_start_date = input({
   type: "string",
   clean: util.types.toString,
   comments:
-    "Employees work start date, format: YYYY-MM-DD, leave empty to use todays date",
+    "Employee's work start date, format: YYYY-MM-DD, leave empty to use today's date",
   required: false,
   example: "2020-01-01",
 });
@@ -212,7 +212,7 @@ export const date_of_birth = input({
   label: "Date of Birth",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees date of birth, format: YYYY-MM-DD",
+  comments: "Employee's date of birth, format: YYYY-MM-DD",
   required: false,
   example: "2020-01-01",
 });
@@ -221,7 +221,7 @@ export const gender = input({
   label: "Gender",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees gender, Must be one of: Male, Female, Other",
+  comments: "Employee's gender, Must be one of: Male, Female, Other",
   model: [
     {
       label: "Male",
@@ -245,7 +245,7 @@ export const marital_status = input({
   type: "string",
   clean: util.types.toString,
   comments:
-    "Employees marital status, Must be one of: Married, Single, Divorced, Widower, In a relationship, Other",
+    "Employee's marital status, Must be one of: Married, Single, Divorced, Widower, In a relationship, Other",
   model: [
     {
       label: "Married",
@@ -280,7 +280,7 @@ export const nationality = input({
   label: "Nationality",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees nationalty in long form, example: Canadian",
+  comments: "Employee's nationality in long form, example: Canadian",
   required: false,
   example: "Canadian",
 });
@@ -289,7 +289,7 @@ export const country = input({
   label: "Country",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees country two character ISO code",
+  comments: "Employee's country two character ISO code",
   required: false,
   example: "US",
 });
@@ -298,7 +298,7 @@ export const state = input({
   label: "State",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees address: state",
+  comments: "Employee's address: state",
   required: false,
   example: "Florida",
 });
@@ -307,7 +307,7 @@ export const post_code = input({
   label: "Post Code",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees address: zip or postal code",
+  comments: "Employee's address: zip or postal code",
   required: false,
   example: "32003",
 });
@@ -316,7 +316,7 @@ export const street_first = input({
   label: "Street First",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees address first line",
+  comments: "Employee's address first line",
   required: false,
   example: "First street",
 });
@@ -325,7 +325,7 @@ export const street_second = input({
   label: "Street Second",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees address second line",
+  comments: "Employee's address second line",
   required: false,
   example: "Second street",
 });
@@ -334,7 +334,7 @@ export const city = input({
   label: "City",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees address city",
+  comments: "Employee's address city",
   required: false,
   example: "Jacksonville",
 });
@@ -343,7 +343,7 @@ export const position_title = input({
   label: "Position Title",
   type: "string",
   clean: util.types.toString,
-  comments: "Employees position",
+  comments: "Employee's position",
   required: false,
   example: "Engineer",
 });
@@ -511,7 +511,7 @@ export const replacement_id = input({
   label: "Replacement ID",
   type: "string",
   clean: util.types.toInt,
-  comments: "Time off policy ID",
+  comments: "ID of the employee who replaces the requester",
   required: false,
   example: "123",
 });

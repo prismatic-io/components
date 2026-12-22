@@ -104,7 +104,7 @@ export const updateARAdvanceInputs = {
     ...arAdvanceItemsInput,
     required: false,
     comments:
-      "AR Advance ARADVANCEITEMS to update. <strong>Note:</strong> To add an advance line, supply all the original lines along with the new one. To delete a line, supply only the lines that you want to keep. To modify a line, supply all the original lines and change the field values you want.",
+      "AR Advance ARADVANCEITEMS to update. **Note:** To add an advance line, supply all the original lines along with the new one. To delete a line, supply only the lines that you want to keep. To modify a line, supply all the original lines and change the field values you want.",
   },
   paymentDateInput: {
     ...paymentDateInput,

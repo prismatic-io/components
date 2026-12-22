@@ -214,9 +214,9 @@ export const POLL_RESOURCE_CONFIG: Record<
   },
 };
 
-export const TO_BE_CREATED_TEXT = "for the to-be-created object.";
+export const TO_BE_CREATED_TEXT = "Applies to the project being created.";
 
-export const TO_BE_UPDATED_TEXT = "for the to-be-updated object.";
+export const TO_BE_UPDATED_TEXT = "Applies to the project being updated.";
 
 export const CREATE_PROJECT_ADDITIONAL_FIELDS = {
   customerId: "cust001",

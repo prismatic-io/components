@@ -11,7 +11,7 @@ import {
 
 export const updateSpace = action({
   display: {
-    label: "Updates Space",
+    label: "Update Space",
     description: "Updates a space.",
   },
   examplePayload: updateSpaceExamplePayload,

@@ -18,7 +18,7 @@ export const bearerApiKey = connection({
       required: true,
       placeholder: "Enter API key",
       comments:
-        "API key from the Rippling admin console. Navigate to <strong>Admin > Settings > API</strong> in Rippling to generate your API key. [Learn more](https://developer.rippling.com/documentation/rest-api)",
+        "API key from the Rippling admin console. Navigate to **Admin > Settings > API** in Rippling to generate your API key. [Learn more](https://developer.rippling.com/documentation/rest-api)",
     },
   },
 });

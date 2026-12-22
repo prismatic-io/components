@@ -7,7 +7,7 @@ import { getTimeExamplePayload } from "../examplePayloads";
 export const getTime = action({
   display: {
     label: "Get Time",
-    description: "Get the local time of the redis server",
+    description: "Get the local time of the Redis server",
   },
   perform: async (context, { redisConnection }) => {
     const client = await createClient(

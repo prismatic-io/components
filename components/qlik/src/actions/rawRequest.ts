@@ -22,7 +22,7 @@ const rawRequest = action({
     url: {
       ...rawRequestInputs.url,
       comments:
-        "Input the path only (/employees), The base URL is already included (https://{tenant}.us.qlikcloud.com/api/v1). For example, to connect to https://{tenant}.us.qlikcloud.com/api/v1/employees, only /employees is entered in this field.",
+        "Input the path only (/employees). The base URL is already included (https://{tenant}.us.qlikcloud.com/api/v1). For example, to connect to https://{tenant}.us.qlikcloud.com/api/v1/employees, only /employees is entered in this field.",
       example: "/employees",
     },
   },

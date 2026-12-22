@@ -19,7 +19,7 @@ export const rawRequest = action({
     ...rawRequestInputs,
     url: {
       ...rawRequestInputs.url,
-      comments: `Input the path only (/contacts), The base URL is already included (${baseUrl}). For example, to connect to ${baseUrl}/contacts, only /contacts is entered in this field.`,
+      comments: `Input the path only (/contacts). The base URL is already included (${baseUrl}). For example, to connect to ${baseUrl}/contacts, only /contacts is entered in this field.`,
       example: "/contacts",
     },
   },

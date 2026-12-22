@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "quickbooks";
   documentationUrl: "https://prismatic.io/docs/components/quickbooks/";
@@ -1265,31 +1262,31 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       customerId: {
+        comments: string;
         required: true;
         label: string;
         placeholder: string;
         type: "string";
         example: string;
         dataSource: string;
-        comments: string;
         clean: (value: unknown) => string | undefined;
       };
       lineItems: {
+        comments: string;
         label: string;
         type: "code";
         language: "json";
         required: true;
         example: string;
-        comments: string;
         clean: (value: unknown) => object | undefined;
       };
       customerName: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: false;
         example: string;
-        comments: string;
         clean: (value: unknown) => string | undefined;
       };
       customFields: {

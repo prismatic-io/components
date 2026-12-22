@@ -61,7 +61,7 @@ export const dataAssetsId = input({
   label: "Data Assets ID",
   type: "string",
   example: "f5ceaff0-faa1-41c4-a479-03ff004839dc",
-  comments: "The ID of the data set you would like to retrieve.",
+  comments: "The ID of the data asset you would like to retrieve.",
   required: true,
   dataSource: "selectDataAsset",
   clean: util.types.toString,
@@ -102,7 +102,7 @@ export const projections = input({
   type: "string",
   collection: "valuelist",
   required: false,
-  comments: "Fields name to return in the response.",
+  comments: "Field names to return in the response.",
   clean: valueListInputToString,
 });
 
@@ -112,7 +112,7 @@ export const sort = input({
   collection: "valuelist",
   required: false,
   comments:
-    "Comma-separated fields and field start with '-' character sorts the result set in descending order.",
+    "Comma-separated fields; a field that starts with '-' sorts the result set in descending order.",
   clean: valueListInputToString,
   example: "name,-createdTime",
 });

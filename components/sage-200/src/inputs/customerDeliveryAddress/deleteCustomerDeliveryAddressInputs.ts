@@ -3,7 +3,7 @@ import { cleanStringInput } from "../../util";
 
 const deliveryAddressId = input({
   label: "Delivery Address ID",
-  comments: "The ID of the customer delivery addresses to delete.",
+  comments: "The ID of the customer delivery address to delete.",
   type: "string",
   required: true,
   example: "82780",

@@ -14,7 +14,7 @@ export const rawRequest = action({
     ...httpClientInputs,
     url: {
       ...httpClientInputs.url,
-      comments: `Input the path only (/sites), The base URL is already included (${API_URLS.professional}). For example, to connect to ${API_URLS.professional}/sites, only /sites is entered in this field.`,
+      comments: `Input the path only (/sites). The base URL is already included (${API_URLS.professional}). For example, to connect to ${API_URLS.professional}/sites, only /sites is entered in this field.`,
       example: "/sites",
       placeholder: "/sites",
     },

@@ -7,7 +7,7 @@ import { pingExamplePayload } from "../examplePayloads";
 export const ping = action({
   display: {
     label: "Ping",
-    description: "Send a ping to the redis server",
+    description: "Send a ping to the Redis server",
   },
   perform: async (context, { redisConnection }) => {
     const client = await createClient(

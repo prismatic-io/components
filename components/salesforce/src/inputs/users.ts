@@ -68,8 +68,8 @@ export const createUserInputs = {
   version,
   dynamicValues,
   fieldValues,
-  firstName,
-  lastName,
+  firstName: { ...firstName, comments: "The first name of the user" },
+  lastName: { ...lastName, comments: "The last name of the user" },
   connection: connectionInput,
 };
 

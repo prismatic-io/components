@@ -35,7 +35,7 @@ export const oauth2 = oauth2Connection({
       shown: true,
       default: DEFAULT_SCOPES,
       comments:
-        "A comma-delimited set of one or more scopes to get the user's permission to access. Refer to https://docs.ramp.com/developer-api/v1/authorization/scopes",
+        "A space-delimited set of one or more scopes to get the user's permission to access. Refer to https://docs.ramp.com/developer-api/v1/authorization/scopes",
     },
     clientId: {
       label: "Client ID",

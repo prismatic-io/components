@@ -115,7 +115,11 @@ export const createBulkJobInputs = {
     clean: cleanStringInput,
   },
   assignmentRuleId,
-  columnDelimiter,
+  columnDelimiter: {
+    ...columnDelimiter,
+    comments:
+      "The character delimiter used to separate column values in the uploaded CSV job data.",
+  },
 };
 
 export const bulkInsertRecordsInputs = {

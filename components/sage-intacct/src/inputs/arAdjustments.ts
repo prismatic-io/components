@@ -67,7 +67,10 @@ const actionInput = input({
 
 export const updateARAdjustmentInputs = {
   connection,
-  keyId: { ...keyId, comments: "AR Adjustment RECORDNO of bill to update." },
+  keyId: {
+    ...keyId,
+    comments: "AR Adjustment RECORDNO of the adjustment to update.",
+  },
   customerIdInput: {
     ...customerIdInput,
     comments: "AR Adjustment CUSTOMERID to update.",
@@ -105,7 +108,7 @@ export const updateARAdjustmentInputs = {
   arAdjustmentLineItemsInput: {
     ...arAdjustmentLineItemsInput,
     comments:
-      "AR Adjustment LINEITEMS to update. Each item must be wrapped in <updatelineitem></updatelineitem> or <lineitem></lineitem> tags.",
+      "AR Adjustment LINEITEMS to update. Each item must be wrapped in `<updatelineitem></updatelineitem>` or `<lineitem></lineitem>` tags.",
     required: false,
   },
   actionInput,

@@ -19,6 +19,9 @@ export const deleteDataFile = action({
   },
   inputs: {
     connection: connectionInput,
-    dataFileId,
+    dataFileId: {
+      ...dataFileId,
+      comments: "The id of the data file you would like to delete.",
+    },
   },
 });

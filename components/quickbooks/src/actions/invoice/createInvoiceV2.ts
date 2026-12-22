@@ -48,10 +48,21 @@ export const createInvoiceV2 = action({
   },
   inputs: {
     quickbooksConnection: connectionInput,
-    customerId: { ...customerId, required: true },
-    lineItems,
+    customerId: {
+      ...customerId,
+      comments: "The ID of the customer to attach to the invoice.",
+      required: true,
+    },
+    lineItems: {
+      ...lineItems,
+      comments:
+        'A JSON array of line item objects. Each line item requires a DetailType, Amount, and a detail object matching the type. The most common type is "SalesItemLineDetail" with ItemRef (value is the item ID), Qty, and UnitPrice. Add multiple objects to the array for multiple line items.',
+    },
 
-    customerName,
+    customerName: {
+      ...customerName,
+      comments: "The name of the customer that will show on the invoice.",
+    },
     customFields,
     billEmail,
     billEmailCc,

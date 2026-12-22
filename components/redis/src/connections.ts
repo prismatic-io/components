@@ -22,7 +22,7 @@ export const redisConnection = connection({
       type: "string",
       required: true,
       shown: true,
-      comments: "The port of the redis server.",
+      comments: "The port of the Redis server.",
     },
     password: {
       label: "Password",

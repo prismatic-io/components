@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Updates Space** action label to **Update Space**
+
 ### 2026-11-20
 
 Updated dependencies and refactored internal code

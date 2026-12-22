@@ -632,7 +632,7 @@ export const rawRequestV1Inputs = {
   ...httpInputsWithoutDebug,
   url: {
     ...httpClientInputs.url,
-    comments: `Input the path only (/companies/current), The base URL is already included (${BASE_URL_V1}). For example, to connect to ${BASE_URL_V1}/companies/current, only /companies/current is entered in this field.`,
+    comments: `Input the path only (/companies/current). The base URL is already included (${BASE_URL_V1}). For example, to connect to ${BASE_URL_V1}/companies/current, only /companies/current is entered in this field.`,
     example: "/companies/current",
   },
 };

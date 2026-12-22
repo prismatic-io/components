@@ -5,7 +5,7 @@ import sharedInputs from "./sharedInputs";
 
 const deliveryAddressId = input({
   label: "Delivery Address ID",
-  comments: "The ID of the customer delivery addresses to update.",
+  comments: "The ID of the customer delivery address to update.",
   type: "string",
   required: true,
   example: "82780",

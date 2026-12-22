@@ -7,7 +7,7 @@ export const getSiteAndCompanyInformation = action({
   display: {
     label: "Get Site and Company Information",
     description:
-      "Get Site and Company ID's information for all sites the authenticated user has access to.",
+      "Get Site and Company IDs information for all sites the authenticated user has access to.",
   },
   perform: async (context, { connection }) => {
     const client = getClient(connection, context.debug.enabled);

@@ -1,15 +1,10 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types.d.ts
 interface QlikRecord {
   id?: string;
   [key: string]: unknown;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "qlik";
   public: true;
@@ -746,10 +741,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       dataFileId: {
+        comments: string;
         label: string;
         type: "string";
         example: string;
-        comments: string;
         required: true;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
@@ -799,10 +794,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       appId: {
+        comments: string;
         label: string;
         type: "string";
         example: string;
-        comments: string;
         required: true;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;

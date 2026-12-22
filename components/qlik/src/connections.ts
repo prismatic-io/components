@@ -58,7 +58,7 @@ export const oauth = oauth2Connection({
       required: true,
       shown: true,
       default: "https://<your-tenant>.us.qlikcloud.com/oauth/token",
-      comments: "The OAuth 2.0 Token URL for Sage",
+      comments: "The OAuth 2.0 Token URL for Qlik",
     },
     scopes: {
       label: "Scopes",
@@ -66,7 +66,7 @@ export const oauth = oauth2Connection({
       type: "string",
       required: true,
       shown: true,
-      comments: "Space separated OAuth 2.0 permission scopes for Sage",
+      comments: "Space separated OAuth 2.0 permission scopes for Qlik",
       default: "user_default online_access",
     },
     clientId: {
@@ -75,7 +75,7 @@ export const oauth = oauth2Connection({
       type: "string",
       required: true,
       shown: true,
-      comments: "Client Identifier of your app for Sage",
+      comments: "Client Identifier of your app for Qlik",
     },
     clientSecret: {
       label: "Client Secret",
@@ -83,7 +83,7 @@ export const oauth = oauth2Connection({
       type: "password",
       required: true,
       shown: true,
-      comments: "Client Secret of your app for Sage",
+      comments: "Client Secret of your app for Qlik",
     },
   },
 });

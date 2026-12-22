@@ -7,7 +7,7 @@ import { deleteKeyExamplePayload } from "../examplePayloads";
 export const deleteKey = action({
   display: {
     label: "Delete Key",
-    description: "Delete the value of a key",
+    description: "Delete a key",
   },
   perform: async (context, { key, redisConnection }) => {
     const client = await createClient(

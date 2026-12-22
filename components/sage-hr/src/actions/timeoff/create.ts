@@ -26,25 +26,30 @@ export const createTimeOffRequests = action({
     replacement_id,
     date: {
       ...date,
+      label: "Date",
       comments: "format: YYYY-MM-DD; required if type is single",
     },
     date_from: {
       ...date,
+      label: "Date From",
       comments: "format: YYYY-MM-DD; required if type is multi",
     },
     date_to: {
       ...date,
+      label: "Date To",
       comments: "format: YYYY-MM-DD; required if type is multi",
     },
     part_of_day,
     hours,
     time_from: {
       ...date,
+      label: "Time From",
       comments: "format: H:M; required if part_of_day is specific_timespan",
       example: "9:00",
     },
     time_to: {
       ...date,
+      label: "Time To",
       comments: "format: H:M; required if part_of_day is specific_timespan",
       example: "15:00",
     },

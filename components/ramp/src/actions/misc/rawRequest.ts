@@ -16,7 +16,7 @@ export const rawRequest = action({
     url: {
       ...httpClientInputs.url,
       comments:
-        "Input the path only (/departments), The base URL is already included (https://api.ramp.com/developer/v1/). For example, to connect to https://api.ramp.com/developer/v1/departments, only /departments is entered in this field. e.g. /departments",
+        "Input the path only (/departments). The base URL is already included (https://api.ramp.com/developer/v1/). For example, to connect to https://api.ramp.com/developer/v1/departments, only /departments is entered in this field. e.g. /departments",
       placeholder: "/departments",
       example: "/departments",
     },

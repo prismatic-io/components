@@ -1,4 +1,3 @@
-//#region src/types/workflow.d.ts
 declare const filterOperationDescriptions: {
   equals: string;
   notEqual: string;
@@ -19,13 +18,9 @@ interface FilterItem {
   value?: string;
   valueField?: string;
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "salesforce";
   documentationUrl: "https://prismatic.io/docs/components/salesforce/";
@@ -502,20 +497,20 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (val: unknown) => Record<string, unknown>;
       };
       firstName: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: false;
-        comments: string;
         example: string;
         clean: (value: unknown) => string | undefined;
       };
       lastName: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: false;
-        comments: string;
         example: string;
         clean: (value: unknown) => string | undefined;
       };
@@ -5066,10 +5061,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       columnDelimiter: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
-        comments: string;
         model: {
           label: string;
           value: string;

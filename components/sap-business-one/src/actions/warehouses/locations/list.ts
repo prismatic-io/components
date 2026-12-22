@@ -8,7 +8,7 @@ export const listWarehouseLocations = action({
   display: {
     label: "List Warehouse Locations",
     description:
-      "Retrieve a collection of Warehouses Locations with all or some selected properties in the given order by specifying the given filter condition.",
+      "Retrieve a collection of Warehouse Locations with all or some selected properties in the given order by specifying the given filter condition.",
   },
   inputs: {
     connection,

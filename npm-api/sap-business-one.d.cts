@@ -1,21 +1,14 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types.d.ts
 interface SAPBusinessOneRecord extends Record<string, unknown> {
   CreateDate?: string;
   UpdateDate?: string;
 }
-//#endregion
-//#region src/constants.d.ts
 declare enum API_VERSION {
   V1 = "v1",
   V2 = "v2"
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "sap-business-one";
   public: true;
@@ -509,10 +502,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       DocumentLines: {
+        comments: string;
         label: string;
         type: "code";
         language: "json";
-        comments: string;
         required: true;
         example: string;
         clean: (value: unknown) => object | undefined;

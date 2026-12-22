@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the five **Last Working Day** input labels on the **Create Time Off Requests** action to **Date**, **Date From**, **Date To**, **Time From** and **Time To**
+
 ### 2026-12-07
 
 Fixed **Create Document** and **Update Document** failing with a TypeError when **Employee IDs** was left empty; they now report that **Employee IDs** needs at least one value

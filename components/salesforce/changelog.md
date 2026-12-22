@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the documentation and updated input descriptions and examples
+
 ### 2026-12-01
 
 Updated dependencies, updated input descriptions and examples and refactored internal code

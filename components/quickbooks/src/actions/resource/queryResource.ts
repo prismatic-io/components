@@ -6,7 +6,7 @@ export const queryResource = action({
   display: {
     label: "Query Resource",
     description:
-      "Query a QuickBooks resource using their SQL-like data query language.",
+      "Query a QuickBooks resource using its SQL-like data query language.",
   },
 
   perform: async (context, params) => {

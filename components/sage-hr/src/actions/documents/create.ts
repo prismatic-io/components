@@ -31,7 +31,10 @@ export const createDocument = action({
     fileInput,
     file_name,
     employee_id: employee_ids,
-    category_id,
+    category_id: {
+      ...category_id,
+      comments: "Optional ID of the document category.",
+    },
     description,
     notify,
     source,

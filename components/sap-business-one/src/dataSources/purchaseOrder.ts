@@ -7,7 +7,7 @@ import { orderDataSourceExamplePayload as purchaseOrderDataSourceExamplePayload 
 export const selectPurchaseOrder = dataSource({
   display: {
     label: "Select Purchase Order",
-    description: "Select an Purchase Order from a dropdown menu.",
+    description: "Select a Purchase Order from a dropdown menu.",
   },
   inputs: {
     $filter,

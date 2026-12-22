@@ -26,7 +26,7 @@ const invoiceLineItemsInput = input({
   type: "code",
   language: "xml",
   comments:
-    "Invoice lines, must have at least 1. Each item must be wrapped in <lineitem></lineitem> tags.",
+    "Invoice lines, must have at least 1. Each item must be wrapped in `<lineitem></lineitem>` tags.",
   required: true,
   default: `<lineitem>
   <glaccountno>10016</glaccountno>
@@ -249,8 +249,8 @@ export const updateInvoiceInputs = {
     ...invoiceLineItemsInput,
     required: false,
     comments:
-      "To update an existing line use <updatelineitem></updatelineitem> " +
-      "otherwise to create a new line item use <lineitem></lineitem> instead." +
+      "To update an existing line use `<updatelineitem></updatelineitem>` " +
+      "otherwise to create a new line item use `<lineitem></lineitem>` instead. " +
       "You can mix types in the array.",
   },
 };

@@ -35,7 +35,10 @@ export const createDataAssets = action({
   },
   inputs: {
     connection: connectionInput,
-    appId,
+    appId: {
+      ...appId,
+      comments: "The ID of the app to associate with the data asset.",
+    },
     appType,
     technicalName,
     dataAssetInput,

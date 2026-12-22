@@ -43,7 +43,7 @@ const recalculatePrices = input({
 const applyAvailableDocumentDiscountPercent = input({
   label: "Apply Available Document Discount Percent",
   comments:
-    "This should be passed within to apply the 'available_document_discount_percent' to the sales order only if the 'available_document_discount_percent' is greater than a positive 'Document Discount Percent'.",
+    "This should be passed in to apply the 'available_document_discount_percent' to the sales order only if the 'available_document_discount_percent' is greater than a positive 'Document Discount Percent'.",
   type: "boolean",
   required: false,
   default: "false",

@@ -73,7 +73,7 @@ export const rawRequest = action({
     },
     headers: {
       ...httpClientInputs.headers,
-      comments: `${httpClientInputs.headers.comments} <strong>Note:</strong> Sage Intacct API is XML based. Content-Type: 'application/xml' header is already added.`,
+      comments: `${httpClientInputs.headers.comments} **Note:** Sage Intacct API is XML based. Content-Type: 'application/xml' header is already added.`,
     },
     responseType: {
       ...httpClientInputs.responseType,
