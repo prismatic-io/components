@@ -6,7 +6,7 @@ import { updateEmployeeInputs as inputs } from "../../inputs/employee";
 export const updateEmployee = action({
   display: {
     label: "Update Employee",
-    description: "Performs Update Employee",
+    description: "Updates an existing restaurant employee record.",
   },
   perform: async (
     context,

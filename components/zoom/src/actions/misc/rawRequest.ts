@@ -44,7 +44,7 @@ export const rawRequest = action({
     url: {
       ...rawRequestInputs.url,
       comments:
-        "Input the path only (/workspaces), The base URL is already included (https://api.zoom.us/v2). For example, to connect to https://api.zoom.us/v2/workspaces, only /workspaces is entered in this field.",
+        "Input the path only (/workspaces). The base URL is already included (https://api.zoom.us/v2). For example, to connect to https://api.zoom.us/v2/workspaces, only /workspaces is entered in this field.",
       example: "/workspaces",
     },
   },

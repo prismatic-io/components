@@ -9,7 +9,7 @@ export const rawRequestInputs = {
   url: {
     ...rawHttpInputs.url,
     comments:
-      "Input the path only (/Accounts), The base URL is already included (https://api.xero.com/api.xro/2.0). For example, to connect to https://api.xero.com/api.xro/2.0/Accounts, only /Accounts is entered in this field.",
+      "Input the path only (/Accounts). The base URL is already included (https://api.xero.com/api.xro/2.0). For example, to connect to https://api.xero.com/api.xro/2.0/Accounts, only /Accounts is entered in this field.",
     example: "/Accounts",
   },
 };

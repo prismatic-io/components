@@ -257,7 +257,7 @@ export const DeliveryStartDate = input({
 });
 
 export const DeliveryEndDate = input({
-  label: "Delivery En Date",
+  label: "Delivery End Date",
   type: "string",
   required: false,
   placeholder: "Enter end date",

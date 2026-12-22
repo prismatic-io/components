@@ -137,7 +137,7 @@ export const timezone = input({
 });
 
 export const department = input({
-  label: "Timezone",
+  label: "Department",
   type: "string",
   required: false,
   comments: "Provide a string value for the department of the user.",
@@ -639,7 +639,7 @@ export const roleInPurchaseProcess = input({
   type: "string",
   required: false,
   comments:
-    "Provide a string value for the registrants role in the purchase process.",
+    "Provide a string value for the registrant's role in the purchase process.",
   model: [
     { label: "Decision Maker", value: "Decision Maker" },
     { label: "Evaluator/Recommender", value: "Evaluator/Recommender" },
@@ -653,7 +653,7 @@ export const numberOfEmployees = input({
   label: "Number Of Employees",
   type: "string",
   required: false,
-  comments: "Provide a value form the supplied list.",
+  comments: "Provide a value from the supplied list.",
 
   model: [
     { label: "1-20", value: "1-20" },
@@ -737,7 +737,7 @@ export const customQuestions = input({
   language: "json",
   required: false,
   comments:
-    "Provide an array custom questions for the registrant. Remove the default content if you do not want to include custom questions.",
+    "Provide an array of custom questions for the registrant. Remove the default content if you do not want to include custom questions.",
   default: JSON.stringify(
     [
       {
@@ -1120,7 +1120,7 @@ export const includeDeletedAndEditedMessage = input({
   type: "boolean",
   required: false,
   comments:
-    "This field sets the value of this field to true to include edited and deleted messages in the response.",
+    "Set this to true to include edited and deleted messages in the response.",
   default: "false",
   clean: util.types.toBool,
 });
@@ -1422,12 +1422,12 @@ export const selectChatMessageInputs = {
   toContact: {
     ...toContact,
     comments:
-      "The contact ID whose chat messages to list. <strong>Note:</strong> You must specify this input or the 'To Channel' input.",
+      "The contact ID whose chat messages to list. **Note:** You must specify this input or the 'To Channel' input.",
   },
   toChannel: {
     ...toChannel,
     comments:
-      "The channel ID whose chat messages to list. <strong>Note:</strong> You must specify this input or the 'To Contact' input.",
+      "The channel ID whose chat messages to list. **Note:** You must specify this input or the 'To Contact' input.",
   },
   date,
   from: {

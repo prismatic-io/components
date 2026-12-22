@@ -32,7 +32,7 @@ const deviceIdList = input({
   type: "code",
   language: "json",
   required: true,
-  comments: "A list of device IDs to retrieve missing patches for.",
+  comments: "A list of device IDs to retrieve scan result counts for.",
   example: JSON.stringify([13456, 12345], null, 2),
   clean: util.types.toObject,
 });

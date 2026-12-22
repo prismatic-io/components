@@ -59,14 +59,16 @@ export const listProduct = action({
     fetchAll,
     IDs: {
       ...IDs,
+      label: "Product IDs",
+      placeholder: "Enter product IDs",
       comments: "Comma separated list of product ids to filter by",
     },
     ReferenceIds,
     Search,
     ActiveStatus,
     BundleStatus,
-    Page,
-    Limit,
+    Page: { ...Page, comments: "Page number of products to retrieve" },
+    Limit: { ...Limit, comments: "Number of products per page to retrieve" },
   },
   examplePayload: listProductExamplePayload,
 });

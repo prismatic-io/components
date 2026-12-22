@@ -1,4 +1,4 @@
-This trigger polls the [Intercom API](https://developers.intercom.com/docs/references/rest-api/) for new and updated contacts or companies on a scheduled basis.
+This trigger polls the [Intercom API](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for new and updated contacts or companies on a scheduled basis.
 
 #### How It Works
 
@@ -87,4 +87,4 @@ With batching on, each execution receives one item per changed record, or an arr
 - The Intercom contacts search matches timestamps by calendar day, so the trigger asks it for records from one day before the **Look-back Date** and then keeps only those modified at or after 00:00:00 UTC on that date. Records dated on the Look-back Date itself are included
 - Timestamps are stored and compared as Unix epoch seconds (integers), not ISO 8601 strings
 - A record is classified as **created** if its `created_at` timestamp exceeds the last poll time. If `created_at` does not exceed the cutoff but `updated_at` does, the record is classified as **updated**
-- Refer to the [Intercom API documentation](https://developers.intercom.com/docs/references/rest-api/) for rate limit details and available fields
+- Refer to the [Intercom API documentation](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for rate limit details and available fields

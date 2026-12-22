@@ -300,10 +300,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       warehouseId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -339,10 +339,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       warehouseId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -475,10 +475,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       warehouseId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -514,10 +514,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       warehouseId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -811,10 +811,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       transformationId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -917,10 +917,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       transformationId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
@@ -1047,10 +1047,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       metadataId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -1822,10 +1822,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
       metadataId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };

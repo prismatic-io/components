@@ -8,7 +8,7 @@ export const listConnectedRestaurants = action({
   display: {
     label: "List Connected Restaurants",
     description:
-      "Returns a PaginatedResponse object that contains a paginateResultsd array of the restaurants that have connected to your integrated partner service.",
+      "Returns a PaginatedResponse object that contains a results array of the restaurants that have connected to your integrated partner service.",
   },
   perform: async (
     context,

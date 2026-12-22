@@ -895,7 +895,7 @@ const emailIdsToNotify = input({
   collection: "valuelist",
   required: false,
   comments:
-    "Email ids, which needs to be notified about the happenings of this request.",
+    "Email IDs that need to be notified about the happenings of this request.",
   example: "abc.gmail.com",
   placeholder: "abc.gmail.com",
   clean: cleanValueListInput,

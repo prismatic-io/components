@@ -8,7 +8,7 @@ export const getOrder = action({
   display: {
     label: "Get Order (Deprecated)",
     description:
-      "Retrieves the information and metadata about an order. This version of the action is being deprecated. Please replace action with Get Order.",
+      "Retrieves the information and metadata about an order. This version of the action is being deprecated. Please replace this action with Get Order.",
   },
   performSafety: "safe",
   perform: async (context, { orderId, shopifyConnection }) => {

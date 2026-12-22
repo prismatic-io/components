@@ -9,7 +9,7 @@ export const rawRequestInputs = {
   ...destructuredInputs,
   url: {
     ...destructuredInputs.url,
-    comments: `Input the path only (/models), The base URL is already included (${API_BASE_URL}). For example, to connect to ${API_BASE_URL}/models, only /models is entered in this field.`,
+    comments: `Input the path only (/models). The base URL is already included (${API_BASE_URL}). For example, to connect to ${API_BASE_URL}/models, only /models is entered in this field.`,
     example: "/models",
   },
 };

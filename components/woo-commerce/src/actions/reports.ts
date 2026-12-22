@@ -166,7 +166,7 @@ export const getOrderTotalsReport = action({
   display: {
     label: "Get Order Totals Report",
     description:
-      "Returns the information and metadata of a Order Totals Report",
+      "Returns the information and metadata of an Order Totals Report",
   },
   inputs: {
     connection: connectionInput,

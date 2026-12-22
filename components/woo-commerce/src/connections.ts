@@ -4,7 +4,7 @@ export const basic = connection({
   key: "Basic",
   display: {
     description:
-      "Authenticate requests to Woo Commerce with values obtained from your wordpress site.",
+      "Authenticate requests to WooCommerce with values obtained from your WordPress site.",
     label: "WooCommerce Basic Auth",
   },
   inputs: {
@@ -27,7 +27,7 @@ export const basic = connection({
       placeholder: "Domain",
       type: "string",
       example: "www.mySite.com",
-      comments: "Provide a string value for the domain of your wordpress site.",
+      comments: "Provide a string value for the domain of your WordPress site.",
       required: true,
       shown: true,
     },

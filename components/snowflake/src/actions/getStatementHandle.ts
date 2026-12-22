@@ -12,7 +12,7 @@ import {
 export const getStatementHandle = action({
   display: {
     label: "Get Statement Handle",
-    description: "Retrieve the current status of a executed statement from Snowflake.",
+    description: "Retrieve the current status of an executed statement from Snowflake.",
   },
   perform: async (
     context: ActionContext,

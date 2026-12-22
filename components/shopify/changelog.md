@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the documentation and updated input descriptions and examples
+
 ### 2026-12-07
 
 Fixed **Update Customer** and **Create Customer** mishandling blank inputs:

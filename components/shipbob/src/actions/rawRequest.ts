@@ -19,7 +19,7 @@ const rawRequest = action({
     url: {
       ...rawRequestInputs.url,
       example:
-        "Input the path only (/orders), The base URL is already included (https://api.shipbob.com/1.0). For example, to connect to https://api.shipbob.com/1.0/orders, only /orders is entered in this field. e.g. /orders",
+        "Input the path only (/orders). The base URL is already included (https://api.shipbob.com/1.0). For example, to connect to https://api.shipbob.com/1.0/orders, only /orders is entered in this field. e.g. /orders",
     },
   },
   perform: async (context, { connection, version, ...rawRequestInputs }) => {

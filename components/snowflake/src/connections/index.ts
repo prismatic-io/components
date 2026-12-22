@@ -36,7 +36,7 @@ export const snowflakeOauthConnection = oauth2Connection({
       required: false,
       shown: true,
       comments:
-        "Controls which Snowflake role is used during the session. Format: session:role:<ROLE_NAME>. If not specified, the user's default role is used. Space separate multiple scopes. [Learn more](https://docs.snowflake.com/en/user-guide/oauth-custom)",
+        "Controls which Snowflake role is used during the session. Format: session:role:<ROLE_NAME>. If not specified, the user's default role is used. Space-separate multiple scopes. [Learn more](https://docs.snowflake.com/en/user-guide/oauth-custom)",
       default: "",
       example: "session:role:SYSADMIN",
     },
@@ -103,7 +103,7 @@ export const snowflakeKeyPairConnection = connection({
       required: true,
       shown: true,
       comments:
-        "The Snowflake account identifier. Format: [organization]-[account]. Find this in the organization's account panel. [Learn more](https://docs.snowflake.com/en/user-guide/admin-account-identifier). For the JWT token generation, account identifiers need follow snowflake's [iss format requirements](https://docs.snowflake.com/en/developer-guide/sql-api/authenticating#using-key-pair-authentication).",
+        "The Snowflake account identifier. Format: [organization]-[account]. Find this in the organization's account panel. [Learn more](https://docs.snowflake.com/en/user-guide/admin-account-identifier). For the JWT token generation, account identifiers need to follow Snowflake's [iss format requirements](https://docs.snowflake.com/en/developer-guide/sql-api/authenticating#using-key-pair-authentication).",
       example: "myorg-account123",
     },
     passphrase: {

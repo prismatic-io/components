@@ -28,7 +28,7 @@ export const cancelOrder = action({
   inputs: {
     connection: connectionInput,
     version,
-    orderId,
+    orderId: { ...orderId, comments: "The order ID to cancel" },
     shipbob_channel_id: { ...shipbob_channel_id, required: true },
   },
   examplePayload: cancelOrderExamplePayload,

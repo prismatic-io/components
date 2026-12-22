@@ -20,7 +20,7 @@ export const rawRequest = action({
     url: {
       ...rawRequestInputs.url,
       comments:
-        "Input the path only (/forms), The base URL is already included (https://api.typeform.com). For example, to connect to https://api.typeform.com/api/v3/forms, only /forms is entered in this field. e.g. /forms",
+        "Input the path only (/forms). The base URL is already included (https://api.typeform.com). For example, to connect to https://api.typeform.com/api/v3/forms, only /forms is entered in this field. e.g. /forms",
       example: "/forms",
       placeholder: "/forms",
     },

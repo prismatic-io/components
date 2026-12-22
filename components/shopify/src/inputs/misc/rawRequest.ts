@@ -7,7 +7,7 @@ export const rawRequestInputs = {
   url: {
     ...httpClientInputs.url,
     comments:
-      "Input the path only (/users/current.json), The base URL is already included (https://YOUR-DOMAIN.myshopify.com/admin/api/API-VERSION). For example, to connect to https://YOUR-DOMAIN.myshopify.com/admin/api/API-VERSION/users/current.json, only /users/current.json is entered in this field.",
+      "Input the path only (/users/current.json). The base URL is already included (https://YOUR-DOMAIN.myshopify.com/admin/api/API-VERSION). For example, to connect to https://YOUR-DOMAIN.myshopify.com/admin/api/API-VERSION/users/current.json, only /users/current.json is entered in this field.",
     example: "/users/current.json",
   },
   apiVersion,

@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the **Timezone** input label on the **Update User** action to **Department**, which is the setting it controls
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

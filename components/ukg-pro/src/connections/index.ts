@@ -24,7 +24,7 @@ export const ukgProBasicAuth = connection({
       required: true,
       shown: true,
       comments:
-        "The UKG Pro Customer API Key. Found in <strong>System Configuration > Security > Web Service Accounts</strong>. See [Authentication Overview](https://developer.ukg.com/hcm/docs/web-service-account#service-endpoints) for details.",
+        "The UKG Pro Customer API Key. Found in **System Configuration > Security > Web Service Accounts**. See [Authentication Overview](https://developer.ukg.com/hcm/docs/web-service-account#service-endpoints) for details.",
       example: "3SKPV",
     },
     username: {

@@ -7,7 +7,7 @@ import { getAuthorizationHeaders } from "../../util";
 export const rawRequest = action({
   display: {
     label: "Raw Request",
-    description: "Send raw HTTP request to Teamviewer API",
+    description: "Send raw HTTP request to TeamViewer API",
   },
   inputs: rawRequestInputs,
   perform: async (context, { connection, ...rawRequestInputs }) => {

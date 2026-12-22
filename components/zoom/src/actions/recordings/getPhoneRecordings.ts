@@ -8,7 +8,7 @@ import { getPhoneRecordingsExamplePayload } from "../../examplePayloads";
 export const getPhoneRecordings = action({
   display: {
     label: "Get Phone Recordings",
-    description: "List all of the given users call recordings",
+    description: "List all of the given user's call recordings",
   },
   perform: async (
     { debug: { enabled: debug } },

@@ -29,7 +29,7 @@ import { addWebinarRegistrantExamplePayload } from "../../examplePayloads";
 export const addWebinarRegistrant = action({
   display: {
     label: "Add Webinar Registrant",
-    description: "Add a new registrant of an existing webinar",
+    description: "Add a new registrant to an existing webinar",
   },
   perform: async (
     { debug: { enabled: debug } },

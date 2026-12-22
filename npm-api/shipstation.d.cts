@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/index.d.ts
 interface OrderPollCursor extends Record<string, unknown> {
   watermark: string;
   boundaryIds: number[];
@@ -16,8 +13,6 @@ interface PollingChangesObject {
   created: TimestampedRecord[];
   updated: TimestampedRecord[];
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "shipstation";
   public: true;
@@ -1532,11 +1527,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
     selectServices: import("@prismatic-io/spectral").DataSourceDefinition<{
       carrierCode: {
+        comments: string;
         dataSource: undefined;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -1549,11 +1544,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
     selectPackages: import("@prismatic-io/spectral").DataSourceDefinition<{
       carrierCode: {
+        comments: string;
         dataSource: undefined;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };

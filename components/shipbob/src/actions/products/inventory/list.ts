@@ -64,8 +64,11 @@ export const listInventoryItems = action({
     Sort,
     Search,
     LocationType,
-    Page,
-    Limit,
+    Page: { ...Page, comments: "Page number of inventory items to retrieve" },
+    Limit: {
+      ...Limit,
+      comments: "Number of inventory items per page to retrieve",
+    },
   },
   examplePayload: listInventoryItemsExamplePayload,
 });

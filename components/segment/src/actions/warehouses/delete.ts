@@ -11,7 +11,10 @@ export const deleteWarehouse = action({
   inputs: {
     connectionInput,
     region,
-    warehouseId,
+    warehouseId: {
+      ...warehouseId,
+      comments: "The id of the warehouse to delete.",
+    },
   },
   perform: async (context, { connectionInput, region, warehouseId }) => {
     const client = createClient(connectionInput, region, context.debug.enabled);

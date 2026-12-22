@@ -11,7 +11,10 @@ export const addConnectionFromSourceToWarehouse = action({
   inputs: {
     connectionInput,
     region,
-    warehouseId,
+    warehouseId: {
+      ...warehouseId,
+      comments: "The id of the warehouse to connect.",
+    },
     sourceId,
   },
   perform: async (

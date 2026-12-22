@@ -7,7 +7,7 @@ import type { Recording } from "../interfaces/Recording";
 export const selectPhoneRecording = dataSource({
   display: {
     label: "Select Phone Recording",
-    description: "A Picklist of phone call recordings download URLs.",
+    description: "A Picklist of phone call recording download URLs.",
   },
   dataSourceType: "picklist",
   inputs: selectPhoneRecordingInputs,

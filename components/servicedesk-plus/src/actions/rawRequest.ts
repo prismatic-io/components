@@ -17,7 +17,7 @@ const rawRequest = action({
     url: {
       ...httpClientInputs.url,
       example:
-        "Input the path only (/assets), The base URL is already included ({dataCenterURL}). For example, to connect to {dataCenterURL}/api/v3/assets, only /assets is entered in this field. e.g. /assets",
+        "Input the path only (/assets). The base URL is already included ({dataCenterURL}). For example, to connect to {dataCenterURL}/api/v3/assets, only /assets is entered in this field. e.g. /assets",
     },
     debugRequest: {
       ...httpClientInputs.debugRequest,

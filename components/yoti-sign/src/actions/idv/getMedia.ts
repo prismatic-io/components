@@ -7,7 +7,7 @@ export const getIDVSessionMedia = action({
   display: {
     label: "Get IDV session media",
     description:
-      "This action will allow you to obtain the individual media generated in the identity verification session submitted in signing e.g the image of a document.",
+      "This action will allow you to obtain the individual media generated in the identity verification session submitted in signing e.g. the image of a document.",
   },
   inputs: {
     connection: connectionInput,

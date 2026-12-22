@@ -49,7 +49,7 @@ export const getStream = action({
     }),
     limit: input({
       label: "Limit",
-      comments: "Limits maximum number of events in single response.",
+      comments: "Limits the maximum number of events in a single response.",
       placeholder: "Enter limit",
       example: "100",
       type: "string",

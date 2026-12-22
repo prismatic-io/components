@@ -11,7 +11,10 @@ export const removeSourceConnectionFromWarehouse = action({
   inputs: {
     connectionInput,
     region,
-    warehouseId,
+    warehouseId: {
+      ...warehouseId,
+      comments: "The id of the warehouse to disconnect the source from.",
+    },
     sourceId,
   },
   perform: async (

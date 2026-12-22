@@ -103,7 +103,7 @@ export const isActive = input({
   label: "Is Active",
   type: "boolean",
   required: false,
-  comments: "When true, filters to only active jobs.",
+  comments: "When true, filters to only active locations.",
   clean: util.types.toBool,
 });
 

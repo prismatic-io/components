@@ -1,4 +1,4 @@
-To configure OAuth 2.0 for Adobe Acrobat Sign, begin by [creating an App](https://opensource.adobe.com/acrobat-sign/developer_guide/gstarted.html#get-the-app-id-and-secret):
+To configure OAuth 2.0 for Adobe Acrobat Sign, begin by [creating an App](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/gstarted#get-the-app-id-and-secret):
 
 #### Prerequisites
 
@@ -16,7 +16,7 @@ To configure OAuth 2.0 for Adobe Acrobat Sign, begin by [creating an App](https:
    - **CUSTOMER**: Apps that only access the creating account or are used for internal use and testing.
    - **PARTNER**: Select this type for applications distributed to other users that require access to other Adobe Acrobat Sign accounts.
      Note: PARTNER applications [must be certified](https://www.adobe.com/go/esign-dev-cert) to have full access to other accounts.
-6. To retrieve the OAuth [Client ID and Secret](https://opensource.adobe.com/acrobat-sign/developer_guide/gstarted.html#configure-oauth): in the **API Applications** menu, select the application.
+6. To retrieve the OAuth [Client ID and Secret](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/gstarted#configure-oauth): in the **API Applications** menu, select the application.
 7. Click the **Configure OAuth for the Application** link to configure the OAuth integration.
 8. For the **Redirect URI**, enter <OauthCallbackUrl />.
 9. Check the boxes for the necessary scopes with the modifier set to `account` for the integration and save.
@@ -30,7 +30,7 @@ Each Adobe Acrobat Sign OAuth URL is region-dependent. Replace the shard (e.g. `
 - **Authorize URL**: The OAuth 2.0 authorization endpoint for the region. Example: `https://secure.na3.adobesign.com/public/oauth/v2`.
 - **Token URL**: The OAuth 2.0 token endpoint for the region. Example: `https://secure.na3.adobesign.com/oauth/v2/token`.
 - **Refresh URL**: The OAuth 2.0 refresh endpoint for the region. Example: `https://secure.na3.adobesign.com/oauth/v2/refresh`.
-- **Scopes**: Space-separated OAuth 2.0 permission scopes for Adobe Acrobat Sign, with the modifier set to `account` (for example, `user_read:account user_write:self agreement_read:group`). Refer to the [Acrobat Sign scopes documentation](https://opensource.adobe.com/acrobat-sign/developer_guide/gstarted.html#configure-scopes) for the available scopes.
+- **Scopes**: Space-separated OAuth 2.0 permission scopes for Adobe Acrobat Sign, with the modifier set to `account` (for example, `user_read:account user_write:self agreement_read:group`). Refer to the [Acrobat Sign scopes documentation](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/gstarted#configure-scopes) for the available scopes.
 - **Client ID**: The **Application ID / Client ID** copied from the API Application.
 - **Client Secret**: The **Client Secret** copied from the API Application.
 
@@ -48,5 +48,5 @@ To apply for certification:
 4. Once certified, the PARTNER application can be authorized by users from other organizations' Adobe Acrobat Sign accounts.
 
 :::note[Certification Applies to PARTNER Domain Only]
-CUSTOMER domain applications do not require certification and can only access the account used to create the app. Only select the PARTNER domain if the integration needs to access other organizations' Adobe Acrobat Sign accounts. Refer to the [Acrobat Sign developer guide](https://opensource.adobe.com/acrobat-sign/developer_guide/gstarted.html) for details on choosing the correct domain.
+CUSTOMER domain applications do not require certification and can only access the account used to create the app. Only select the PARTNER domain if the integration needs to access other organizations' Adobe Acrobat Sign accounts. Refer to the [Acrobat Sign developer guide](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/gstarted) for details on choosing the correct domain.
 :::

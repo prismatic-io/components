@@ -46,7 +46,7 @@ export const customerId = input({
   label: "Customer",
   type: "string",
   comments:
-    "Provide a unique identifier for the desired customer. This value should be an id",
+    "Provide a unique identifier for the desired customer. This value should be an ID.",
   required: true,
   placeholder: "Enter a customer ID",
   example: "someone@example.com",
@@ -300,7 +300,7 @@ export const minDate = input({
   label: "Start Date",
   type: "string",
   comments:
-    "Return sales for a specific start date, the date need to be in the YYYY-MM-DD format.",
+    "Return sales for a specific start date, the date needs to be in the YYYY-MM-DD format.",
   required: false,
   placeholder: "Enter a date (YYYY-MM-DD)",
   example: "2024-01-15",
@@ -310,7 +310,7 @@ export const maxDate = input({
   label: "End Date",
   type: "string",
   comments:
-    "Return sales for a specific end date, the date need to be in the YYYY-MM-DD format.",
+    "Return sales for a specific end date, the date needs to be in the YYYY-MM-DD format.",
   required: false,
   placeholder: "Enter a date (YYYY-MM-DD)",
   example: "2024-12-31",

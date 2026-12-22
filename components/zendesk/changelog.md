@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated the documentation and updated input descriptions and examples
+
 ### 2026-12-07
 
 Updated the **Events** input on the **Create Webhook** action to be optional; leave it empty to create the webhook with no event subscriptions

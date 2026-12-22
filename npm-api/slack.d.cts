@@ -1,4 +1,3 @@
-//#region node_modules/@slack/web-api/dist/types/response/UsersInfoResponse.d.ts
 type UsersInfoResponse = WebAPICallResult & {
   error?: string;
   needed?: string;
@@ -92,8 +91,6 @@ interface StatusEmojiDisplayInfo$1 {
   emoji_name?: string;
   unicode?: string;
 }
-//#endregion
-//#region node_modules/@slack/web-api/dist/types/response/UsersLookupByEmailResponse.d.ts
 type UsersLookupByEmailResponse = WebAPICallResult & {
   error?: string;
   needed?: string;
@@ -172,8 +169,6 @@ interface StatusEmojiDisplayInfo {
   emoji_name?: string;
   unicode?: string;
 }
-//#endregion
-//#region node_modules/@slack/web-api/dist/WebClient.d.ts
 interface WebAPICallResult {
   ok: boolean;
   response_metadata?: {
@@ -185,20 +180,14 @@ interface WebAPICallResult {
     messages?: string[];
   };
 }
-//#endregion
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types/index.d.ts
 type Sort = "relevant" | "name" | "member_count" | "created";
 type SortDir = "desc" | "asc";
 type search_channel_types = "private" | "private_exclude" | "archived" | "exclude_archived" | "private_exclude_archived" | "multi_workspace" | "org_wide" | "external_shared_exclude" | "external_shared" | "external_shared_private" | "external_shared_archived" | "exclude_org_shared";
 type SearchChannelType = search_channel_types[];
 type SearchAllSort = "timestamp" | "score";
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "slack";
   documentationUrl: "https://prismatic.io/docs/components/slack/";
@@ -369,11 +358,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       messageId: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -398,11 +387,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       messageId: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -427,11 +416,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       messageId: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };

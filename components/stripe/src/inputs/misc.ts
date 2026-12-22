@@ -7,7 +7,7 @@ export const rawRequestInputs = {
   url: {
     ...httpClientInputs.url,
     comments:
-      "Input the path only (/products), The base URL is already included (https://api.stripe.com/v1). For example, to connect to https://api.stripe.com/v1/products, only /products is entered in this field.",
+      "Input the path only (/products). The base URL is already included (https://api.stripe.com/v1). For example, to connect to https://api.stripe.com/v1/products, only /products is entered in this field.",
     example: "/products",
   },
 };

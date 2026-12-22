@@ -52,7 +52,7 @@ export const rawRequestInputs = {
   ...originalHttpClientInputs,
   url: {
     ...originalHttpClientInputs.url,
-    comments: `Input the path only (/contacts), The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}contacts, only /contacts is entered in this field. e.g. /contacts`,
+    comments: `Input the path only (/contacts). The base URL is already included (${BASE_URL}). For example, to connect to ${BASE_URL}contacts, only /contacts is entered in this field. e.g. /contacts`,
     example: "/contacts",
     placeholder: "/contacts",
   },

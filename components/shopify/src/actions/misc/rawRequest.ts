@@ -7,7 +7,7 @@ export const rawRequest = action({
   display: {
     label: "Raw Request (Deprecated)",
     description:
-      "Sends a raw HTTP request to Shopify. This version of the action uses REST and is being deprecated. Please replace action with the Raw Request utilizing GraphQL.",
+      "Sends a raw HTTP request to Shopify. This version of the action uses REST and is being deprecated. Please replace this action with the Raw Request utilizing GraphQL.",
   },
   inputs,
   performSafety: "notAllowed",

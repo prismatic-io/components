@@ -8,7 +8,7 @@ const messages = input({
   language: "json",
   required: true,
   comments:
-    "A list of messages that make up the the chat conversation. Different models support different message types, such as image and text.",
+    "A list of messages that make up the chat conversation. Different models support different message types, such as image and text.",
   example: JSON.stringify(
     [
       { role: "system", content: "You are a helpful assistant." },

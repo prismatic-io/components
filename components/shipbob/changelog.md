@@ -1,5 +1,11 @@
 ## Changelog
 
+### 2026-12-18
+
+Updated input labels:
+- Updated the **Order IDs** input label on the **Get Multiple Products** action to **Product IDs**
+- Updated the **Delivery En Date** input label on the **List Orders** action to **Delivery End Date**
+
 ### 2026-12-07
 
 Fixed the **Event Topic Subscription** trigger failing on deploy with an unclear TypeError when **Topics to Subscribe** was left empty; it now reports that at least one topic is required

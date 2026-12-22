@@ -1,4 +1,4 @@
-This trigger polls the [Rippling API](https://developer.rippling.com/documentation/) for new and updated records on a scheduled basis.
+This trigger polls the [Rippling API](https://developer.rippling.com/documentation/rest-api) for new and updated records on a scheduled basis.
 
 #### How It Works
 
@@ -77,4 +77,4 @@ With batching on, each execution receives one record tagged with how it changed,
 
 - All four resource types (Workers, Users, Departments, and Teams) support both new and updated record detection
 - Workers and Users use a server-side filter (`updated_at gt lastPolledAt`) for efficient retrieval; Departments and Teams fetch all records and filter client-side by comparing timestamps
-- Refer to the [Rippling API documentation](https://developer.rippling.com/documentation/) for rate limit details and available fields per resource type
+- Refer to the [Rippling API documentation](https://developer.rippling.com/documentation/rest-api) for rate limit details and available fields per resource type

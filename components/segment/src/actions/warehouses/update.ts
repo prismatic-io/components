@@ -18,7 +18,10 @@ export const updateWarehouse = action({
   inputs: {
     connectionInput,
     region,
-    warehouseId,
+    warehouseId: {
+      ...warehouseId,
+      comments: "The id of the warehouse to update.",
+    },
     settings,
     name,
     enabled,

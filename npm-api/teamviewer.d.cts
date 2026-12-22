@@ -1,15 +1,10 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types.d.ts
 interface TeamViewerRecord {
   id: string;
   [key: string]: unknown;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "teamviewer";
   public: true;
@@ -173,19 +168,19 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       email: {
+        comments: string;
         required: boolean;
         clean: (value: unknown, defaultValue?: string) => string;
         label: string;
-        comments: string;
         type: "string";
         placeholder: string;
         example: string;
       };
       name: {
+        comments: string;
         required: boolean;
         clean: (value: unknown, defaultValue?: string) => string;
         label: string;
-        comments: string;
         type: "string";
         placeholder: string;
         example: string;
@@ -379,8 +374,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       userId: {
-        label: string;
         comments: string;
+        label: string;
         type: "string";
         required: true;
         placeholder: string;
@@ -389,19 +384,19 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       email: {
+        comments: string;
         required: boolean;
         clean: (value: unknown) => string | undefined;
         label: string;
-        comments: string;
         type: "string";
         placeholder: string;
         example: string;
       };
       name: {
+        comments: string;
         required: boolean;
         clean: (value: unknown) => string | undefined;
         label: string;
-        comments: string;
         type: "string";
         placeholder: string;
         example: string;
@@ -514,8 +509,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       userId: {
-        label: string;
         comments: string;
+        label: string;
         type: "string";
         required: true;
         placeholder: string;
@@ -1082,9 +1077,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       device_id: {
+        comments: string;
         label: string;
         type: "string";
-        comments: string;
         required: true;
         example: string;
         placeholder: string;
@@ -1321,9 +1316,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       deviceId: {
+        comments: string;
         label: string;
         type: "string";
-        comments: string;
         required: true;
         example: string;
         placeholder: string;

@@ -18,7 +18,7 @@ const crmRawRequest = action({
     url: {
       ...restHttpClientInputs.url,
       comments:
-        "Input the path only (/Leads/1234567890/actions/convert), The base URL is already included (https://www.zohoapis.{api_domain}/crm/v8). For example, to connect to https://www.zohoapis.{api_domain}/crm/v8/Leads/1234567890/actions/convert, only /Leads/1234567890/actions/convert is entered in this field.",
+        "Input the path only (/Leads/1234567890/actions/convert). The base URL is already included (https://www.zohoapis.{api_domain}/crm/v8). For example, to connect to https://www.zohoapis.{api_domain}/crm/v8/Leads/1234567890/actions/convert, only /Leads/1234567890/actions/convert is entered in this field.",
       example: "/Leads/1234567890/actions/convert",
     },
   },
@@ -44,7 +44,7 @@ const booksRawRequest = action({
     url: {
       ...restHttpClientInputs.url,
       comments:
-        "Input the path only (/organizations), The base URL is already included (https://www.zohoapis.{api_domain}/books/v3). For example, to connect to https://www.zohoapis.{api_domain}/books/v3/organizations, only /organizations is entered in this field.",
+        "Input the path only (/organizations). The base URL is already included (https://www.zohoapis.{api_domain}/books/v3). For example, to connect to https://www.zohoapis.{api_domain}/books/v3/organizations, only /organizations is entered in this field.",
       example: "/organizations",
     },
   },

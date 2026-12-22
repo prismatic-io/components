@@ -28,7 +28,10 @@ export const createSource = action({
       default: "true",
       required: true,
     },
-    metadataId,
+    metadataId: {
+      ...metadataId,
+      comments: "The Source metadata to use.",
+    },
     settings: {
       ...settings,
       required: false,

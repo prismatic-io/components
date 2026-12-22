@@ -21,7 +21,7 @@ const rawRequest = action({
     url: {
       ...rawRequestInputs.url,
       comments:
-        "Input the path only (/employees), The base URL is already included (https://apí.segmentapis.com/). For example, to connect to https://apí.segmentapis.com/employees, only /employees is entered in this field.",
+        "Input the path only (/employees). The base URL is already included (https://api.segmentapis.com/). For example, to connect to https://api.segmentapis.com/employees, only /employees is entered in this field.",
       example: "/employees",
     },
   },

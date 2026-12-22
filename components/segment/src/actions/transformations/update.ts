@@ -24,7 +24,10 @@ export const updateTransformation = action({
   inputs: {
     connectionInput,
     region,
-    transformationId,
+    transformationId: {
+      ...transformationId,
+      comments: "The id of the transformation to update.",
+    },
     name: {
       ...name,
       comments: "The name of the Transformation.",

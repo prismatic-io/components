@@ -2,12 +2,12 @@
 
 The Zendesk API supports two types of webhooks - one for when something has changed for a user or an organization, and one when something has changed on a support ticket.
 
-### Zendesk user and support webhooks
+### Zendesk user and organization webhooks
 
 To be alerted when a change to a user or organization has occurred, create a new webhook using the [Create Webhook](#createwebhook) action.
 Select the events that will cause the webhook to fire.
 For example, selecting the `zen:event-type:user.deleted` event will cause the webhook to fire whenever a user is deleted.
-A full list of webhook event types are available in the [Zendesk developer docs](https://developer.zendesk.com/api-reference/event-connectors/webhooks/webhook-event-types/).
+A full list of webhook event types is available in the [Zendesk developer docs](https://developer.zendesk.com/api-reference/event-connectors/webhooks/webhook-event-types/).
 
 ### Zendesk ticket webhooks
 

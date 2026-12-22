@@ -74,7 +74,7 @@ export const createDeviceInputs = {
 };
 
 export const updateDeviceInputs = {
-  deviceId,
+  deviceId: { ...deviceId, comments: "The ID of the device to update." },
   ...createDeviceInputs,
 };
 
@@ -119,7 +119,7 @@ export const assignmentOptions = structuredObjectInput({
 });
 
 export const assignDeviceInputs = {
-  device_id: deviceId,
+  device_id: { ...deviceId, comments: "The ID of the device to assign." },
   assignmentOptions,
   ...defaultInputs,
 };

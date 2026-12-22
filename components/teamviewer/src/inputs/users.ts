@@ -31,7 +31,7 @@ export const getUserInputs = {
 };
 
 export const deleteUserInputs = {
-  userId,
+  userId: { ...userId, comments: "The ID of the user to delete." },
   isPermanentDelete,
   ...defaultInputs,
 };
@@ -228,11 +228,13 @@ const createUserAdditionalFields = structuredObjectInput({
 export const createUserInputs = {
   email: {
     ...userEmail,
+    comments: "The email address of the user to create.",
     required: true,
     clean: util.types.toString,
   },
   name: {
     ...userName,
+    comments: "The name of the user to create.",
     required: true,
     clean: util.types.toString,
   },
@@ -279,7 +281,7 @@ export const assignUserRoleIds = input({
 
 export const unassignUserRoleIds = input({
   label: "Unassign User Role IDs",
-  comments: "Comma separated list of user role IDs to unassign to the user.",
+  comments: "Comma separated list of user role IDs to unassign from the user.",
   type: "code",
   language: "json",
   example: JSON.stringify([
@@ -306,14 +308,16 @@ const updateUserAdditionalFields = structuredObjectInput({
 });
 
 export const updateUserInputs = {
-  userId,
+  userId: { ...userId, comments: "The ID of the user to update." },
   email: {
     ...userEmail,
+    comments: "The new email address of the user.",
     required: false,
     clean: cleanString,
   },
   name: {
     ...userName,
+    comments: "The new name of the user.",
     required: false,
     clean: cleanString,
   },

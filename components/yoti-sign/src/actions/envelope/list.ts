@@ -13,9 +13,9 @@ import { fetchAllRecords } from "../../util";
 
 export const listEnvelopes = action({
   display: {
-    label: `List Envelopes`,
+    label: "List Envelopes",
     description:
-      "List Envelopes based on the search criteria. If no search criteria is provided, it will return all envelopes.",
+      "List Envelopes based on the search criteria. If no search criteria are provided, it will return all envelopes.",
   },
   inputs: {
     connection: connectionInput,

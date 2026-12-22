@@ -493,21 +493,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       Page: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
         placeholder: string;
         example: string;
-        comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       Limit: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
         placeholder: string;
         example: string;
-        comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -589,11 +589,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         default: string;
       };
       IDs: {
-        comments: string;
         label: string;
+        placeholder: string;
+        comments: string;
         type: "string";
         required: false;
-        placeholder: string;
         example: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -642,21 +642,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
       };
       Page: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
         placeholder: string;
         example: string;
-        comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       Limit: {
+        comments: string;
         label: string;
         type: "string";
         required: false;
         placeholder: string;
         example: string;
-        comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -1647,12 +1647,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
       orderId: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
         placeholder: string;
         example: string;
-        comments: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };

@@ -21,7 +21,10 @@ export const createDestination = action({
     connectionInput,
     region,
     sourceId,
-    metadataId,
+    metadataId: {
+      ...metadataId,
+      comments: "The Destination metadata to use.",
+    },
     name: {
       ...name,
       comments: "Defines the display name of the Destination.",

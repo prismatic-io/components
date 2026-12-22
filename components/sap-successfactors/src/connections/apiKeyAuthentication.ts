@@ -32,7 +32,7 @@ export const apiKeyAuthentication = connection({
       type: "password",
       required: true,
       shown: true,
-      comments: "Your OAuth2 Success Factors API Key",
+      comments: "Your OAuth2 SuccessFactors API Key",
       example: "YzVjNzI4MTIsdryNmJkOTVkYWJmODBiZjdkYg",
     },
     issuer: {
@@ -50,7 +50,7 @@ export const apiKeyAuthentication = connection({
       type: "text",
       required: true,
       shown: true,
-      comments: "Your Private Certificate Key for Success Factors OAuth2",
+      comments: "Your Private Certificate Key for SuccessFactors OAuth2",
     },
     cert: {
       label: "Certificate",
@@ -58,7 +58,7 @@ export const apiKeyAuthentication = connection({
       type: "text",
       required: true,
       shown: true,
-      comments: "Your Public Certificate for Success Factors OAuth2",
+      comments: "Your Public Certificate for SuccessFactors OAuth2",
     },
     audiences: {
       label: "Audiences",

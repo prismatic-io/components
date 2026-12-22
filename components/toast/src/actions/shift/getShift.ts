@@ -6,7 +6,7 @@ import { getShiftInputs as inputs } from "../../inputs/shift";
 export const getShift = action({
   display: {
     label: "Get Shift",
-    description: "Performs Get Shift",
+    description: "Returns a schedule shift record for a restaurant employee.",
   },
   perform: async (context, { connection, restaurantExternalId, shiftId }) => {
     const client = await createToastClient(

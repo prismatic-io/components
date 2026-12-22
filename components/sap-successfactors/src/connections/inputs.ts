@@ -8,7 +8,7 @@ export const apiServer = input({
   required: false,
   shown: true,
   comments:
-    "Your SAP SuccessFactors api server, if you are not sure, please contact your SAP SuccessFactors administrator. If empty the sandbox environment will be used (sandbox.api.sap.com)",
+    "Your SAP SuccessFactors API server. If you are not sure, contact your SAP SuccessFactors administrator. If empty the sandbox environment will be used (sandbox.api.sap.com)",
   example: "testing.successfactors.com",
 });
 

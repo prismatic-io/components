@@ -19,7 +19,7 @@ export const message = input({
   placeholder: "Enter message",
   type: "text",
   required: true,
-  comments: "The message to send the Slack channel.",
+  comments: "The message to send to the Slack channel.",
   example: "Hello from Acme!",
   clean: util.types.toString,
 });
@@ -88,20 +88,29 @@ export const postMessageInputs = {
 export const updateMessageInputs = {
   connection: connectionInput,
   channelId,
-  messageId,
+  messageId: {
+    ...messageId,
+    comments: "The unique identifier (ts) of the message to update.",
+  },
   message,
 };
 
 export const deletePendingMessageInputs = {
   connection: connectionInput,
   channelId,
-  messageId,
+  messageId: {
+    ...messageId,
+    comments: "The unique identifier of the scheduled message to delete.",
+  },
 };
 
 export const deleteMessageInputs = {
   connection: connectionInput,
   channelId,
-  messageId,
+  messageId: {
+    ...messageId,
+    comments: "The unique identifier (ts) of the message to delete.",
+  },
 };
 
 export const postEphemeralMessageInputs = {

@@ -24,7 +24,11 @@ export const pollChangesTriggerInputs = {
   connection,
   instanceUrlInput,
   apiVersionInput,
-  tableNameInput,
+  tableNameInput: {
+    ...tableNameInput,
+    comments:
+      "The name of the ServiceNow table to poll for new and updated records",
+  },
   lookBackDate,
   showNewRecords,
   showUpdatedRecords,

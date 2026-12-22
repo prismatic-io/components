@@ -6,7 +6,7 @@ export const rawRequestInputs = {
   ...httpClientInputs,
   url: {
     ...httpClientInputs.url,
-    comments: `Input the path only (/partners/v1/restaurants), The base URL is already included (https://toast-api-server). For example, to connect to https://toast-api-server/partners/v1/restaurants, only /partners/v1/restaurants is entered in this field.`,
+    comments: `Input the path only (/partners/v1/restaurants). The base URL is already included (https://toast-api-server). For example, to connect to https://toast-api-server/partners/v1/restaurants, only /partners/v1/restaurants is entered in this field.`,
     example: "/partners/v1/restaurants",
     placeholder: "/partners/v1/restaurants",
   },

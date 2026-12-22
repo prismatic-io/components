@@ -1,6 +1,10 @@
 import { carrierCode, connectionInput } from "../../common";
 
 export const selectPackagesInputs = {
-  carrierCode: { ...carrierCode, dataSource: undefined },
+  carrierCode: {
+    ...carrierCode,
+    comments: "The carrier code to list packages for.",
+    dataSource: undefined,
+  },
   connectionInput,
 };

@@ -11,7 +11,10 @@ export const deleteTransformation = action({
   inputs: {
     connectionInput,
     region,
-    transformationId,
+    transformationId: {
+      ...transformationId,
+      comments: "The id of the transformation to delete.",
+    },
   },
   perform: async (context, { connectionInput, region, transformationId }) => {
     const client = createClient(connectionInput, region, context.debug.enabled);
