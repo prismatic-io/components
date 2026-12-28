@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2026-12-28
+
+- Added the **Send App Secret Proof** toggle to the **OAuth 2.0** connection, which computes and attaches an `appsecret_proof` parameter to every Graph API request when Meta's "Require App Secret" setting is enabled
+- Added the **Page Access Token** input to **Raw Request**, which authenticates as a Facebook Page instead of the connection's user token and uses it for the proof computation when App Secret Proof is enabled
+
 ### 2026-12-18
 
 Updated the documentation and updated input descriptions and examples

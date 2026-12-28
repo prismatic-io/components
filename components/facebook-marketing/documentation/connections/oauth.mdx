@@ -20,6 +20,12 @@ This component uses OAuth 2.0 to connect to the Meta Ads Marketing API.
 - Enter the **App Secret** as the **Client Secret**
 - Scopes for common Marketing API permissions are pre-configured in the connection. Refer to the [Meta Permissions Reference](https://developers.facebook.com/docs/permissions/reference/) for additional scopes
 
+#### Apps That Require the App Secret
+
+Meta rejects requests with the error `API calls from the server require an appsecret_proof argument` when the app's **Require App Secret** setting is turned on. To connect to one of these apps, turn on **Send App Secret Proof** in the connection. Every request then includes a proof computed from the access token and the App Secret.
+
+To call an endpoint as a Facebook Page with **Raw Request**, enter the Page's token in **Page Access Token**. The proof is then computed from that token.
+
 #### Meta App Review
 
 Meta requires apps to pass an App Review before they can access user accounts outside the development team. This process ensures apps comply with Meta's Platform Policies and handle data from Meta accounts appropriately.

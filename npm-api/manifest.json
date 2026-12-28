@@ -308,9 +308,9 @@
   },
   "facebook-marketing": {
     "name": "@prismatic-io/components-facebook-marketing",
-    "version": "0.4.1",
-    "build": "a50e87dc9c52e2e0a8b860b92c00a42829b69e3f0806ddd57ce4a9cf19b532c1",
-    "spectral": "^10.39.1"
+    "version": "0.5.0",
+    "build": "ebdc81953fefd454accf8c6761ac24c653a16b3622271058d3e862cf039b0028",
+    "spectral": "^10.40.0"
   },
   "firebase": {
     "name": "@prismatic-io/components-firebase",

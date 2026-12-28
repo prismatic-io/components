@@ -1,7 +1,7 @@
 import { action } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listAdAccountsResponse } from "../../examplePayloads";
-import { listAdAccountsInputs } from "../../inputs";
+import { listAddAccountsInputs } from "../../inputs";
 import { getPaginatedData } from "../../util";
 
 export const listAddAccounts = action({
@@ -30,6 +30,6 @@ export const listAddAccounts = action({
       data,
     };
   },
-  inputs: listAdAccountsInputs,
+  inputs: listAddAccountsInputs,
   examplePayload: listAdAccountsResponse,
 });

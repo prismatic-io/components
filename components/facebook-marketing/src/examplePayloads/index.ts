@@ -30,6 +30,13 @@ export {
   createConversionsResponse,
   createMultipleConversionsResponse,
 } from "./conversions";
-export { selectAdCreativeResponse, selectAdSetResponse } from "./dataSources";
+export {
+  businessNamesResponse,
+  selectAdAccountResponse,
+  selectAdCreativeResponse,
+  selectAdSetResponse,
+  selectAdsInAccountResponse,
+  selectCampaignInAccountResponse,
+} from "./dataSources";
 export { getCurrentUserResponse, getUserByIdResponse } from "./users";
 export { deleteWebhookResponse, listWebhooksResponse } from "./webhooks";

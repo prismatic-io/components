@@ -41,7 +41,7 @@ export const selectCampaignInAccountInputs = {
   version,
 };
 
-export const selectBusinessNameInputs = {
+export const businessNamesInputs = {
   connection: myConnectionField,
   version,
 };

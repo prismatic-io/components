@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
 import connections, {
   clientCredentials,
@@ -29,10 +30,36 @@ export const getBaseUrl = (version = DEFAULT_VERSION): string =>
 export const getAuthHeaders = (
   connection: Connection,
 ): Record<string, string> => {
-  const token = util.types.toString(
+  if (util.types.toBool(connection.fields.sendAppSecretProof)) {
+    return {};
+  }
+  const token = getAccessToken(connection);
+  return { Authorization: `Bearer ${token}` };
+};
+
+export const getAccessToken = (connection: Connection): string =>
+  util.types.toString(
     connection.token?.access_token || connection.fields.token,
   );
-  return { Authorization: `Bearer ${token}` };
+
+export const computeAppSecretProof = (
+  accessToken: string,
+  appSecret: string,
+): string => createHmac("sha256", appSecret).update(accessToken).digest("hex");
+
+export const getAppSecretProofParams = (
+  connection: Connection,
+  tokenOverride?: string,
+): Record<string, string> => {
+  if (!util.types.toBool(connection.fields.sendAppSecretProof)) {
+    return {};
+  }
+  const accessToken = tokenOverride || getAccessToken(connection);
+  const appSecret = util.types.toString(connection.fields.clientSecret);
+  return {
+    access_token: accessToken,
+    appsecret_proof: computeAppSecretProof(accessToken, appSecret),
+  };
 };
 
 export const clientCredentialsConnection = (connection: Connection) => {

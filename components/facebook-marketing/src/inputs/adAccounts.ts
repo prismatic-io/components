@@ -18,7 +18,7 @@ export const getAdAccountInputs = {
   version,
 };
 
-export const listAdAccountsInputs = {
+export const listAddAccountsInputs = {
   connection: myConnectionField,
   fetchAll,
   pagination,

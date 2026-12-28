@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-facebook-marketing",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -33,21 +33,21 @@
     "generate:manifest:dev": "npm run build && npx @prismatic-io/spectral component-manifest --skip-signature-verify",
     "build": "npm run format && npm run lint && tsdown",
     "typecheck": "tsc --noEmit",
-    "test": "echo 'no tests'",
+    "test": "vitest run",
     "prepare": "npm run build",
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.40.0"
   },
   "dependencies": {},
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
+    "@biomejs/biome": "2.6.5",
     "@types/mime-types": "2.1.0",
     "@types/node": "^26.1.1",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.40.0"
   }
 }

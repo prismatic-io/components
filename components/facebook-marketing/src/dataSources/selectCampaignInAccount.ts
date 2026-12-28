@@ -1,5 +1,6 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
+import { selectCampaignInAccountResponse } from "../examplePayloads";
 import { selectCampaignInAccountInputs } from "../inputs";
 import type { Campaign } from "../types";
 import { getPaginatedData } from "../util";
@@ -33,4 +34,5 @@ export const selectCampaignInAccount = dataSource({
   },
   dataSourceType: "picklist",
   inputs: selectCampaignInAccountInputs,
+  examplePayload: selectCampaignInAccountResponse,
 });

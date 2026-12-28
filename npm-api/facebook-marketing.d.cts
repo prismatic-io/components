@@ -322,6 +322,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         default: string;
         clean: (value: unknown) => number;
       };
+      pageAccessToken: {
+        label: string;
+        type: "password";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
@@ -2022,43 +2031,51 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     oauth2Type: import("@prismatic-io/spectral").OAuth2Type.AuthorizationCode;
     inputs: {
       authorizeUrl: {
-        default: string;
         label: string;
         type: "string";
-        comments: string;
         required: true;
         shown: true;
+        comments: string;
+        default: string;
       };
       tokenUrl: {
         label: string;
         type: "string";
+        required: true;
         shown: true;
         comments: string;
         default: string;
-        required: true;
       };
       clientId: {
         label: string;
         type: "string";
-        shown: true;
-        example: string;
-        comments: string;
         required: true;
+        shown: true;
+        comments: string;
+        example: string;
       };
       clientSecret: {
         label: string;
         type: "password";
-        example: string;
+        required: true;
         shown: true;
         comments: string;
-        required: true;
+        example: string;
       };
       scopes: {
         label: string;
         type: "string";
+        required: true;
         shown: true;
         comments: string;
-        required: true;
+        default: string;
+      };
+      sendAppSecretProof: {
+        label: string;
+        type: "boolean";
+        required: false;
+        shown: true;
+        comments: string;
         default: string;
       };
     };
