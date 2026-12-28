@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/interfaces.d.ts
 interface Pages {
   type: string;
   page: number;
@@ -12,6 +9,20 @@ interface Pages {
     starting_after: string | undefined;
   } | null;
   total_pages: number;
+}
+interface ListPages extends Omit<Pages, "next"> {
+  next: Pages["next"] | string;
+}
+interface CustomAttributes {
+  [key: string]: unknown;
+}
+interface Segments {
+  type: string;
+  segments: unknown[];
+}
+interface Tags {
+  type: string;
+  tags: unknown[];
 }
 interface Company {
   type: string;
@@ -30,68 +41,14 @@ interface Company {
   plan: CustomAttributes;
   custom_attributes: CustomAttributes;
 }
-interface CustomAttributes {
-  [key: string]: unknown;
-}
-interface Segments {
-  type: string;
-  segments: unknown[];
-}
-interface Tags {
-  type: string;
-  tags: unknown[];
-}
-interface Contact {
-  type: string;
-  id: string;
-  external_id: string;
-  workspace_id: string;
-  role: string;
-  email: string;
-  email_domain: string;
-  phone: string;
-  formatted_phone: string;
-  name: string;
-  owner_id: number;
-  has_hard_bounced: boolean;
-  marked_email_as_spam: boolean;
-  unsubscribed_from_emails: boolean;
-  created_at: number;
-  updated_at: number;
-  signed_up_at: number;
-  last_seen_at: number;
-  last_replied_at: number;
-  last_contacted_at: number;
-  last_email_opened_at: number;
-  last_email_clicked_at: number;
-  language_override: string;
-  browser: string;
-  browser_version: string;
-  browser_language: string;
-  os: string;
-  android_app_name: string;
-  android_app_version: string;
-  android_device: string;
-  android_os_version: string;
-  android_sdk_version: string;
-  android_last_seen_at: number;
-  ios_app_name: string;
-  ios_app_version: string;
-  ios_device: string;
-  ios_os_version: string;
-  ios_sdk_version: string;
-  ios_last_seen_at: number;
-  custom_attributes: CustomAttributes;
-  avatar: Avatar;
-  tags: Companies;
-  notes: Companies;
-  companies: Companies;
-  location: Location;
-  social_profiles: SocialProfiles;
-}
 interface Avatar {
   type: string;
   image_url: string;
+}
+interface CompaniesDatum {
+  type: string;
+  id: string;
+  url: string;
 }
 interface Companies {
   url: string;
@@ -99,39 +56,68 @@ interface Companies {
   has_more: boolean;
   data?: CompaniesDatum[];
 }
-interface CompaniesDatum {
-  type: string;
-  id: string;
-  url: string;
-}
 interface Location {
   type: string;
-  country: string;
-  region: string;
-  city: string;
-}
-interface SocialProfiles {
-  data: SocialProfilesDatum[];
+  country: string | null;
+  region: string | null;
+  city: string | null;
 }
 interface SocialProfilesDatum {
   type: string;
   name: string;
   url: string;
 }
-//#endregion
-//#region src/types.d.ts
-interface IntercomRecord {
+interface SocialProfiles {
+  data: SocialProfilesDatum[];
+}
+interface Contact {
+  type: string;
   id: string;
+  external_id: string | null;
+  workspace_id: string;
+  role: "user" | "lead";
+  email: string | null;
+  phone: string | null;
+  name: string | null;
+  owner_id: number | string | null;
+  has_hard_bounced: boolean;
+  marked_email_as_spam: boolean;
+  unsubscribed_from_emails: boolean;
   created_at: number;
   updated_at: number;
-  [key: string]: unknown;
+  signed_up_at: number | null;
+  last_seen_at: number | null;
+  last_replied_at: number | null;
+  last_contacted_at: number | null;
+  last_email_opened_at: number | null;
+  last_email_clicked_at: number | null;
+  language_override: string | null;
+  browser: string | null;
+  browser_version: string | null;
+  browser_language: string | null;
+  os: string | null;
+  android_app_name: string | null;
+  android_app_version: string | null;
+  android_device: string | null;
+  android_os_version: string | null;
+  android_sdk_version: string | null;
+  android_last_seen_at: number | null;
+  ios_app_name: string | null;
+  ios_app_version: string | null;
+  ios_device: string | null;
+  ios_os_version: string | null;
+  ios_sdk_version: string | null;
+  ios_last_seen_at: number | null;
+  custom_attributes: CustomAttributes;
+  avatar: Avatar | string | null;
+  tags: Companies;
+  notes: Companies;
+  companies: Companies;
+  location: Location;
+  social_profiles: SocialProfiles;
+  email_domain?: string | null;
+  formatted_phone?: string | null;
 }
-interface PollingChangesObject {
-  created: IntercomRecord[];
-  updated: IntercomRecord[];
-}
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "intercom";
   public: true;
@@ -282,16 +268,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
-    listTicketTypes: import("@prismatic-io/spectral").ActionDefinition<{
+    createTicket: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
         type: "connection";
         required: true;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
-    createTicket: import("@prismatic-io/spectral").ActionDefinition<{
       ticketTypeId: {
         label: string;
         type: "string";
@@ -300,7 +282,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         required: true;
         dataSource: string;
-        clean: (value: unknown) => string | undefined;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       contactId: {
         label: string;
@@ -310,7 +292,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         required: true;
         dataSource: string;
-        clean: (value: unknown) => string | undefined;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       companyId: {
         label: string;
@@ -327,29 +309,34 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         language: "json";
         type: "code";
         comments: string;
+        placeholder: string;
         required: false;
         example: string;
         clean: (value: unknown) => object | undefined;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
     getTicket: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+      };
       ticketId: {
         label: string;
         comments: string;
-        required: true;
+        required: boolean;
         example: string;
         placeholder: string;
         dataSource: string;
+        clean: (value: unknown, defaultValue?: string) => string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
       };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    listTicketTypes: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
         type: "connection";
@@ -370,6 +357,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -396,6 +384,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
       };
       name: {
         label: string;
@@ -403,6 +392,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -420,11 +410,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
     listCompanies: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+      };
       fetchAll: {
         label: string;
         type: "boolean";
@@ -432,23 +428,39 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
-      page: {
+      pagination: {
         label: string;
-        type: "string";
         comments: string;
-        required: false;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      perPage: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown) => string | undefined;
+        inputs: {
+          page: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            example: string;
+            placeholder: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          perPage: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            example: string;
+            placeholder: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          startingAfter: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
       order: {
         label: string;
@@ -463,11 +475,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       companyName: {
-        required: false;
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        placeholder: string;
       };
       companyId: {
         comments: string;
@@ -480,35 +493,26 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
       tagId: {
-        required: false;
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
         comments: string;
         label: string;
         type: "string";
         dataSource: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        placeholder: string;
       };
       segmentId: {
         label: string;
         type: "string";
         required: false;
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
-      };
-      startingAfter: {
-        label: string;
-        type: "string";
         clean: (value: unknown) => string | undefined;
         comments: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
         data: Company[];
-        pages: Pages | null;
+        pages: ListPages | null;
       };
     }>;
     createCompany: import("@prismatic-io/spectral").ActionDefinition<{
@@ -524,13 +528,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
         comments: string;
+        placeholder: string;
       };
       remote_created_at: {
         label: string;
         type: "string";
         required: true;
-        clean: (value: unknown) => string;
+        clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
       };
       name: {
         label: string;
@@ -538,36 +544,55 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
       };
-      monthly_spend: {
+      companyDetails: {
         label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: number) => number;
         comments: string;
-      };
-      plan: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
-      };
-      size: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: number) => number;
-        comments: string;
-      };
-      website: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
-      };
-      industry: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
+        inputs: {
+          monthly_spend: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => number | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          plan: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          size: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => number | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          website: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          industry: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -585,50 +610,71 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
         comments: string;
+        placeholder: string;
       };
       remote_created_at: {
-        required: false;
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
         label: string;
         type: "string";
-        clean: (value: unknown) => string;
         comments: string;
+        placeholder: string;
       };
       name: {
-        required: false;
+        required: boolean;
+        comments: string;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
+        clean: (value: unknown) => string | undefined;
+        placeholder: string;
       };
-      monthly_spend: {
+      companyDetails: {
         label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: number) => number;
         comments: string;
-      };
-      plan: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
-      };
-      size: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: number) => number;
-        comments: string;
-      };
-      website: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
-      };
-      industry: {
-        label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
-        comments: string;
+        inputs: {
+          monthly_spend: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => number | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          plan: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          size: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => number | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          website: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          industry: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -646,6 +692,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -663,11 +710,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
     listContacts: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+      };
       fetchAll: {
         label: string;
         type: "boolean";
@@ -675,23 +728,39 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
-      page: {
+      pagination: {
         label: string;
-        type: "string";
         comments: string;
-        required: false;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      perPage: {
-        label: string;
-        type: "string";
-        comments: string;
-        required: false;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown) => string | undefined;
+        inputs: {
+          page: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            example: string;
+            placeholder: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          perPage: {
+            label: string;
+            type: "string";
+            comments: string;
+            required: false;
+            example: string;
+            placeholder: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          startingAfter: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
       order: {
         label: string;
@@ -705,21 +774,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         default: string;
         clean: (value: unknown) => string | undefined;
       };
-      startingAfter: {
-        label: string;
-        type: "string";
-        clean: (value: unknown) => string | undefined;
-        comments: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-      };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
         data: Contact[];
-        pages: Pages | null;
+        pages: ListPages | null;
       };
     }>;
     createContact: import("@prismatic-io/spectral").ActionDefinition<{
@@ -739,54 +797,76 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
       };
-      external_id: {
-        label: string;
-        type: "string";
-        clean: (value: unknown) => string | undefined;
-        comments: string;
-      };
       email: {
         label: string;
         type: "string";
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
+      };
+      external_id: {
+        label: string;
+        type: "string";
+        required: false;
+        clean: (value: unknown) => string | undefined;
+        comments: string;
+        placeholder: string;
       };
       phone: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        required: false;
+        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       name: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        required: false;
+        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
-      avatar: {
+      additionalFields: {
         label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
-      };
-      signed_up_at: {
-        label: string;
-        type: "string";
-        clean: (value: unknown) => string;
-        comments: string;
-      };
-      last_seen_at: {
-        label: string;
-        type: "string";
-        clean: (value: unknown) => string;
-        comments: string;
-      };
-      unsubscribed_from_emails: {
-        label: string;
-        type: "boolean";
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-        comments: string;
+        inputs: {
+          avatar: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          signed_up_at: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          last_seen_at: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          unsubscribed_from_emails: {
+            label: string;
+            type: "boolean";
+            required: false;
+            clean: (value: unknown) => boolean | undefined;
+            comments: string;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -798,12 +878,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       role: {
         label: string;
@@ -816,54 +897,76 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
       };
-      external_id: {
-        label: string;
-        type: "string";
-        clean: (value: unknown) => string | undefined;
-        comments: string;
-      };
       email: {
         label: string;
         type: "string";
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
+      };
+      external_id: {
+        label: string;
+        type: "string";
+        required: false;
+        clean: (value: unknown) => string | undefined;
+        comments: string;
+        placeholder: string;
       };
       phone: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        required: false;
+        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       name: {
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        required: false;
+        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
-      avatar: {
+      additionalFields: {
         label: string;
-        type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
-      };
-      signed_up_at: {
-        label: string;
-        type: "string";
-        clean: (value: unknown) => string;
-        comments: string;
-      };
-      last_seen_at: {
-        label: string;
-        type: "string";
-        clean: (value: unknown) => string;
-        comments: string;
-      };
-      unsubscribed_from_emails: {
-        label: string;
-        type: "boolean";
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-        comments: string;
+        inputs: {
+          avatar: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          signed_up_at: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          last_seen_at: {
+            label: string;
+            type: "string";
+            required: false;
+            clean: (value: unknown) => string | undefined;
+            comments: string;
+            placeholder: string;
+          };
+          unsubscribed_from_emails: {
+            label: string;
+            type: "boolean";
+            required: false;
+            clean: (value: unknown) => boolean | undefined;
+            comments: string;
+          };
+        };
+      } & {
+        type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -875,12 +978,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -892,12 +996,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -909,12 +1014,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -926,43 +1032,48 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       role: {
-        required: false;
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
         label: string;
         type: "string";
         model: {
           label: string;
           value: string;
         }[];
-        clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
       };
       name: {
-        required: false;
+        required: boolean;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       email: {
-        required: false;
+        required: boolean;
+        clean: (value: unknown) => string | undefined;
         label: string;
         type: "string";
-        clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
       };
       jsonQuery: {
         label: string;
         required: false;
         type: "code";
         language: "json";
-        clean: (value: unknown) => object;
+        clean: (value: unknown) => object | undefined;
         comments: string;
+        placeholder: string;
       };
       startingAfter: {
         label: string;
         type: "string";
+        required: false;
         clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -974,12 +1085,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       tagId: {
         label: string;
@@ -987,6 +1099,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -999,12 +1112,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       tagId: {
         label: string;
@@ -1012,6 +1126,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
+        placeholder: string;
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -1024,12 +1139,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       companyId: {
         label: string;
@@ -1038,6 +1154,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -1049,12 +1166,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
       companyId: {
         label: string;
@@ -1063,6 +1181,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -1074,12 +1193,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
       };
       id: {
-        required: true;
+        required: boolean;
+        clean: (value: unknown, defaultValue?: string) => string;
         label: string;
         dataSource: string;
         type: "string";
-        clean: (value: unknown) => string | undefined;
         comments: string;
+        placeholder: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -1129,38 +1249,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>, boolean, {
-      payload: {
-        body: {
-          data: PollingChangesObject;
-        };
-        headers: {
-          [key: string]: string;
-        };
-        queryParameters: {
-          [key: string]: string;
-        };
-        rawBody: {
-          data: unknown;
-          contentType?: string;
-        };
-        pathFragment: string;
-        webhookUrls: {
-          [key: string]: string;
-        };
-        webhookApiKeys: {
-          [key: string]: string[];
-        };
-        invokeUrl: string;
-        executionId: string;
-        customer: import("@prismatic-io/spectral").CustomerAttributes;
-        instance: import("@prismatic-io/spectral").InstanceAttributes;
-        user: import("@prismatic-io/spectral").UserAttributes;
-        integration: import("@prismatic-io/spectral").IntegrationAttributes;
-        flow: import("@prismatic-io/spectral").FlowAttributes;
-        startedAt: string;
-        globalDebug: boolean;
-        paginationState?: Record<string, unknown> | undefined;
-      };
+      payload: import("@prismatic-io/spectral").TriggerPayload;
       polledNoChanges: boolean;
     }, import("@prismatic-io/spectral").Inputs>;
   };
@@ -1208,6 +1297,33 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      apiVersion: {
+        readonly label: "API Version";
+        readonly placeholder: "Enter API version";
+        readonly type: "string";
+        readonly required: false;
+        readonly shown: true;
+        readonly comments: "The Intercom API version to send with every request, such as 2.15. Leave blank to use the version selected for the app in the Intercom Developer Hub. See the [API changelog](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/api-changelog) for the available versions.";
+        readonly example: "2.15";
+      };
+      region: {
+        readonly label: "Region";
+        readonly type: "string";
+        readonly required: false;
+        readonly shown: true;
+        readonly comments: "The region where the Intercom workspace is hosted. Leave as United States unless the workspace is hosted in Europe or Australia. See the [API reference](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for the regional servers. The authorization page uses the United States host, so for a workspace in Europe or Australia, sign in with an email and password rather than Google.";
+        readonly default: "us";
+        readonly model: readonly [{
+          readonly label: "United States";
+          readonly value: "us";
+        }, {
+          readonly label: "Europe";
+          readonly value: "eu";
+        }, {
+          readonly label: "Australia";
+          readonly value: "au";
+        }];
+      };
     };
   }, "intercom"> | import("@prismatic-io/spectral").KeyedConnection<{
     key: "intercomAccesssToken";
@@ -1221,6 +1337,33 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "password";
         required: true;
         comments: string;
+      };
+      apiVersion: {
+        readonly label: "API Version";
+        readonly placeholder: "Enter API version";
+        readonly type: "string";
+        readonly required: false;
+        readonly shown: true;
+        readonly comments: "The Intercom API version to send with every request, such as 2.15. Leave blank to use the version selected for the app in the Intercom Developer Hub. See the [API changelog](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/api-changelog) for the available versions.";
+        readonly example: "2.15";
+      };
+      region: {
+        readonly label: "Region";
+        readonly type: "string";
+        readonly required: false;
+        readonly shown: true;
+        readonly comments: "The region where the Intercom workspace is hosted. Leave as United States unless the workspace is hosted in Europe or Australia. See the [API reference](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for the regional servers.";
+        readonly default: "us";
+        readonly model: readonly [{
+          readonly label: "United States";
+          readonly value: "us";
+        }, {
+          readonly label: "Europe";
+          readonly value: "eu";
+        }, {
+          readonly label: "Australia";
+          readonly value: "au";
+        }];
       };
     };
   }, "intercomAccesssToken">)[];

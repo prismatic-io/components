@@ -1,12 +1,13 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
+import { selectTagExamplePayload } from "../examplePayloads/tags";
 import { selectTagInputs } from "../inputs";
-import type { Tag } from "../interfaces";
+import type { Tag } from "../types";
 
 export const selectTag = dataSource({
   display: {
     label: "Select Tag",
-    description: "A Picklist of Intercom tags",
+    description: "A picklist of Intercom tags.",
   },
   dataSourceType: "picklist",
   inputs: selectTagInputs,
@@ -27,4 +28,5 @@ export const selectTag = dataSource({
       result,
     };
   },
+  examplePayload: selectTagExamplePayload,
 });

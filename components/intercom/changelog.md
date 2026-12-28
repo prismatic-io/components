@@ -1,5 +1,22 @@
 ## Changelog
 
+### 2026-12-28
+
+Added region and API version options to the connections, grouped related action inputs, and fixed several request issues:
+
+- Added optional **Region** and **API Version** inputs to the **OAuth 2.0** and **Access Token** connections. **Region** picks the United States, Europe or Australia API host (United States by default); **API Version** sends that Intercom API version with every request, and when left blank the version set for the app in the Intercom Developer Hub applies as before. An `Intercom-Version` header set on **Raw Request** overrides it
+- Updated **Create Company** and **Update Company** to group their optional company inputs into **Company Details**, **Create Contact** and **Update Contact** to group their avatar, sign-up, last-seen and email subscription inputs into **Additional Fields**, and **List Companies** and **List Contacts** to group their paging inputs into **Pagination**; **Fetch All** stays a top-level toggle. Integrations upgraded in the designer keep their settings; in an integration managed as YAML or through the API, move those inputs under **Company Details**, **Additional Fields** and **Pagination**
+- Updated **Create Company**, **Update Company**, **Create Contact** and **Update Contact** to leave out optional inputs that are blank or whitespace only instead of sending them as empty values; a blank **Unsubscribed From Emails** is no longer sent as false
+- Fixed **Create Ticket** creating tickets without the values entered in **Ticket Attributes**
+- Fixed **Search Contacts** ignoring **Starting After Cursor** and returning the first page again
+- Fixed **Fetch All** on **List Companies** and **List Contacts** ignoring **Order** and, on **List Companies**, the filters; it now also follows next-page links and stops on the last page
+- Fixed **List Companies** returning an empty result when filtered by **Company ID** or **Name**; it now returns the matching company as a one-item list
+- Fixed **Raw Request** forcing a JSON content type on multipart requests that send **Form Data** or **File Data**
+- Updated the **Select Contact** data source to label a contact that has no name by its email, or by its ID when it has neither
+- Updated the **Retrieve a ticket** action label to **Retrieve Ticket**
+- Added output schemas to 23 actions for improved field mapping during configuration
+- Added inline action calling support to 24 actions for improved example output during configuration
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

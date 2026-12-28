@@ -1,8 +1,8 @@
-import { createCompany } from "./create";
-import { deleteCompany } from "./delete";
-import { getCompany } from "./get";
-import { listCompanies } from "./list";
-import { updateCompany } from "./update";
+import { createCompany } from "./createCompany";
+import { deleteCompany } from "./deleteCompany";
+import { getCompany } from "./getCompany";
+import { listCompanies } from "./listCompanies";
+import { updateCompany } from "./updateCompany";
 
 export default {
   listCompanies,

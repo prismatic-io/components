@@ -1,13 +1,8 @@
 import { pollingTrigger } from "@prismatic-io/spectral";
 import { createClient } from "../client";
 import { DEFAULT_BATCH_SIZE } from "../constants";
-import { connectionInput } from "../inputs";
-import {
-  lookBackDate,
-  pollResourceType,
-  showNewRecords,
-  showUpdatedRecords,
-} from "../inputs/triggers";
+import { pollChangesTriggerExamplePayload } from "../examplePayloads";
+import { pollChangesTriggerInputs } from "../inputs";
 import type {
   PollingChangesObject,
   PollingRecordChange,
@@ -25,13 +20,8 @@ export const pollChangesTrigger = pollingTrigger({
     description:
       "Retrieves existing and ongoing records for a specified Intercom resource type. Load history once, check for changes on a schedule, or both.",
   },
-  inputs: {
-    connection: connectionInput,
-    resourceType: pollResourceType,
-    showNewRecords,
-    showUpdatedRecords,
-    lookBackDate,
-  },
+  examplePayload: pollChangesTriggerExamplePayload,
+  inputs: pollChangesTriggerInputs,
   triggerResolverSupport: "valid",
   batchConfig: { batchSize: DEFAULT_BATCH_SIZE },
   triggerResolver: {

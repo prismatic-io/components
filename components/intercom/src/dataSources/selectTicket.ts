@@ -1,12 +1,14 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
+import { MAX_PAGE_SIZE } from "../constants";
+import { selectTicketExamplePayload } from "../examplePayloads/tickets";
 import { selectTicketInputs } from "../inputs";
-import type { Pages, Ticket } from "../interfaces";
+import type { Pages, Ticket } from "../types";
 
 export const selectTicket = dataSource({
   display: {
     label: "Select Ticket",
-    description: "A Picklist of Intercom open tickets",
+    description: "A picklist of open Intercom tickets.",
   },
   dataSourceType: "picklist",
   inputs: selectTicketInputs,
@@ -25,7 +27,7 @@ export const selectTicket = dataSource({
           value: true,
         },
         pagination: {
-          per_page: 50,
+          per_page: MAX_PAGE_SIZE,
           starting_after: startingAfter,
         },
       });
@@ -48,4 +50,5 @@ export const selectTicket = dataSource({
       result,
     };
   },
+  examplePayload: selectTicketExamplePayload,
 });

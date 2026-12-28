@@ -1,13 +1,14 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
+import { selectCompanyExamplePayload } from "../examplePayloads/companies";
 import { selectCompanyInputs } from "../inputs";
-import type { Company } from "../interfaces";
+import type { Company } from "../types";
 import { paginateRecords } from "../util";
 
 export const selectCompany = dataSource({
   display: {
     label: "Select Company",
-    description: "A Picklist of Intercom companies",
+    description: "A picklist of Intercom companies.",
   },
   dataSourceType: "picklist",
   inputs: selectCompanyInputs,
@@ -33,4 +34,5 @@ export const selectCompany = dataSource({
       result,
     };
   },
+  examplePayload: selectCompanyExamplePayload,
 });

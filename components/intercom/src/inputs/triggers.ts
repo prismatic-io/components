@@ -1,8 +1,9 @@
 import { input, util } from "@prismatic-io/spectral";
 import { pollResourceModel } from "../constants";
 import { lookBackDateClean } from "../util";
+import { connectionInput } from "./common";
 
-export const pollResourceType = input({
+const pollResourceType = input({
   label: "Resource Type",
   type: "string",
   required: true,
@@ -11,7 +12,7 @@ export const pollResourceType = input({
   clean: util.types.toString,
 });
 
-export const showNewRecords = input({
+const showNewRecords = input({
   label: "Show New Records",
   type: "boolean",
   required: true,
@@ -20,7 +21,7 @@ export const showNewRecords = input({
   clean: util.types.toBool,
 });
 
-export const showUpdatedRecords = input({
+const showUpdatedRecords = input({
   label: "Show Updated Records",
   type: "boolean",
   required: true,
@@ -29,7 +30,7 @@ export const showUpdatedRecords = input({
   clean: util.types.toBool,
 });
 
-export const lookBackDate = input({
+const lookBackDate = input({
   label: "Look-back Date",
   placeholder: "Enter look-back date (YYYY-MM-DD)",
   type: "string",
@@ -39,3 +40,11 @@ export const lookBackDate = input({
   example: "2026-01-01",
   clean: lookBackDateClean,
 });
+
+export const pollChangesTriggerInputs = {
+  connection: connectionInput,
+  resourceType: pollResourceType,
+  showNewRecords,
+  showUpdatedRecords,
+  lookBackDate,
+};

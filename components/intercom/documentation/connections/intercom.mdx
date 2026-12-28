@@ -1,18 +1,22 @@
-To connect to Intercom you will need to create a new app in their [Developer Hub](https://developers.intercom.com/).
+To connect to Intercom, create a new app in the [Developer Hub](https://developers.intercom.com/).
 
-Click "New App" and select "Public app" (you can use "Internal integration" if you do not need to connect to customer Intercom workspaces).
+Click **New App** and select **Public app** (select **Internal integration** instead when the integration does not connect to customer Intercom workspaces).
 
-To enable OAuth you need to navigate to "Authentication", click the "Edit" button, and check "Use OAuth". Click "Add redirect URL" and enter the callback URL: <OauthCallbackUrl />
+To enable OAuth, navigate to **Authentication**, click **Edit**, and check **Use OAuth**. Click **Add redirect URL** and enter the callback URL: <OauthCallbackUrl />
 
-You can also use this opportunity to reduce the selected Permissions (scopes) if desired. Once complete, click "Save".
+Optionally, reduce the selected **Permissions** (scopes). Once complete, click **Save**.
 
-Next, collect the **Client ID** and **Client secret** from the "Basic information" page.
+Next, collect the **Client ID** and **Client secret** from the **Basic information** page.
 
-You are now ready to create the OAuth 2.0 connection to Intercom:
+Create the OAuth 2.0 connection to Intercom:
 
 - Enter the **Client ID** and **Client secret** values into the same named fields.
+- Optionally, enter an **API Version** such as `2.15` to send that version with every request. Leave it blank to use the version selected for the app under **API Version** in the Developer Hub. Refer to the [Intercom API changelog](https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/api-changelog) for the available versions and what changed in each.
+- Select the **Region** where the Intercom workspace is hosted. Leave it as **United States** unless the workspace is hosted in Europe or Australia. Refer to the [Intercom API reference](https://developers.intercom.com/docs/references/rest-api/api.intercom.io) for the regional servers.
 
-Save your integration and you should now be able to authenticate to Intercom.
+The authorization page is served from Intercom's United States host. According to Intercom's [OAuth guide](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth), a user who signs in with Google on a host that does not match the workspace's region cannot complete authorization. For a workspace hosted in Europe or Australia, sign in with an email and password, or use the Access Token connection.
+
+Save the integration to authenticate to Intercom.
 
 #### App Review
 

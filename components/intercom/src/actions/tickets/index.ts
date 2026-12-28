@@ -1,9 +1,9 @@
-import { createTicket } from "./create";
-import { getTicket } from "./get";
-import ticketTypes from "./types";
+import { createTicket } from "./createTicket";
+import { getTicket } from "./getTicket";
+import { listTicketTypes } from "./listTicketTypes";
 
 export default {
   createTicket,
   getTicket,
-  ...ticketTypes,
+  listTicketTypes,
 };

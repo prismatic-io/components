@@ -1,123 +1,129 @@
-export const CREATE_CONTACT_EXAMPLE_PAYLOAD = {
-  type: "contact",
-  id: "5ba682d23d7cf92bef87bfd4",
-  workspace_id: "ecahpwf5",
-  external_id: "25",
-  role: "user",
-  email: "wash@serenity.io",
-  phone: "+1123456789",
-  name: "Hoban Washburn",
-  avatar: "https://example.org/128Wash.jpg",
-  owner_id: 127,
-  social_profiles: {
-    type: "list",
-    data: [
-      {
-        type: "social_profile",
-        name: "Twitter",
-        url: "http://twitter.com/th1sland",
-      },
-    ],
-  },
-  unsubscribed_from_emails: false,
-  created_at: 1571672154,
-  updated_at: 1571672158,
-  signed_up_at: 1571069751,
-  last_seen_at: 1571069751,
-  last_replied_at: 1571672158,
-  last_contacted_at: 1571672158,
-  last_email_opened_at: 1571673478,
-  last_email_clicked_at: 1571676789,
-  language_override: null,
-  browser: "chrome",
-  browser_version: "77.0.3865.90",
-  browser_language: "en",
-  os: "OS X 10.14.6",
-  location: {
-    type: "location",
-    country: "Ireland",
-    region: "Dublin",
-    city: "Dublin",
-  },
-  android_app_name: null,
-  android_app_version: null,
-  android_device: null,
-  android_os_version: null,
-  android_sdk_version: null,
-  android_last_seen_at: null,
-  ios_app_name: null,
-  ios_app_version: null,
-  ios_device: null,
-  ios_os_version: null,
-  ios_sdk_version: null,
-  ios_last_seen_at: null,
-  custom_attributes: {
-    paid_subscriber: true,
-    monthly_spend: 155.5,
-    team_mates: 1,
-  },
-  tags: {
-    type: "list",
-    data: [
-      {
-        type: "tag",
-        id: "2",
-        url: "/tags/2",
-      },
-      {
-        type: "tag",
-        id: "4",
-        url: "/tags/4",
-      },
-      {
-        type: "tag",
-        id: "5",
-        url: "/tags/5",
-      },
-    ],
-    url: "/contacts/5ba682d23d7cf92bef87bfd4/tags",
-  },
-  notes: {
-    type: "list",
-    data: [
-      {
-        type: "note",
-        id: "20114858",
-        url: "/notes/20114858",
-      },
-    ],
-    url: "/contacts/5ba682d23d7cf92bef87bfd4/notes",
-  },
-  companies: {
-    type: "list",
-    data: [
-      {
-        type: "company",
-        id: "5ba686093d7cf93552a3dc99",
-        url: "/companies/5ba686093d7cf93552a3dc99",
-      },
-      {
-        type: "company",
-        id: "5cee64a03d7cf90c51b36f19",
-        url: "/companies/5cee64a03d7cf90c51b36f19",
-      },
-      {
-        type: "company",
-        id: "5d7668883d7cf944dbc5c791",
-        url: "/companies/5d7668883d7cf944dbc5c791",
-      },
-    ],
-    url: "/contacts/5ba682d23d7cf92bef87bfd4/companies",
+import type { Contact, Pages } from "../types";
+
+export const createContactExamplePayload = {
+  data: {
+    type: "contact",
+    id: "5ba682d23d7cf92bef87bfd4",
+    workspace_id: "ecahpwf5",
+    external_id: "25",
+    role: "user",
+    email: "wash@serenity.io",
+    phone: "+1123456789",
+    name: "Hoban Washburn",
+    avatar: "https://example.org/128Wash.jpg",
+    owner_id: 127,
+    social_profiles: {
+      type: "list",
+      data: [
+        {
+          type: "social_profile",
+          name: "Twitter",
+          url: "http://twitter.com/th1sland",
+        },
+      ],
+    },
+    unsubscribed_from_emails: false,
+    created_at: 1571672154,
+    updated_at: 1571672158,
+    signed_up_at: 1571069751,
+    last_seen_at: 1571069751,
+    last_replied_at: 1571672158,
+    last_contacted_at: 1571672158,
+    last_email_opened_at: 1571673478,
+    last_email_clicked_at: 1571676789,
+    language_override: null,
+    browser: "chrome",
+    browser_version: "77.0.3865.90",
+    browser_language: "en",
+    os: "OS X 10.14.6",
+    location: {
+      type: "location",
+      country: "Ireland",
+      region: "Dublin",
+      city: "Dublin",
+    },
+    android_app_name: null,
+    android_app_version: null,
+    android_device: null,
+    android_os_version: null,
+    android_sdk_version: null,
+    android_last_seen_at: null,
+    ios_app_name: null,
+    ios_app_version: null,
+    ios_device: null,
+    ios_os_version: null,
+    ios_sdk_version: null,
+    ios_last_seen_at: null,
+    custom_attributes: {
+      paid_subscriber: true,
+      monthly_spend: 155.5,
+      team_mates: 1,
+    },
+    tags: {
+      type: "list",
+      data: [
+        {
+          type: "tag",
+          id: "2",
+          url: "/tags/2",
+        },
+        {
+          type: "tag",
+          id: "4",
+          url: "/tags/4",
+        },
+        {
+          type: "tag",
+          id: "5",
+          url: "/tags/5",
+        },
+      ],
+      url: "/contacts/5ba682d23d7cf92bef87bfd4/tags",
+    },
+    notes: {
+      type: "list",
+      data: [
+        {
+          type: "note",
+          id: "20114858",
+          url: "/notes/20114858",
+        },
+      ],
+      url: "/contacts/5ba682d23d7cf92bef87bfd4/notes",
+    },
+    companies: {
+      type: "list",
+      data: [
+        {
+          type: "company",
+          id: "5ba686093d7cf93552a3dc99",
+          url: "/companies/5ba686093d7cf93552a3dc99",
+        },
+        {
+          type: "company",
+          id: "5cee64a03d7cf90c51b36f19",
+          url: "/companies/5cee64a03d7cf90c51b36f19",
+        },
+        {
+          type: "company",
+          id: "5d7668883d7cf944dbc5c791",
+          url: "/companies/5d7668883d7cf944dbc5c791",
+        },
+      ],
+      url: "/contacts/5ba682d23d7cf92bef87bfd4/companies",
+    },
   },
 };
 
-export const GET_CONTACT_EXAMPLE_PAYLOAD = {
+export const updateContactExamplePayload = createContactExamplePayload;
+
+export const getContactExamplePayload = {
   data: {
     type: "contact",
     id: "667d60a98a68186f43bafdb9",
     workspace_id: "this_is_an_id252_that_should_be_at_least_",
     external_id: "70",
-    role: "user",
+    role: "user" as const,
     email: "joe@bloggs.com",
     phone: null,
     name: "Joe Bloggs",
@@ -208,7 +214,7 @@ export const GET_CONTACT_EXAMPLE_PAYLOAD = {
   },
 };
 
-export const ATTACH_COMPANY_TO_CONTACT_EXAMPLE_PAYLOAD = {
+export const attachCompanyExamplePayload = {
   data: {
     type: "company",
     company_id: "1",
@@ -234,7 +240,7 @@ export const ATTACH_COMPANY_TO_CONTACT_EXAMPLE_PAYLOAD = {
   },
 };
 
-export const DETACH_COMPANY_FROM_CONTACT_EXAMPLE_PAYLOAD = {
+export const detachCompanyExamplePayload = {
   data: {
     type: "company",
     company_id: "1",
@@ -260,20 +266,93 @@ export const DETACH_COMPANY_FROM_CONTACT_EXAMPLE_PAYLOAD = {
   },
 };
 
-export const ARCHIVE_CONTACT_EXAMPLE_PAYLOAD = {
+export const archiveContactExamplePayload = {
   data: {
     id: "5ba682d23d7cf92bef87bfd4",
-    object: "contact",
+    external_id: "70",
+    type: "contact",
     archived: true,
   },
 };
 
-export const DELETE_CONTACT_EXAMPLE_PAYLOAD = {
+export const unarchiveContactExamplePayload = {
   data: {
-    data: {
-      id: "5ba682d23d7cf92bef87bfd4",
-      object: "contact",
-      deleted: true,
+    id: "5ba682d23d7cf92bef87bfd4",
+    external_id: "70",
+    type: "contact",
+    archived: false,
+  },
+};
+
+export const deleteContactExamplePayload = {
+  data: {
+    id: "5ba682d23d7cf92bef87bfd4",
+    external_id: "70",
+    type: "contact",
+    deleted: true,
+  },
+};
+
+export const listContactsExamplePayload: {
+  data: { data: Contact[]; pages: Pages };
+} = {
+  data: {
+    data: [getContactExamplePayload.data],
+    pages: {
+      type: "pages",
+      page: 1,
+      per_page: 10,
+      next: null,
+      total_pages: 1,
     },
   },
+};
+
+export const searchContactsExamplePayload = {
+  data: {
+    type: "list",
+    data: [getContactExamplePayload.data],
+    total_count: 1,
+    pages: {
+      type: "pages",
+      page: 1,
+      per_page: 50,
+      total_pages: 1,
+    },
+  },
+};
+
+export const attachTagExamplePayload = {
+  data: {
+    type: "tag",
+    id: "94",
+    name: "Manual tag",
+    applied_at: 1663597223,
+    applied_by: {
+      type: "admin",
+      id: "456",
+    },
+  },
+};
+
+export const detachTagExamplePayload = {
+  data: {
+    type: "tag",
+    id: "97",
+    name: "Manual tag",
+    applied_at: 1663597223,
+    applied_by: {
+      type: "admin",
+      id: "456",
+    },
+  },
+};
+
+export const selectContactExamplePayload = {
+  result: [
+    {
+      label: "Joe Bloggs",
+      key: "667d60a98a68186f43bafdb9",
+    },
+  ],
 };

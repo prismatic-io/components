@@ -1,6 +1,6 @@
 import companies from "./companies";
 import contacts from "./contacts";
-import { rawRequest } from "./rawRequest";
+import misc from "./misc";
 import tags from "./tags";
 import tickets from "./tickets";
 
@@ -9,5 +9,5 @@ export default {
   ...companies,
   ...tags,
   ...tickets,
-  rawRequest,
+  ...misc,
 };

@@ -1,12 +1,13 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
+import { selectTicketTypeExamplePayload } from "../examplePayloads/tickets";
 import { selectTicketTypeInputs } from "../inputs";
-import type { TicketType } from "../interfaces";
+import type { TicketType } from "../types";
 
 export const selectTicketType = dataSource({
   display: {
     label: "Select Ticket Type",
-    description: "A Picklist of Intercom ticket types",
+    description: "A picklist of Intercom ticket types.",
   },
   dataSourceType: "picklist",
   inputs: selectTicketTypeInputs,
@@ -29,4 +30,5 @@ export const selectTicketType = dataSource({
       result,
     };
   },
+  examplePayload: selectTicketTypeExamplePayload,
 });

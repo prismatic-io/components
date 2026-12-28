@@ -1,13 +1,14 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
 import { createClient } from "../client";
+import { selectContactExamplePayload } from "../examplePayloads/contacts";
 import { selectContactInputs } from "../inputs";
-import type { Contact } from "../interfaces";
+import type { Contact } from "../types";
 import { paginateRecords } from "../util";
 
 export const selectContact = dataSource({
   display: {
     label: "Select Contact",
-    description: "A Picklist of Intercom contacts",
+    description: "A picklist of Intercom contacts.",
   },
   dataSourceType: "picklist",
   inputs: selectContactInputs,
@@ -24,7 +25,7 @@ export const selectContact = dataSource({
 
     const result = contacts.map(({ id, name, email }): Element => {
       return {
-        label: name || email,
+        label: name || email || id,
         key: id,
       };
     });
@@ -33,4 +34,5 @@ export const selectContact = dataSource({
       result,
     };
   },
+  examplePayload: selectContactExamplePayload,
 });

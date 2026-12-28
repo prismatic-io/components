@@ -4,8 +4,27 @@ import {
   type HttpClient,
 } from "@prismatic-io/spectral/http";
 import { accessTokenAuth, intercomConnection } from "./connections";
+import {
+  API_VERSION_HEADER,
+  DEFAULT_REGION,
+  REGION_BASE_URLS,
+} from "./constants";
 
-export const baseUrl = "https://api.intercom.io/";
+export const getBaseUrl = (connection: Connection): string => {
+  const region =
+    util.types.toString(connection.fields.region).trim().toLowerCase() ||
+    DEFAULT_REGION;
+  const baseUrl = REGION_BASE_URLS[region];
+
+  if (!baseUrl) {
+    throw new ConnectionError(
+      connection,
+      `Unsupported region "${region}". Expected one of: ${Object.keys(REGION_BASE_URLS).join(", ")}.`,
+    );
+  }
+
+  return baseUrl;
+};
 
 export const validateConnection = (connection: Connection): void => {
   if (
@@ -42,30 +61,29 @@ export const getAccessToken = (connection: Connection): string => {
   throw new ConnectionError(connection, ERROR_MESSAGE);
 };
 
-export const getClientProps = (
+export const getRequestHeaders = (
   connection: Connection,
-): { accessToken: string; baseUrl: string } => {
-  const accessToken = getAccessToken(connection);
-
-  return {
-    accessToken,
-    baseUrl,
+): Record<string, string> => {
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${getAccessToken(connection)}`,
+    Accept: "application/json",
   };
+  const apiVersion = util.types.toString(connection.fields.apiVersion).trim();
+
+  if (apiVersion) {
+    headers[API_VERSION_HEADER] = apiVersion;
+  }
+
+  return headers;
 };
 
 export const createClient = (
   connection: Connection,
   debug: boolean,
-): HttpClient => {
-  const accessToken = getAccessToken(connection);
-
-  return createHttpClient({
-    baseUrl,
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      Accept: "application/json",
-    },
+): HttpClient =>
+  createHttpClient({
+    baseUrl: getBaseUrl(connection),
+    headers: getRequestHeaders(connection),
     responseType: "json",
     debug,
   });
-};

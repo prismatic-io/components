@@ -488,9 +488,9 @@
   },
   "intercom": {
     "name": "@prismatic-io/components-intercom",
-    "version": "0.3.2",
-    "build": "e86d0883231dcc10735b7a64de0b3dcd35d3041dd84ebf01f1bac8fb9e28450f",
-    "spectral": "^10.39.1"
+    "version": "0.4.0",
+    "build": "3c5c6968cfe8051c83142944c6aa3253e8d2e036c1c29fe1005a179fc3ce1a8a",
+    "spectral": "^10.40.0"
   },
   "jamf": {
     "name": "@prismatic-io/components-jamf",

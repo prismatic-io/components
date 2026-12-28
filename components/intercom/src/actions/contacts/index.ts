@@ -1,15 +1,15 @@
-import { archiveContact } from "./archive";
-import { attachCompany } from "./attachCompanyToContact";
-import { attachTag } from "./attachTagToContact";
-import { createContact } from "./create";
-import { deleteContact } from "./delete";
-import { detachCompany } from "./detachCompanyFromContact";
-import { detachTag } from "./detachTagFromContact";
-import { getContact } from "./get";
-import { listContacts } from "./list";
-import { searchContacts } from "./search";
-import { unarchiveContact } from "./unarchive";
-import { updateContact } from "./update";
+import { archiveContact } from "./archiveContact";
+import { attachCompany } from "./attachCompany";
+import { attachTag } from "./attachTag";
+import { createContact } from "./createContact";
+import { deleteContact } from "./deleteContact";
+import { detachCompany } from "./detachCompany";
+import { detachTag } from "./detachTag";
+import { getContact } from "./getContact";
+import { listContacts } from "./listContacts";
+import { searchContacts } from "./searchContacts";
+import { unarchiveContact } from "./unarchiveContact";
+import { updateContact } from "./updateContact";
 
 export default {
   listContacts,
