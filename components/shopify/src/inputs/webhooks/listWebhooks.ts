@@ -7,6 +7,7 @@ export const listWebhooksInputs = {
     label: "Show Only Instance Webhooks",
     comments: "When true, only webhooks that point to this instance are returned.",
     type: "boolean",
+    required: false,
     default: "true",
     clean: util.types.toBool,
   }),

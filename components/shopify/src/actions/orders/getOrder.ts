@@ -18,7 +18,7 @@ export const getOrder = action({
       context.debug.enabled,
       context.logger,
     );
-    const { data } = await client.get(`/orders/${orderId}`);
+    const { data } = await client.get(`/orders/${encodeURIComponent(orderId)}`);
     return {
       data,
     };

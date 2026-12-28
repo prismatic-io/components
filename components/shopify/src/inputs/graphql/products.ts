@@ -63,7 +63,7 @@ const descriptionHtml = input({
   clean: util.types.toString,
 });
 
-export const listProducstInputs = {
+export const listProductsInputs = {
   shopifyConnection,
   getAlldata,
   pagination,

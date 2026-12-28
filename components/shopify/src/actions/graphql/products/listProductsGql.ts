@@ -2,7 +2,7 @@ import { action, outputSchema } from "@prismatic-io/spectral";
 import { getShopifyGraphQlClient } from "../../../client";
 import { MAX_LIMIT } from "../../../constants";
 import { listProductsGqlExamplePayload } from "../../../examplePayloads";
-import { listProducstInputs as inputs } from "../../../inputsGql";
+import { listProductsInputs as inputs } from "../../../inputsGql";
 import { listProductsGqlOutputSchema } from "../../../outputSchemas";
 import type { PageInfo, Product } from "../../../types";
 import { fetchData, paginationMapper, productMapper } from "../../../util";

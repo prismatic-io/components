@@ -7,7 +7,7 @@ export interface Metafield {
   jsonValue: string;
   createdAt: string;
   updatedAt: string;
-  productId: string | undefined;
+  owner: Record<string, string> | null;
 }
 
 export interface DeletedMetafield {

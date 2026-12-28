@@ -2,7 +2,8 @@ import type { Connection, PollingContext, TriggerPayload } from "@prismatic-io/s
 import { defaultTriggerPayload } from "@prismatic-io/spectral/testing";
 import nock from "nock";
 import pollOrdersQuery from "../actions/graphql/queries/orders/PollOrders.gql";
-import { DEFAULT_SHOPIFY_GRAPHQL_API_VERSION } from "../constants";
+import { getShopifyGraphQlClient } from "../client";
+import { DEFAULT_SHOPIFY_GRAPHQL_API_VERSION, MAX_UNBATCHED_PAGES_PER_ROUND } from "../constants";
 import type { PollingCursor, PollingResource, PollingState } from "../types";
 import { runPollingCycle } from "./index";
 
@@ -24,7 +25,7 @@ interface TestOrder extends Record<string, unknown> {
 const oldOrder: TestOrder = { id: "gid://shopify/Order/1", createdAt: "2020-01-01T00:00:00.000Z" };
 const newOrder: TestOrder = { id: "gid://shopify/Order/2", createdAt: "2026-08-25T00:00:00.000Z" };
 
-const createContext = (state: PollingState) => {
+const createContext = (state: PollingState, batched = false) => {
   const setState = vi.fn();
   const context = {
     polling: { getState: () => state, setState, invokeAction: vi.fn() },
@@ -36,8 +37,10 @@ const createContext = (state: PollingState) => {
       metric: vi.fn(),
     },
     debug: { enabled: false },
+    batch: batched ? { enabled: true, batchSize: 50 } : { enabled: false },
   } as unknown as PollingContext;
-  return { context, setState };
+  const client = getShopifyGraphQlClient(connection, undefined, false, context.logger);
+  return { context, setState, client };
 };
 
 const mockPage = (page: { nodes: TestOrder[]; hasNextPage: boolean; endCursor: string | null }) => {
@@ -68,6 +71,7 @@ const run = (
     payload,
     { shopifyConnection: connection, lookBackDate },
     ordersResource,
+    createContext(state).client,
   );
 
 beforeEach(() => {
@@ -81,13 +85,14 @@ afterEach(() => {
 
 describe("runPollingCycle", () => {
   test("a first run with no look-back date issues no request and commits its starting position", async () => {
-    const { context, setState } = createContext({});
+    const { context, setState, client } = createContext({});
 
     const result = await runPollingCycle<TestOrder>(
       context,
       defaultTriggerPayload(),
       { shopifyConnection: connection, lookBackDate: "" },
       ordersResource,
+      client,
     );
 
     expect(result.polledNoChanges).toBe(true);
@@ -110,7 +115,7 @@ describe("runPollingCycle", () => {
 
   test("a non-final page keeps the committed watermark where it was", async () => {
     const priorState: PollingState = { lastPolledAt: "2026-08-24T00:00:00.000Z" };
-    const { context, setState } = createContext(priorState);
+    const { context, setState, client } = createContext(priorState, true);
     mockPage({ nodes: [newOrder], hasNextPage: true, endCursor: "CURSOR-1" });
 
     const result = await runPollingCycle<TestOrder>(
@@ -118,6 +123,7 @@ describe("runPollingCycle", () => {
       defaultTriggerPayload(),
       { shopifyConnection: connection, lookBackDate: "" },
       ordersResource,
+      client,
     );
 
     const written = setState.mock.calls[0][0] as PollingState;
@@ -131,7 +137,7 @@ describe("runPollingCycle", () => {
 
   test("the final page commits the window end and drops the cursor", async () => {
     const priorState: PollingState = { lastPolledAt: "2026-08-24T00:00:00.000Z" };
-    const { context, setState } = createContext(priorState);
+    const { context, setState, client } = createContext(priorState);
     mockPage({ nodes: [newOrder], hasNextPage: false, endCursor: "CURSOR-2" });
 
     const result = await runPollingCycle<TestOrder>(
@@ -139,6 +145,7 @@ describe("runPollingCycle", () => {
       defaultTriggerPayload(),
       { shopifyConnection: connection, lookBackDate: "" },
       ordersResource,
+      client,
     );
 
     const written = setState.mock.calls[0][0] as PollingState;
@@ -148,7 +155,7 @@ describe("runPollingCycle", () => {
   });
 
   test("the first drain persists a usable lower bound even before any watermark is committed", async () => {
-    const { context, setState } = createContext({});
+    const { context, setState, client } = createContext({}, true);
     mockPage({ nodes: [oldOrder], hasNextPage: true, endCursor: "CURSOR-A" });
 
     await runPollingCycle<TestOrder>(
@@ -156,6 +163,7 @@ describe("runPollingCycle", () => {
       defaultTriggerPayload(),
       { shopifyConnection: connection, lookBackDate: "2026-01-01T00:00:00.000Z" },
       ordersResource,
+      client,
     );
 
     const written = setState.mock.calls[0][0] as PollingState;
@@ -170,7 +178,7 @@ describe("runPollingCycle", () => {
       after: "CURSOR-9",
       isBackfill: false,
     };
-    const { context } = createContext({
+    const { context, client } = createContext({
       lastPolledAt: "2026-08-19T00:00:00.000Z",
       cursor: storedCursor,
     });
@@ -181,6 +189,7 @@ describe("runPollingCycle", () => {
       defaultTriggerPayload(),
       { shopifyConnection: connection, lookBackDate: "" },
       ordersResource,
+      client,
     );
 
     expect(sent.variables?.cursor).toBe("CURSOR-9");
@@ -217,7 +226,7 @@ describe("runPollingCycle", () => {
 
   test("classification anchors on the window start, not on the page", async () => {
     const priorState: PollingState = { lastPolledAt: "2026-08-24T00:00:00.000Z" };
-    const { context } = createContext(priorState);
+    const { context, client } = createContext(priorState);
     mockPage({ nodes: [oldOrder, newOrder], hasNextPage: false, endCursor: "C3" });
 
     const result = await runPollingCycle<TestOrder>(
@@ -225,8 +234,116 @@ describe("runPollingCycle", () => {
       defaultTriggerPayload(),
       { shopifyConnection: connection, lookBackDate: "" },
       ordersResource,
+      client,
     );
 
     expect(result.payload.body.data).toEqual({ created: [newOrder], updated: [oldOrder] });
+  });
+
+  test("an unbatched round keeps reading pages until the window is drained", async () => {
+    const { context, setState, client } = createContext({
+      lastPolledAt: "2026-08-24T00:00:00.000Z",
+    });
+    mockPage({ nodes: [oldOrder], hasNextPage: true, endCursor: "CURSOR-1" });
+    const second = mockPage({ nodes: [newOrder], hasNextPage: false, endCursor: "CURSOR-2" });
+
+    const result = await runPollingCycle<TestOrder>(
+      context,
+      defaultTriggerPayload(),
+      { shopifyConnection: connection, lookBackDate: "" },
+      ordersResource,
+      client,
+    );
+
+    expect(second.variables?.cursor).toBe("CURSOR-1");
+    expect(result.payload.body.data).toEqual({ created: [newOrder], updated: [oldOrder] });
+    const written = setState.mock.calls[0][0] as PollingState;
+    expect(written.cursor).toBeUndefined();
+    expect((result.payload as { paginationState?: PollingCursor }).paginationState).toBeUndefined();
+  });
+
+  test("an unbatched round stops at the page cap and keeps the cursor for the next run", async () => {
+    const { context, setState, client } = createContext({
+      lastPolledAt: "2026-08-24T00:00:00.000Z",
+    });
+    for (let page = 1; page <= MAX_UNBATCHED_PAGES_PER_ROUND; page++) {
+      mockPage({ nodes: [newOrder], hasNextPage: true, endCursor: `CURSOR-${page}` });
+    }
+
+    const result = await runPollingCycle<TestOrder>(
+      context,
+      defaultTriggerPayload(),
+      { shopifyConnection: connection, lookBackDate: "" },
+      ordersResource,
+      client,
+    );
+
+    expect(nock.isDone()).toBe(true);
+    expect(result.payload.body.data).toEqual({
+      created: Array.from({ length: MAX_UNBATCHED_PAGES_PER_ROUND }, () => newOrder),
+      updated: [],
+    });
+    const written = setState.mock.calls[0][0] as PollingState;
+    expect(written.lastPolledAt).toBe("2026-08-24T00:00:00.000Z");
+    expect(written.cursor?.after).toBe(`CURSOR-${MAX_UNBATCHED_PAGES_PER_ROUND}`);
+  });
+
+  test("an unbatched round keeps the pages already read when a later page fails", async () => {
+    const { context, setState, client } = createContext({
+      lastPolledAt: "2026-08-24T00:00:00.000Z",
+    });
+    mockPage({ nodes: [newOrder], hasNextPage: true, endCursor: "CURSOR-1" });
+    nock(`https://${HOST}`).post(PATH).reply(502, { errors: "Bad Gateway" });
+
+    const result = await runPollingCycle<TestOrder>(
+      context,
+      defaultTriggerPayload(),
+      { shopifyConnection: connection, lookBackDate: "" },
+      ordersResource,
+      client,
+    );
+
+    expect(result.payload.body.data).toEqual({ created: [newOrder], updated: [] });
+    const written = setState.mock.calls[0][0] as PollingState;
+    expect(written.lastPolledAt).toBe("2026-08-24T00:00:00.000Z");
+    expect(written.cursor?.after).toBe("CURSOR-1");
+    expect((result.payload as { paginationState?: PollingCursor }).paginationState?.after).toBe(
+      "CURSOR-1",
+    );
+    expect(context.logger.warn).toHaveBeenCalledTimes(1);
+  });
+
+  test("an unbatched round fails when its first page fails and commits nothing", async () => {
+    const { context, setState, client } = createContext({
+      lastPolledAt: "2026-08-24T00:00:00.000Z",
+    });
+    nock(`https://${HOST}`).post(PATH).reply(502, { errors: "Bad Gateway" });
+
+    await expect(
+      runPollingCycle<TestOrder>(
+        context,
+        defaultTriggerPayload(),
+        { shopifyConnection: connection, lookBackDate: "" },
+        ordersResource,
+        client,
+      ),
+    ).rejects.toThrow();
+    expect(setState).not.toHaveBeenCalled();
+  });
+
+  test("a batched round reads one page even when more remain", async () => {
+    const { context, client } = createContext({ lastPolledAt: "2026-08-24T00:00:00.000Z" }, true);
+    mockPage({ nodes: [newOrder], hasNextPage: true, endCursor: "CURSOR-1" });
+
+    const result = await runPollingCycle<TestOrder>(
+      context,
+      defaultTriggerPayload(),
+      { shopifyConnection: connection, lookBackDate: "" },
+      ordersResource,
+      client,
+    );
+
+    expect(nock.isDone()).toBe(true);
+    expect(result.payload.body.data).toEqual({ created: [newOrder], updated: [] });
   });
 });

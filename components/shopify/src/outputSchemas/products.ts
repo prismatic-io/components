@@ -14,7 +14,6 @@ const restProductSchema = {
     published_at: { type: ["string", "null"] },
     template_suffix: { type: ["string", "null"] },
     status: { type: "string" as const },
-    published_scope: { type: ["string", "null"] },
     tags: { type: "string" as const },
     admin_graphql_api_id: { type: "string" as const },
     variants: { type: "array" as const, items: { type: "object" } },
@@ -66,15 +65,6 @@ export const listProductsOutputSchema = {
     pagination: {
       type: ["object", "null"],
       properties: {
-        previous: {
-          type: "object" as const,
-          properties: {
-            limit: { type: "string" as const },
-            page_info: { type: "string" as const },
-            rel: { type: "string" as const },
-            url: { type: "string" as const },
-          },
-        },
         next: {
           type: "object" as const,
           properties: {

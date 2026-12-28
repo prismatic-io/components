@@ -1,5 +1,6 @@
 import * as crypto from "node:crypto";
 import { type TriggerPayload, trigger, util } from "@prismatic-io/spectral";
+import { SHOPIFY_HMAC_HEADER } from "../constants";
 import { webhookExamplePayload } from "../examplePayloads";
 import { webhookInputs } from "../inputs";
 import { signaturesMatch } from "../util";
@@ -13,7 +14,7 @@ export const webhook = trigger({
   perform: async (context, payload: TriggerPayload, { secret_key }) => {
     if (secret_key) {
       const headers = util.types.lowerCaseHeaders(payload.headers);
-      const SHOPIFY_HMAC = headers["x-shopify-hmac-sha256"];
+      const SHOPIFY_HMAC = headers[SHOPIFY_HMAC_HEADER.toLowerCase()];
       if (SHOPIFY_HMAC) {
         const requestBody = util.types.toString(payload.rawBody.data);
         if (!context.isSimulatedTestExecution) {
@@ -30,7 +31,7 @@ export const webhook = trigger({
           response: {
             headers: {
               ...headers,
-              "X-Shopify-Hmac-SHA256": SHOPIFY_HMAC,
+              [SHOPIFY_HMAC_HEADER]: SHOPIFY_HMAC,
             },
             statusCode: 200,
             contentType: "application/json",

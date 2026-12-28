@@ -10,6 +10,5 @@ export * from "./pagination";
 export * from "./polling";
 export * from "./productImages";
 export * from "./products";
-export * from "./rest";
 export * from "./shops";
 export * from "./webhooks";

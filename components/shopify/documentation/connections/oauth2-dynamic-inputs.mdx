@@ -2,7 +2,7 @@
 If **Components** > **Shopify** > **Connections** lists a **Build Only** connection, it can be used for development, testing and proofs of concept without creating an OAuth app. It cannot be used in production or by customers, so complete the steps below before deploying.
 :::
 
-Shopify uses OAuth 2.0 for app authentication. This connection type simplifies configuration by using a single **Shop Name** input to automatically construct the authorization and token URLs.
+Shopify uses OAuth 2.0 for app authentication. This connection type simplifies configuration by using a single **Shop Name** input to automatically construct the authorization and token URLs. Use it instead of **OAuth 2.0 (Deprecated)**, which requires each URL to be entered separately.
 
 #### Prerequisites
 
@@ -18,16 +18,18 @@ Choose one of the following methods to create a Shopify app.
 
 For backend-focused apps (API utilities, webhook handlers, sync jobs), create an app directly through the Dev Dashboard without scaffolding code.
 
-1. Log in to the [Dev Dashboard](https://dev.shopify.com/dashboard), or navigate from the [Partner Dashboard](https://www.shopify.com/partners) via **App Distribution** > **Visit Dev Dashboard**.
-2. Click **Create app**.
-3. Select **Start from Dev Dashboard**, enter an app name, and click **Create**.
-4. Navigate to the **Versions** page of the created app.
-5. Under **App URL**, enter a valid URL (this is required but can be a placeholder).
+1. Log in to the [Dev Dashboard](https://dev.shopify.com/dashboard) and open **Apps**.
+2. Click **Create app**, then select **Create app manually**.
+3. Enter an **App name**.
+4. Under **App URL**, enter a valid URL (this is required but can be a placeholder).
+5. Clear **Embed app in Shopify admin**, which is selected by default.
 6. Under **Allowed redirection URL(s)**, enter:
 
    <OauthCallbackUrl />
 
-7. Click **Save**.
+7. Select **Use legacy install flow**. Shopify then grants the scopes entered in this connection's **Scopes** field. If it is left cleared, Shopify ignores that field and grants the scopes configured in the app, so enter the same scopes, separated by commas, under **Scopes** in the app.
+8. Click **Create app**.
+9. Open the app's **Versions** page and confirm that a version is marked **Active**. If none is, click **Create version**, check the values above, and click **Release**. Later changes to these settings also need a new released version.
 
 Refer to the [Dev Dashboard documentation](https://shopify.dev/docs/apps/build/dev-dashboard) for more details.
 
@@ -48,6 +50,11 @@ The Shopify CLI scaffolds a complete app project with best practices built in. T
    ```
 5. The CLI prompts for login to a developer account, creates the app in the Dev Dashboard, and establishes a connection to a dev store.
 6. Once the dev server is running, press `p` to open the preview URL and install the app on the dev store.
+7. In `shopify.app.toml`, add the following URL to `redirect_urls` under `[auth]`, and set `use_legacy_install_flow = true` under `[access_scopes]` so that Shopify grants the scopes entered in this connection:
+
+   <OauthCallbackUrl />
+
+8. Run `shopify app deploy` to release the change.
 
 Refer to [Shopify's scaffold app documentation](https://shopify.dev/docs/apps/build/scaffold-app) for detailed instructions.
 
@@ -56,16 +63,24 @@ Refer to [Shopify's scaffold app documentation](https://shopify.dev/docs/apps/bu
 Regardless of the creation method, retrieve the OAuth credentials:
 
 1. Open the app in the [Dev Dashboard](https://dev.shopify.com/dashboard).
-2. Select **App settings**.
-3. Copy the **Client ID** (labeled as **API key** in Shopify).
-4. Copy the **Client secret** (labeled as **API secret key** in Shopify).
+2. Select **Settings**.
+3. Under **Credentials**, copy the **Client ID** and the **Client secret**.
+
+#### Request Access to Customer Data
+
+Actions and triggers that read customers, orders, draft orders, or fulfillments return protected customer data, which Shopify controls separately from scopes.
+
+1. On the app's **Settings** page, find **Protected customer data** under **Access requests**.
+2. If it shows **Included by default**, no request is needed. Otherwise, click **Manage** and select the customer data and fields the integration uses, including name, address, email, and phone where needed.
+
+Refer to [Shopify's protected customer data documentation](https://shopify.dev/docs/apps/launch/protected-customer-data) for the requirements, including the review that public apps need.
 
 #### Configure the Connection
 
 Create a connection of type **OAuth 2.0** and configure the following fields:
 
-- **Client ID (API Key)**: Enter the **Client ID** copied from the Shopify app credentials (Shopify labels this as "API key").
-- **Client Secret (API Secret)**: Enter the **Client secret** copied from the Shopify app credentials (Shopify labels this as "API secret key").
+- **Client ID (API Key)**: Enter the **Client ID** copied from the Shopify app credentials.
+- **Client Secret (API Secret)**: Enter the **Client secret** copied from the Shopify app credentials.
 - **Shop Name**: Enter the myshopify.com subdomain handle (the part before `.myshopify.com` in the store URL, e.g., `example-store`). Do not paste the `.myshopify.com` suffix, `https://`, a full URL, or a custom domain. Find the handle in the Shopify admin URL bar (`https://<handle>.myshopify.com/admin`) or under **Settings > Domains**.
 - **Scopes**: Configure based on the required permissions. Default scopes include:
   ```
@@ -74,15 +89,16 @@ Create a connection of type **OAuth 2.0** and configure the following fields:
   write_draft_orders write_fulfillments write_inventory
   write_orders write_products write_locations
   ```
+  Some actions need scopes that are not in the default list. Actions that return payment terms, such as **Create Order** and the draft order actions, need `read_payment_terms`. **List Fulfillment Orders** needs the scope for each type of location that fulfills orders: `read_merchant_managed_fulfillment_orders`, `read_assigned_fulfillment_orders`, or `read_third_party_fulfillment_orders`.
+
   Refer to [Shopify's access scopes documentation](https://shopify.dev/docs/api/usage/access-scopes) for a complete list of available scopes.
 - **API Version** (optional): Specify the Shopify API version to use. Defaults to the version this component ships with, currently `2026-07`. Shopify keeps each version available for at least 12 months, so refer to [Shopify API versioning](https://shopify.dev/docs/api/usage/versioning) for the versions it currently accepts and how long each remains available.
 
 Save the integration to connect and authenticate to Shopify.
 
-
 #### App Distribution
 
-Shopify vets all apps intended for distribution to multiple merchants through a formal App Store review to ensure quality and security standards. The distribution type (custom or public) is chosen at app creation and is permanent. Understanding the difference upfront avoids having to rebuild the app later.
+Shopify vets all apps intended for distribution to multiple merchants through a formal App Store review to ensure quality and security standards. The distribution type (custom or public) is permanent once selected. For apps in a Partner organization, select it from the **Distribution** card on the app's **Overview** page. Apps created in a store's own organization do not have this card and are installed from the **Installs** card instead. Understanding the difference upfront avoids having to rebuild the app later.
 
 Shopify app distribution determines which merchants can install the app and is a permanent, non-reversible choice.
 
@@ -90,5 +106,41 @@ Shopify app distribution determines which merchants can install the app and is a
 
 **Public apps** are created through the Shopify Partners program and can be distributed to multiple merchants. Public apps must be submitted for review and listed in the [Shopify App Store](https://apps.shopify.com/) before other merchants can install them.
 
-
 For information on the App Store review process, refer to [Shopify's app distribution documentation](https://shopify.dev/docs/apps/launch/distribution).
+
+#### Shopify Security Deadlines
+
+Shopify enforces these requirements on the app, not on the connection, so an integration that works today can stop when a date passes. Check each app before the date that applies to it.
+
+| Date | Applies to | Requirement | If it is not met |
+|------|------------|-------------|------------------|
+| November 20, 2026 | Public apps, and custom apps created after this date | IP allowlist | New installs are blocked. For custom apps, this covers stores outside the organization that owns the app |
+| January 1, 2027 | All custom apps installed outside the organization that owns them | IP allowlist | No custom app from that organization can be installed on an outside store |
+| January 1, 2027 | Public apps | Expiring access tokens | The app is removed from the Shopify App Store and new installs are blocked |
+| January 15, 2027 | Public apps | IP allowlist | API access is revoked and the app is uninstalled from every store |
+| April 1, 2027 | Public apps | [Expiring access tokens](https://shopify.dev/changelog/posts/migrate-to-expiring-offline-access-tokens-before-january-2027) | Existing installs stop working: Admin API requests with a non-expiring token fail with a `403` |
+
+Custom apps created on or after December 1, 2026 must also use expiring access tokens. Refer to [Shopify's security deadlines](https://shopify.dev/docs/apps/build/security#upcoming-security-deadlines) for the current list, which also covers apps that add scripts or theme extensions to a storefront.
+
+To see whether a custom app is installed outside its organization, open the app in the Dev Dashboard, select **Installs**, and compare the stores listed with the organization's own stores under **Stores**.
+
+**Check and add an IP allowlist**
+
+1. Open the app in the [Dev Dashboard](https://dev.shopify.com/dashboard), select **Settings**, and find the **IP allowlist** card. If it shows an assigned policy, open it and confirm that it is set to **Enforced**, not **Not enforced**. If it shows **Create policy**, the app has no allowlist.
+2. Click **Create policy**. Under **Network access**, select **Allow some external requests**.
+3. Click **Add rule**, select **IP addresses or CIDR ranges**, and enter the outbound IP addresses of every region where the integration runs. The platform's documentation lists them by region. Include the addresses of any other system that uses the same app.
+4. Under **Assigned apps**, confirm that the app is listed, or add it with **Add apps**. Click **Test policy** and review the last 30 days of requests. If a request from the integration would be blocked, add its address and test again.
+5. At the top of the page, change **Not enforced** to **Enforced** and save. The change can take up to 30 minutes to apply.
+6. Run a flow that uses the connection, then open the app's **Logs** and confirm that there are no `403` responses. A `403` after this change usually means an address is missing from the policy.
+
+Refer to [Shopify's IP allowlist documentation](https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist) for more details.
+
+**Check and replace non-expiring access tokens**
+
+This connection requests expiring tokens, but a connection authorized before July 15, 2026, or with an older version of this component, can still hold a non-expiring one.
+
+1. Open the app's **Logs** in the Dev Dashboard. Set **Type** to **GraphQL request** and **Token type** to **Offline, non-expiring**. Repeat with **Type** set to **REST request**. A search covers up to seven days, so check the last 30 days in parts.
+2. If any requests appear, update the integration to the latest version of this component and reconnect the connection for each store listed. For an **OAuth 2.0 (Deprecated)** connection, first confirm that its **Token URL** ends in `?expiring=1`.
+3. Run a flow, then check the logs again. No new requests with a non-expiring token should appear.
+
+Refer to [Shopify's guide to expiring access tokens](https://shopify.dev/docs/apps/build/authentication-authorization/migrate-to-expiring-offline-access-tokens) for more details.

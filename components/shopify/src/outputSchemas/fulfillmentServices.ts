@@ -10,7 +10,6 @@ const fulfillmentServiceSchema = {
     callbackUrl: { type: ["string", "null"] },
     trackingSupport: { type: "boolean" as const },
     inventoryManagement: { type: "boolean" as const },
-    permitsSkuSharing: { type: "boolean" as const },
   },
 };
 

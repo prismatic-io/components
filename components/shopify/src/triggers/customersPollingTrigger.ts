@@ -1,5 +1,6 @@
 import { pollingTrigger } from "@prismatic-io/spectral";
 import pollCustomersQuery from "../actions/graphql/queries/customers/PollCustomers.gql";
+import { getShopifyGraphQlClient } from "../client";
 import { customersPollingTriggerExamplePayload } from "../examplePayloads";
 import { customersPollingTriggerInputs } from "../inputs";
 import type {
@@ -30,5 +31,16 @@ export const customersPollingTrigger = pollingTrigger({
       (payload.paginationState as PollingCursor | undefined) ?? null,
   },
   perform: async (context, payload, params) =>
-    runPollingCycle<Customer>(context, payload, params, customersResource),
+    runPollingCycle<Customer>(
+      context,
+      payload,
+      params,
+      customersResource,
+      getShopifyGraphQlClient(
+        params.shopifyConnection,
+        undefined,
+        context.debug.enabled,
+        context.logger,
+      ),
+    ),
 });

@@ -1,5 +1,5 @@
 import { action, outputSchema, util } from "@prismatic-io/spectral";
-import { createCustomerExamplePayload } from "../../examplePayloads";
+import { createCustomerGqlExamplePayload } from "../../examplePayloads";
 import { createCustomerInputs } from "../../inputs";
 import { createCustomerOutputSchema } from "../../outputSchemas";
 import type { RestAddress } from "../../types";
@@ -26,7 +26,7 @@ export const createCustomer = action({
       metafields: additionalFields.metafields,
       tags: cleanValueListInput(tags),
       taxExempt: util.types.toBool(additionalFields.taxExempt),
-      addressListGql: (cleanArrayCodeInput(addressList, "AddressList") as RestAddress[]).map(
+      addressListGql: (cleanArrayCodeInput(addressList, "Address List") as RestAddress[]).map(
         addressMapper,
       ),
       additionalFields: {},
@@ -35,6 +35,6 @@ export const createCustomer = action({
   },
   inputs: createCustomerInputs,
   outputSchema: outputSchema({ type: "actionOutput", schema: createCustomerOutputSchema }),
-  examplePerform: async (): Promise<{ data: unknown }> => createCustomerExamplePayload,
-  examplePayload: createCustomerExamplePayload,
+  examplePerform: async () => createCustomerGqlExamplePayload.restMap,
+  examplePayload: createCustomerGqlExamplePayload.restMap,
 });

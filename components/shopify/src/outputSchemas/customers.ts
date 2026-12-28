@@ -235,7 +235,3 @@ export const updateCustomerGqlOutputSchema = {
     customer: gqlCustomerSchema,
   },
 };
-
-export const getCustomerGqlOutputSchema = getCustomerOutputSchema;
-
-export const listCustomersGqlOutputSchema = listCustomersOutputSchema;

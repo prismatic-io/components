@@ -21,13 +21,17 @@ export const listFulfillmentsGql = action({
       context.debug.enabled,
       context.logger,
     );
-    const data: { order: { fulfillments: Fulfillment[] } } = await client.request(
+    const data: { order: { fulfillments: Fulfillment[] } | null } = await client.request(
       listFulfillmentsQuery,
       {
         orderId,
         first: MAX_FULFILLMENTS_PER_ORDER,
       },
     );
+
+    if (!data.order) {
+      throw new Error(`Order ${orderId} not found.`);
+    }
 
     return {
       data: {

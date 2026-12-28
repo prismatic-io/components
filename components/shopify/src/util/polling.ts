@@ -5,8 +5,7 @@ import {
   util,
 } from "@prismatic-io/spectral";
 import type { GraphQLClient } from "graphql-request";
-import { getShopifyGraphQlClient } from "../client";
-import { LOOK_BACK_DATE_PATTERN, POLLING_LIMIT } from "../constants";
+import { LOOK_BACK_DATE_PATTERN, MAX_UNBATCHED_PAGES_PER_ROUND, POLLING_LIMIT } from "../constants";
 import type { customersPollingTriggerInputs } from "../inputs";
 import type {
   PageInfo,
@@ -111,6 +110,7 @@ export const runPollingCycle = async <T extends { createdAt: string }>(
   payload: TriggerPayload,
   params: ActionInputParameters<typeof customersPollingTriggerInputs>,
   resource: PollingResource,
+  client: GraphQLClient,
 ): Promise<PollingCycleResult> => {
   const now = new Date().toISOString();
   const state = (context.polling.getState() ?? {}) as PollingState;
@@ -128,24 +128,30 @@ export const runPollingCycle = async <T extends { createdAt: string }>(
     }`,
   );
 
-  const windowIsEmpty = cursor.windowStart >= cursor.windowEnd;
-  const page = windowIsEmpty
-    ? { records: [] as T[], hasNextPage: false, endCursor: undefined }
-    : await fetchPollingPage<T>(
-        getShopifyGraphQlClient(
-          params.shopifyConnection,
-          undefined,
-          context.debug.enabled,
-          context.logger,
-        ),
-        resource,
-        cursor,
+  const maxPages = context.batch?.enabled === true ? 1 : MAX_UNBATCHED_PAGES_PER_ROUND;
+  const records: T[] = [];
+  let after = cursor.after;
+  let hasNextPage = cursor.windowStart < cursor.windowEnd;
+  for (let pagesRead = 0; hasNextPage && pagesRead < maxPages; pagesRead++) {
+    let page: PollingPage<T>;
+    try {
+      page = await fetchPollingPage<T>(client, resource, { ...cursor, after });
+    } catch (error) {
+      if (pagesRead === 0) {
+        throw error;
+      }
+      context.logger.warn(
+        `Polling stopped after ${pagesRead} page(s) because the next page failed; the next run resumes from there.`,
       );
+      break;
+    }
+    records.push(...page.records);
+    after = page.endCursor;
+    hasNextPage = page.hasNextPage;
+  }
 
-  const isFinalPage = !page.hasNextPage;
-  const nextCursor: PollingCursor | undefined = isFinalPage
-    ? undefined
-    : { ...cursor, after: page.endCursor };
+  const isFinalPage = !hasNextPage;
+  const nextCursor: PollingCursor | undefined = isFinalPage ? undefined : { ...cursor, after };
 
   context.polling.setState(
     isFinalPage
@@ -157,8 +163,8 @@ export const runPollingCycle = async <T extends { createdAt: string }>(
     payload: {
       ...payload,
       paginationState: nextCursor,
-      body: { data: categorizeByChangeType(page.records, cursor.windowStart) },
+      body: { data: categorizeByChangeType(records, cursor.windowStart) },
     },
-    polledNoChanges: page.records.length === 0 && !nextCursor && !payload.paginationState,
+    polledNoChanges: records.length === 0 && !nextCursor && !payload.paginationState,
   };
 };

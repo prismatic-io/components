@@ -1,5 +1,20 @@
 ## Changelog
 
+### 2026-12-28
+
+Fixed several actions that failed against the Shopify API, and updated the polling triggers to read more records per recurrence without batching:
+
+- Fixed **Connect Inventory Item to Location** failing with "The @idempotent directive is required"
+- Fixed **Create Fulfillment Service**, **Get Fulfillment Service**, **List Fulfillment Services** and **Update Fulfillment Service** failing with "Field 'permitsSkuSharing' doesn't exist"; their output no longer includes `permitsSkuSharing`, which Shopify removed
+- Fixed **Count Draft Orders** failing with "Field 'draftOrderCount' doesn't exist"
+- Fixed list actions that returned no records when **Limit** was left blank; they now return a page of 50 records
+- Fixed **Get Customer**, **Get Fulfillment Order** and **List Fulfillments** failing with "Cannot read properties of null" when the customer, fulfillment order or order does not exist; they now fail with a not found error
+- Updated the **New and Updated Customers**, **New and Updated Orders** and **New and Updated Products** triggers to read up to 20 pages of 50 records per recurrence when batching is off, so an unbatched run can carry up to 1,000 records; if a later page fails, the records already read are kept and the rest are read on the next recurrence
+- Updated **Get Order (Deprecated)** to URL-encode the **Order ID** before sending it to Shopify
+- Updated the output schemas of **Get Shop Configuration**, **Get Product**, **List Products** and several other actions to match the fields those actions return
+- Updated two action labels: **Connect Inventory Item To Location** is now **Connect Inventory Item to Location**, and **List Inventory Levels At Location** is now **List Inventory Levels at Location**
+- Added guidance to the **OAuth 2.0** connection documentation on Shopify's 2026 and 2027 security deadlines, covering how to add an IP allowlist and replace non-expiring access tokens, and on requesting access to protected customer data
+
 ### 2026-12-18
 
 Updated the documentation and updated input descriptions and examples

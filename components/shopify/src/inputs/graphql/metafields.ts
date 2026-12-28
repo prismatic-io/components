@@ -8,7 +8,8 @@ const resource = input({
   required: true,
   example: "gid://shopify/Product/20995642",
   placeholder: "Enter resource ID",
-  comments: "The unique identifier for the resource.",
+  comments:
+    "The global ID of the resource whose metafields are listed, such as a product, customer, or order.",
   clean: util.types.toString,
 });
 
@@ -39,7 +40,8 @@ const ownerId = input({
   required: true,
   example: "gid://shopify/Product/20995642",
   placeholder: "Enter owner ID",
-  comments: "The unique ID of the owner of the metafield.",
+  comments:
+    "The global ID of the resource that owns the metafield, such as a product, customer, or order.",
   clean: util.types.toString,
 });
 

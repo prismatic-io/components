@@ -32,7 +32,8 @@ const sku = input({
 const tracked = input({
   ...optionalBoolean,
   label: "Tracked",
-  comments: "Whether the inventory item is tracked.",
+  comments:
+    "When true, Shopify tracks inventory quantities for the item. Leave blank to keep the current setting.",
 });
 
 export const listInventoryItemsInputs = {
@@ -43,8 +44,8 @@ export const listInventoryItemsInputs = {
 };
 
 export const getInventoryItemsInputs = {
-  itemId,
   shopifyConnection,
+  itemId,
 };
 
 export const updateInventoryItemsInputs = {

@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-shopify",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -40,18 +40,16 @@
   },
   "dependencies": {
     "graphql": "^16.7.1",
-    "graphql-request": "^6.1.0",
-    "parse-link-header": "^2.0.0"
+    "graphql-request": "^6.1.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
+    "@prismatic-io/spectral": "^10.40.0",
     "@rollup/plugin-graphql": "3.0.0",
     "@types/node": "^26",
-    "@types/parse-link-header": "^2.0.3",
     "nock": "^14.0.17",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
-    "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.3"
+    "vitest": "4.1.9"
   }
 }

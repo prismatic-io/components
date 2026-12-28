@@ -13,15 +13,22 @@ Shopify stopped allowing new admin-created custom apps on **January 1, 2026**; e
 
 #### Setup Steps
 
-To copy the admin API access token from an existing custom app:
+To get the admin API access token from an existing custom app:
 
 1. Log in to the Shopify admin dashboard.
-2. Navigate to **Apps** > **Develop apps**.
+2. Navigate to **Settings** > **Apps** and click **Develop apps**.
 3. Click the name of the app.
-4. Navigate to the **API credentials** tab.
-5. Copy the **Admin API access token**.
+4. If the page shows an **Install app** button, the app is not installed yet. Set its scopes and install it:
+   1. Click **Manage scopes** to open the app in the Dev Dashboard, then click **Create version**.
+   2. Under **Scopes**, enter the scopes the integration needs, separated by commas, and click **Release**. Refer to [Shopify's access scopes documentation](https://shopify.dev/docs/api/usage/access-scopes) for the available scopes.
+   3. Return to the app in the Shopify admin and click **Install app**. The button is unavailable until the app has scopes.
+5. Under **Admin API access token**, click **Reveal token once** and copy the token. If the app's page has tabs, this is on the **API credentials** tab.
 
-The token is shown only once, when it is generated, so it may no longer be retrievable. Shopify does not support rotating the token in place: generating a new one means uninstalling and reinstalling the app from the Shopify admin, which keeps the app itself intact but disrupts its requests and webhooks until the new token is entered here.
+The token can be revealed only once, so it may no longer be retrievable. Shopify does not support rotating the token in place: generating a new one means uninstalling and reinstalling the app from the Shopify admin, which keeps the app itself intact but disrupts its requests and webhooks until the new token is entered here.
+
+Shopify pauses API access for an app after 180 days without activity. To restore it, open the app in the [Dev Dashboard](https://dev.shopify.com/dashboard) and click **Reactivate API access**. The existing token then works again.
+
+Shopify's 2026 and 2027 deadlines for IP allowlists and expiring access tokens do not apply to admin-created custom apps. An IP allowlist is still recommended, because this token does not expire. Refer to [Shopify's IP allowlist documentation](https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist) to add one.
 
 The token will have a format similar to `shpat_00000000000000000000000000000000`.
 

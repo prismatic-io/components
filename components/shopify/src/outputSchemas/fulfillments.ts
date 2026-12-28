@@ -125,7 +125,7 @@ const restFulfillmentOrderSchema = {
     supported_actions: { type: "array" as const, items: { type: "string" as const } },
     destination: { type: ["object", "null"] },
     line_items: { type: "array" as const, items: { type: "object" } },
-    international_duties: { type: ["object", "null"] },
+    international_duties: { type: ["string", "null"] },
     fulfill_at: { type: ["string", "null"] },
     fulfill_by: { type: ["string", "null"] },
     fulfillment_holds: { type: "array" as const, items: { type: "object" } },

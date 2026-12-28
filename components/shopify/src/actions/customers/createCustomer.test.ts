@@ -83,4 +83,20 @@ describe("Create Customer request", () => {
     expect(scope.isDone()).toBe(true);
     expect(sent.input).not.toHaveProperty("metafields");
   });
+
+  test("does not send Verified Email, Values or Currency Format", async () => {
+    const { sent, scope } = captureInput();
+
+    await invoke(createCustomer, {
+      ...baseInputs,
+      verifiedEmail: true,
+      fieldValues: { loyalty: "gold" },
+      additionalFields: { currency: "USD" } as never,
+    } as never);
+
+    expect(scope.isDone()).toBe(true);
+    expect(sent.input).not.toHaveProperty("verifiedEmail");
+    expect(sent.input).not.toHaveProperty("currency");
+    expect(sent.input).not.toHaveProperty("loyalty");
+  });
 });

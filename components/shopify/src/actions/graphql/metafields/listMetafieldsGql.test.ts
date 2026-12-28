@@ -85,4 +85,36 @@ describe("listMetafieldsGql", () => {
     expect(data.metafields.map((m) => m.id)).toEqual(["gid://shopify/Metafield/8"]);
     expect(nock.isDone()).toBe(true);
   });
+
+  test("sends the resource and the default page size when Fetch All and Pagination are left blank", async () => {
+    const sent: { variables?: Record<string, unknown> } = {};
+    const scope = nock(BASE)
+      .post(PATH, (body: { variables?: Record<string, unknown> }) => {
+        sent.variables = body.variables;
+        return true;
+      })
+      .reply(200, page([1], false, null));
+
+    await invoke(listMetafieldsGql, {
+      shopifyConnection,
+      resource: RESOURCE,
+      getAlldata: false,
+    } as never);
+
+    expect(scope.isDone()).toBe(true);
+    expect(sent.variables).toEqual({ resource: RESOURCE, first: 50 });
+  });
+
+  test("fails when Shopify answers with an HTTP error", async () => {
+    nock(BASE).post(PATH).reply(500, { errors: "Internal Server Error" });
+
+    await expect(
+      invoke(listMetafieldsGql, {
+        shopifyConnection,
+        resource: RESOURCE,
+        getAlldata: false,
+        pagination: { limit: 1, endCursor: "" },
+      }),
+    ).rejects.toThrow();
+  });
 });

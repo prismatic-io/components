@@ -19,7 +19,9 @@ export const GRAPHQL_EXAMPLE = `{
 
 export const MAX_LIMIT = 250;
 export const DEFAULT_REST_PAGE_LIMIT = 50;
+export const DEFAULT_GRAPHQL_PAGE_LIMIT = 50;
 export const MAX_FULFILLMENTS_PER_ORDER = 10000;
+export const MAX_UNBATCHED_PAGES_PER_ROUND = 20;
 export const POLLING_LIMIT = 50;
 
 export const LOOK_BACK_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -372,12 +374,6 @@ export const LIST_FULFILLMENT_ORDERS_DATASOURCE_REFERENCE = "listFulfillmentOrde
 export const LIST_FULFILLMENTS_DATASOURCE_REFERENCE = "listFulfillments";
 
 export const LIST_CUSTOMERS_DATASOURCE_REFERENCE = "listCustomers";
-
-export const LIST_VARIANTS_DATASOURCE_REFERENCE = "listVariants";
-
-export const LIST_PRODUCT_IMAGES_DATASOURCE_REFERENCE = "listProductImages";
-
-export const LIST_INVENTORY_ITEMS_DATASOURCE_REFERENCE = "listInventoryItems";
 
 export const LIST_DRAFT_ORDERS_DATASOURCE_REFERENCE = "listDraftOrders";
 

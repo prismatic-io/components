@@ -6,10 +6,10 @@ The trigger operates by:
 1. Running on the configured schedule (e.g., every 5 minutes)
 2. Querying the [Shopify GraphQL API](https://shopify.dev/docs/api/admin-graphql/latest) for orders whose `updated_at` falls inside the window this round covers, sorted by `updated_at` so the filter and the sort key match
 3. Categorizing orders as "created" or "updated" by comparing their `createdAt` timestamp against the start of that window, which stays frozen for the whole window so one order is classified the same way on every page
-4. Reading a single page per round and remembering where that page ended, rather than holding an entire window in memory at once
+4. Reading a bounded number of pages per round and remembering where the last page ended, rather than holding an entire window in memory at once
 5. Advancing its committed position only once a window is fully drained, so an interrupted drain resumes instead of skipping what it had not reported yet
 
-If more orders changed than one page holds, the trigger continues from where the page ended instead of dropping the rest. With batching enabled it drains the remaining pages inside the same recurrence; without batching it continues on each following scheduled recurrence.
+If more orders changed than one page holds, the trigger continues from where the page ended instead of dropping the rest. With batching enabled it drains the remaining pages inside the same recurrence; without batching each scheduled recurrence reads up to 20 pages of 50 records and continues on the following one.
 
 **The first recurrence**
 

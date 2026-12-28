@@ -16,7 +16,7 @@ interface CollectionProductFeaturedMedia {
 
 interface CollectionProduct {
   descriptionHtml: string | null;
-  category: string | null;
+  category: { fullName: string; id: string; name: string } | null;
   createdAt: string | null;
   description: string | null;
   featuredMedia: CollectionProductFeaturedMedia | null;

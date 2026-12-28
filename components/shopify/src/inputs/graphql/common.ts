@@ -12,6 +12,7 @@ import {
   cleanLocationId,
   cleanOptionalBooleanInput,
   cleanOrderId,
+  cleanPageLimit,
   cleanProductId,
   cleanStringInput,
   cleanValueListInput,
@@ -47,10 +48,11 @@ export const limit = input({
   label: "Limit",
   type: "string",
   required: false,
-  comments: "The maximum number of results to return per page. Maximum: 250.",
+  comments:
+    "The maximum number of results to return per page. Defaults to 50 when left blank. Maximum: 250.",
   example: "20",
   placeholder: "Enter limit",
-  clean: util.types.toNumber,
+  clean: cleanPageLimit,
 });
 
 export const endCursor = input({
@@ -72,7 +74,8 @@ export const pagination = structuredObjectInput({
   inputs: {
     limit: {
       ...limit,
-      comments: "The maximum number of results to return per page. Maximum: 250.",
+      comments:
+        "The maximum number of results to return per page. Defaults to 50 when left blank. Maximum: 250.",
     },
     endCursor,
   },

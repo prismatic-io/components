@@ -1,5 +1,4 @@
 export * from "./collections";
-export * from "./collects";
 export * from "./currencies";
 export * from "./customers";
 export * from "./draftOrders";

@@ -63,7 +63,7 @@ interface Customer {
   updatedAt: string | null;
   firstName: string | null;
   lastName: string | null;
-  numberOfOrders: number | null;
+  numberOfOrders: string | null;
   state: string | null;
   amountSpent: {
     amount: string | null;
@@ -264,7 +264,7 @@ interface RestDraftOrderCustomer {
   updated_at: string | null;
   first_name: string | null;
   last_name: string | null;
-  orders_count: number | null;
+  orders_count: string | null;
   state: string | null;
   total_spent: string | null;
   last_order_id: string | null;

@@ -1,6 +1,6 @@
 import { action, outputSchema, util } from "@prismatic-io/spectral";
 import { DEFAULT_REST_PAGE_LIMIT } from "../../constants";
-import { listProductsExamplePayload } from "../../examplePayloads";
+import { listProductsGqlExamplePayload } from "../../examplePayloads";
 import { listProductsInputs } from "../../inputs";
 import { listProductsOutputSchema } from "../../outputSchemas";
 import { listProductsGql } from "../graphql/products/listProductsGql";
@@ -29,6 +29,6 @@ export const listProducts = action({
   },
   inputs: listProductsInputs,
   outputSchema: outputSchema({ type: "actionOutput", schema: listProductsOutputSchema }),
-  examplePerform: async (): Promise<{ data: unknown }> => listProductsExamplePayload,
-  examplePayload: listProductsExamplePayload,
+  examplePerform: async () => listProductsGqlExamplePayload.restMap,
+  examplePayload: listProductsGqlExamplePayload.restMap,
 });

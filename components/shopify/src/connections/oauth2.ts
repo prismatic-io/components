@@ -16,7 +16,8 @@ export const shopifyConnection = oauth2Connection({
       type: "string",
       required: true,
       shown: true,
-      comments: "The OAuth 2.0 Authorization URL for Shopify.",
+      comments:
+        "The OAuth 2.0 Authorization URL for Shopify. Replace `YOUR-SHOPIFY-DOMAIN` with the store handle (the part before `.myshopify.com`).",
       default: "https://YOUR-SHOPIFY-DOMAIN.myshopify.com/admin/oauth/authorize",
     },
     tokenUrl: {
@@ -25,16 +26,19 @@ export const shopifyConnection = oauth2Connection({
       type: "string",
       required: true,
       shown: true,
+      comments:
+        "The OAuth 2.0 Token URL for Shopify. Replace `YOUR-SHOPIFY-DOMAIN` with the store handle (the part before `.myshopify.com`).",
       default: "https://YOUR-SHOPIFY-DOMAIN.myshopify.com/admin/oauth/access_token?expiring=1",
-      comments: "The OAuth 2.0 Token URL for Shopify.",
     },
     scopes: {
       label: "Scopes",
       placeholder: "Enter space-separated scopes",
-      example: "read_customers read_draft_orders read_fulfillments read_orders",
       type: "string",
       required: false,
       shown: true,
+      comments:
+        "Space-separated list of OAuth permission scopes. See [Shopify access scopes](https://shopify.dev/docs/api/usage/access-scopes) for all available scopes.",
+      example: "read_customers read_draft_orders read_fulfillments read_orders",
       default: [
         "read_customers",
         "read_draft_orders",
@@ -51,8 +55,6 @@ export const shopifyConnection = oauth2Connection({
         "write_products",
         "write_locations",
       ].join(" "),
-      comments:
-        "Space-separated list of OAuth permission scopes. See [Shopify access scopes](https://shopify.dev/docs/api/usage/access-scopes) for all available scopes.",
     },
     clientId: {
       label: "Client ID (API Key)",
@@ -76,22 +78,22 @@ export const shopifyConnection = oauth2Connection({
       label: "Host",
       placeholder: "Enter Shopify domain",
       type: "string",
-      default: "YOUR-SHOPIFY-DOMAIN.myshopify.com",
-      example: "my-store.myshopify.com",
-      comments: "The domain of the Shopify store without https:// (e.g., my-store.myshopify.com).",
       required: true,
       shown: true,
+      comments: "The domain of the Shopify store without https:// (e.g., my-store.myshopify.com).",
+      example: "my-store.myshopify.com",
+      default: "YOUR-SHOPIFY-DOMAIN.myshopify.com",
     },
     apiVersion: {
       label: "API Version",
       placeholder: "Enter API Version",
       type: "string",
-      default: DEFAULT_SHOPIFY_GRAPHQL_API_VERSION,
-      example: DEFAULT_SHOPIFY_GRAPHQL_API_VERSION,
-      comments:
-        "Shopify API version to use. See [Shopify API versioning](https://shopify.dev/docs/api/usage/versioning) for available versions.",
       required: false,
       shown: true,
+      comments:
+        "Shopify API version to use. See [Shopify API versioning](https://shopify.dev/docs/api/usage/versioning) for available versions.",
+      example: DEFAULT_SHOPIFY_GRAPHQL_API_VERSION,
+      default: DEFAULT_SHOPIFY_GRAPHQL_API_VERSION,
     },
   },
 });

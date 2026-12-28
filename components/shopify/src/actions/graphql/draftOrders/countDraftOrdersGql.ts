@@ -22,11 +22,11 @@ export const countDraftOrdersGql = action({
     );
 
     const data: {
-      draftOrderCount: Count;
+      draftOrdersCount: Count;
     } = await client.request(countDraftOrdersQuery);
 
     return {
-      data: data.draftOrderCount,
+      data: data.draftOrdersCount,
     };
   },
   inputs,

@@ -64,7 +64,7 @@ const getApiVersion = (
 export const getShopifyClient = (
   shopifyConnection: Connection,
   apiVersion?: string,
-  debug?: boolean,
+  debug = false,
   logger?: ActionLogger,
 ): HttpClient => {
   const shopifyHostname = getConnectionHostname(shopifyConnection);
@@ -86,7 +86,7 @@ export const getShopifyClient = (
 export const getShopifyGraphQlClient = (
   shopifyConnection: Connection,
   apiVersion: string | undefined,
-  debug: boolean,
+  debug = false,
   logger: ActionLogger,
 ): GraphQLClient => {
   const shopifyHostname = getConnectionHostname(shopifyConnection);

@@ -20,9 +20,13 @@ export const getCustomerGql = action({
       context.logger,
     );
 
-    const data: { customer: Customer } = await client.request(getCustomerQuery, {
+    const data: { customer: Customer | null } = await client.request(getCustomerQuery, {
       id: customerIdGql,
     });
+
+    if (!data.customer) {
+      throw new Error(`Customer ${customerIdGql} not found.`);
+    }
 
     return {
       data: {

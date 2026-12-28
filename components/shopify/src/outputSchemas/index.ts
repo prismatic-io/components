@@ -12,9 +12,7 @@ export {
   createAccountActivationURLGqlOutputSchema,
   createCustomerOutputSchema,
   deleteCustomerGqlOutputSchema,
-  getCustomerGqlOutputSchema,
   getCustomerOutputSchema,
-  listCustomersGqlOutputSchema,
   listCustomersOutputSchema,
   updateCustomerGqlOutputSchema,
 } from "./customers";

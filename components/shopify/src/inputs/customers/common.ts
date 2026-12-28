@@ -1,16 +1,6 @@
 import { input, util } from "@prismatic-io/spectral";
 import { cleanArrayCodeInput, cleanCodeInput, cleanStringInput } from "../../util";
 
-export const customerIdGql = input({
-  label: "Customer",
-  type: "string",
-  required: true,
-  example: "gid://shopify/Customer/5940139491234",
-  comments: "The unique ID of the customer.",
-  placeholder: "Enter customer ID",
-  clean: util.types.toString,
-});
-
 export const firstName = input({
   label: "First Name",
   type: "string",
@@ -20,17 +10,6 @@ export const firstName = input({
   comments:
     "The customer's given name, shown on the customer record and in customer notifications.",
   clean: util.types.toString,
-});
-
-export const updateFirstName = input({
-  label: "First Name",
-  type: "string",
-  required: false,
-  example: "John",
-  placeholder: "Enter first name",
-  comments:
-    "The customer's given name, shown on the customer record and in customer notifications.",
-  clean: cleanStringInput,
 });
 
 export const lastName = input({
@@ -44,17 +23,6 @@ export const lastName = input({
   clean: util.types.toString,
 });
 
-export const updateLastName = input({
-  label: "Last Name",
-  type: "string",
-  required: false,
-  example: "Doe",
-  placeholder: "Enter last name",
-  comments:
-    "The customer's family name, shown on the customer record and in customer notifications.",
-  clean: cleanStringInput,
-});
-
 export const email = input({
   label: "Email",
   type: "string",
@@ -63,16 +31,6 @@ export const email = input({
   placeholder: "Enter email address",
   comments: "The email address of the customer.",
   clean: util.types.toString,
-});
-
-export const updateEmail = input({
-  label: "Email",
-  type: "string",
-  required: false,
-  example: "john.doe@example.com",
-  placeholder: "Enter email address",
-  comments: "The email address of the customer.",
-  clean: cleanStringInput,
 });
 
 export const phone = input({
@@ -92,56 +50,6 @@ export const verifiedEmail = input({
   default: "false",
   comments: "When true, emails will be sent to the customer.",
   clean: util.types.toBool,
-});
-
-export const address = input({
-  label: "Address 1",
-  type: "string",
-  required: false,
-  example: "123 Main St",
-  placeholder: "Enter street address",
-  comments: "The street address.",
-  clean: cleanStringInput,
-});
-
-export const city = input({
-  label: "City",
-  type: "string",
-  required: false,
-  example: "San Jose",
-  placeholder: "Enter city",
-  comments: "The city for the customer's mailing address.",
-  clean: cleanStringInput,
-});
-
-export const province = input({
-  label: "Province",
-  type: "string",
-  required: false,
-  example: "California",
-  placeholder: "Enter province or state",
-  comments: "The province or state name.",
-  clean: cleanStringInput,
-});
-
-export const zip = input({
-  label: "Zipcode",
-  type: "string",
-  required: false,
-  example: "45260",
-  placeholder: "Enter zipcode",
-  comments: "The postal or zip code used for shipping rate calculation and tax determination.",
-  clean: cleanStringInput,
-});
-
-export const country = input({
-  label: "Country",
-  type: "string",
-  required: false,
-  example: "United States",
-  placeholder: "Enter country",
-  comments: "The full country name for the customer's address (e.g. United States, Canada).",
-  clean: cleanStringInput,
 });
 
 export const notes = input({

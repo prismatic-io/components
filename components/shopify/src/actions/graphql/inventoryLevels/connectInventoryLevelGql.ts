@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { getShopifyGraphQlClient } from "../../../client";
 import { connectInventoryLevelGqlExamplePayload as examplePayload } from "../../../examplePayloads";
@@ -7,7 +8,7 @@ import connectInventoryLevelQuery from "../queries/inventoryLevels/ConnectInvent
 
 export const connectInventoryLevelGql = action({
   display: {
-    label: "Connect Inventory Item To Location",
+    label: "Connect Inventory Item to Location",
     description: "Connects an existing inventory item to a location.",
   },
   performSafety: "notAllowed",
@@ -23,6 +24,7 @@ export const connectInventoryLevelGql = action({
       {
         locationId,
         inventoryItemId: itemId,
+        idempotencyKey: randomUUID(),
       },
     );
 

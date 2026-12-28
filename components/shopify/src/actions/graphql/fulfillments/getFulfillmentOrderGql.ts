@@ -23,12 +23,17 @@ export const getFulfillmentOrderGql = action({
       context.logger,
     );
 
-    const data: { fulfillmentOrder: FulfillmentOrder } = await client.request(
+    const data: { fulfillmentOrder: FulfillmentOrder | null } = await client.request(
       getFulfillmentOrderQuery,
       {
         id: fulfillmentOrderId,
       },
     );
+
+    if (!data.fulfillmentOrder) {
+      throw new Error(`Fulfillment order ${fulfillmentOrderId} not found.`);
+    }
+
     return {
       data: {
         data: {

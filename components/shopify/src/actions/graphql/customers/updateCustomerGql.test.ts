@@ -1,6 +1,7 @@
 import { createConnection, invoke } from "@prismatic-io/spectral/testing";
 import nock from "nock";
 import { adminApiAccessToken } from "../../../connections";
+import { updateCustomerGqlExamplePayload } from "../../../examplePayloads";
 import { updateCustomerInputs } from "../../../inputsGql";
 import { updateCustomerGql } from "./updateCustomerGql";
 
@@ -61,6 +62,79 @@ describe("Update Customer request", () => {
 
     expect(scope.isDone()).toBe(true);
     expect(sent.input).not.toHaveProperty("tags");
+  });
+
+  test("sends only the customer ID when every optional field is blank", async () => {
+    const { sent, scope } = captureInput();
+
+    await invoke(updateCustomerGql, { ...blankInputs, tags: undefined });
+
+    expect(scope.isDone()).toBe(true);
+    expect(sent.input).toEqual({ id: CUSTOMER_ID });
+  });
+
+  test("sends every field and returns the customerUpdate payload", async () => {
+    const sent: { input?: Record<string, unknown> } = {};
+    const scope = nock(BASE)
+      .post(PATH, (body: { variables?: { input?: Record<string, unknown> } }) => {
+        sent.input = body.variables?.input;
+        return true;
+      })
+      .reply(200, { data: { customerUpdate: updateCustomerGqlExamplePayload.data } });
+
+    const { result } = await invoke(updateCustomerGql, {
+      ...blankInputs,
+      contactInfo: {
+        firstName: "Jane",
+        lastName: "Doe",
+        email: "jane.doe@example.com",
+        phone: "+16135550135",
+      },
+      addressListGql: [{ address1: "1 Main St", city: "Ottawa" }],
+      notes: "VIP",
+      taxExempt: true,
+      metafields: [
+        { namespace: "custom", key: "tier", value: "gold", type: "single_line_text_field" },
+      ],
+      tags: ["vip"],
+      additionalFields: { acceptsMarketing: true },
+    });
+
+    expect(scope.isDone()).toBe(true);
+    expect(sent.input).toEqual({
+      id: CUSTOMER_ID,
+      firstName: "Jane",
+      lastName: "Doe",
+      email: "jane.doe@example.com",
+      phone: "+16135550135",
+      addresses: [{ address1: "1 Main St", city: "Ottawa" }],
+      note: "VIP",
+      taxExempt: true,
+      metafields: [
+        { namespace: "custom", key: "tier", value: "gold", type: "single_line_text_field" },
+      ],
+      tags: ["vip"],
+      acceptsMarketing: true,
+    });
+    expect(result.data).toEqual(updateCustomerGqlExamplePayload.data);
+  });
+
+  test("fails with the message of each user error", async () => {
+    const scope = nock(BASE)
+      .post(PATH)
+      .reply(200, {
+        data: {
+          customerUpdate: {
+            customer: null,
+            userErrors: [{ field: ["email"], message: "Email has already been taken" }],
+          },
+        },
+      });
+
+    await expect(invoke(updateCustomerGql, { ...blankInputs, tags: undefined })).rejects.toThrow(
+      "Email has already been taken",
+    );
+    expect(scope.isDone()).toBe(true);
   });
 
   test("sends every tag when Tags has values", async () => {

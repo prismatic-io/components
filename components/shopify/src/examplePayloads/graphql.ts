@@ -1,5 +1,6 @@
 import type { TriggerPayload } from "@prismatic-io/spectral";
 import { defaultTriggerPayload } from "@prismatic-io/spectral/testing";
+import type { Metafield, RestDraftOrder } from "../types";
 
 const pageInfo = {
   hasNextPage: false,
@@ -416,7 +417,7 @@ const exampleDraftOrder = {
   },
 };
 
-const exampleDraftOrderMapRest = {
+const exampleDraftOrderMapRest: RestDraftOrder = {
   id: 1234567890,
   note: null,
   email: "example@example.com",
@@ -466,25 +467,37 @@ const exampleDraftOrderMapRest = {
   ],
   shipping_address: {
     first_name: "John",
-    last_name: "Doe",
     address1: "123 Example St",
-    address2: null,
-    city: "Example City",
-    province: "Example Province",
-    country: "Example Country",
-    zip: "12345",
     phone: "123-456-7890",
+    city: "Example City",
+    zip: "12345",
+    province: "California",
+    country: "United States",
+    last_name: "Doe",
+    address2: "Apt 101",
+    company: "Example Corp",
+    latitude: null,
+    longitude: null,
+    name: "John Doe",
+    country_code: "US",
+    province_code: "CA",
   },
   billing_address: {
-    first_name: "Jane",
-    last_name: "Smith",
-    address1: "456 Example Ave",
-    address2: null,
+    first_name: "John",
+    address1: "123 Example St",
+    phone: "123-456-7890",
     city: "Example City",
-    province: "Example Province",
-    country: "Example Country",
-    zip: "67890",
-    phone: "987-654-3210",
+    zip: "12345",
+    province: "California",
+    country: "United States",
+    last_name: "Doe",
+    address2: "Apt 101",
+    company: "Example Corp",
+    latitude: null,
+    longitude: null,
+    name: "John Doe",
+    country_code: "US",
+    province_code: "CA",
   },
   invoice_url: "https://example-store.myshopify.com/invoices/exampleInvoiceId",
   applied_discount: null,
@@ -512,11 +525,47 @@ const exampleDraftOrderMapRest = {
   total_tax: "0.78",
   payment_terms: null,
   customer: {
-    id: 1122334455,
-    email: "customer@example.com",
-    first_name: "Alice",
-    last_name: "Johnson",
-    phone: "111-222-3333",
+    id: 1234567890123,
+    email: "example@example.com",
+    created_at: "2022-01-01T10:00:00Z",
+    updated_at: "2024-12-31T07:30:33Z",
+    first_name: "John",
+    last_name: "Doe",
+    orders_count: "5",
+    state: "ENABLED",
+    total_spent: "500.00",
+    last_order_id: "gid://shopify/Order/8765432109876",
+    note: null,
+    verified_email: true,
+    multipass_identifier: null,
+    tax_exempt: false,
+    tags: "",
+    last_order_name: "#5678",
+    phone: "123-456-7890",
+    tax_exemptions: [],
+    email_marketing_consent: {
+      state: "SUBSCRIBED",
+      consent_updated_at: null,
+    },
+    sms_marketing_consent: null,
+    admin_graphql_api_id: "gid://shopify/Customer/1234567890123",
+    default_address: {
+      id: 9876543210987,
+      first_name: "John",
+      last_name: "Doe",
+      company: "Example Corp",
+      address1: "123 Example St",
+      address2: "Apt 101",
+      city: "Example City",
+      province: "California",
+      country: "United States",
+      zip: "12345",
+      phone: "123-456-7890",
+      name: "John Doe",
+      province_code: "CA",
+      country_code: "US",
+      country_name: "United States",
+    },
   },
   admin_graphql_api_id: "gid://shopify/DraftOrder/1234567890",
 };
@@ -995,7 +1044,6 @@ const exampleFulfillmentService = {
   callbackUrl: "https://example.com/",
   trackingSupport: false,
   inventoryManagement: false,
-  permitsSkuSharing: false,
 };
 
 export const createFulfillmentServiceGqlExamplePayload = {
@@ -1172,6 +1220,7 @@ const exampleOrder = {
     id: "gid://shopify/App/9876543210987",
   },
   clientIp: "0.0.0.0",
+  customAttributes: [],
   customerAcceptsMarketing: false,
   cancelReason: null,
   cancelledAt: null,
@@ -1595,6 +1644,7 @@ const exampleProductMapRest = {
       weight_unit: "POUNDS",
       inventory_item_id: 11223344556677,
       inventory_quantity: 100,
+      image_url: null,
       admin_graphql_api_id: "gid://shopify/ProductVariant/9876543210987",
     },
   ],
@@ -1619,6 +1669,7 @@ const exampleProductMapRest = {
       width: null,
       height: null,
       src: null,
+      variant_ids: [],
     },
   ],
   image: {
@@ -1631,6 +1682,7 @@ const exampleProductMapRest = {
     width: null,
     height: null,
     src: null,
+    variant_ids: [],
   },
 };
 
@@ -2042,13 +2094,9 @@ export const updateVariantGqlExamplePayload = {
     productVariants: [
       {
         id: "gid://shopify/ProductVariant/1070325177",
-        title: "Golden",
-        selectedOptions: [
-          {
-            name: "Title",
-            value: "Golden",
-          },
-        ],
+        metafields: {
+          edges: [{ node: { namespace: "custom", key: "material", value: "Cotton" } }],
+        },
       },
     ],
     userErrors: [],
@@ -2064,7 +2112,11 @@ const exampleCollection = {
     nodes: [
       {
         descriptionHtml: "<p>Example product description</p>",
-        category: "Example Category",
+        category: {
+          fullName: "Apparel & Accessories > Clothing",
+          id: "gid://shopify/TaxonomyCategory/aa-1",
+          name: "Clothing",
+        },
         createdAt: "2023-01-01T12:00:00Z",
         description: "Example product description",
         featuredMedia: {
@@ -2135,13 +2187,13 @@ export const deleteCollectionGqlExamplePayload = {
   },
 };
 
-const exampleMetafield = {
+const exampleMetafield: Metafield = {
   key: "myKey",
   value: "myValue",
   type: "single_line_text_field",
   namespace: "app--1234567",
-  productId: "gid://shopify/Product/20995642",
   description: null,
+  owner: { productId: "gid://shopify/Product/20995642" },
   jsonValue: "myValue",
   createdAt: "2025-01-28T20:52:51Z",
   updatedAt: "2025-01-28T20:52:51Z",

@@ -10,7 +10,7 @@ import listInventoryLevelsQuery from "../queries/inventoryLevels/ListInventoryLe
 
 export const listInventoryLevelsGql = action({
   display: {
-    label: "List Inventory Levels At Location",
+    label: "List Inventory Levels at Location",
     description: "Lists all inventory levels at a specified location.",
   },
   performSafety: "notAllowed",

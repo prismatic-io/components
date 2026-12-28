@@ -14,7 +14,11 @@ interface CollectionProductFeaturedMedia {
 }
 interface CollectionProduct {
   descriptionHtml: string | null;
-  category: string | null;
+  category: {
+    fullName: string;
+    id: string;
+    name: string;
+  } | null;
   createdAt: string | null;
   description: string | null;
   featuredMedia: CollectionProductFeaturedMedia | null;
@@ -54,6 +58,192 @@ interface Collection {
 }
 interface Count {
   count: number;
+}
+interface RestDraftOrderLineItemTaxLine {
+  channel_liable: boolean | null;
+  rate: number | null;
+  title: string | null;
+  price_set: {
+    shop_money: {
+      amount: string | null;
+      currency_code: string | null;
+    } | null;
+  } | null;
+  price: string | null;
+}
+interface RestDraftOrderAppliedDiscount {
+  title: string | null;
+  value: number | null;
+  value_type: string | null;
+  description: string | null;
+  amount_set: {
+    shop_money: {
+      amount: string | null;
+      currency_code: string | null;
+    } | null;
+  } | null;
+}
+interface RestDraftOrderLineItem {
+  id: number | null;
+  variant_id: number | null;
+  product_id: number | null;
+  title: string | null;
+  variant_title: string | null;
+  sku: string | null;
+  vendor: string | null;
+  quantity: number | null;
+  requires_shipping: boolean | null;
+  taxable: boolean | null;
+  gift_card: boolean | null;
+  fulfillment_service: string | null;
+  tax_lines: RestDraftOrderLineItemTaxLine[];
+  applied_discount: RestDraftOrderAppliedDiscount | null;
+  name: string | null;
+  custom: boolean | null;
+  original_unit_price: string | null;
+  admin_graphql_api_id: string | null;
+}
+interface RestDraftOrderAddress {
+  first_name: string | null;
+  address1: string | null;
+  phone: string | null;
+  city: string | null;
+  zip: string | null;
+  province: string | null;
+  country: string | null;
+  last_name: string | null;
+  address2: string | null;
+  company: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  name: string | null;
+  country_code: string | null;
+  province_code: string | null;
+}
+interface RestDraftOrderShippingLine {
+  title: string | null;
+  custom: boolean | null;
+  shipping_rate_handle: string | null;
+  original_price_set: {
+    shop_money: {
+      amount: string | null;
+      currency_code: string | null;
+    } | null;
+  } | null;
+  discounted_price_set: {
+    shop_money: {
+      amount: string | null;
+      currency_code: string | null;
+    } | null;
+  } | null;
+}
+interface RestDraftOrderTaxLine {
+  rate: number | null;
+  rate_percentage: number | null;
+  source: string | null;
+  price_set: {
+    shop_money: {
+      amount: string | null;
+      currency_code: string | null;
+    } | null;
+  } | null;
+  price: string | null;
+  channel_liable: boolean | null;
+  title: string | null;
+}
+interface RestDraftOrderPaymentTerms {
+  due_in_days: number | null;
+  payment_terms_name: string | null;
+  payment_terms_type: string | null;
+  overdue: boolean | null;
+}
+interface RestDraftOrderCustomerDefaultAddress {
+  id: number | null;
+  first_name: string | null;
+  last_name: string | null;
+  company: string | null;
+  address1: string | null;
+  address2: string | null;
+  city: string | null;
+  province: string | null;
+  country: string | null;
+  zip: string | null;
+  phone: string | null;
+  name: string | null;
+  province_code: string | null;
+  country_code: string | null;
+  country_name: string | null;
+}
+interface RestDraftOrderCustomer {
+  id: number | null;
+  email: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  orders_count: string | null;
+  state: string | null;
+  total_spent: string | null;
+  last_order_id: string | null;
+  note: string | null;
+  verified_email: boolean | null;
+  multipass_identifier: string | null;
+  tax_exempt: boolean | null;
+  tags: string | never[];
+  last_order_name: string | null;
+  phone: string | null;
+  tax_exemptions: string[] | null;
+  email_marketing_consent: {
+    state: string | null;
+    consent_updated_at: string | null;
+  } | null;
+  sms_marketing_consent: {
+    state: string | null;
+    consent_updated_at: string | null;
+    consent_collected_from: string | null;
+  } | null;
+  admin_graphql_api_id: string | null;
+  default_address: RestDraftOrderCustomerDefaultAddress | null;
+}
+interface RestDraftOrder {
+  id: number | null;
+  note: string | null;
+  email: string | null;
+  taxes_included: boolean | null;
+  currency: string | null;
+  invoice_sent_at: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  tax_exempt: boolean | null;
+  completed_at: string | null;
+  name: string | null;
+  status: string | null;
+  line_items: RestDraftOrderLineItem[];
+  shipping_address: RestDraftOrderAddress | null;
+  billing_address: RestDraftOrderAddress | null;
+  invoice_url: string | null;
+  applied_discount: RestDraftOrderAppliedDiscount | null;
+  order_id: number | null;
+  shipping_line: RestDraftOrderShippingLine | null;
+  tax_lines: RestDraftOrderTaxLine[];
+  tags: string | null;
+  total_price: string | null;
+  subtotal_price: string | null;
+  total_tax: string | null;
+  payment_terms: RestDraftOrderPaymentTerms | null;
+  customer: RestDraftOrderCustomer | null;
+  admin_graphql_api_id: string | null;
+}
+interface Metafield {
+  key: string;
+  value: string;
+  type: string;
+  namespace: string;
+  description: string | null;
+  jsonValue: string;
+  createdAt: string;
+  updatedAt: string;
+  owner: Record<string, string> | null;
 }
 interface DeletedMetafield {
   key: string;
@@ -126,7 +316,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -142,22 +332,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        metafields: {
-          key: string;
-          value: string;
-          type: string;
-          namespace: string;
-          productId: string;
-          description: any;
-          jsonValue: string;
-          createdAt: string;
-          updatedAt: string;
-        }[];
-        pageInfo: {
-          hasNextPage: boolean;
-          endCursor: string;
-        };
+      data: Record<"metafields", Metafield[]> & {
+        pageInfo: PageInfo;
       };
     }>;
     setMetafieldGql: import("@prismatic-io/spectral").ActionDefinition<{
@@ -218,17 +394,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
-        metafields: {
-          key: string;
-          value: string;
-          type: string;
-          namespace: string;
-          productId: string;
-          description: any;
-          jsonValue: string;
-          createdAt: string;
-          updatedAt: string;
-        }[];
+        metafields: Metafield[];
         userErrors: any[];
       };
     }>;
@@ -298,7 +464,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -495,7 +661,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -671,6 +837,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             weight_unit: string;
             inventory_item_id: number;
             inventory_quantity: number;
+            image_url: any;
             admin_graphql_api_id: string;
           }[];
           options: {
@@ -691,6 +858,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             width: any;
             height: any;
             src: any;
+            variant_ids: any[];
           }[];
           image: {
             id: number;
@@ -702,6 +870,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             width: any;
             height: any;
             src: any;
+            variant_ids: any[];
           };
         };
       };
@@ -1139,7 +1308,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -1216,7 +1385,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -1340,7 +1509,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -1361,6 +1530,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     getInventoryItemsGql: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       itemId: {
         label: string;
         type: "string";
@@ -1369,12 +1544,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
-      };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: unknown;
@@ -1415,7 +1584,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -2007,7 +2176,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             example: string;
             placeholder: string;
-            clean: (value: unknown, defaultValue?: number) => number;
+            clean: (value: unknown) => number;
           };
           endCursor: {
             label: string;
@@ -2125,6 +2294,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         comments: string;
         type: "boolean";
+        required: false;
         default: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
@@ -2143,10 +2313,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       }[];
     }>;
     listCustomers: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       getAlldata: {
         label: string;
         type: "boolean";
         required: false;
+        default: string;
         comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
@@ -2176,12 +2353,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         };
       } & {
         type: "structuredObject";
-      };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -2308,20 +2479,20 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => object;
       };
       verifiedEmail: {
+        comments: string;
         label: string;
         type: "boolean";
         required: true;
         default: string;
-        comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       fieldValues: {
+        comments: string;
         label: string;
         placeholder: string;
         type: "string";
         collection: "keyvaluelist";
         required: false;
-        comments: string;
         clean: (value: unknown) => Record<string, unknown>;
       };
       tags: {
@@ -2358,10 +2529,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             clean: (value: unknown) => string | undefined;
           };
           currency: {
+            comments: string;
             label: string;
             type: "string";
             required: false;
-            comments: string;
             placeholder: string;
             example: string;
             clean: (value: unknown, defaultValue?: string) => string;
@@ -2388,9 +2559,82 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "structuredObject";
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
+      data: {
+        customer: {
+          id: number;
+          email: string;
+          created_at: string;
+          updated_at: string;
+          first_name: string;
+          last_name: string;
+          state: string;
+          last_order_id: any;
+          note: any;
+          verified_email: boolean;
+          multipass_identifier: any;
+          tax_exempt: boolean;
+          tags: string;
+          last_order_name: any;
+          phone: string;
+          addresses: {
+            id: number;
+            customer_id: number;
+            first_name: string;
+            last_name: string;
+            company: string;
+            address1: string;
+            address2: string;
+            city: string;
+            province: string;
+            country: string;
+            zip: string;
+            phone: string;
+            name: string;
+            province_code: string;
+            country_code: string;
+            country_name: string;
+          }[];
+          tax_exemptions: any[];
+          email_marketing_consent: {
+            state: string;
+            opt_in_level: string;
+            consent_updated_at: any;
+          };
+          sms_marketing_consent: {
+            state: string;
+            opt_in_level: string;
+            consent_updated_at: any;
+            consent_collected_from: string;
+          };
+          admin_graphql_api_id: string;
+          default_address: {
+            id: number;
+            customer_id: number;
+            first_name: string;
+            last_name: string;
+            company: string;
+            address1: string;
+            address2: string;
+            city: string;
+            province: string;
+            country: string;
+            zip: string;
+            phone: string;
+            name: string;
+            province_code: string;
+            country_code: string;
+            country_name: string;
+          };
+        };
+      };
     }>;
     getCustomer: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       customerId: {
         label: string;
         type: "string";
@@ -2400,12 +2644,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
-      };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -2478,10 +2716,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     listProducts: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       getAlldata: {
         label: string;
         type: "boolean";
         required: false;
+        default: string;
         comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
@@ -2512,16 +2757,95 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       } & {
         type: "structuredObject";
       };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: {
+        pagination: {
+          next: {
+            page_info: string;
+            rel: string;
+          };
+        };
+        pageInfo: string;
+        rel: string;
+        data: {
+          products: {
+            id: number;
+            title: string;
+            body_html: string;
+            vendor: string;
+            product_type: string;
+            created_at: string;
+            handle: string;
+            updated_at: string;
+            published_at: any;
+            template_suffix: any;
+            tags: string;
+            status: string;
+            admin_graphql_api_id: string;
+            variants: {
+              id: number;
+              product_id: number;
+              title: string;
+              price: string;
+              position: number;
+              inventory_policy: string;
+              compare_at_price: any;
+              created_at: string;
+              updated_at: string;
+              taxable: boolean;
+              barcode: string;
+              requires_shipping: boolean;
+              sku: string;
+              weight: number;
+              weight_unit: string;
+              inventory_item_id: number;
+              inventory_quantity: number;
+              image_url: any;
+              admin_graphql_api_id: string;
+            }[];
+            options: {
+              id: number;
+              product_id: number;
+              name: string;
+              position: number;
+              values: string[];
+            }[];
+            images: {
+              id: number;
+              alt: string;
+              position: number;
+              product_id: number;
+              created_at: string;
+              updated_at: string;
+              admin_graphql_api_id: string;
+              width: any;
+              height: any;
+              src: any;
+              variant_ids: any[];
+            }[];
+            image: {
+              id: number;
+              alt: string;
+              product_id: number;
+              created_at: string;
+              updated_at: string;
+              admin_graphql_api_id: string;
+              width: any;
+              height: any;
+              src: any;
+              variant_ids: any[];
+            };
+          }[];
+        };
+      };
+    }>;
+    getProduct: import("@prismatic-io/spectral").ActionDefinition<{
       shopifyConnection: {
         label: string;
         type: "connection";
         required: true;
         comments: string;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
-    }>;
-    getProduct: import("@prismatic-io/spectral").ActionDefinition<{
       productId: {
         label: string;
         type: "string";
@@ -2531,12 +2855,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
-      };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -2572,6 +2890,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             weight_unit: string;
             inventory_item_id: number;
             inventory_quantity: number;
+            image_url: any;
             admin_graphql_api_id: string;
           }[];
           options: {
@@ -2592,6 +2911,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             width: any;
             height: any;
             src: any;
+            variant_ids: any[];
           }[];
           image: {
             id: number;
@@ -2603,11 +2923,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             width: any;
             height: any;
             src: any;
+            variant_ids: any[];
           };
         };
       };
     }>;
     getOrder: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       orderId: {
         label: string;
         type: "string";
@@ -2617,12 +2944,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
-      };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -2788,6 +3109,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: any;
     }>;
     listFulfillments: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       orderId: {
         label: string;
         type: "string";
@@ -2799,16 +3126,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
       getAlldata: {
+        comments: string;
         label: string;
         type: "boolean";
         required: false;
-        comments: string;
+        default: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       pagination: {
+        comments: string;
         label: string;
         required: boolean;
-        comments: string;
         inputs: {
           limit: {
             label: string;
@@ -2829,14 +3157,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             clean: (value: unknown) => string | undefined;
           };
         };
-      } & {
         type: "structuredObject";
-      };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -3107,10 +3428,17 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     listDraftOrders: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       getAlldata: {
         label: string;
         type: "boolean";
         required: false;
+        default: string;
         comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
@@ -3141,121 +3469,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       } & {
         type: "structuredObject";
       };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
         pagination: {
           next: {
-            page_info: string;
+            page_info: string | null;
             rel: string;
           };
-        };
-        pageInfo: string;
-        rel: string;
+        } | null;
+        pageInfo: string | null;
+        rel: string | null;
         data: {
-          draft_orders: {
-            id: number;
-            note: any;
-            email: string;
-            taxes_included: boolean;
-            currency: string;
-            invoice_sent_at: any;
-            created_at: string;
-            updated_at: string;
-            tax_exempt: boolean;
-            completed_at: any;
-            name: string;
-            status: string;
-            line_items: {
-              id: number;
-              variant_id: any;
-              product_id: any;
-              title: string;
-              variant_title: any;
-              sku: string;
-              vendor: string;
-              quantity: number;
-              requires_shipping: boolean;
-              taxable: boolean;
-              gift_card: boolean;
-              fulfillment_service: string;
-              tax_lines: {
-                channel_liable: any;
-                rate: number;
-                title: string;
-                price_set: {
-                  shop_money: {
-                    amount: string;
-                    currency_code: string;
-                  };
-                };
-                price: string;
-              }[];
-              applied_discount: any;
-              name: string;
-              custom: boolean;
-              original_unit_price: string;
-              admin_graphql_api_id: string;
-            }[];
-            shipping_address: {
-              first_name: string;
-              last_name: string;
-              address1: string;
-              address2: any;
-              city: string;
-              province: string;
-              country: string;
-              zip: string;
-              phone: string;
-            };
-            billing_address: {
-              first_name: string;
-              last_name: string;
-              address1: string;
-              address2: any;
-              city: string;
-              province: string;
-              country: string;
-              zip: string;
-              phone: string;
-            };
-            invoice_url: string;
-            applied_discount: any;
-            order_id: any;
-            shipping_line: any;
-            tax_lines: {
-              rate: number;
-              rate_percentage: number;
-              source: any;
-              price_set: {
-                shop_money: {
-                  amount: string;
-                  currency_code: string;
-                };
-              };
-              price: string;
-              channel_liable: any;
-              title: string;
-            }[];
-            tags: string;
-            total_price: string;
-            subtotal_price: string;
-            total_tax: string;
-            payment_terms: any;
-            customer: {
-              id: number;
-              email: string;
-              first_name: string;
-              last_name: string;
-              phone: string;
-            };
-            admin_graphql_api_id: string;
-          }[];
+          draft_orders: RestDraftOrder[];
         };
       };
     }>;
@@ -3311,6 +3536,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     listProductImages: import("@prismatic-io/spectral").ActionDefinition<{
+      shopifyConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       productId: {
         label: string;
         type: "string";
@@ -3320,12 +3551,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;
-      };
-      shopifyConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -3636,21 +3861,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       domain: {
         label: string;
         placeholder: string;
-        example: string;
         type: "string";
         required: true;
         shown: true;
         comments: string;
+        example: string;
       };
       scopes: {
         label: string;
         placeholder: string;
-        example: string;
         type: "string";
         required: false;
         shown: true;
-        default: string;
         comments: string;
+        example: string;
+        default: string;
       };
       clientId: {
         label: string;
@@ -3674,11 +3899,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         placeholder: string;
         type: "string";
-        default: string;
-        example: string;
-        comments: string;
         required: false;
         shown: true;
+        comments: string;
+        example: string;
+        default: string;
       };
     } & Partial<import("@prismatic-io/spectral").OAuth2AuthorizationCodeInputs> & {
       [key: string]: import("@prismatic-io/spectral").ConnectionInput;
@@ -3697,9 +3922,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     inputs: {
       adminApiAccessToken: {
         label: string;
+        placeholder: string;
         type: "password";
         required: true;
-        placeholder: string;
+        shown: boolean;
         comments: string;
         example: string;
       };
@@ -3707,21 +3933,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         placeholder: string;
         type: "string";
-        default: string;
-        example: string;
-        comments: string;
         required: true;
         shown: true;
+        comments: string;
+        example: string;
+        default: string;
       };
       apiVersion: {
         label: string;
         placeholder: string;
         type: "string";
-        default: string;
-        example: string;
-        comments: string;
         required: false;
         shown: true;
+        comments: string;
+        example: string;
+        default: string;
       };
     };
   }, "adminApiAccessToken"> | import("@prismatic-io/spectral").KeyedConnection<{
@@ -3747,18 +3973,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         shown: true;
-        default: string;
         comments: string;
+        default: string;
       };
       scopes: {
         label: string;
         placeholder: string;
-        example: string;
         type: "string";
         required: false;
         shown: true;
-        default: string;
         comments: string;
+        example: string;
+        default: string;
       };
       clientId: {
         label: string;
@@ -3782,21 +4008,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         placeholder: string;
         type: "string";
-        default: string;
-        example: string;
-        comments: string;
         required: true;
         shown: true;
+        comments: string;
+        example: string;
+        default: string;
       };
       apiVersion: {
         label: string;
         placeholder: string;
         type: "string";
-        default: string;
-        example: string;
-        comments: string;
         required: false;
         shown: true;
+        comments: string;
+        example: string;
+        default: string;
       };
     };
   }, "oauth2">)[];

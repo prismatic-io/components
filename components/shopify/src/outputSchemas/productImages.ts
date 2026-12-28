@@ -62,7 +62,7 @@ export const getProductImageGqlOutputSchema = {
   type: "object" as const,
   properties: {
     image: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         alt: { type: ["string", "null"] },
         id: { type: "string" as const },

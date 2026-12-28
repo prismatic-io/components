@@ -1,6 +1,7 @@
 import { action, util } from "@prismatic-io/spectral";
 import { sendRawRequest } from "@prismatic-io/spectral/http";
 import { getConnectionHostname } from "../../client";
+import { ADMIN_API_PATH, SHOPIFY_ACCESS_TOKEN_HEADER } from "../../constants";
 import { rawRequestInputs as inputs } from "../../inputs";
 
 export const rawRequest = action({
@@ -14,11 +15,11 @@ export const rawRequest = action({
   perform: async (_context, { connection, apiVersion, returnHeaders, ...httpClientInputs }) => {
     const shopifyHostname = getConnectionHostname(connection);
     const { data, headers } = await sendRawRequest(
-      `https://${shopifyHostname}/admin/api/${apiVersion}`,
+      `https://${shopifyHostname}${ADMIN_API_PATH}/${apiVersion}`,
       httpClientInputs,
       {
         "Content-type": "application/json",
-        "X-Shopify-Access-Token": util.types.toString(
+        [SHOPIFY_ACCESS_TOKEN_HEADER]: util.types.toString(
           connection.token?.access_token || connection.fields.adminApiAccessToken,
         ),
       },

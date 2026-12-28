@@ -1,9 +1,8 @@
 import { util } from "@prismatic-io/spectral";
-import type { HttpClient } from "@prismatic-io/spectral/http";
 import type { DocumentNode } from "graphql";
 import type { GraphQLClient, Variables } from "graphql-request";
-import parseLinkHeader from "parse-link-header";
-import type { ObjectNodes, PageInfo, PaginationResponse, RestPageInformation } from "../types";
+import { DEFAULT_GRAPHQL_PAGE_LIMIT } from "../constants";
+import type { ObjectNodes, PageInfo } from "../types";
 
 const getPaginatedObject = <T>(attributePath: string[], data: unknown): ObjectNodes<T> => {
   const object = attributePath.reduce<unknown>((acc, attribute) => {
@@ -24,7 +23,11 @@ export const fetchData = async <T>(
   query: DocumentNode,
   variables: Variables,
 ): Promise<Record<string, T[]> & { pageInfo: PageInfo }> => {
-  const data = await client.request(query, variables);
+  const pageVariables = {
+    ...variables,
+    first: util.types.toNumber(variables.first, DEFAULT_GRAPHQL_PAGE_LIMIT),
+  };
+  const data = await client.request(query, pageVariables);
   const object = getPaginatedObject<T>(attributePath, data);
 
   const allData = {
@@ -40,7 +43,7 @@ export const fetchData = async <T>(
   let cursor = object.pageInfo.endCursor;
   while (hasNextPage) {
     const newData = await client.request(query, {
-      ...variables,
+      ...pageVariables,
       cursor,
     });
 
@@ -54,47 +57,4 @@ export const fetchData = async <T>(
   }
 
   return allData;
-};
-
-export const computePageInformation = async (
-  client: HttpClient,
-  url: string,
-  params: Record<string, string>,
-  getAlldata = false,
-): Promise<RestPageInformation> => {
-  const toReturnData: Record<string, unknown[]> = {};
-  let toReturnHeaders: unknown;
-  let pagination: PaginationResponse;
-
-  do {
-    const { data, headers } = await client.get(url, {
-      params,
-    });
-    toReturnHeaders = headers;
-    const attributeName = Object.keys(data)[0];
-
-    if (!toReturnData[attributeName]) {
-      toReturnData[attributeName] = [];
-    }
-    toReturnData[attributeName].push(...data[attributeName]);
-    const { link } = util.types.lowerCaseHeaders(headers as Record<string, string>);
-    if (link) {
-      pagination = parseLinkHeader(link);
-      if (pagination.next?.page_info) {
-        params.page_info = pagination.next.page_info;
-      } else {
-        params.page_info = undefined;
-      }
-    } else {
-      params.page_info = undefined;
-    }
-  } while (getAlldata && params.page_info);
-
-  return {
-    data: toReturnData,
-    pagination,
-    pageInfo: pagination?.next?.page_info || null,
-    rel: pagination?.next?.page_info ? 'rel="next"' : null,
-    headers: toReturnHeaders,
-  };
 };

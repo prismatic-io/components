@@ -3,7 +3,6 @@ import {
   DEFAULT_SHOPIFY_VERSION,
   GRAPHQL_EXAMPLE,
   LIST_CUSTOMERS_DATASOURCE_REFERENCE,
-  LIST_LOCATIONS_DATASOURCE_REFERENCE,
   LIST_ORDERS_DATASOURCE_REFERENCE,
   LIST_PRODUCTS_DATASOURCE_REFERENCE,
 } from "../constants";
@@ -46,6 +45,7 @@ export const getAlldata = input({
   label: "Fetch All",
   type: "boolean",
   required: false,
+  default: "false",
   comments:
     "When true, automatically fetches all pages of results instead of a single page. The API returns up to 250 records per page, and the Limit input is ignored.",
   clean: util.types.toBool,
@@ -133,58 +133,6 @@ export const tags = input({
   placeholder: "Enter tag",
   comments: "Tags to apply to the record. Each list item is one tag.",
   clean: cleanValueListInput,
-});
-
-export const itemId = input({
-  label: "Inventory Item ID",
-  type: "string",
-  required: true,
-  comments: "The unique identifier for the inventory item.",
-  example: "r84963704502935",
-  placeholder: "Enter inventory item ID",
-  clean: util.types.toString,
-});
-
-export const locationId = input({
-  label: "Location ID",
-  type: "string",
-  required: true,
-  comments: "The ID of the location that the inventory level belongs to.",
-  example: "844681632",
-  placeholder: "Enter location ID",
-  clean: util.types.toString,
-  dataSource: LIST_LOCATIONS_DATASOURCE_REFERENCE,
-});
-
-export const sku = input({
-  label: "SKU",
-  type: "string",
-  required: false,
-  example: "97802837847",
-  placeholder: "Enter SKU",
-  comments: "The SKU (stock-keeping unit) for the variant.",
-  clean: util.types.toString,
-});
-
-export const updatePrice = input({
-  label: "Price",
-  type: "string",
-  required: false,
-  example: "19.99",
-  placeholder: "Enter price",
-  comments: "The price of the variant.",
-  clean: cleanStringInput,
-});
-
-export const updatedAtMin = input({
-  label: "Updated At Min",
-  type: "string",
-  required: false,
-  comments:
-    "Show orders last updated at or after date. ISO 8601 format like 2021-10-01 or 2021-10-01T00:00:00-04:00 for exact time.",
-  example: "2021-10-01",
-  placeholder: "Enter date (YYYY-MM-DD)",
-  clean: cleanStringInput,
 });
 
 export const secretKey = input({

@@ -1,5 +1,5 @@
 import { util } from "@prismatic-io/spectral";
-import { SHOPIFY_GID_PREFIX } from "../constants";
+import { DEFAULT_GRAPHQL_PAGE_LIMIT, SHOPIFY_GID_PREFIX } from "../constants";
 
 export const cleanStringInput = (value: unknown): string | undefined =>
   value ? util.types.toString(value) : undefined;
@@ -126,6 +126,9 @@ export const cleanProductIdForVariant = (value: unknown): string => {
   }
   return input;
 };
+
+export const cleanPageLimit = (value: unknown): number =>
+  util.types.toNumber(value, DEFAULT_GRAPHQL_PAGE_LIMIT);
 
 export const cleanNumberInput = (value: unknown): number | undefined =>
   value ? util.types.toNumber(value) : undefined;
