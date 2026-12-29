@@ -7,4 +7,5 @@ export * from "./groupedInputs";
 export * from "./pagination";
 export * from "./parents";
 export * from "./paths";
+export * from "./search";
 export * from "./subscriptions";

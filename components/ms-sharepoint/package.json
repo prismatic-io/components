@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-ms-sharepoint",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -36,18 +36,18 @@
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.3"
+    "@prismatic-io/spectral": "^10.40.0"
   },
   "dependencies": {
     "@azure/msal-node": "^3.7.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
-    "@types/node": "^26.6.6",
+    "@biomejs/biome": "2.6.5",
+    "@types/node": "^26.6.12",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.3",
+    "@prismatic-io/spectral": "^10.40.0",
     "ms-utils": "file:../../packages/ms-utils",
     "nock": "14.0.17"
   }

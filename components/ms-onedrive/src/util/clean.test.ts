@@ -35,6 +35,10 @@ describe("cleanKeyValueList", () => {
     expect(cleanKeyValueList("")).toBeUndefined();
   });
 
+  test("turns an empty list into an empty object", () => {
+    expect(cleanKeyValueList([])).toEqual({});
+  });
+
   test("turns a key-value list into an object", () => {
     expect(cleanKeyValueList([{ key: "name", value: "Report.docx" }])).toEqual({
       name: "Report.docx",

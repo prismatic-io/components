@@ -35,22 +35,23 @@ describe("listForParent", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
-  test.each([
-    403, 404,
-  ])("skips a parent Graph answers %s for, with a warning", async (status) => {
-    const result = await listForParent(
-      site,
-      { kind: "site", canSkip: true, logger },
-      async () => {
-        throw graphError(status);
-      },
-    );
+  test.each([403, 404])(
+    "skips a parent Graph answers %s for, with a warning",
+    async (status) => {
+      const result = await listForParent(
+        site,
+        { kind: "site", canSkip: true, logger },
+        async () => {
+          throw graphError(status);
+        },
+      );
 
-    expect(result).toEqual([]);
-    expect(warn).toHaveBeenCalledWith(
-      `Skipped site Intranet: Microsoft Graph answered ${status}.`,
-    );
-  });
+      expect(result).toEqual([]);
+      expect(warn).toHaveBeenCalledWith(
+        `Skipped site Intranet: Microsoft Graph answered ${status}.`,
+      );
+    },
+  );
 
   test("names the parent by its ID when it has no label", async () => {
     await listForParent(

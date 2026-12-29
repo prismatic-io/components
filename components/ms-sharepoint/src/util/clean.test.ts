@@ -126,6 +126,14 @@ describe("toKeyValueObject", () => {
       ]),
     ).toEqual({ Title: "Quarterly Report", Status: "Draft" });
   });
+
+  test("turns an empty list into an empty object", () => {
+    expect(toKeyValueObject([])).toEqual({});
+  });
+
+  test("turns a missing value into an empty object", () => {
+    expect(toKeyValueObject(undefined)).toEqual({});
+  });
 });
 
 describe("toParentRefs", () => {

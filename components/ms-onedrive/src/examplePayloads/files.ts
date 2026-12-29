@@ -326,3 +326,30 @@ export const selectFoldersFromDrivesExamplePayload = {
     },
   ],
 };
+
+export const searchFilesMicrosoftSearchExamplePayload = {
+  data: {
+    hits: [
+      {
+        hitId: "01BYE5RZ6QN3ZWBTUFOFD3GSPGOHDJD36K",
+        rank: 1,
+        summary: "Meeting notes with <c0>O'Brien</c0> about the Q4 plan.",
+        resource: {
+          "@odata.type": "#microsoft.graph.driveItem",
+          name: "O'Brien Q4 Notes.docx",
+          size: 45678,
+          webUrl:
+            "https://contoso-my.sharepoint.com/personal/john_contoso_com/Documents/O'Brien%20Q4%20Notes.docx",
+          lastModifiedDateTime: "2024-11-20T10:15:30Z",
+          parentReference: {
+            driveId:
+              "b!-RIj2DuyvEyV1T4NlOaMHk8XkS_I8MdFlUCq1BlcjgmhRfAj3-Z8RY2VpuvV_tpd",
+            driveType: "business",
+          },
+        },
+      },
+    ],
+    total: 1,
+    moreResultsAvailable: false,
+  },
+};

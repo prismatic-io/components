@@ -37,3 +37,33 @@ export const searchItemsByDriveOutputSchema = {
     required: ["driveId", "driveName", "items"],
   },
 };
+
+export const searchFilesMicrosoftSearchOutputSchema = {
+  type: "object" as const,
+  properties: {
+    hits: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          hitId: { type: "string" },
+          rank: { type: "integer" },
+          summary: { type: "string" },
+          contentSource: { type: "string" },
+          isCollapsed: { type: "boolean" },
+          resultTemplateId: { type: "string" },
+          resource: {
+            ...driveItemSchema,
+            properties: { "@odata.type": { type: "string" }, ...driveItemSchema.properties },
+            required: [],
+            additionalProperties: true,
+          },
+        },
+        required: ["hitId"],
+      },
+    },
+    total: { type: "integer" },
+    moreResultsAvailable: { type: "boolean" },
+  },
+  required: ["hits", "total", "moreResultsAvailable"],
+};

@@ -20,6 +20,17 @@ interface ParentRef {
   id: string;
   label?: string;
 }
+interface SearchHit {
+  hitId: string;
+  rank?: number;
+  summary?: string;
+  resource?: Record<string, unknown>;
+}
+interface SearchHitsContainer {
+  hits: SearchHit[];
+  total: number;
+  moreResultsAvailable: boolean;
+}
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "ms-sharepoint";
   public: true;
@@ -877,6 +888,79 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: DriveSearchResult[];
+    }>;
+    searchFilesMicrosoftSearch: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      query: {
+        example: string;
+        comments: string;
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          size: {
+            label: string;
+            type: "string";
+            required: false;
+            example: string;
+            placeholder: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          from: {
+            label: string;
+            type: "string";
+            required: false;
+            example: string;
+            placeholder: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      siteId: {
+        required: boolean;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+        label: string;
+        type: "string";
+        placeholder: string;
+        dataSource: string;
+        example: string;
+      };
+      region: {
+        label: string;
+        type: "string";
+        required: false;
+        example: string;
+        placeholder: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: SearchHitsContainer;
     }>;
     checkItemExists: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {

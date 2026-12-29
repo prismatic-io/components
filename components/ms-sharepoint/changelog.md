@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-29
+
+Added the **Search Files (Microsoft Search)** action, which searches file names and content with Microsoft Search, optionally limited to one site; connections using client credentials or a certificate must set **Region**
+
 ### 2026-12-18
 
 Updated the documentation and updated input descriptions and examples

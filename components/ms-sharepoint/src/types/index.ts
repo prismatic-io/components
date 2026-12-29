@@ -5,3 +5,4 @@ export * from "./pagination";
 export * from "./polling";
 export * from "./sites";
 export * from "./webhooks";
+export * from "./search";

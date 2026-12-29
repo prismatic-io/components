@@ -19,3 +19,7 @@ export const GRAPH_FANOUT_CONCURRENCY = 5;
 export const FOLDER_KEY_SEPARATOR = ":";
 export const SITE_SEARCH_ALL = "";
 export const SKIPPABLE_PARENT_STATUSES = [403, 404];
+
+export const SEARCH_QUERY_PATH = "/search/query";
+export const SEARCH_ENTITY_TYPE = "driveItem";
+export const SEARCH_MAX_PAGE_SIZE = 500;

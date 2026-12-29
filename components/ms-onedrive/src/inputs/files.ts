@@ -1,4 +1,5 @@
 import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
+import { SEARCH_MAX_PAGE_SIZE } from "../constants";
 import {
   cleanKeyValueList,
   toOptionalNumber,
@@ -271,4 +272,57 @@ export const uploadFileInputs = {
   },
   fileData,
   timeout,
+};
+
+const size = input({
+  label: "Size",
+  type: "string",
+  required: false,
+  example: "25",
+  placeholder: "Enter page size",
+  comments: `The number of hits to return per request, up to ${SEARCH_MAX_PAGE_SIZE}. Microsoft Search returns 25 when blank.`,
+  clean: toOptionalNumber,
+});
+
+const from = input({
+  label: "From",
+  type: "string",
+  required: false,
+  example: "0",
+  placeholder: "Enter zero-based offset",
+  comments:
+    "The zero-based offset of the first hit to return. Microsoft Search starts at 0 when blank.",
+  clean: toOptionalNumber,
+});
+
+const searchPagination = structuredObjectInput({
+  label: "Pagination",
+  required: false,
+  comments: "Page-size and offset controls for paging through results.",
+  inputs: {
+    size,
+    from,
+  },
+});
+
+const queryString = input({
+  label: "Query",
+  type: "string",
+  required: true,
+  example: "O'Brien",
+  placeholder: "Enter search query",
+  comments:
+    "The Keyword Query Language (KQL) search query. It matches file names and file content, across every drive the signed-in user can access.",
+  clean: toTrimmedString,
+});
+
+export const searchFilesMicrosoftSearchInputs = {
+  connection: oneDriveConnection,
+  queryString,
+  fetchAll: {
+    ...fetchAll,
+    comments:
+      "When true, automatically fetches all pages of results using pagination. Pages are requested with From and Size until Microsoft Search reports no more results, and all hits are returned together. Size is the page size (the maximum when blank) and From is the first hit to return.",
+  },
+  pagination: searchPagination,
 };

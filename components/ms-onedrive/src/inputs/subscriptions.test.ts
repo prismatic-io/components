@@ -30,11 +30,14 @@ describe("boolean subscription inputs", () => {
   test.each([
     ["allowDuplicates", allowDuplicates],
     ["showInstanceSubscriptions", showInstanceSubscriptions],
-  ])("%s coerces true/false strings and treats blank as false", (_key, definition) => {
-    expect(definition.clean?.("true")).toBe(true);
-    expect(definition.clean?.("false")).toBe(false);
-    expect(definition.clean?.("")).toBe(false);
-  });
+  ])(
+    "%s coerces true/false strings and treats blank as false",
+    (_key, definition) => {
+      expect(definition.clean?.("true")).toBe(true);
+      expect(definition.clean?.("false")).toBe(false);
+      expect(definition.clean?.("")).toBe(false);
+    },
+  );
 });
 
 describe("string subscription inputs", () => {
@@ -47,8 +50,11 @@ describe("string subscription inputs", () => {
     ],
     ["resource", resource, "/me/drive/root"],
     ["subscriptionId", subscriptionId, "38031b7d-16b1-448a-8e68-68b8aec62315"],
-  ])("%s keeps a value and turns a missing one into an empty string", (_key, definition, value) => {
-    expect(definition.clean?.(value)).toBe(value);
-    expect(definition.clean?.(undefined)).toBe("");
-  });
+  ])(
+    "%s keeps a value and turns a missing one into an empty string",
+    (_key, definition, value) => {
+      expect(definition.clean?.(value)).toBe(value);
+      expect(definition.clean?.(undefined)).toBe("");
+    },
+  );
 });

@@ -25,10 +25,13 @@ describe("required string inputs", () => {
     ["searchItems query", searchItemsInputs.query, "quarterly report"],
     ["checkItemExists itemPath", checkItemExistsInputs.itemPath, "Reports/2026/summary.docx"],
     ["createFolder folderName", createFolderInputs.folderName, "Quarterly Reports"],
-  ])("%s keeps a value unchanged and turns a missing one into an empty string", (_name, def, value) => {
-    expect(def.clean?.(value)).toBe(value);
-    expect(def.clean?.(undefined)).toBe("");
-  });
+  ])(
+    "%s keeps a value unchanged and turns a missing one into an empty string",
+    (_name, def, value) => {
+      expect(def.clean?.(value)).toBe(value);
+      expect(def.clean?.(undefined)).toBe("");
+    },
+  );
 });
 
 describe("expirationDateTime", () => {

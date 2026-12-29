@@ -140,16 +140,19 @@ describe("actions run when their input group is unset", () => {
           queryParameters: unset,
         }),
     ],
-  ])("%s sends the request without paging or query options", async (_name, path, run) => {
-    const scope = nock(BASE_URL)
-      .get(path)
-      .query(unpaged)
-      .reply(200, { value: [] });
+  ])(
+    "%s sends the request without paging or query options",
+    async (_name, path, run) => {
+      const scope = nock(BASE_URL)
+        .get(path)
+        .query(unpaged)
+        .reply(200, { value: [] });
 
-    await run();
+      await run();
 
-    expect(scope.isDone()).toBe(true);
-  });
+      expect(scope.isDone()).toBe(true);
+    },
+  );
 });
 
 describe("actions honor the flat values of a step saved before the grouping", () => {
@@ -262,16 +265,19 @@ describe("actions honor the flat values of a step saved before the grouping", ()
           ...flat,
         } as never),
     ],
-  ])("%s pages with the flat Page Limit and Page Token", async (_name, path, run) => {
-    const scope = nock(BASE_URL)
-      .get(path)
-      .query(flatPage)
-      .reply(200, { value: [] });
+  ])(
+    "%s pages with the flat Page Limit and Page Token",
+    async (_name, path, run) => {
+      const scope = nock(BASE_URL)
+        .get(path)
+        .query(flatPage)
+        .reply(200, { value: [] });
 
-    await run();
+      await run();
 
-    expect(scope.isDone()).toBe(true);
-  });
+      expect(scope.isDone()).toBe(true);
+    },
+  );
 
   test("listChanges sends the flat query options", async () => {
     const scope = nock(BASE_URL)

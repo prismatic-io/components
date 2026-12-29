@@ -1,3 +1,14 @@
+interface SearchHit {
+  hitId: string;
+  rank?: number;
+  summary?: string;
+  resource?: Record<string, unknown>;
+}
+interface SearchHitsContainer {
+  hits: SearchHit[];
+  total: number;
+  moreResultsAvailable: boolean;
+}
 interface ParentRef {
   id: string;
   label?: string;
@@ -1211,6 +1222,60 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
+    }>;
+    searchFilesMicrosoftSearch: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      queryString: {
+        label: string;
+        type: "string";
+        required: true;
+        example: string;
+        placeholder: string;
+        comments: string;
+        clean: (value: unknown) => string;
+      };
+      fetchAll: {
+        comments: string;
+        label: string;
+        type: "boolean";
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+        required: false;
+        default: string;
+      };
+      pagination: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          size: {
+            label: string;
+            type: "string";
+            required: false;
+            example: string;
+            placeholder: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+          from: {
+            label: string;
+            type: "string";
+            required: false;
+            example: string;
+            placeholder: string;
+            comments: string;
+            clean: (value: unknown) => number | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: SearchHitsContainer;
     }>;
     listDrives: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {

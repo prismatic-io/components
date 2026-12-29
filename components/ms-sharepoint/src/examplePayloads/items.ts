@@ -155,3 +155,32 @@ export const checkItemExistsExamplePayload = {
     },
   },
 };
+
+export const searchFilesMicrosoftSearchExamplePayload = {
+  data: {
+    hits: [
+      {
+        hitId: "01XH3P5XEJFT6Z7LZFYVEPIUB2XBIZRHS4",
+        rank: 1,
+        summary: "Meeting notes with <c0>O'Brien</c0> about the quarterly report.",
+        resource: {
+          "@odata.type": "#microsoft.graph.driveItem",
+          name: "O'Brien Quarterly Report.docx",
+          webUrl:
+            "https://example.sharepoint.com/sites/ExampleSite/Shared%20Documents/O'Brien%20Quarterly%20Report.docx",
+          size: 48213,
+          createdDateTime: "2026-10-21T09:12:40Z",
+          lastModifiedDateTime: "2026-11-02T16:48:05Z",
+          createdBy: { user: { displayName: "John Doe" } },
+          lastModifiedBy: { user: { displayName: "Jane Smith" } },
+          parentReference: {
+            driveId: "b!j4hEbINY8E6lQtIagCz-pgZdLe2S4UdAr6al1_JbNBjiyKTRbzt6TZ4cXyuKDWxD",
+            siteId: "6c44888f-5883-4ef0-a542-d21a802cfea6",
+          },
+        },
+      },
+    ],
+    total: 1,
+    moreResultsAvailable: false,
+  },
+};

@@ -9,6 +9,7 @@ import { listShared } from "./listShared";
 import { listSharedFiles } from "./listSharedFiles";
 import { moveFile } from "./moveFile";
 import { searchDrive } from "./searchDrive";
+import { searchFilesMicrosoftSearch } from "./searchFilesMicrosoftSearch";
 import { updateFile } from "./updateFile";
 import { uploadFile } from "./uploadFile";
 
@@ -26,4 +27,5 @@ export default {
   listSharedFiles,
   listChanges,
   searchDrive,
+  searchFilesMicrosoftSearch,
 };

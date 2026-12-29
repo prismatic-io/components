@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-29
+
+Added the **Search Files (Microsoft Search)** action, which matches file names and file content across every drive the signed-in user can access; it supports work or school accounts only, so personal Microsoft accounts continue to use the **Search Drive** action
+
 ### 2026-12-18
 
 Updated the **Delete All Instanced Subscriptions** action label to **Delete All Instance Subscriptions**
