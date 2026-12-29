@@ -252,6 +252,13 @@
     "build": "4d3a4c07306c4e8bd25070a42c52b8566108feef436ce1e6bd5e20fcecb4229d",
     "spectral": "^10.39.1"
   },
+  "crowdstrike": {
+    "name": "@prismatic-io/components-crowdstrike",
+    "version": "0.1.0",
+    "build": "594df1be2092fab77dccfe79603116a245a5ab8219c64306bc7d541ad571fe1d",
+    "spectral": "^10.39.3",
+    "firstVersionedAt": "2026-12-29T22:40:37.016Z"
+  },
   "customer-io": {
     "name": "@prismatic-io/components-customer-io",
     "version": "0.4.0",

@@ -1,0 +1,263 @@
+import { falconEnvelope, falconMetaSchema } from "./common";
+
+export const hostDevicePolicySchema = {
+  type: "object" as const,
+  properties: {
+    applied: { type: "boolean" as const },
+    applied_date: { type: "string" as const, format: "date-time" },
+    assigned_date: { type: "string" as const, format: "date-time" },
+    policy_id: { type: "string" as const },
+    policy_type: { type: "string" as const },
+    rule_groups: {
+      type: "array" as const,
+      items: { type: "string" as const },
+    },
+    rule_set_id: { type: "string" as const },
+    settings_hash: { type: "string" as const },
+    uninstall_protection: { type: "string" as const },
+  },
+  required: ["policy_id", "policy_type"],
+};
+
+export const memberDevicePolicySchema = {
+  type: "object" as const,
+  properties: {
+    ...hostDevicePolicySchema.properties,
+    exempt: { type: "boolean" as const },
+    last_evaluation_date: { type: "string" as const, format: "date-time" },
+  },
+  required: hostDevicePolicySchema.required,
+};
+
+export const devicePoliciesProperties = <TPolicy>(policy: TPolicy) => ({
+  aidr: policy,
+  airlock: policy,
+  "application-abuse-prevention": policy,
+  automox: policy,
+  "aws-verified-access": policy,
+  "browser-extension": policy,
+  "cloud-container-workload": policy,
+  "cloud-ml": policy,
+  "content-update": policy,
+  "customer-entitlements": policy,
+  "data-protection": policy,
+  "data-protection-cloud": policy,
+  device_control: policy,
+  "exposure-management": policy,
+  "fem-browser-extension-control": policy,
+  fim: policy,
+  firewall: policy,
+  global_config: policy,
+  "host-retention": policy,
+  "identity-endpoint": policy,
+  "identity-protection": policy,
+  "it-automation": policy,
+  jumpcloud: policy,
+  "kubernetes-admission-control": policy,
+  "logscale-collector": policy,
+  mobile: policy,
+  netskope: policy,
+  "network-scan-content": policy,
+  prevention: policy,
+  remote_response: policy,
+  sca: policy,
+  sensor_update: policy,
+  "system-tray": policy,
+  "vulnerability-management": policy,
+  ztl: policy,
+});
+
+const managedAppSchema = {
+  type: "object" as const,
+  properties: {
+    version: { type: "string" as const },
+  },
+  required: ["version"],
+};
+
+export const deviceRecordSchema = {
+  type: "object" as const,
+  properties: {
+    agent_load_flags: { type: "string" as const },
+    agent_local_time: { type: "string" as const },
+    agent_version: { type: "string" as const },
+    base_image_version: { type: "string" as const },
+    bios_manufacturer: { type: "string" as const },
+    bios_version: { type: "string" as const },
+    build_number: { type: "string" as const },
+    chassis_type: { type: "string" as const },
+    chassis_type_desc: { type: "string" as const },
+    cid: { type: "string" as const },
+    cloud_service_compartment_id: { type: "string" as const },
+    config_id_base: { type: "string" as const },
+    config_id_build: { type: "string" as const },
+    config_id_platform: { type: "string" as const },
+    connection_ip: { type: "string" as const },
+    connection_mac_address: { type: "string" as const },
+    cpu_signature: { type: "string" as const },
+    cpu_vendor: { type: "string" as const },
+    criticality: { type: "string" as const },
+    default_gateway_ip: { type: "string" as const },
+    deployment_type: { type: "string" as const },
+    detection_suppression_status: { type: "string" as const },
+    device_id: { type: "string" as const },
+    device_policies: {
+      type: "object" as const,
+      properties: devicePoliciesProperties(hostDevicePolicySchema),
+    },
+    email: { type: "string" as const },
+    external_ip: { type: "string" as const },
+    filesystem_containment_status: { type: "string" as const },
+    first_login_timestamp: { type: "string" as const },
+    first_seen: { type: "string" as const },
+    group_hash: { type: "string" as const },
+    groups: { type: "array" as const, items: { type: "string" as const } },
+    host_hidden_status: { type: "string" as const },
+    host_utc_offset: { type: "string" as const },
+    hostname: { type: "string" as const },
+    instance_id: { type: "string" as const },
+    k8s_cluster_git_version: { type: "string" as const },
+    k8s_cluster_id: { type: "string" as const },
+    k8s_cluster_version: { type: "string" as const },
+    k8s_node_uid: { type: "string" as const },
+    kernel_version: { type: "string" as const },
+    last_login_timestamp: { type: "string" as const },
+    last_login_uid: { type: "string" as const },
+    last_login_user: { type: "string" as const },
+    last_login_user_sid: { type: "string" as const },
+    last_reboot: { type: "string" as const },
+    last_seen: { type: "string" as const },
+    linux_sensor_mode: { type: "string" as const },
+    local_ip: { type: "string" as const },
+    mac_address: { type: "string" as const },
+    machine_domain: { type: "string" as const },
+    major_version: { type: "string" as const },
+    managed_apps: {
+      type: "object" as const,
+      properties: {
+        airlock: managedAppSchema,
+        automox: managedAppSchema,
+        "aws-verified-access": managedAppSchema,
+        "identity-protection": managedAppSchema,
+        jumpcloud: managedAppSchema,
+        netskope: managedAppSchema,
+      },
+    },
+    meta: {
+      type: "object" as const,
+      properties: {
+        version: { type: "string" as const },
+        version_string: { type: "string" as const },
+      },
+    },
+    migration_completed_time: { type: "string" as const },
+    minor_version: { type: "string" as const },
+    modified_timestamp: { type: "string" as const },
+    notes: { type: "array" as const, items: { type: "string" as const } },
+    os_build: { type: "string" as const },
+    os_product_name: { type: "string" as const },
+    os_version: { type: "string" as const },
+    ou: { type: "array" as const, items: { type: "string" as const } },
+    platform_id: { type: "string" as const },
+    platform_name: { type: "string" as const },
+    pod_annotations: {
+      type: "array" as const,
+      items: { type: "string" as const },
+    },
+    pod_host_ip4: { type: "string" as const },
+    pod_host_ip6: { type: "string" as const },
+    pod_hostname: { type: "string" as const },
+    pod_id: { type: "string" as const },
+    pod_ip4: { type: "string" as const },
+    pod_ip6: { type: "string" as const },
+    pod_labels: { type: "array" as const, items: { type: "string" as const } },
+    pod_name: { type: "string" as const },
+    pod_namespace: { type: "string" as const },
+    pod_service_account_name: { type: "string" as const },
+    pointer_size: { type: "string" as const },
+    policies: { type: "array" as const, items: hostDevicePolicySchema },
+    product_type: { type: "string" as const },
+    product_type_desc: { type: "string" as const },
+    provision_status: { type: "string" as const },
+    reduced_functionality_mode: { type: "string" as const },
+    release_group: { type: "string" as const },
+    rtr_state: { type: "string" as const },
+    safe_mode: { type: "string" as const },
+    serial_number: { type: "string" as const },
+    service_pack_major: { type: "string" as const },
+    service_pack_minor: { type: "string" as const },
+    service_provider: { type: "string" as const },
+    service_provider_account_id: { type: "string" as const },
+    site_name: { type: "string" as const },
+    status: { type: "string" as const },
+    system_manufacturer: { type: "string" as const },
+    system_product_name: { type: "string" as const },
+    tags: { type: "array" as const, items: { type: "string" as const } },
+    zone_group: { type: "string" as const },
+  },
+  required: ["cid", "device_id"],
+};
+
+export const getHostDetailsOutputSchema = falconEnvelope(deviceRecordSchema);
+
+export const listHostsOutputSchema = {
+  type: "object" as const,
+  properties: {
+    resources: {
+      type: "array" as const,
+      items: {
+        ...deviceRecordSchema,
+        required: [],
+        additionalProperties: true,
+      },
+    },
+    meta: {
+      ...falconMetaSchema,
+      properties: {
+        ...falconMetaSchema.properties,
+        pagination: {
+          type: "object" as const,
+          properties: {
+            offset: { type: "string" as const },
+            limit: { type: "integer" as const },
+            total: { type: "integer" as const },
+            expires_at: { type: "integer" as const },
+            next: { type: "string" as const },
+            previous: { type: "string" as const },
+          },
+        },
+      },
+    },
+  },
+};
+
+export const getHostOnlineStateOutputSchema = falconEnvelope({
+  type: "object" as const,
+  properties: {
+    id: { type: "string" as const },
+    state: { type: "string" as const },
+    cid: { type: "string" as const },
+    last_seen: { type: "string" as const, format: "date-time" },
+  },
+  required: ["id", "state"],
+});
+
+export const hostActionOutputSchema = falconEnvelope({
+  type: "object" as const,
+  properties: {
+    id: { type: "string" as const },
+    path: { type: "string" as const },
+  },
+  required: ["id", "path"],
+});
+
+export const updateHostTagsOutputSchema = falconEnvelope({
+  type: "object" as const,
+  properties: {
+    device_id: { type: "string" as const },
+    updated: { type: "boolean" as const },
+    code: { type: "integer" as const },
+    error: { type: "string" as const },
+  },
+  required: ["device_id", "updated"],
+});

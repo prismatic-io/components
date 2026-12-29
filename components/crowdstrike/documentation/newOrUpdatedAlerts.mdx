@@ -1,0 +1,122 @@
+This trigger polls the [Falcon Alerts API](https://developer.crowdstrike.com/api-reference/collections/alerts/) for alerts created or updated since the previous execution.
+
+#### How It Works
+
+1. The trigger runs on the configured schedule
+2. It queries for alert identifiers whose `updated_timestamp` is at or after the stored watermark and no later than 2 minutes before the recurrence started, sorted oldest first, then resolves those identifiers into full alert records
+3. Each alert is sorted into new or updated, records are emitted, and the watermark advances to the newest `updated_timestamp` emitted
+4. Identifiers carrying exactly that timestamp are stored alongside the watermark and excluded from the next execution
+
+The timestamp comparison is inclusive, so an alert written in the same instant as the watermark is not skipped. The stored identifiers are what prevent those boundary records from being emitted twice. Both halves are required; neither works alone.
+
+**Delivery delay.** An alert is delivered no sooner than 2 minutes after its last update. An alert updated between the query and the resolution of its record comes back stamped later than the query saw it, and is held for a later execution rather than moving the watermark past alerts the query never reached. The watermark never moves backward.
+
+**Alerts sharing one timestamp.** If a full page is consumed by the boundary exclusion, more alerts share the watermark timestamp than one page holds. The trigger then reads every alert at that timestamp in a single request of up to 10,000 alerts and emits the ones not yet delivered a page at a time. If 10,000 or more alerts share one timestamp, the execution fails with an error rather than stalling silently; narrow the **Filter** to recover.
+
+**New versus updated**
+
+An alert counts as new when its `created_timestamp` is at or after the watermark the execution started from, which is the only window in which this trigger could not have seen it already. Everything else existed before and is reported as updated. The comparison is made to whole seconds, the precision Falcon writes its record timestamps at, so an alert created in the same second the watermark falls in is not misread as older than it.
+
+**Show New Records** and **Show Updated Records** each suppress one of the two arrays. A suppressed array is absent from the payload rather than empty, so a downstream step can tell "nothing changed" from "not being reported". Suppression does not hold the cursor back: the watermark still advances past a suppressed alert, so it is not re-fetched on every later execution.
+
+**Initial sync**
+
+When **Look-back Date** is set, the first recurrence begins an initial sync that seeds each alert updated on or after that date exactly once. A sync seeds a complete starting state, so it ignores **Show New Records** and **Show Updated Records**, which would leave gaps in it: both arrays are emitted until the sync completes. With **Look-back Date** empty there is no backfill, and the trigger starts from its first recurrence.
+
+The sync window has no fixed upper bound: each recurrence reads up to 2 minutes before it started, so an alert updated mid-drain is swept into the sync. The position advances to the newest alert emitted, never to the wall clock, and the first incremental recurrence resumes from exactly there, so nothing is lost. No field in the payload marks the handoff. A history larger than one page drains over several recurrences, with batching on or off.
+
+**Filter** still applies during the sync, and **Records Per Poll** caps each page of it rather than the size of the sync.
+
+**Records Per Poll** caps how many alerts a single execution fetches. Boundary identifiers are excluded after the fetch, so an execution can yield fewer alerts than the cap. Alerts beyond the cap are picked up by the next execution rather than dropped, because the watermark only advances as far as the records actually emitted.
+
+**Batching**
+
+Batching is enabled per flow on this trigger: each changed record is dispatched as its own execution, or grouped by the configured batch size. Batch size and batch concurrency can both be overridden per instance. Raising concurrency increases the request volume sent to CrowdStrike.
+
+To turn it on, select the flow's trigger, open the **Flow control** tab, and switch on **Enable Batching**. Under **Batch Size**, keep **Trigger default** or choose **Custom batch size**. **Batch Concurrency** is optional; leave it blank for no batch-level limit.
+
+Enabling batching changes the payload a downstream step receives. With batching off a step reads `payload.body.data.createdRecords` and `payload.body.data.updatedRecords`; with batching on those arrays do not exist and `payload.body.data` is a single `changeType`/`record` item, or an array of them (see **Returned Data**). Any step reading the older shape must be updated before batching is turned on. Because batching is enabled per flow, this affects only that flow, not the component or other flows using the same trigger.
+
+#### Returned Data
+
+Fields shown are representative. The full response object includes additional properties.
+
+What arrives in `payload.body.data` depends on whether batching is enabled on the flow. The
+batched shape is shown first.
+
+**With batching**, `data` is one alert tagged with how it changed, or an array of such items when the batch size is above one.
+
+<details>
+<summary>Example Payload: batching enabled</summary>
+
+```json
+{
+  "data": {
+    "changeType": "created",
+    "record": {
+      "composite_id": "0123456789abcdef0123456789abcdef:ind:0123456789abcdef:1234567890-13-1234567890",
+      "severity": 70,
+      "severity_name": "High",
+      "status": "new",
+      "created_timestamp": "2026-08-31T08:02:19Z",
+      "updated_timestamp": "2026-08-31T08:02:19Z"
+    }
+  }
+}
+```
+
+</details>
+
+**Without batching**, the tagged items do not appear. `data` is a single object holding `createdRecords` and `updatedRecords`, each array present only when its visibility toggle is enabled. An execution that finds nothing new returns empty arrays and reports no changes.
+
+<details>
+<summary>Example Payload: batching disabled</summary>
+
+```json
+{
+  "data": {
+    "createdRecords": [
+      {
+        "composite_id": "0123456789abcdef0123456789abcdef:ind:0123456789abcdef:1234567890-13-1234567890",
+        "severity": 70,
+        "severity_name": "High",
+        "status": "new",
+        "device": {
+          "device_id": "0123456789abcdef0123456789abcdef",
+          "hostname": "FINANCE-WS-01",
+          "platform_name": "Windows"
+        },
+        "created_timestamp": "2026-08-31T08:02:19Z",
+        "updated_timestamp": "2026-08-31T08:02:19Z"
+      }
+    ],
+    "updatedRecords": [
+      {
+        "composite_id": "0123456789abcdef0123456789abcdef:ind:0123456789abcdef:1234567890-12-1234567890",
+        "severity": 70,
+        "severity_name": "High",
+        "status": "new",
+        "tactic": "Defense Evasion",
+        "technique": "Masquerading",
+        "device": {
+          "device_id": "0123456789abcdef0123456789abcdef",
+          "hostname": "FINANCE-WS-01",
+          "platform_name": "Windows"
+        },
+        "created_timestamp": "2026-08-30T22:14:07Z",
+        "updated_timestamp": "2026-08-31T08:02:19Z"
+      }
+    ]
+  }
+}
+```
+
+</details>
+
+#### Notes
+
+- CrowdStrike publishes no webhook subscription API, so polling is the available mechanism for detecting change. The Event Streams feature is a long-lived streaming connection rather than something a scheduled trigger can consume
+- The **Filter** input is combined with the timestamp watermark, so it narrows which alerts are emitted without replacing the change detection
+- Alerts hidden from the console are left out unless **Include Hidden** is enabled, matching the [List Alerts](#listalerts) action. The setting applies during the initial sync too
+- Because the trigger keys on `updated_timestamp`, an alert re-emits whenever it is modified, including when a flow itself changes the alert's status. Guard against that in the flow if it writes back to alerts
+- A batching flow returns its whole page to the platform in one request, which is size limited, so **Records Per Poll** is capped while batching is enabled. The remainder is not lost; the next execution resumes from the watermark

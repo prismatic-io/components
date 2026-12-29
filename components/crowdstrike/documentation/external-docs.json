@@ -1,0 +1,18 @@
+[
+  {
+    "label": "API Docs",
+    "href": "https://developer.crowdstrike.com/api-reference/overview/"
+  },
+  {
+    "label": "API Operations Index",
+    "href": "https://developer.crowdstrike.com/api-reference/all-operations/"
+  },
+  {
+    "label": "SDK Changelog (records API deprecations)",
+    "href": "https://github.com/CrowdStrike/falconpy/blob/main/CHANGELOG.md"
+  },
+  {
+    "label": "Platform Release Highlights (marketing summary; full release notes require a Falcon account)",
+    "href": "https://www.crowdstrike.com/en-us/platform/quarterly-falcon-platform-release-highlights/"
+  }
+]
