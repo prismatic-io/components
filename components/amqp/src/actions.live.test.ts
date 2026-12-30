@@ -5,14 +5,9 @@ import { amqpConnection } from "./connections";
 
 const harness = new ComponentTestHarness(component);
 
-const connection = createConnection(amqpConnection, {
-  host: "demo-endpoint.prismatic-dev.io",
-  port: "5672",
-  protocol: "amqp",
-  vhost: "",
-  username: "prismaticdemo",
-  password: "Asdfasdf1",
-});
+const raw = process.env.PRISMATIC_LIVE_AMQP;
+const live = raw ? describe : describe.skip;
+const connection = createConnection(amqpConnection, raw ? JSON.parse(raw).fields : {});
 
 const message = "This is my message";
 
@@ -24,7 +19,7 @@ interface GetMessageResult {
   message: string;
 }
 
-describe("Create client & establish connection", () => {
+live("Create client & establish connection", () => {
   beforeAll(async () => {
     const client = await createClient(connection, false, loggerMock());
     try {

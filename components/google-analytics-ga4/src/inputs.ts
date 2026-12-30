@@ -89,7 +89,7 @@ export const apiSecret = input({
   label: "API Secret",
   type: "password",
   required: true,
-  example: "Str5ahciR5SJtWClz1mkRA",
+  example: "your-measurement-protocol-secret",
   placeholder: "Enter an API secret",
   comments:
     "The Measurement Protocol API secret. Generate one in the Google Analytics UI under Admin > Data Streams > Measurement Protocol API secrets.",

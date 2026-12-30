@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-30
+
+Updated unit tests and examples
+
 ### 2026-11-30
 
 Updated path inputs across file, folder and link actions to accept Dropbox file IDs (id:, rev:, and ns: prefixes) in addition to paths, matching each action to the path types the Dropbox API permits

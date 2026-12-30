@@ -9,15 +9,14 @@ const harness = new ComponentTestHarness(component);
 
 const randomTableName = Math.random().toString(36).slice(-10);
 
-const testConnection = createConnection(mySQLConnection, {
-  host: "demo-endpoint.prismatic-dev.io",
-  port: "3306",
-  database: "prismaticdemo",
-  username: "prismaticdemo",
-  password: "Asdfasdf1",
-});
+const raw = process.env.PRISMATIC_LIVE_MY_SQL;
+const live = raw ? describe : describe.skip;
+const testConnection = createConnection(
+  mySQLConnection,
+  raw ? JSON.parse(raw).fields : {},
+);
 
-describe("Test querying a MySQL server", () => {
+live("Test querying a MySQL server", () => {
   test("Test creating a table", async () => {
     await harness.action("query", {
       mySQLConnection: testConnection,
@@ -85,7 +84,7 @@ describe("Test querying a MySQL server", () => {
   });
 });
 
-describe("Test error handling", () => {
+live("Test error handling", () => {
   test("Verify errors are thrown properly", async () => {
     await expect(
       harness.action("query", {

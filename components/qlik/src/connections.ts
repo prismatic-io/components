@@ -14,8 +14,7 @@ export const apiKey = connection({
   inputs: {
     apiKey: {
       label: "API Key",
-      placeholder:
-        "eyJhbGciOiJFUzM4NCIsImtpZCI6IjQ2ZDg0MTkxLTgxMzYtNGE3NS1hMTI2LTFjNWU5MjcwODI2ZCIsInR5cCI6IkpXVCJ9.eyJzdWJUeXBlIjoidXNlciIsInRlbmFudElkIjoic1Q1TTgtc0RhRVFjb1ZVOFVmUVA5OGNTOXc3R0hSSGwiLCJqdGkiOiI0NmQ4NDE5MS04MTM2LTRhNzUtYTEyNi0xYzVlOTI3MDgyNmQiLCJhdWQiOiJxbGlrLmFwaSIsImlzcyI6InFsaWsuYXBpL2FwaS1rZXlzIiwic3ViIjoiNjRiNmUwY2Q0ZWNiY2Q3NWE1NGU3NjY3In0._oemBbUrOmB93PNOtEUvNHcMFGO08wQGL79smL0sPm4TTptNMeZlYh4vbY_H6_xTGdRFk0nOCDa8WxtckdGSliq09LiYlCCZcMYiDKqCywe7ppNiRUXdE2wkL2fgDKa6",
+      placeholder: "Enter API Key",
       type: "password",
       required: true,
       comments: "API Key for your Qlik User",

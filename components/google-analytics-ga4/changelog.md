@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-30
+
+Updated unit tests and examples
+
 ### 2026-12-18
 
 Updated input descriptions and examples

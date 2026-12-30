@@ -31,7 +31,7 @@
     "format": "biome format --write .",
     "build": "npm run format && npm run lint && tsdown",
     "typecheck": "tsc --noEmit",
-    "test": "echo 'no tests'",
+    "test": "vitest run",
     "prepare": "npm run build",
     "publish:platform": "npm run build && prism components:publish"
   },

@@ -381,8 +381,8 @@
   },
   "google-analytics-ga4": {
     "name": "@prismatic-io/components-google-analytics-ga4",
-    "version": "0.3.3",
-    "build": "eb922af074d1e72a23138b7e43be00f288d0a722f40af1daca841f06077422f1",
+    "version": "0.3.4",
+    "build": "a29208b46ffc2ce93fafb3c4f9594a11a8d2704ab007271e20336489446cdc08",
     "spectral": "^10.39.1"
   },
   "google-calendar": {
@@ -759,8 +759,8 @@
   },
   "qlik": {
     "name": "@prismatic-io/components-qlik",
-    "version": "0.4.0",
-    "build": "5881487dfbd13d545aa94a8009ce77218c3e7e604ff64a09fcf8677e00e10d2a",
+    "version": "0.4.1",
+    "build": "6210d7509cdd749da53aba17f87c7dae4a7ee420707a2b545e6fb1a3cdb5356b",
     "spectral": "^10.39.1"
   },
   "qualys": {

@@ -1,15 +1,19 @@
+import { createConnection, invoke } from "@prismatic-io/spectral/testing";
 import rawRequest from "./actions/rawRequest";
 import { postmarkConnection } from "./connections";
-import { invoke, createConnection } from "@prismatic-io/spectral/testing";
 
-describe("test Postmark rawRequest action", () => {
+const raw = process.env.PRISMATIC_LIVE_POSTMARK;
+const live = raw ? describe : describe.skip;
+const connection = createConnection(
+  postmarkConnection,
+  raw ? JSON.parse(raw).fields : {},
+);
+
+live("test Postmark rawRequest action", () => {
   test("verify the return value of rawRequest action", async () => {
     const { result } = await invoke(rawRequest, {
-      connection: createConnection(postmarkConnection, {
-        accountToken: "767e0067-8d95-433c-8edd-a689a6aeef6b",
-        serverToken: "ffebfc4d-79f6-428d-9635-002dcaad918c",
-      }),
-      url: "https://api.postmarkapp.com/servers/9363760",
+      connection,
+      url: "https://api.postmarkapp.com/servers?count=1&offset=0",
       method: "GET",
       data: [],
       formData: [],
@@ -26,7 +30,7 @@ describe("test Postmark rawRequest action", () => {
     });
 
     const data = JSON.parse(result.data);
-    expect(data.ID).toBe(9363760);
-    expect(typeof data.Name).toBe("string");
+    expect(typeof data.TotalCount).toBe("number");
+    expect(Array.isArray(data.Servers)).toBe(true);
   });
 });

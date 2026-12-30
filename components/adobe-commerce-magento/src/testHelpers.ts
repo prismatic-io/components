@@ -32,7 +32,7 @@ export const marketplaceConnection = (fields: Record<string, unknown> = {}): Con
   configVarKey: "Adobe Commerce Connection",
   fields: {
     applicationId: "AQ17NZ49WC",
-    applicationSecret: "8820c99614d65f923df7660276f20e029d73e2ca",
+    applicationSecret: "test-application-secret",
     productionEnvironment: false,
     ...fields,
   },

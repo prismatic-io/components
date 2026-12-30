@@ -355,13 +355,13 @@ requiredConfigVars:
                   visibleToCustomerDeployer: false
                   visibleToOrgDeployer: false
               type: value
-              value: lyW8Q~6gefhE2zBWbr.CgJY_hZHA3o7vlrdH6a4h
+              value: REPLACE-ME
           developerToken:
               meta:
                   visibleToCustomerDeployer: false
                   visibleToOrgDeployer: false
               type: value
-              value: 113NP9J8RO150311
+              value: REPLACE-ME
       key: Microsoft Bing Ads Connection
       orgOnly: false
     - dataSource:
