@@ -1,5 +1,6 @@
 import { util } from "@prismatic-io/spectral";
-import type { drive_v3, driveactivity_v2 } from "googleapis";
+import type { drive_v3 } from "@googleapis/drive";
+import type { driveactivity_v2 } from "@googleapis/driveactivity";
 import {
   BACKFILL_FILE_FIELDS,
   CHANGE_TYPE_FILE,

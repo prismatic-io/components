@@ -1,5 +1,6 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { WEBHOOK_DELETED_MESSAGE } from "../../constants";
 import { deleteWebhookInputs } from "../../inputs";
 import { deleteWebhookOutputSchema } from "../../outputSchemas";
 import { deleteWebhookExamplePayload } from "../../examplePayloads";
@@ -17,14 +18,16 @@ export const deleteWebhook = action({
   performSafety: "notAllowed",
   perform: async (_context, params) => {
     const client = createClient(params.connection);
-    const { data } = await client.channels.stop({
+    await client.channels.stop({
       requestBody: {
         id: params.webhookId,
         resourceId: params.resourceId,
       },
     });
-    return { data };
+    return {
+      data: { success: true, id: params.webhookId, message: WEBHOOK_DELETED_MESSAGE },
+    };
   },
-  examplePerform: async (): Promise<{ data: unknown }> => ({ data: {} }),
+  examplePerform: async () => deleteWebhookExamplePayload,
   examplePayload: deleteWebhookExamplePayload,
 });

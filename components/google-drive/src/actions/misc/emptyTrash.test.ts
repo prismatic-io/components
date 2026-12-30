@@ -14,7 +14,9 @@ describe("emptyTrash", () => {
 
     const { result } = await invoke(emptyTrash, { connection });
 
-    expect(result).toHaveProperty("data");
+    expect(result).toEqual({
+      data: { success: true, message: "Trash emptied successfully." },
+    });
   });
 
   test("surfaces an API error", async () => {

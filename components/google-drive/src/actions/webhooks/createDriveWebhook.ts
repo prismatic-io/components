@@ -1,5 +1,5 @@
+import { randomUUID } from "node:crypto";
 import { action, outputSchema } from "@prismatic-io/spectral";
-import { v4 as uuid_v4 } from "uuid";
 import { createClient } from "../../client";
 import { SHARED_DRIVE_PARAMS, WEBHOOK_CHANNEL_TYPE } from "../../constants";
 import { createDriveWebhookInputs } from "../../inputs";
@@ -28,7 +28,7 @@ export const createDriveWebhook = action({
     const { data } = await client.changes.watch({
       driveId,
       requestBody: {
-        id: uuid_v4(),
+        id: randomUUID(),
         type: WEBHOOK_CHANNEL_TYPE,
         address: params.endpoint,
         expiration: params.expiration,

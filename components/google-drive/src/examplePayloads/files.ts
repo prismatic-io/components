@@ -1,4 +1,5 @@
-import type { drive_v3 } from "googleapis";
+import type { drive_v3 } from "@googleapis/drive";
+import { FILE_DELETED_MESSAGE } from "../constants";
 
 export const getFileExamplePayload = {
   data: Buffer.from("Q3 revenue figures, exported as raw bytes"),
@@ -94,15 +95,20 @@ export const updateFileExamplePayload = {
   },
 };
 
-export const deleteFileExamplePayload = { data: {} as unknown };
+export const deleteFileExamplePayload = {
+  data: {
+    success: true,
+    id: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+    message: FILE_DELETED_MESSAGE,
+  },
+};
 
 export const getFileMetadataExamplePayload: { data: drive_v3.Schema$File } = {
   data: {
-    id: "1t_RTuXpBgBEEC1TfZILWJJSBr2gilSFTyhDO_6RwSBs",
-    name: "Fountain AX <> ADP WFN Marketplace Mapping",
+    id: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+    name: "Quarterly Budget Planning",
     mimeType: "application/vnd.google-apps.spreadsheet",
-    thumbnailLink:
-      "https://lh3.googleusercontent.com/drive-storage/AJQWtBNQ460KV9YNsFDL_x3WQq6D019SkKdIUuWzGO2YKBSiLOfmFtlunKSyC02yi7bycbMN_n2DB1k7OJ5akXI6ZrQ0s0y6qHOaaTrOJyis6EeSsEnJMrFOeNzzn3jo0kg=s220",
+    thumbnailLink: "https://lh3.googleusercontent.com/drive-storage/EXAMPLE_THUMBNAIL_TOKEN=s220",
   },
 };
 

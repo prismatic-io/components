@@ -1,8 +1,8 @@
 import { input, util } from "@prismatic-io/spectral";
 import {
-  cleanCode,
   cleanKeyValueList,
   cleanNumber,
+  cleanSafetySettings,
   cleanString,
 } from "../util";
 
@@ -73,6 +73,7 @@ export const model = input({
   comments:
     "The name of the model to use (e.g., 'gemini-pro', 'gemini-pro-vision').",
   example: "gemini-pro",
+  placeholder: "Enter model name",
   dataSource: "selectModel",
   clean: util.types.toString,
 });
@@ -147,16 +148,5 @@ export const safetySettings = input({
     2,
   ),
   placeholder: "Enter safety settings JSON",
-  clean: cleanCode,
-});
-
-export const conversationId = input({
-  label: "Conversation ID",
-  type: "string",
-  required: false,
-  comments:
-    "Optional ID to identify this conversation. If not provided, a new conversation will be started.",
-  example: "conv_123",
-  placeholder: "Enter conversation ID",
-  clean: cleanString,
+  clean: cleanSafetySettings,
 });

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createGeminiClient } from "../../client";
 import { generateTextExamplePayload as examplePayload } from "../../examplePayloads/generatedContent";
 import { generateTextInputs } from "../../inputs/generatedContent";
+import { generateTextOutputSchema } from "../../outputSchemas";
 
 export const generateText = action({
   display: {
@@ -10,13 +11,20 @@ export const generateText = action({
       "Sends a prompt to the model and returns a generated text response.",
   },
   inputs: generateTextInputs,
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
       connection,
       model,
       prompt,
-      generationConfig: { temperature, maxOutputTokens, topK, topP },
+      generationConfig: {
+        temperature,
+        maxOutputTokens,
+        topK,
+        topP,
+        safetySettings,
+      },
       extraParameters,
     },
   ) => {
@@ -29,6 +37,7 @@ export const generateText = action({
         maxOutputTokens,
         topK,
         topP,
+        safetySettings,
         ...extraParameters,
       },
     });
@@ -37,5 +46,10 @@ export const generateText = action({
       data,
     };
   },
+  examplePerform: async () => examplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: generateTextOutputSchema,
+  }),
   examplePayload,
 });

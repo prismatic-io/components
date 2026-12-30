@@ -1,8 +1,9 @@
-import type { Content, SafetySetting } from "@google/genai";
-import { action } from "@prismatic-io/spectral";
+import type { Content } from "@google/genai";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createGeminiClient } from "../../client";
 import { sendMessageExamplePayload as examplePayload } from "../../examplePayloads/chat";
 import { sendMessageInputs } from "../../inputs/chat";
+import { sendMessageOutputSchema } from "../../outputSchemas";
 
 export const sendMessage = action({
   display: {
@@ -11,6 +12,7 @@ export const sendMessage = action({
       "Sends a message to the chat. Supports providing historical messages to continue a conversation.",
   },
   inputs: sendMessageInputs,
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -36,7 +38,7 @@ export const sendMessage = action({
         maxOutputTokens,
         topK,
         topP,
-        safetySettings: safetySettings as SafetySetting[],
+        safetySettings,
         ...extraParameters,
       },
       history: history as Content[],
@@ -50,5 +52,10 @@ export const sendMessage = action({
       data: response,
     };
   },
+  examplePerform: async () => examplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: sendMessageOutputSchema,
+  }),
   examplePayload,
 });

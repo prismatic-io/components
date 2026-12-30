@@ -1,19 +1,21 @@
-import { createCalendar } from "./createCalendar";
-import { createEvent } from "./createEvent";
-import { deleteCalendar } from "./deleteCalendar";
-import { deleteEvent } from "./deleteEvent";
-import { getCalendar } from "./getCalendar";
-import { getEvent } from "./getEvent";
-import { listCalendar } from "./listCalendar";
-import { listEvents } from "./listEvents";
-import { rawRequest } from "./rawRequest";
-import { updateEvent } from "./updateEvent";
+import { createCalendar } from "./calendars/createCalendar";
+import { deleteCalendar } from "./calendars/deleteCalendar";
+import { deleteCalendarPermanently } from "./calendars/deleteCalendarPermanently";
+import { getCalendar } from "./calendars/getCalendar";
+import { listCalendar } from "./calendars/listCalendar";
+import { createEvent } from "./events/createEvent";
+import { deleteEvent } from "./events/deleteEvent";
+import { getEvent } from "./events/getEvent";
+import { listEvents } from "./events/listEvents";
+import { updateEvent } from "./events/updateEvent";
+import { rawRequest } from "./misc/rawRequest";
 
 export default {
   listCalendar,
   createCalendar,
   getCalendar,
   deleteCalendar,
+  deleteCalendarPermanently,
   listEvents,
   createEvent,
   getEvent,

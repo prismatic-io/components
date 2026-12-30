@@ -1,5 +1,6 @@
 import { action, outputSchema, util } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { ALL_FIELDS } from "../../constants";
 import { getAboutInputs } from "../../inputs";
 import { getAboutOutputSchema } from "../../outputSchemas";
 import { getAboutExamplePayload } from "../../examplePayloads";
@@ -13,7 +14,7 @@ export const getAbout = action({
   perform: async (_context, { connection, fields }) => {
     const drive = createClient(connection);
     const { data } = await drive.about.get({
-      fields: util.types.toString(fields),
+      fields: util.types.toString(fields, ALL_FIELDS),
     });
 
     return {

@@ -1,7 +1,7 @@
 import type { calendar_v3 } from "@googleapis/calendar";
 import { type Connection, util } from "@prismatic-io/spectral";
-import type { GaxiosResponse } from "gaxios";
 import { createClient } from "../client";
+import { MAX_PAGE_SIZE } from "../constants";
 
 export const listAllCalendars = async (params: {
   connection: Connection;
@@ -13,21 +13,16 @@ export const listAllCalendars = async (params: {
     connection: params.connection,
   });
 
-  const MAX_RESULTS = 250;
-
-  if (params.fetchAll) {
-    params.pageToken = undefined;
-  }
+  const firstPageToken = params.fetchAll ? undefined : params.pageToken;
 
   const maxResults = params.fetchAll
-    ? MAX_RESULTS
+    ? MAX_PAGE_SIZE
     : util.types.toInt(params.maxResults) || undefined;
 
-  let calendarList: GaxiosResponse<calendar_v3.Schema$CalendarList> =
-    await client.calendarList.list({
-      pageToken: util.types.toString(params.pageToken) || undefined,
-      maxResults,
-    });
+  let calendarList = await client.calendarList.list({
+    pageToken: util.types.toString(firstPageToken) || undefined,
+    maxResults,
+  });
 
   let nextPageToken: string | undefined = calendarList.data.nextPageToken;
   if (!params.fetchAll || !nextPageToken) return calendarList;

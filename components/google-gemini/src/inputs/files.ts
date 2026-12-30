@@ -16,6 +16,7 @@ const fileName = input({
   comments:
     "The unique resource name assigned by the API to identify the file.",
   example: "files/abc123def456",
+  placeholder: "Enter file name",
   dataSource: "selectFile",
   clean: util.types.toString,
 });
@@ -62,7 +63,11 @@ export const listFilesInputs = {
 
 export const uploadFileInputs = {
   file,
-  fileName,
+  fileName: {
+    ...fileName,
+    comments:
+      "The resource name to give the uploaded file, in the format `files/<name>` (e.g., `files/sample-image`).",
+  },
   displayName,
   connection,
 };

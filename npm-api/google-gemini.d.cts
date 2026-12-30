@@ -1,3 +1,10 @@
+interface GeneratedImage {
+  image?: {
+    imageBytes: string;
+    mimeType: string;
+  };
+  raiFilteredReason?: string;
+}
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-gemini";
   documentationUrl: "https://prismatic.io/docs/components/google-gemini/";
@@ -62,7 +69,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        clean: (value: unknown) => Record<string, unknown>;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
       };
       connection: {
         label: string;
@@ -86,6 +93,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -108,6 +116,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -160,7 +169,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             comments: string;
             example: string;
             placeholder: string;
-            clean: (value: unknown) => object | undefined;
+            clean: (value: unknown) => import("@google/genai").SafetySetting[] | undefined;
           };
         };
       } & {
@@ -174,7 +183,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        clean: (value: unknown) => Record<string, unknown>;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
       };
       connection: {
         label: string;
@@ -192,6 +201,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -251,7 +261,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        clean: (value: unknown) => Record<string, unknown>;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
       };
       connection: {
         label: string;
@@ -260,7 +270,9 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("@google/genai").GenerateImagesResponse;
+      data: {
+        generatedImages: GeneratedImage[];
+      };
     }>;
     generateVideo: import("@prismatic-io/spectral").ActionDefinition<{
       model: {
@@ -269,6 +281,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -362,7 +375,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        clean: (value: unknown) => Record<string, unknown>;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
       };
       connection: {
         label: string;
@@ -380,6 +393,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -399,6 +413,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -465,11 +480,12 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => import("@prismatic-io/spectral").DataPayload;
       };
       fileName: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
-        comments: string;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -507,6 +523,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
         example: string;
+        placeholder: string;
         dataSource: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
@@ -559,7 +576,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             comments: string;
             example: string;
             placeholder: string;
-            clean: (value: unknown) => object | undefined;
+            clean: (value: unknown) => import("@google/genai").SafetySetting[] | undefined;
           };
           history: {
             label: string;
@@ -583,7 +600,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        clean: (value: unknown) => Record<string, unknown>;
+        clean: (value: unknown) => Record<string, unknown> | undefined;
       };
       connection: {
         label: string;
@@ -621,21 +638,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     inputs: {
       projectId: {
         label: string;
+        placeholder: string;
         type: "string";
         required: true;
         shown: true;
         comments: string;
         example: string;
-        placeholder: string;
       };
       region: {
         label: string;
+        placeholder: string;
         type: "string";
         required: true;
         shown: true;
         comments: string;
         example: string;
-        placeholder: string;
       };
       clientEmail: {
         label: string;
@@ -644,6 +661,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         shown: true;
         comments: string;
+        example: string;
       };
       privateKey: {
         label: string;
@@ -652,6 +670,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         shown: true;
         comments: string;
+        example: string;
       };
     };
   }, "vertexAIConnection">)[];

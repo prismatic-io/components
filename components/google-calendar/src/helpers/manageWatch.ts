@@ -1,4 +1,5 @@
 import { util } from "@prismatic-io/spectral";
+import { WATCH_LIFETIME_MS } from "../constants";
 import type { CalendarWatch, ManageWatchParams } from "../types";
 import { stopWatchWithErrorHandling } from "./stopWatch";
 
@@ -20,7 +21,7 @@ export const manageWatch = async ({
       logger
     );
   }
-  const expiration = Date.now() + 7 * 24 * 60 * 60 * 1000;
+  const expiration = Date.now() + WATCH_LIFETIME_MS;
   try {
     const res = await calendar.events.watch({
       calendarId,

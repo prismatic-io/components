@@ -1,8 +1,9 @@
-import { action, util } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { getClient } from "../../client";
 import { createDocumentInputs } from "../../inputs";
 import { createDocumentExamplePayload } from "../../examplePayloads";
-import { handleErrors } from "@prismatic-io/spectral/http";
+import { documentOutputSchema } from "../../outputSchemas";
+import { serializeRequestError } from "../../utils";
 
 export const createDocument = action({
   display: {
@@ -11,6 +12,8 @@ export const createDocument = action({
       "Creates a blank document using the title given in the request.",
   },
   examplePayload: createDocumentExamplePayload,
+  performSafety: "notAllowed",
+  examplePerform: async () => createDocumentExamplePayload,
   perform: async (context, { googleConnection, title }) => {
     const googleDocsClient = getClient(googleConnection);
     try {
@@ -19,10 +22,12 @@ export const createDocument = action({
       });
       return { data };
     } catch (error) {
-      const handled = handleErrors(error);
-      const serialized = util.types.toJSON(handled);
-      throw new Error(serialized);
+      throw new Error(serializeRequestError(error));
     }
   },
   inputs: createDocumentInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: documentOutputSchema,
+  }),
 });

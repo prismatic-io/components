@@ -1,3 +1,4 @@
+import type { PollResult } from "../triggers/pollChangesTrigger";
 import { pushNotificationWebhookExamplePayload } from "./webhooks";
 
 const LIST_CHANGES_EXAMPLE_PAYLOAD = {
@@ -20,13 +21,14 @@ const LIST_CHANGES_EXAMPLE_PAYLOAD = {
   ],
 };
 
-export const pollChangesTriggerExamplePayload = {
-  ...pushNotificationWebhookExamplePayload,
+export const pollChangesTriggerExamplePayload: PollResult = {
   crossFlowState: {
     "google-drive-list-changes-page-token:exampleStableFlowId:exampleStepId": "testCursor",
   },
   payload: {
     ...pushNotificationWebhookExamplePayload.payload,
+    headers: {},
+    paginationState: undefined,
     rawBody: {
       data: null,
     },

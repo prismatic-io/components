@@ -51,12 +51,8 @@ To create a Gmail OAuth 2.0 app, a Google Developer account is required. Sign up
     ```
     https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/pubsub
     ```
-
-:::note[Pub/Sub Scope Requirement]
-The `https://www.googleapis.com/auth/pubsub` scope is required for push notification features. Include this scope if using the Push Notification Webhook trigger.
-:::
-
-  - Refer to [Gmail API Scopes](https://developers.google.com/gmail/api/auth/scopes) for additional scope options
+  - The `https://www.googleapis.com/auth/pubsub` scope is required by the **Managed Push Notification Events** trigger, which creates and deletes the Pub/Sub topic and subscription
+  - Refer to [Gmail API Scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) for additional scope options
 
 #### App Verification
 
@@ -64,7 +60,7 @@ Google requires OAuth apps that request access to user data to pass a verificati
 
 Google OAuth apps pass through three stages before they are ready for production use.
 
-**Testing (unpublished):** The app is only accessible to users manually added as test users in the OAuth consent screen. Up to 100 test users are allowed — all other users receive an error. This is the expected state during initial development.
+**Testing (unpublished):** The app is only accessible to users manually added as test users in the OAuth consent screen. Up to 100 test users are allowed. All other users receive an error. This is the expected state during initial development.
 
 **Published, unverified:** After publishing the app, all Google users can authenticate. However, for restricted scopes, users see a **"This app isn't verified"** warning. Users can proceed by clicking **Advanced** → **Go to [app name] (unsafe)**, but this warning reduces trust and may be blocked by organizations with strict Google Workspace policies.
 
@@ -83,7 +79,7 @@ This component uses **restricted scopes** (`https://mail.google.com/`). Restrict
 
 1. On the **OAuth consent screen**, click **Prepare for verification**
 2. Provide a privacy policy URL, authorized domain, and app logo
-3. Arrange a **security assessment** with a [Google-approved assessor](https://support.google.com/cloud/answer/10311615) — this is required for restricted scopes
-4. Submit for review — restricted scope reviews can take longer than sensitive scope reviews
+3. Arrange a **security assessment** with a [Google-approved assessor](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification). This is required for restricted scopes
+4. Submit for review. Restricted scope reviews can take longer than sensitive scope reviews
 
-Refer to [Google's OAuth consent screen documentation](https://support.google.com/cloud/answer/10311615) for the full verification requirements.
+Refer to [Google's OAuth consent screen documentation](https://support.google.com/cloud/answer/13463073) for the full verification requirements.

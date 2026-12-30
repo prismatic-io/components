@@ -3,7 +3,7 @@ import { DEFAULT_BATCH_SIZE } from "../constants";
 import { pollChangesTriggerExamplePayload } from "../examplePayloads/triggers";
 import { pollChangesTriggerPerform } from "../helpers/pollChangesTriggerPerform";
 import { pollChangesTriggerInputs } from "../inputs";
-import type { GmailRecordChange } from "../util/polling";
+import type { GmailPollChanges, GmailRecordChange } from "../types";
 import { resolveGmailRecordChanges } from "../util/polling";
 
 export const pollChangesTrigger = pollingTrigger({
@@ -18,7 +18,7 @@ export const pollChangesTrigger = pollingTrigger({
   batchConfig: { batchSize: DEFAULT_BATCH_SIZE },
   triggerResolver: {
     resolveItems: (_context, { payload }): GmailRecordChange[] =>
-      resolveGmailRecordChanges(payload.body.data as Record<string, unknown>),
+      resolveGmailRecordChanges(payload.body.data as GmailPollChanges),
   },
   perform: pollChangesTriggerPerform,
 });

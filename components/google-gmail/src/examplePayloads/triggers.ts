@@ -10,7 +10,7 @@ export const managedPushNotificationEventsExamplePayload: TriggerBranchingResult
     statusCode: 200,
     contentType: "text/plain",
   },
-  branch: "Notification",
+  branch: "Push Notifications",
   payload: {
     flow: {
       id: "SW5zdGFuY2VGbG93Q29uZmlnOjEyMzQ1Njc4OTA==",
@@ -81,8 +81,11 @@ export const managedPushNotificationEventsExamplePayload: TriggerBranchingResult
   },
 };
 
-export const pushNotificationWebhookExamplePayload: TriggerBaseResult<TriggerPayload> =
+const { branch: _branch, ...manualPushNotificationResult } =
   managedPushNotificationEventsExamplePayload;
+
+export const pushNotificationWebhookExamplePayload: TriggerBaseResult<TriggerPayload> =
+  manualPushNotificationResult;
 
 export const pollChangesTriggerExamplePayload = {
   polledNoChanges: false,
@@ -183,7 +186,7 @@ export const pollChangesTriggerExamplePayload = {
                     "x-gm-features": "ExampleFeatures123ABCD456EFGH789ijklMNOPqrstUVWXyz0123456789",
                     "message-id":
                       "<ExampleMessageID123456789ABCDEFGH+ijklMNOPqrstUVWX@mail.gmail.com>",
-                    subject: "test",
+                    subject: "Quarterly report",
                     to: {
                       value: [
                         {

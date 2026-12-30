@@ -29,9 +29,9 @@ export const listFoldersInputs = {
 export const searchFoldersInputs = {
   connection,
   driveId,
-  searchQuery,
-  folderId: { ...folderId, label: "Parent Folder ID" },
-  fields,
   fetchAll,
   pagination,
+  folderId: { ...folderId, label: "Parent Folder ID" },
+  searchQuery,
+  fields,
 };

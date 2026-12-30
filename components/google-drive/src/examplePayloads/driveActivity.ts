@@ -1,3 +1,4 @@
+import type { ActivityResult } from "../triggers/driveActivityPollingTrigger";
 import { pushNotificationWebhookExamplePayload } from "./webhooks";
 
 export const queryDriveActivityExamplePayload = {
@@ -55,10 +56,11 @@ export const queryDriveActivityExamplePayload = {
   },
 };
 
-export const driveActivityPollingTriggerExamplePayload = {
-  ...pushNotificationWebhookExamplePayload,
+export const driveActivityPollingTriggerExamplePayload: ActivityResult = {
   payload: {
     ...pushNotificationWebhookExamplePayload.payload,
+    headers: {},
+    paginationState: undefined,
     rawBody: {
       data: null,
     },

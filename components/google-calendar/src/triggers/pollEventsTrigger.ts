@@ -1,5 +1,5 @@
 import { pollingTrigger } from "@prismatic-io/spectral";
-import { pollEventsTriggerPayload } from "../examplePayloads";
+import { pollEventsTriggerExamplePayload } from "../examplePayloads";
 import { pollEventsTriggerPerform } from "../helpers/pollEventsTriggerPerform";
 import { pollEventsTriggerInputs } from "../inputs";
 import type {
@@ -28,5 +28,5 @@ export const pollEventsTrigger = pollingTrigger({
       (payload.paginationState as PollEventsCursor | undefined) ?? null,
   },
   perform: pollEventsTriggerPerform,
-  examplePayload: pollEventsTriggerPayload,
+  examplePayload: pollEventsTriggerExamplePayload,
 });

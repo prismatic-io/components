@@ -1,3 +1,5 @@
+import type { gmail_v1 } from "@googleapis/gmail";
+
 export const createPushNotificationExamplePayload = {
   data: {
     historyId: "9876543210",
@@ -5,33 +7,11 @@ export const createPushNotificationExamplePayload = {
   },
 };
 
-export const deletePushNotificationExamplePayload = {
-  data: undefined,
+export const deletePushNotificationExamplePayload: { data: unknown } = {
+  data: "",
 };
 
-export const renewPushNotificationExamplePayload = {
-  data: {
-    historyId: "9876543210",
-    expiration: "1731513045000",
-    expirationDate: "2024-11-13T15:30:45.000Z",
-    expirationTimestamp: "1731513045000",
-    hoursExtended: 168,
-  },
-};
-
-export const getWatchStatusExamplePayload = {
-  data: {
-    status: "HEALTHY",
-    recommendation: "No action needed.",
-    expirationDate: "2024-11-13T15:30:45.000Z",
-    expirationTimestamp: "1731513045000",
-    hoursUntilExpiration: 156.5,
-    expiringSoon: false,
-    isExpired: false,
-  },
-};
-
-export const listLabelsExamplePayload = {
+export const listLabelsExamplePayload: { data: gmail_v1.Schema$ListLabelsResponse } = {
   data: {
     labels: [
       {
@@ -54,34 +34,18 @@ export const listLabelsExamplePayload = {
         type: "user",
         messageListVisibility: "show",
         labelListVisibility: "labelShow",
-        color: {
-          backgroundColor: "#42d692",
-          textColor: "#ffffff",
-        },
-        messagesTotal: 42,
-        messagesUnread: 5,
-        threadsTotal: 38,
-        threadsUnread: 4,
       },
     ],
   },
 };
 
-export const getLabelByNameExamplePayload = {
+export const getLabelByNameExamplePayload: { data: gmail_v1.Schema$Label } = {
   data: {
     id: "Label_1234567890",
     name: "Work Projects",
     type: "user",
     messageListVisibility: "show",
     labelListVisibility: "labelShow",
-    color: {
-      backgroundColor: "#42d692",
-      textColor: "#ffffff",
-    },
-    messagesTotal: 42,
-    messagesUnread: 5,
-    threadsTotal: 38,
-    threadsUnread: 4,
   },
 };
 
@@ -190,5 +154,62 @@ export const rawRequestExamplePayload = {
     ],
     nextPageToken: "12345678901234567890",
     resultSizeEstimate: 2,
+  },
+};
+
+export const listMessagesExamplePayload = {
+  data: {
+    messages: [
+      {
+        id: "18c2f4b3e8a9d7f6",
+        threadId: "18c2f4b3e8a9d7f6",
+      },
+    ],
+    nextPageToken: "12345678901234567890",
+    resultSizeEstimate: 1,
+    // biome-ignore lint/suspicious/noExplicitAny: Example payload requires flexible typing
+  } as any,
+};
+
+export const getMessageByIdExamplePayload = {
+  data: {
+    id: "18c2f4b3e8a9d7f6",
+    threadId: "18c2f4b3e8a9d7f6",
+    labelIds: ["IMPORTANT", "SENT", "INBOX"],
+    message: {
+      headers: {
+        "mime-version": "1.0",
+        date: "2022-09-19T20:09:01.000Z",
+        "message-id": "<CAJx7kVb3Q8mZp4rT2nW9yH6fL1dS5gK0eA@mail.gmail.com>",
+        subject: "Q4 Project Review",
+        from: {
+          value: [{ address: "example@gmail.com", name: "Example Example" }],
+          html: '<span class="mp_address_group"><span class="mp_address_name">Example Example</span> &lt;<a href="mailto:example@gmail.com" class="mp_address_email">example@gmail.com</a>&gt;</span>',
+          text: "Example Example <example@gmail.com>",
+        },
+        to: {
+          value: [{ address: "example@gmail.com", name: "Example Example" }],
+          html: '<span class="mp_address_group"><span class="mp_address_name">Example Example</span> &lt;<a href="mailto:example@gmail.com" class="mp_address_email">example@gmail.com</a>&gt;</span>',
+          text: "Example Example <example@gmail.com>",
+        },
+        "content-type": {
+          value: "multipart/mixed",
+          params: { boundary: "000000000000680fa005e90d488f" },
+        },
+      },
+      attachments: [],
+      text: "Example email body",
+      html: '<div dir="ltr">Example email body<div><br></div></div>\n',
+    },
+    // biome-ignore lint/suspicious/noExplicitAny: Example payload requires flexible typing
+  } as any,
+};
+
+export const getCurrentUserExamplePayload = {
+  data: {
+    emailAddress: "example@gmail.com",
+    historyId: "1234567",
+    messagesTotal: 12345,
+    threadsTotal: 12345,
   },
 };

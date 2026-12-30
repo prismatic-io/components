@@ -1,19 +1,20 @@
 import { input, util } from "@prismatic-io/spectral";
 import { MY_DRIVE } from "../constants";
+import { cleanStringInput } from "../util";
 import { connection, driveId } from "./common";
 
-export const webhookExpirationInput = input({
+const webhookExpirationInput = input({
   type: "string",
   label: "Expiration Time",
   required: false,
   placeholder: "Enter UNIX timestamp in milliseconds",
   comments:
     "The time at which the webhook will expire as a UNIX timestamp in milliseconds. Defaults to 1 hour from now, and can be set to a maximum of 1 day from now.",
-  clean: (value) => util.types.toString(value) || undefined,
+  clean: cleanStringInput,
   example: "1426325213000",
 });
 
-export const webhookEndpointInput = input({
+const webhookEndpointInput = input({
   type: "string",
   label: "Endpoint",
   comments: "The URL where webhook notifications will be sent.",
@@ -55,11 +56,11 @@ const channelResourceId = input({
 
 export const createDriveWebhookInputs = {
   connection,
+  endpoint: webhookEndpointInput,
   driveId: {
     ...driveId,
     comments: `The ID of the shared drive to watch for changes. Leave empty, or enter '${MY_DRIVE}', to watch the user's own changes instead.`,
   },
-  endpoint: webhookEndpointInput,
   expiration: webhookExpirationInput,
 };
 

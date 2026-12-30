@@ -3,8 +3,10 @@ import { gmail, auth, gmail_v1 } from "@googleapis/gmail";
 import { pubsub, auth as pubsubAuth } from "@googleapis/pubsub";
 import Gmail = gmail_v1.Gmail;
 import { gmailOauth, gmailServiceAccountAuth } from "./connections";
-import type { GoogleKeyFile } from "./interfaces/KeyFile";
-import type { OAuth2Client, JWT } from "google-auth-library";
+import type { GoogleKeyFile } from "./types";
+
+type OAuth2Client = InstanceType<typeof auth.OAuth2>;
+type JWT = InstanceType<typeof auth.JWT>;
 
 export const createClient = async (connection: Connection): Promise<Gmail> => {
   let client: OAuth2Client | JWT;
@@ -62,6 +64,9 @@ export const createPubSubClient = async (connection: Connection) => {
       );
 
       const token = util.types.toString(connection.token?.access_token);
+      if (!token) {
+        throw new ConnectionError(connection, "Did not receive a valid token.");
+      }
       oauth2Client.setCredentials({
         access_token: token,
       });
@@ -136,6 +141,6 @@ export const getToken = async (connection: Connection) => {
       return tokenResponse.access_token;
     }
     default:
-      throw new ConnectionError(connection, "Invalid connection key.");
+      throw new ConnectionError(connection, `Invalid connection key. Received: ${connection.key}.`);
   }
 };

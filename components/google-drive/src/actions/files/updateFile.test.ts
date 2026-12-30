@@ -81,25 +81,28 @@ describe("updateFile", () => {
     ["empty", ""],
     ["omitted", undefined],
     ["null", null],
-  ])("updates only the metadata when the file content is %s, so the content is kept", async (_label, fileContent) => {
-    nock(DRIVE)
-      .patch(
-        "/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
-        (body: Record<string, unknown>) => body.name === "renamed.csv",
-      )
-      .query(true)
-      .reply(200, { name: "renamed.csv" });
+  ])(
+    "updates only the metadata when the file content is %s, so the content is kept",
+    async (_label, fileContent) => {
+      nock(DRIVE)
+        .patch(
+          "/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+          (body: Record<string, unknown>) => body.name === "renamed.csv",
+        )
+        .query(true)
+        .reply(200, { name: "renamed.csv" });
 
-    const { result } = await invoke(updateFile, {
-      connection,
-      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
-      fileContent: updateFileInputs.fileContent.clean(fileContent),
-      fileName: "renamed.csv",
-      fields: undefined,
-    });
+      const { result } = await invoke(updateFile, {
+        connection,
+        fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+        fileContent: updateFileInputs.fileContent.clean(fileContent),
+        fileName: "renamed.csv",
+        fields: undefined,
+      });
 
-    expect(result.data).toEqual({ name: "renamed.csv" });
-  });
+      expect(result.data).toEqual({ name: "renamed.csv" });
+    },
+  );
 
   test("uploads an empty buffer as empty content instead of updating only the metadata", async () => {
     const scope = nock(DRIVE)
@@ -170,5 +173,38 @@ describe("updateFile", () => {
         fields: undefined,
       }),
     ).rejects.toThrow();
+  });
+});
+
+describe("updateFile upload request shape", () => {
+  afterEach(() => nock.cleanAll());
+
+  test("uploads the new content as one authorized multipart/related body", async () => {
+    let received = "";
+    const scope = nock(DRIVE)
+      .patch(
+        "/upload/drive/v3/files/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+        (body: string) => {
+          received = body;
+          return true;
+        },
+      )
+      .query({ uploadType: "multipart", supportsAllDrives: "true" })
+      .matchHeader("authorization", "Bearer test-token")
+      .matchHeader("content-type", /^multipart\/related; boundary=/)
+      .reply(200, { name: "report.csv" });
+
+    const { result } = await invoke(updateFile, {
+      connection,
+      fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      fileContent: updateFileInputs.fileContent.clean("name,value\na,1"),
+      fileName: "report.csv",
+      fields: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+    expect(received).toMatch(/content-type: application\/json\r\n\r\n\{[^\r]*"name":"report.csv"/i);
+    expect(received).toMatch(/content-type: text\/csv\r\n\r\nname,value\na,1\r\n--/i);
+    expect(result.data).toEqual({ name: "report.csv" });
   });
 });

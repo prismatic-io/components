@@ -1,5 +1,5 @@
 import { Readable } from "node:stream";
-import { action, outputSchema, util } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import mime from "mime-types";
 import { createClient } from "../../client";
 import { SHARED_DRIVE_PARAMS } from "../../constants";
@@ -43,14 +43,14 @@ export const updateFile = action({
     schema: updateFileOutputSchema,
   }),
   examplePerform: async (_context, params): Promise<{ data: unknown }> => {
-    const fileName = util.types.toString(params.fileName);
+    const { fileName } = params;
 
     return {
       data: {
         ...updateFileExamplePayload.data,
         id: params.fileId,
         name: fileName || updateFileExamplePayload.data.name,
-        mimeType: mime.lookup(fileName) || updateFileExamplePayload.data.mimeType,
+        mimeType: (fileName && mime.lookup(fileName)) || updateFileExamplePayload.data.mimeType,
       },
     };
   },

@@ -1,6 +1,6 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
-import { SHARED_DRIVE_PARAMS } from "../../constants";
+import { FILE_DELETED_MESSAGE, SHARED_DRIVE_PARAMS } from "../../constants";
 import { deleteFileInputs } from "../../inputs";
 import { deleteFileOutputSchema } from "../../outputSchemas";
 import { deleteFileExamplePayload } from "../../examplePayloads";
@@ -13,14 +13,14 @@ export const deleteFile = action({
   performSafety: "notAllowed",
   perform: async (_context, { connection, fileId, fields }) => {
     const drive = createClient(connection);
-    const { data } = await drive.files.delete({
+    await drive.files.delete({
       fileId,
       fields,
       ...SHARED_DRIVE_PARAMS,
     });
 
     return {
-      data,
+      data: { success: true, id: fileId, message: FILE_DELETED_MESSAGE },
     };
   },
   inputs: deleteFileInputs,
@@ -28,7 +28,7 @@ export const deleteFile = action({
     type: "actionOutput",
     schema: deleteFileOutputSchema,
   }),
-  examplePerform: async (): Promise<{ data: unknown }> => ({ data: {} }),
+  examplePerform: async () => deleteFileExamplePayload,
   examplePayload: deleteFileExamplePayload,
 });
 

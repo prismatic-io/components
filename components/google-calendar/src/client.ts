@@ -8,7 +8,10 @@ interface CreateClientPrams {
 
 const validateConnection = (connection: Connection) => {
   if (connection.key !== googleConnection.key) {
-    throw new ConnectionError(connection, "Unknown Connection type provided.");
+    throw new ConnectionError(
+      connection,
+      `Unknown Connection type provided: ${connection.key}.`
+    );
   }
 
   if (!connection.token?.access_token) {

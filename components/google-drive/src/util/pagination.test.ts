@@ -1,5 +1,4 @@
 import { createConnection } from "@prismatic-io/spectral/testing";
-import type { GaxiosResponse } from "gaxios";
 import nock from "nock";
 import { createClient } from "../client";
 import { connection as connectionDefinition } from "../connections";
@@ -8,7 +7,7 @@ import { fetchAllPages, fetchDrives, fetchFiles } from "./pagination";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
-const page = <T>(data: T) => Promise.resolve({ data } as GaxiosResponse<T>);
+const page = <T>(data: T) => Promise.resolve({ data });
 
 describe("fetchAllPages", () => {
   test("returns a single page when no nextPageToken comes back", async () => {

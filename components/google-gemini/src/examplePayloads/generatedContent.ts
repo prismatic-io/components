@@ -1,8 +1,8 @@
 import type {
   GenerateContentResponse,
-  GenerateImagesResponse,
   GenerateVideosOperation,
 } from "@google/genai";
+import type { GeneratedImagesResult } from "../types";
 
 export const generateTextExamplePayload = {
   data: {
@@ -41,36 +41,23 @@ export const generateTextExamplePayload = {
   } as GenerateContentResponse,
 };
 
-export const generateImageExamplePayload = {
+export const generateImageExamplePayload: { data: GeneratedImagesResult } = {
   data: {
-    images: [
+    generatedImages: [
       {
-        imageBytes:
-          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
-        mimeType: "image/png",
+        image: {
+          imageBytes:
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+          mimeType: "image/png",
+        },
       },
     ],
-    positivePromptSafetyAttributes: {
-      blocked: false,
-      categories: [],
-      scores: [],
-    },
-  } as GenerateImagesResponse,
+  },
 };
 
 export const generateVideoExamplePayload = {
   data: {
     done: false,
     name: "operations/generate-video-123",
-    response: {
-      generatedVideos: [
-        {
-          video: {
-            uri: "https://storage.googleapis.com/generativeai-downloads/videos/sample-output.mp4",
-            mimeType: "video/mp4",
-          },
-        },
-      ],
-    },
   } as GenerateVideosOperation,
 };

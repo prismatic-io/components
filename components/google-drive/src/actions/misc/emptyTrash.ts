@@ -1,5 +1,6 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
+import { TRASH_EMPTIED_MESSAGE } from "../../constants";
 import { emptyTrashInputs } from "../../inputs";
 import { emptyTrashOutputSchema } from "../../outputSchemas";
 import { emptyTrashExamplePayload } from "../../examplePayloads";
@@ -12,10 +13,10 @@ export const emptyTrash = action({
   performSafety: "notAllowed",
   perform: async (_context, { connection }) => {
     const drive = createClient(connection);
-    const { data } = await drive.files.emptyTrash();
+    await drive.files.emptyTrash();
 
     return {
-      data,
+      data: { success: true, message: TRASH_EMPTIED_MESSAGE },
     };
   },
   inputs: emptyTrashInputs,
@@ -23,7 +24,7 @@ export const emptyTrash = action({
     type: "actionOutput",
     schema: emptyTrashOutputSchema,
   }),
-  examplePerform: async (): Promise<{ data: unknown }> => ({ data: {} }),
+  examplePerform: async () => emptyTrashExamplePayload,
   examplePayload: emptyTrashExamplePayload,
 });
 

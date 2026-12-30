@@ -600,6 +600,24 @@ describe("driveActivityPollingTrigger initial sync on deploy", () => {
     expect(body.pageToken).toBe("p2");
   });
 
+  test("does not report no changes when a resumed drain ends on an empty page", async () => {
+    nock(ACTIVITY).post("/v2/activity:query").reply(200, { activities: [] });
+
+    const { result } = await runDeploy({
+      paginationState: {
+        ancestorIndex: 0,
+        pageToken: "p2",
+        windowStart: "2026-01-01T00:00:00.000Z",
+        cycleEnd: "2026-02-01T00:00:00.000Z",
+      },
+      params: { lookBackDate: "2026-01-01T00:00:00.000Z" },
+    });
+
+    expect(result.payload.body.data).toEqual([]);
+    expect(result.payload.paginationState).toBeUndefined();
+    expect(result.polledNoChanges).toBe(false);
+  });
+
   test("does nothing when no look-back date is configured", async () => {
     const { result, setStateCalls } = await runDeploy();
 
@@ -809,5 +827,247 @@ describe("driveActivityPollingTrigger ancestorName clean", () => {
 
   test("drops the My Drive sentinel to undefined in a mixed list without shortening it", () => {
     expect(cleanAncestorName([MY_DRIVE, "folder-a"])).toEqual([undefined, "items/folder-a"]);
+  });
+});
+
+describe("driveActivityPollingTrigger request shape", () => {
+  afterEach(() => nock.cleanAll());
+
+  test("posts the query as an authorized JSON body holding only the filter", async () => {
+    const scope = nock(ACTIVITY)
+      .post("/v2/activity:query", { filter: 'time > "2025-03-11T15:58:37.276Z"' })
+      .matchHeader("authorization", "Bearer test-token")
+      .matchHeader("content-type", /^application\/json/)
+      .reply(200, { activities: queryDriveActivityExamplePayload.data.activities });
+
+    const { polling } = statefulPolling({ lastPolledAt: "2025-03-11T15:58:37.276Z" });
+    const result = await runPoll(polling);
+
+    expect(scope.isDone()).toBe(true);
+    expect(result.payload.body.data).toEqual(queryDriveActivityExamplePayload.data.activities);
+  });
+
+  test("rejects with the API's message when the query is refused", async () => {
+    nock(ACTIVITY)
+      .post("/v2/activity:query")
+      .reply(403, { error: { code: 403, message: "The caller does not have permission" } });
+
+    const { polling } = statefulPolling({ lastPolledAt: "2025-03-11T15:58:37.276Z" });
+
+    await expect(runPoll(polling)).rejects.toThrow("The caller does not have permission");
+  });
+});
+
+describe("driveActivityPollingTrigger saved drain position", () => {
+  afterEach(() => nock.cleanAll());
+
+  const WINDOW_START = "2026-01-01T00:00:00.000Z";
+  const CYCLE_END = "2026-06-01T00:00:00.000Z";
+  const FOLDERS = { ancestorName: ["items/folder-a", "items/folder-b"] };
+  const PAGE_ONE = [{ timestamp: "2026-02-01T00:00:00.000Z" }];
+  const PAGE_TWO = [{ timestamp: "2026-03-01T00:00:00.000Z" }];
+
+  const replyOnce = (status: number, reply: Record<string, unknown>) => {
+    const sent: { body?: Record<string, unknown> } = {};
+    nock(ACTIVITY)
+      .post("/v2/activity:query", (received) => {
+        sent.body = received as Record<string, unknown>;
+        return true;
+      })
+      .reply(status, reply);
+    return sent;
+  };
+
+  test("saves the next position on a round that leaves pages outstanding", async () => {
+    replyOnce(200, { activities: PAGE_ONE, nextPageToken: "p2" });
+
+    const { polling, read } = statefulPolling({ lastPolledAt: WINDOW_START });
+    await runBatchedPoll(polling, { params: FOLDERS });
+
+    expect(read()).toEqual({
+      lastPolledAt: WINDOW_START,
+      drain: {
+        ancestorIndex: 0,
+        pageToken: "p2",
+        windowStart: WINDOW_START,
+        cycleEnd: expect.any(String),
+      },
+    });
+  });
+
+  test("a poll with no incoming position resumes from the saved one", async () => {
+    const sent = replyOnce(200, { activities: PAGE_TWO });
+
+    const { polling } = statefulPolling({
+      lastPolledAt: "2025-12-01T00:00:00.000Z",
+      drain: { ancestorIndex: 1, pageToken: "p3", windowStart: WINDOW_START, cycleEnd: CYCLE_END },
+    });
+    const result = await runBatchedPoll(polling, { params: FOLDERS });
+
+    expect(sent.body?.ancestorName).toBe("items/folder-b");
+    expect(sent.body?.pageToken).toBe("p3");
+    expect(sent.body?.filter).toBe(`time > "${WINDOW_START}"`);
+    expect(result.payload.body.data).toEqual(PAGE_TWO);
+  });
+
+  test("a drain that dies mid-way continues after the last delivered page", async () => {
+    const { polling, read } = statefulPolling({ lastPolledAt: WINDOW_START });
+
+    replyOnce(200, { activities: PAGE_ONE, nextPageToken: "p2" });
+    const first = await runBatchedPoll(polling);
+
+    replyOnce(500, { error: { message: "Backend error" } });
+    replyOnce(500, { error: { message: "Backend error" } });
+    await expect(
+      runBatchedPoll(polling, {
+        paginationState: first.payload.paginationState as Record<string, unknown>,
+      }),
+    ).rejects.toThrow();
+    nock.cleanAll();
+
+    const sent = replyOnce(200, { activities: PAGE_TWO });
+    const next = await runBatchedPoll(polling);
+
+    expect(first.payload.body.data).toEqual(PAGE_ONE);
+    expect(sent.body?.pageToken).toBe("p2");
+    expect(next.payload.body.data).toEqual(PAGE_TWO);
+    expect(next.payload.paginationState).toBeUndefined();
+    expect(read().drain).toBeUndefined();
+    expect(read().lastPolledAt).toBe(
+      (first.payload.paginationState as Record<string, unknown>).cycleEnd,
+    );
+  });
+
+  test("the final round commits the watermark and clears the saved position", async () => {
+    replyOnce(200, { activities: PAGE_TWO });
+
+    const { polling, read } = statefulPolling({
+      lastPolledAt: WINDOW_START,
+      drain: { ancestorIndex: 0, pageToken: "p2", windowStart: WINDOW_START, cycleEnd: CYCLE_END },
+    });
+    await runBatchedPoll(polling, {
+      paginationState: {
+        ancestorIndex: 0,
+        pageToken: "p2",
+        windowStart: WINDOW_START,
+        cycleEnd: CYCLE_END,
+      },
+    });
+
+    expect(read()).toEqual({ lastPolledAt: CYCLE_END });
+  });
+
+  test("a position carried by the round wins over the saved one", async () => {
+    const sent = replyOnce(200, { activities: [] });
+
+    const { polling } = statefulPolling({
+      lastPolledAt: WINDOW_START,
+      drain: { ancestorIndex: 0, pageToken: "p2", windowStart: WINDOW_START, cycleEnd: CYCLE_END },
+    });
+    await runBatchedPoll(polling, {
+      params: FOLDERS,
+      paginationState: {
+        ancestorIndex: 1,
+        pageToken: "p9",
+        windowStart: WINDOW_START,
+        cycleEnd: CYCLE_END,
+      },
+    });
+
+    expect(sent.body?.ancestorName).toBe("items/folder-b");
+    expect(sent.body?.pageToken).toBe("p9");
+  });
+
+  test("restarts the window in the same round when the saved position is rejected", async () => {
+    const rejected = replyOnce(400, { error: { message: "Invalid page token" } });
+    const restarted = replyOnce(200, { activities: PAGE_ONE });
+
+    const { polling, read } = statefulPolling({
+      lastPolledAt: WINDOW_START,
+      drain: {
+        ancestorIndex: 0,
+        pageToken: "stale",
+        windowStart: WINDOW_START,
+        cycleEnd: CYCLE_END,
+      },
+    });
+    const result = await runBatchedPoll(polling);
+
+    expect(rejected.body?.pageToken).toBe("stale");
+    expect(restarted.body?.pageToken).toBeUndefined();
+    expect(restarted.body?.filter).toBe(`time > "${WINDOW_START}"`);
+    expect(result.payload.body.data).toEqual(PAGE_ONE);
+    expect(read()).toEqual({ lastPolledAt: CYCLE_END });
+  });
+
+  test("restarts the window when the saved position gets an internal error", async () => {
+    const rejected = replyOnce(500, { error: { message: "Internal error encountered." } });
+    const restarted = replyOnce(200, { activities: PAGE_ONE });
+
+    const { polling, read } = statefulPolling({
+      lastPolledAt: WINDOW_START,
+      drain: {
+        ancestorIndex: 0,
+        pageToken: "stale",
+        windowStart: WINDOW_START,
+        cycleEnd: CYCLE_END,
+      },
+    });
+    const result = await runBatchedPoll(polling);
+
+    expect(rejected.body?.pageToken).toBe("stale");
+    expect(restarted.body?.pageToken).toBeUndefined();
+    expect(result.payload.body.data).toEqual(PAGE_ONE);
+    expect(read()).toEqual({ lastPolledAt: CYCLE_END });
+  });
+
+  test("fails the poll and keeps the saved position on a temporary error", async () => {
+    replyOnce(503, { error: { message: "Backend unavailable" } });
+    const unused = replyOnce(200, { activities: PAGE_ONE });
+    const drain = {
+      ancestorIndex: 0,
+      pageToken: "p2",
+      windowStart: WINDOW_START,
+      cycleEnd: CYCLE_END,
+    };
+
+    const { polling, read } = statefulPolling({ lastPolledAt: WINDOW_START, drain });
+    await expect(runBatchedPoll(polling)).rejects.toThrow();
+
+    expect(unused.body).toBeUndefined();
+    expect(read()).toEqual({ lastPolledAt: WINDOW_START, drain });
+  });
+
+  test("a failure on a position carried by the round is not retried", async () => {
+    replyOnce(500, { error: { message: "Backend error" } });
+    const unused = replyOnce(200, { activities: PAGE_ONE });
+
+    const { polling, read } = statefulPolling({ lastPolledAt: WINDOW_START });
+    await expect(
+      runBatchedPoll(polling, {
+        paginationState: {
+          ancestorIndex: 0,
+          pageToken: "p2",
+          windowStart: WINDOW_START,
+          cycleEnd: CYCLE_END,
+        },
+      }),
+    ).rejects.toThrow();
+
+    expect(unused.body).toBeUndefined();
+    expect(read()).toEqual({ lastPolledAt: WINDOW_START });
+  });
+
+  test("an unbatched poll ignores a saved position and drops it", async () => {
+    const sent = replyOnce(200, { activities: PAGE_ONE });
+
+    const { polling, read } = statefulPolling({
+      lastPolledAt: WINDOW_START,
+      drain: { ancestorIndex: 0, pageToken: "p2", windowStart: WINDOW_START, cycleEnd: CYCLE_END },
+    });
+    await runBatchedPoll(polling, { batching: false });
+
+    expect(sent.body?.pageToken).toBeUndefined();
+    expect(read()).toEqual({ lastPolledAt: expect.any(String) });
   });
 });

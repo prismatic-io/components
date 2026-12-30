@@ -1,9 +1,8 @@
-import type { GaxiosResponse } from "gaxios";
-import type { drive_v3 } from "googleapis";
+import type { drive_v3 } from "@googleapis/drive";
 import type { PaginationParams } from "../types";
 
 export async function fetchAllPages<TResponse extends { nextPageToken?: string | null }, TItem>(
-  listPage: (pageToken?: string) => Promise<GaxiosResponse<TResponse>>,
+  listPage: (pageToken?: string) => Promise<{ data: TResponse }>,
   selectItems: (response: TResponse) => TItem[] | undefined,
 ): Promise<TItem[]> {
   const items: TItem[] = [];

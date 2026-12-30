@@ -1,5 +1,17 @@
 ## Changelog
 
+### 2026-12-30
+
+Added the **Delete Calendar Permanently** action, output schemas and inline action calling, along with event and trigger fixes:
+- Added the **Delete Calendar Permanently** action, which deletes a secondary calendar and its events
+- Updated the **Delete Calendar** description to state that it removes a subscribed calendar from the user's calendar list
+- Added output schemas to 10 actions for improved field mapping during configuration
+- Added inline action calling support to 10 actions for improved example output during configuration
+- Updated the **Attendees** input on **Create Event** and **Update Event** so it no longer defaults to sample attendees
+- Updated the **Calendar Change Events** trigger's error messages for a flow with no stored watch and for a request that does not match the stored watch
+- Fixed the **Select Event** data source showing "undefined" instead of the start and end times of timed events
+- Fixed batching on the **New and Updated Events** trigger dropping events it could not classify as created, updated or deleted
+
 ### 2026-12-18
 
 Updated input descriptions and examples

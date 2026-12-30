@@ -1,6 +1,9 @@
-import type { drive_v3 } from "googleapis";
+import type { drive_v3 } from "@googleapis/drive";
+import { TRASH_EMPTIED_MESSAGE } from "../constants";
 
-export const emptyTrashExamplePayload = { data: {} as unknown };
+export const emptyTrashExamplePayload = {
+  data: { success: true, message: TRASH_EMPTIED_MESSAGE },
+};
 
 export const getAboutExamplePayload: { data: drive_v3.Schema$About } = {
   data: {
@@ -15,10 +18,10 @@ export const getAboutExamplePayload: { data: drive_v3.Schema$About } = {
 export const getCurrentUserExamplePayload = {
   data: {
     kind: "drive#user",
-    displayName: "Example User",
+    displayName: "Jane Doe",
     photoLink: "https://lh3.googleusercontent.com/a/Example",
     me: true,
-    permissionId: "12345678901234567890",
+    permissionId: "07714945306880345706",
     emailAddress: "jane.doe@example.com",
   },
 };

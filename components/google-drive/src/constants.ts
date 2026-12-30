@@ -4,6 +4,16 @@ export const MY_DRIVE_LABEL = "My Drive";
 
 export const LIST_CHANGES_STATE_KEY_PREFIX = "google-drive-list-changes-page-token";
 
+export const ALL_FIELDS = "*";
+
+export const FILE_DELETED_MESSAGE = "File deleted successfully.";
+
+export const WEBHOOK_DELETED_MESSAGE = "Webhook deleted successfully.";
+
+export const TRASH_EMPTIED_MESSAGE = "Trash emptied successfully.";
+
+export const REJECTED_REQUEST_STATUSES = ["400", "500"];
+
 export const FOLDER_MIME_TYPE = "application/vnd.google-apps.folder";
 
 export const FOLDER_QUERY = `mimeType='${FOLDER_MIME_TYPE}'`;
@@ -25,6 +35,9 @@ export const CHANGE_TYPE_FILE = "file";
 export const WEBHOOK_CHANNEL_TYPE = "web_hook";
 
 export const DEFAULT_BATCH_SIZE = 50;
+
+export const FIRST_RUN_LOG_MESSAGE =
+  "First time running. Subsequent runs will show changes that occurred since the previous run.";
 
 export const BACKFILL_FILE_FIELDS = "nextPageToken, files(id, name, mimeType, kind, modifiedTime)";
 

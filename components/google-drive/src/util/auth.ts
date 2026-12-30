@@ -1,6 +1,5 @@
 import { auth } from "@googleapis/drive";
 import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
-import type { Auth } from "googleapis";
 
 export const getToken = (connection: Connection): string => {
   const token = connection.token?.access_token;
@@ -10,7 +9,7 @@ export const getToken = (connection: Connection): string => {
   return util.types.toString(token);
 };
 
-export const getOauth = (token: string): Auth.OAuth2Client => {
+export const getOauth = (token: string): InstanceType<typeof auth.OAuth2> => {
   const oauth2Client = new auth.OAuth2();
   oauth2Client.setCredentials({ access_token: `${token}` });
 

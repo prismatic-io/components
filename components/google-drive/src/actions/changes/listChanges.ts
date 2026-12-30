@@ -1,6 +1,6 @@
 import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
-import { CHANGE_LIST_KIND, CHANGES_PAGE_SIZE } from "../../constants";
+import { CHANGE_LIST_KIND, CHANGES_PAGE_SIZE, FIRST_RUN_LOG_MESSAGE } from "../../constants";
 import { listChangesExamplePayload } from "../../examplePayloads";
 import { listChangesInputs } from "../../inputs";
 import { listChangesOutputSchema } from "../../outputSchemas";
@@ -47,9 +47,7 @@ export const listChanges = action({
     const {
       data: { startPageToken },
     } = await client.changes.getStartPageToken(getDriveQueryParams(params.driveId));
-    context.logger.info(
-      "First time running. Subsequent runs will show changes that occurred since the previous run.",
-    );
+    context.logger.info(FIRST_RUN_LOG_MESSAGE);
     return {
       data: {
         kind: CHANGE_LIST_KIND,

@@ -1,5 +1,6 @@
-export const pushNotificationWebhookExamplePayload = {
-  response: { statusCode: 200, contentType: "application/json" },
+import type { TriggerPayload } from "@prismatic-io/spectral";
+import { WEBHOOK_DELETED_MESSAGE } from "../constants";
+export const pushNotificationWebhookExamplePayload: { payload: TriggerPayload } = {
   payload: {
     headers: {
       Accept: "*/*",
@@ -87,4 +88,10 @@ export const createFileWebhookExamplePayload = {
   },
 };
 
-export const deleteWebhookExamplePayload = { data: {} as unknown };
+export const deleteWebhookExamplePayload = {
+  data: {
+    success: true,
+    id: "7f0419cf-5477-4bd5-bc86-2aa36af12345",
+    message: WEBHOOK_DELETED_MESSAGE,
+  },
+};

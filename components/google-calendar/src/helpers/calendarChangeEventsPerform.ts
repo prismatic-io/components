@@ -5,7 +5,16 @@ import {
 } from "@prismatic-io/spectral";
 import { v4 as uuidv4 } from "uuid";
 import { createClient } from "../client";
-import { ResourceState } from "../constants";
+import {
+  CREATED_THRESHOLD_MS,
+  LAST_LIST_STATE_SUFFIX,
+  LOG_MESSAGES_BRANCH,
+  NO_WATCH_STORED_MESSAGE,
+  PUSH_NOTIFICATIONS_BRANCH,
+  ResourceState,
+  SYNC_TOKEN_STATE_SUFFIX,
+  WATCH_MISMATCH_MESSAGE,
+} from "../constants";
 import type {
   CalendarChangeEventsInputs,
   CalendarWatch,
@@ -32,7 +41,7 @@ export const calendarChangeEventsPerform = async (
     | undefined;
 
   if (!previousWatch) {
-    throw new Error("No previous watch found in state");
+    throw new Error(NO_WATCH_STORED_MESSAGE);
   }
 
   if (invokeType === "Scheduled") {
@@ -57,7 +66,7 @@ export const calendarChangeEventsPerform = async (
 
     return {
       payload,
-      branch: "Log Messages",
+      branch: LOG_MESSAGES_BRANCH,
       response: { statusCode: 200, contentType: "application/json" },
     };
   }
@@ -73,9 +82,7 @@ export const calendarChangeEventsPerform = async (
   const isValidResource = resourceId === previousWatch.resourceId;
 
   if (!isValidChannel || !isValidResource) {
-    throw new Error(
-      "Unauthorized webhook call: Channel or resource ID mismatch"
-    );
+    throw new Error(WATCH_MISMATCH_MESSAGE);
   }
 
   if (resourceState === ResourceState.SYNC) {
@@ -93,7 +100,7 @@ export const calendarChangeEventsPerform = async (
 
     return {
       payload,
-      branch: "Log Messages",
+      branch: LOG_MESSAGES_BRANCH,
       response: { statusCode: 200, contentType: "application/json" },
     };
   }
@@ -118,7 +125,7 @@ export const calendarChangeEventsPerform = async (
       timeZone: calendarResponse.data.timeZone,
     };
 
-    const syncStateKey = `${stateKey}_syncToken`;
+    const syncStateKey = `${stateKey}${SYNC_TOKEN_STATE_SUFFIX}`;
     const previousSyncToken = context.crossFlowState[syncStateKey] as
       | string
       | undefined;
@@ -150,7 +157,9 @@ export const calendarChangeEventsPerform = async (
             const createdTime = new Date(event.created).getTime();
             const updatedTime = new Date(event.updated).getTime();
             changeType =
-              updatedTime - createdTime < 1000 ? "created" : "updated";
+              updatedTime - createdTime < CREATED_THRESHOLD_MS
+                ? "created"
+                : "updated";
           }
 
           const processedEvent: ProcessedEvent = {
@@ -185,7 +194,7 @@ export const calendarChangeEventsPerform = async (
       if (syncError?.response?.status === 410) {
         context.logger.warn("Sync token expired, re-establishing baseline");
         syncExpired = true;
-        const lastListExecutedAtStateKey = `${stateKey}_lastListExecutedAt`;
+        const lastListExecutedAtStateKey = `${stateKey}${LAST_LIST_STATE_SUFFIX}`;
         const lastListExecutedAt = context.crossFlowState[
           lastListExecutedAtStateKey
         ] as string | undefined;
@@ -290,7 +299,7 @@ export const calendarChangeEventsPerform = async (
 
   return {
     payload,
-    branch: "Push Notifications",
+    branch: PUSH_NOTIFICATIONS_BRANCH,
     response: { statusCode: 200, contentType: "application/json" },
   };
 };

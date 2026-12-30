@@ -1,4 +1,4 @@
-import { connection } from "./oauth2";
+import { connection } from "./connection";
 
 export { connection };
 

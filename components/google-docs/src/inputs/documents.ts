@@ -1,5 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanString, connectionInput } from "./common";
+import { cleanString, connectionInput, toOptionalObject } from "./common";
 
 const documentId = input({
   label: "Document ID",
@@ -36,7 +36,7 @@ const suggestionsViewMode = input({
     },
   ],
   default: "DEFAULT_FOR_CURRENT_ACCESS",
-  clean: util.types.toString,
+  clean: cleanString,
 });
 
 const title = input({
@@ -55,8 +55,9 @@ const requests = input({
   language: "json",
   required: false,
   comments:
-    "A JSON array of updates to apply to the document. See the [Request object reference](https://developers.google.com/docs/api/reference/rest/v1/documents/request#request) for available request types.",
+    "A JSON array of updates to apply to the document. See the [Request object reference](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/request#request) for available request types.",
   example: '[{"insertText":{"location":{"index":1},"text":"Example text"}}]',
+  placeholder: "Enter JSON array of requests",
   default: JSON.stringify([
     {
       insertText: {
@@ -67,7 +68,7 @@ const requests = input({
       },
     },
   ]),
-  clean: util.types.toString,
+  clean: toOptionalObject,
 });
 
 const requiredRevisionId = input({
@@ -75,8 +76,8 @@ const requiredRevisionId = input({
   type: "string",
   required: false,
   comments:
-    "The revision ID the write request is applied to. If this is not the latest revision of the document, the request is not processed and returns a 400 bad request error. See the [WriteControl reference](https://developers.google.com/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol).",
-  example: "tag.5d8f...",
+    "The revision ID the write request is applied to. If this is not the latest revision of the document, the request is not processed and returns a 400 bad request error. See the [WriteControl reference](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol).",
+  example: "ALm37BVPkZ-xGz7_rJidhKNVc9s4DqWGj-M",
   placeholder: "Enter required revision ID",
   clean: cleanString,
 });
@@ -86,8 +87,8 @@ const targetRevisionId = input({
   type: "string",
   required: false,
   comments:
-    "The target revision ID the write request is applied to, merging changes against any collaborator edits made after the document was read. See the [WriteControl reference](https://developers.google.com/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol).",
-  example: "tag.5d8f...",
+    "The target revision ID the write request is applied to, merging changes against any collaborator edits made after the document was read. See the [WriteControl reference](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate#writecontrol).",
+  example: "ALm37BVPkZ-xGz7_rJidhKNVc9s4DqWGj-M",
   placeholder: "Enter target revision ID",
   clean: cleanString,
 });

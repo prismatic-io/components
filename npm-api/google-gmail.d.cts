@@ -16,6 +16,121 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     iconPath: string;
   };
   actions: {
+    getEventHistory: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      userId: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
+        comments: string;
+      };
+      historyId: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      pageToken: {
+        comments: string;
+        label: string;
+        type: "string";
+        placeholder: string;
+        clean: (value: unknown) => string | undefined;
+        required: false;
+        example: string;
+      };
+      fetchAll: {
+        label: string;
+        type: "boolean";
+        required: false;
+        comments: string;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      maxResults: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => number | undefined;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: any;
+    }>;
+    createPushNotification: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      userIdInput: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
+        comments: string;
+      };
+      topicNameInput: {
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+        example: string;
+        comments: string;
+      };
+      labelIdsInput: {
+        label: string;
+        type: "string";
+        collection: "valuelist";
+        placeholder: string;
+        comments: string;
+        example: string;
+        dataSource: string;
+        required: false;
+        clean: (value: unknown) => string[];
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: import("@googleapis/gmail").gmail_v1.Schema$WatchResponse;
+    }>;
+    deletePushNotification: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      userIdInput: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
+        comments: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: unknown;
+    }>;
     rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
       url: {
         comments: string;
@@ -153,121 +268,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
-    createPushNotification: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      userIdInput: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
-      };
-      topicNameInput: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-        example: string;
-        comments: string;
-      };
-      labelIdsInput: {
-        label: string;
-        type: "string";
-        collection: "valuelist";
-        placeholder: string;
-        comments: string;
-        example: string;
-        dataSource: string;
-        required: false;
-        clean: (value: unknown) => string[];
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("@googleapis/gmail").gmail_v1.Schema$WatchResponse;
-    }>;
-    deletePushNotification: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      userIdInput: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: void;
-    }>;
-    getEventHistory: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      userId: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
-      };
-      historyId: {
-        label: string;
-        type: "string";
-        required: true;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      pageToken: {
-        comments: string;
-        label: string;
-        type: "string";
-        placeholder: string;
-        clean: (val: unknown) => string | undefined;
-        required: false;
-        example: string;
-      };
-      fetchAll: {
-        label: string;
-        type: "boolean";
-        required: false;
-        comments: string;
-        default: string;
-        clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      maxResults: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => number | undefined;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: any;
-    }>;
     getCurrentUser: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
@@ -285,6 +285,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      userId: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
+        comments: string;
+      };
       messageId: {
         label: string;
         type: "string";
@@ -295,30 +305,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         dataSource: string;
       };
-      userId: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
-      };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        id: string | null | undefined;
-        threadId: string | null | undefined;
-        labelIds: string[] | null | undefined;
-        message: {
-          headers: {
-            [k: string]: any;
-          };
-          attachments: any;
-          text: any;
-          html: any;
-        };
-      };
+      data: any;
     }>;
     listMessages: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -334,14 +322,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         default: string;
-        clean: (val: unknown) => string;
+        clean: (value: unknown) => string;
         comments: string;
       };
       pageToken: {
         label: string;
         type: "string";
         placeholder: string;
-        clean: (val: unknown) => string | undefined;
+        clean: (value: unknown) => string | undefined;
         required: false;
         comments: string;
         example: string;
@@ -358,7 +346,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "string";
         placeholder: string;
-        clean: (val: unknown) => string | undefined;
+        clean: (value: unknown) => string | undefined;
         required: false;
         comments: string;
         example: string;
@@ -391,7 +379,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("@googleapis/gmail").gmail_v1.Schema$ListMessagesResponse;
+      data: any;
     }>;
     sendMessage: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -489,7 +477,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         default: string;
-        clean: (val: unknown) => string;
+        clean: (value: unknown) => string;
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -502,6 +490,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      userId: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
+        comments: string;
+      };
       messageId: {
         label: string;
         type: "string";
@@ -511,16 +509,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         comments: string;
         dataSource: string;
-      };
-      userId: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -532,6 +520,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      userId: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
+        comments: string;
+      };
       messageId: {
         label: string;
         type: "string";
@@ -541,16 +539,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         comments: string;
         dataSource: string;
-      };
-      userId: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -562,6 +550,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      userId: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
+        comments: string;
+      };
       messageId: {
         label: string;
         type: "string";
@@ -571,16 +569,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         comments: string;
         dataSource: string;
-      };
-      userId: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
       };
       addLabels: {
         label: string;
@@ -614,6 +602,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "string";
         required: true;
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       userId: {
         label: string;
@@ -622,7 +614,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         default: string;
-        clean: (val: unknown) => string;
+        clean: (value: unknown) => string;
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -642,7 +634,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         default: string;
-        clean: (val: unknown) => string;
+        clean: (value: unknown) => string;
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -656,6 +648,16 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "connection";
         required: true;
+        comments: string;
+      };
+      userId: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        default: string;
+        clean: (value: unknown) => string;
         comments: string;
       };
       projectId: {
@@ -696,16 +698,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         clean: (value: unknown) => string[];
       };
-      userId: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        example: string;
-        default: string;
-        clean: (val: unknown) => string;
-        comments: string;
-      };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, true, import("@prismatic-io/spectral").TriggerBranchingResult<import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>>, import("@prismatic-io/spectral").Inputs>;
     pollChangesTrigger: import("@prismatic-io/spectral").PollingTriggerDefinition<{
       connection: {
@@ -730,7 +722,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         default: string;
-        clean: (val: unknown) => string;
+        clean: (value: unknown) => string;
         comments: string;
       };
       labelId: {
@@ -805,7 +797,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         default: string;
-        clean: (val: unknown) => string;
+        clean: (value: unknown) => string;
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
@@ -823,14 +815,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         default: string;
-        clean: (val: unknown) => string;
+        clean: (value: unknown) => string;
         comments: string;
       };
       query: {
         label: string;
         type: "string";
         placeholder: string;
-        clean: (val: unknown) => string | undefined;
+        clean: (value: unknown) => string | undefined;
         required: false;
         comments: string;
         example: string;

@@ -12,7 +12,7 @@ export default component({
   display: {
     label: "Gmail",
     category: "Application Connectors",
-    description: "Manage messages, labels, and drafts in Gmail.",
+    description: "Manage messages and labels in Gmail.",
     iconPath: "icon.png",
   },
   actions,

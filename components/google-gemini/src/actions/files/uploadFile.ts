@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createGeminiClient } from "../../client";
 import { uploadFileExamplePayload as examplePayload } from "../../examplePayloads/files";
 import { uploadFileInputs } from "../../inputs/files";
+import { uploadFileOutputSchema } from "../../outputSchemas";
 
 export const uploadFile = action({
   display: {
@@ -9,6 +10,7 @@ export const uploadFile = action({
     description: "Uploads a file asynchronously to the Gemini API.",
   },
   inputs: uploadFileInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, fileName, displayName, file }) => {
     const client = createGeminiClient(connection);
     const { data: fileData, contentType } = file;
@@ -24,5 +26,10 @@ export const uploadFile = action({
       data,
     };
   },
+  examplePerform: async () => examplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: uploadFileOutputSchema,
+  }),
   examplePayload,
 });

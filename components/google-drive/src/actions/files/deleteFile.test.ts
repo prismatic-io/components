@@ -21,7 +21,13 @@ describe("deleteFile", () => {
       fields: undefined,
     });
 
-    expect(result).toHaveProperty("data");
+    expect(result).toEqual({
+      data: {
+        success: true,
+        id: "1a2b3c4d5e6f7g8h9i0j",
+        message: "File deleted successfully.",
+      },
+    });
   });
 
   test("surfaces an API error", async () => {

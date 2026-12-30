@@ -1,13 +1,14 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
-import { connectionInput, userIdInput } from "../inputs";
+import { selectLabelInputs } from "../inputs";
 import { createClient } from "../client";
+import { selectLabelExamplePayload } from "../examplePayloads";
 
 export const selectLabel = dataSource({
   display: {
     label: "Select Label",
-    description: "Select a label from the list of labels",
+    description: "Select a label from the list of labels.",
   },
-  inputs: { connection: connectionInput, userId: userIdInput },
+  inputs: selectLabelInputs,
   perform: async (context, { connection, userId }) => {
     const client = await createClient(connection);
     const { data } = await client.users.labels.list({
@@ -20,4 +21,5 @@ export const selectLabel = dataSource({
     return { result };
   },
   dataSourceType: "picklist",
+  examplePayload: selectLabelExamplePayload,
 });

@@ -1,18 +1,15 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
-import { connectionInput, query, userIdInput } from "../inputs";
+import { selectMessageInputs } from "../inputs";
 import { createClient } from "../client";
-import { listAllMessages } from "../utils";
+import { selectMessageExamplePayload } from "../examplePayloads";
+import { listAllMessages } from "../util";
 
 export const selectMessage = dataSource({
   display: {
     label: "Select Message",
-    description: "Select a message from the list of messages",
+    description: "Select a message from the list of messages.",
   },
-  inputs: {
-    connection: connectionInput,
-    userId: userIdInput,
-    query,
-  },
+  inputs: selectMessageInputs,
   perform: async (context, { connection, userId, query }) => {
     const client = await createClient(connection);
     const data = await listAllMessages(
@@ -31,4 +28,5 @@ export const selectMessage = dataSource({
     return { result };
   },
   dataSourceType: "picklist",
+  examplePayload: selectMessageExamplePayload,
 });

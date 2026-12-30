@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-docs";
   documentationUrl: "https://prismatic.io/docs/components/google-docs/";
@@ -15,103 +12,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     iconPath: string;
   };
   actions: {
-    getDocument: import("@prismatic-io/spectral").ActionDefinition<{
-      googleConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      documentId: {
-        label: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      suggestionsViewMode: {
-        label: string;
-        type: "string";
-        required: false;
-        comments: string;
-        model: {
-          label: string;
-          value: string;
-        }[];
-        default: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("@googleapis/docs").docs_v1.Schema$Document;
-    }>;
-    createDocument: import("@prismatic-io/spectral").ActionDefinition<{
-      googleConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      title: {
-        label: string;
-        type: "string";
-        required: true;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("@googleapis/docs").docs_v1.Schema$Document;
-    }>;
-    batchUpdateDocuments: import("@prismatic-io/spectral").ActionDefinition<{
-      googleConnection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      documentId: {
-        comments: string;
-        label: string;
-        type: "string";
-        required: true;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      requests: {
-        label: string;
-        type: "code";
-        language: "json";
-        required: false;
-        comments: string;
-        example: string;
-        default: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-      requiredRevisionId: {
-        label: string;
-        type: "string";
-        required: false;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      targetRevisionId: {
-        label: string;
-        type: "string";
-        required: false;
-        comments: string;
-        example: string;
-        placeholder: string;
-        clean: (value: unknown) => string | undefined;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: import("@googleapis/docs").docs_v1.Schema$BatchUpdateDocumentResponse;
-    }>;
     rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
       url: {
         comments: string;
@@ -256,6 +156,104 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
     }>;
+    getDocument: import("@prismatic-io/spectral").ActionDefinition<{
+      googleConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      documentId: {
+        label: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      suggestionsViewMode: {
+        label: string;
+        type: "string";
+        required: false;
+        comments: string;
+        model: {
+          label: string;
+          value: string;
+        }[];
+        default: string;
+        clean: (value: unknown) => string | undefined;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: import("@googleapis/docs").docs_v1.Schema$Document;
+    }>;
+    createDocument: import("@prismatic-io/spectral").ActionDefinition<{
+      googleConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      title: {
+        label: string;
+        type: "string";
+        required: true;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: import("@googleapis/docs").docs_v1.Schema$Document;
+    }>;
+    batchUpdateDocuments: import("@prismatic-io/spectral").ActionDefinition<{
+      googleConnection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      documentId: {
+        comments: string;
+        label: string;
+        type: "string";
+        required: true;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+      requests: {
+        label: string;
+        type: "code";
+        language: "json";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        default: string;
+        clean: (value: unknown) => object | undefined;
+      };
+      requiredRevisionId: {
+        label: string;
+        type: "string";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      targetRevisionId: {
+        label: string;
+        type: "string";
+        required: false;
+        comments: string;
+        example: string;
+        placeholder: string;
+        clean: (value: unknown) => string | undefined;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: import("@googleapis/docs").docs_v1.Schema$BatchUpdateDocumentResponse;
+    }>;
   };
   connections: import("@prismatic-io/spectral").KeyedConnection<{
     key: "googleDocsOauth2";
@@ -310,5 +308,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     };
   }, "googleDocsOauth2">[];
+  hooks: {
+    error: (error: unknown) => unknown;
+  };
 }>;
 export = _default;

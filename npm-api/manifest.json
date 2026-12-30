@@ -387,8 +387,8 @@
   },
   "google-calendar": {
     "name": "@prismatic-io/components-google-calendar",
-    "version": "0.3.2",
-    "build": "f6d728bfae33ef401d0bd27e87bac8c892e5c0ef005191cfd929b8fdf3850f7e",
+    "version": "0.4.0",
+    "build": "339ea4b80ecc4727489da1e88976bee69a600a661ab5dc5f80f587ccb3bcddc0",
     "spectral": "^10.39.1"
   },
   "google-cloud-bigquery": {
@@ -417,26 +417,26 @@
   },
   "google-docs": {
     "name": "@prismatic-io/components-google-docs",
-    "version": "0.3.1",
-    "build": "1270c26cb538349e88ef2c2307f4a2994c23d444dd32d233d41cfc7e518fc376",
+    "version": "0.4.0",
+    "build": "da0e1aa94ef44dc6e3c95724b24121bf4c30ab67fcab2c7d8b2a83a77352b1e9",
     "spectral": "^10.39.1"
   },
   "google-drive": {
     "name": "@prismatic-io/components-google-drive",
-    "version": "0.2.1",
-    "build": "9925fa064038f50a82ede0071baa83d7ee33cd1ad7dc1a02d35ce4f3fbc3669f",
+    "version": "0.3.0",
+    "build": "4ef0a6ef984e42c9b0c8da32d08edca9ab1a6969da47189b59872291ae06e243",
     "spectral": "^10.39.3"
   },
   "google-gemini": {
     "name": "@prismatic-io/components-google-gemini",
-    "version": "0.2.0",
-    "build": "c0c5ec105ce9fb93a9a86ddda9250d59caea87839647d94bd2ed80e4fe6e7083",
-    "spectral": "^10.39.1"
+    "version": "0.3.0",
+    "build": "4d91a2cb37e9e6acf5e296d2c160f7fc2b84d4b97cf378186133b8e3ca199616",
+    "spectral": "^10.40.0"
   },
   "google-gmail": {
     "name": "@prismatic-io/components-google-gmail",
-    "version": "0.4.1",
-    "build": "d3ed857c78d5318a528e51a4163d07525dfeec4735a66c993a3dc7b14fe36206",
+    "version": "0.5.0",
+    "build": "d546e7e221d5704b693be3eed2ce38e78c433e2dfeffb6c058a6b5dc4decf5cc",
     "spectral": "^10.39.3"
   },
   "google-sheets": {

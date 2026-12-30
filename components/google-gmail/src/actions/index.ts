@@ -1,17 +1,15 @@
+import historyActions from "./history";
 import labelActions from "./labels";
 import messageActions from "./messages";
+import miscActions from "./misc";
+import pushNotificationActions from "./pushNotifications";
 import userActions from "./users";
-import rawRequest from "./rawRequest";
-import createPushNotification from "./createPushNotification";
-import deletePushNotification from "./deletePushNotification";
-import getEventHistory from "./history";
 
 export default {
   ...labelActions,
   ...messageActions,
   ...userActions,
-  rawRequest,
-  createPushNotification,
-  deletePushNotification,
-  getEventHistory,
+  ...miscActions,
+  ...pushNotificationActions,
+  ...historyActions,
 };

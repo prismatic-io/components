@@ -1,3 +1,4 @@
+import { UNKNOWN_CHANGE_TYPE } from "../constants";
 import type { EventChangesObject, EventRecordChange } from "../types";
 
 export const resolvePollingRecordChanges = (
@@ -19,5 +20,13 @@ export const resolvePollingRecordChanges = (
     ...(changesObject.deletedEvents ?? []).map(
       (record): EventRecordChange => ({ changeType: "deleted", record })
     ),
+    ...(changesObject.allChanges ?? [])
+      .filter((record) => record.changeType === UNKNOWN_CHANGE_TYPE)
+      .map(
+        (record): EventRecordChange => ({
+          changeType: UNKNOWN_CHANGE_TYPE,
+          record,
+        })
+      ),
   ];
 };

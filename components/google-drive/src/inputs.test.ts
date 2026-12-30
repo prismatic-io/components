@@ -26,9 +26,10 @@ import {
   searchQuery,
   triggerEvents,
   updateFileInputs,
-  webhookEndpointInput,
-  webhookExpirationInput,
 } from "./inputs";
+
+const { endpoint: webhookEndpointInput, expiration: webhookExpirationInput } =
+  createFileWebhookInputs;
 
 describe("inputs delegating straight to util.types (spectral behavior, covered thinly)", () => {
   test("string inputs stringify their value and turn nullish into an empty string", () => {

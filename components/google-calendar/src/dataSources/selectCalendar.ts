@@ -1,11 +1,12 @@
 import { dataSource, type Element } from "@prismatic-io/spectral";
+import { selectCalendarExamplePayload } from "../examplePayloads";
 import { listAllCalendars } from "../helpers/listAllCalendars";
 import { selectCalendarInputs } from "../inputs";
 
 export const selectCalendar = dataSource({
   display: {
     label: "Select Calendar",
-    description: "A list of selectable calendars",
+    description: "Select a calendar from the Google Calendar account.",
   },
   inputs: selectCalendarInputs,
   perform: async (_context, { connection }) => {
@@ -23,12 +24,5 @@ export const selectCalendar = dataSource({
     return { result: pickListOptions };
   },
   dataSourceType: "picklist",
-  examplePayload: {
-    result: [
-      {
-        label: "Holidays in United States",
-        key: "en.usa#holiday@group.v.calendar.google.com",
-      },
-    ],
-  },
+  examplePayload: selectCalendarExamplePayload,
 });

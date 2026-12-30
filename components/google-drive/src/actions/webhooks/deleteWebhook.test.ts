@@ -18,7 +18,13 @@ describe("deleteWebhook", () => {
       resourceId: "ret08u3rv24htgh289g",
     });
 
-    expect(result).toHaveProperty("data");
+    expect(result).toEqual({
+      data: {
+        success: true,
+        id: "00000000-0000-0000-0000-000000000000",
+        message: "Webhook deleted successfully.",
+      },
+    });
   });
 
   test("surfaces an API error", async () => {

@@ -1,4 +1,6 @@
+import { util } from "@prismatic-io/spectral";
 import { MY_DRIVE } from "../constants";
+import type { SearchFilesQueryParts } from "../types";
 
 export const isMyDrive = (driveId: unknown): boolean => driveId === MY_DRIVE;
 
@@ -44,3 +46,22 @@ export const buildActivityFilter = (windowStart: string, triggerEvents: string[]
 
 export const escapeDriveQueryValue = (value: string): string =>
   value.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+const nameClause = (searchQuery: string, contains?: boolean): string =>
+  contains
+    ? `name contains '${escapeDriveQueryValue(searchQuery)}'`
+    : `name = '${escapeDriveQueryValue(searchQuery)}'`;
+
+export const buildSearchFilesQuery = ({
+  folderId,
+  searchQuery,
+  contains,
+  customQuery,
+}: SearchFilesQueryParts): string =>
+  [
+    folderId ? `'${escapeDriveQueryValue(folderId)}' in parents` : undefined,
+    searchQuery ? nameClause(searchQuery, contains) : undefined,
+    customQuery,
+  ]
+    .filter((part) => util.types.isString(part) && part !== "")
+    .join(" and ");

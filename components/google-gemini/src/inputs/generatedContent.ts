@@ -1,6 +1,11 @@
 import { ImagePromptLanguage } from "@google/genai";
 import { input, structuredObjectInput } from "@prismatic-io/spectral";
-import { cleanNumber, cleanString } from "../util";
+import {
+  cleanImagePromptLanguage,
+  cleanNumber,
+  cleanString,
+  cleanVideoResolution,
+} from "../util";
 import {
   connection,
   extraParameters,
@@ -17,17 +22,19 @@ const numberOfImages = input({
   label: "Number of Images",
   type: "string",
   required: false,
-  comments: "The total count of images the model should produce per request.",
+  comments:
+    "The number of images to generate, up to 4. Each image is a separate request to the model.",
   placeholder: "Enter number of images",
   example: "1",
   clean: cleanNumber,
 });
 
 const language = input({
-  label: "Language",
+  label: "Language (Deprecated)",
   type: "string",
   required: false,
-  comments: "The locale used to interpret the prompt and generate content.",
+  comments:
+    "Deprecated: this value is no longer sent. Current image models take the language from the prompt.",
   example: "en",
   model: [
     { label: "Auto", value: ImagePromptLanguage.auto },
@@ -36,9 +43,7 @@ const language = input({
     { label: "Korean", value: ImagePromptLanguage.ko },
     { label: "Hindi", value: ImagePromptLanguage.hi },
   ],
-  clean: (value: unknown) => {
-    return cleanString(value) as ImagePromptLanguage | undefined;
-  },
+  clean: cleanImagePromptLanguage,
 });
 
 const aspectRatio = input({
@@ -97,7 +102,7 @@ const resolution = input({
     { label: "1280x720", value: "1280x720" },
     { label: "1920x1080", value: "1920x1080" },
   ],
-  clean: cleanString,
+  clean: cleanVideoResolution,
 });
 
 const durationSeconds = input({
@@ -122,7 +127,7 @@ const imageSettings = structuredObjectInput({
   label: "Image Settings",
   required: false,
   comments:
-    "Output configuration for image generation including count, language, and aspect ratio.",
+    "Output configuration for image generation including count and aspect ratio.",
   inputs: { numberOfImages, language, aspectRatio },
 });
 

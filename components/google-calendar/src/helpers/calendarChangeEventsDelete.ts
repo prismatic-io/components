@@ -1,5 +1,6 @@
 import type { ActionContext } from "@prismatic-io/spectral";
 import { createClient } from "../client";
+import { LAST_LIST_STATE_SUFFIX, SYNC_TOKEN_STATE_SUFFIX } from "../constants";
 import type { CalendarChangeEventsInputs, CalendarWatch } from "../types";
 import { getBase64FromUrl } from "../utils";
 import { stopWatchWithErrorHandling } from "./stopWatch";
@@ -17,8 +18,8 @@ export const calendarChangeEventsDelete = async (
   const address = context.webhookUrls[integrationFlowName];
 
   const stateKey = getBase64FromUrl(address);
-  const syncStateKey = `${stateKey}_syncToken`;
-  const lastListExecutedAtStateKey = `${stateKey}_lastListExecutedAt`;
+  const syncStateKey = `${stateKey}${SYNC_TOKEN_STATE_SUFFIX}`;
+  const lastListExecutedAtStateKey = `${stateKey}${LAST_LIST_STATE_SUFFIX}`;
 
   const previousWatch = context.crossFlowState[stateKey] as
     | CalendarWatch

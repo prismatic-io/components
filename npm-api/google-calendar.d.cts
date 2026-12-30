@@ -1,22 +1,8 @@
 import { calendar_v3 } from "@googleapis/calendar";
-//#region node_modules/gaxios/build/src/common.d.ts
-interface Headers {
-  [index: string]: any;
-}
-interface GaxiosXMLHttpRequest {
-  responseURL: string;
-}
-//#endregion
-//#region node_modules/axios/index.d.ts
-type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
-type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
-type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types.d.ts
-type ProcessedEvent = {
+interface ProcessedEvent {
   changeType: "created" | "updated" | "deleted" | "unknown";
-  id?: string;
   summary: string;
+  id?: string;
   status?: string;
   start?: calendar_v3.Schema$EventDateTime;
   end?: calendar_v3.Schema$EventDateTime;
@@ -32,29 +18,40 @@ type ProcessedEvent = {
   description?: string;
   recurringEventId?: string;
   htmlLink?: string;
-};
-type EventChangeSummary = {
+}
+interface EventChangeSummary {
   totalChanges: number;
   created: number;
   updated: number;
   deleted: number;
   syncTokenAvailable: boolean;
   syncTokenUpdated?: boolean;
-};
-type CategorizedEventChanges = {
+}
+interface CategorizedEventChanges {
   summary: EventChangeSummary;
   createdEvents: ProcessedEvent[];
   updatedEvents: ProcessedEvent[];
   deletedEvents: ProcessedEvent[];
   allChanges: ProcessedEvent[];
-};
+}
 interface PollEventsPage extends Record<string, unknown> {
   pageToken: string;
   drainStartedAt: string;
   syncToken?: string;
 }
-//#endregion
-//#region npm-dist/.entry.d.ts
+type ResponseHeaders = Record<string, string | string[] | number | undefined>;
+interface FormattedResponse<T> {
+  data: T;
+  headers: ResponseHeaders;
+  status: number;
+  statusText: string;
+  request: {
+    responseURL: string;
+  };
+}
+type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
+type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
+type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "google-calendar";
   public: true;
@@ -67,24 +64,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   };
   actions: {
     listCalendar: import("@prismatic-io/spectral").ActionDefinition<{
-      pageToken: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string;
-      };
-      maxResults: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => number;
-      };
       connection: {
         label: string;
         type: "connection";
@@ -96,42 +75,57 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "boolean";
         required: false;
         comments: string;
+        default: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: import("@googleapis/calendar").calendar_v3.Schema$CalendarList;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
+      pageToken: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
       };
+      maxResults: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: FormattedResponse<import("@googleapis/calendar").calendar_v3.Schema$CalendarList>;
     }>;
     createCalendar: import("@prismatic-io/spectral").ActionDefinition<{
       summary: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
         placeholder: string;
         example: string;
-        comments: string;
+        clean: (value: unknown) => string | undefined;
       };
       description: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
         placeholder: string;
         example: string;
-        comments: string;
+        clean: (value: unknown) => string | undefined;
       };
       timeZone: {
+        comments: string;
         label: string;
         type: "string";
         required: true;
         placeholder: string;
         example: string;
-        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       googleConnection: {
         label: string;
@@ -140,14 +134,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: import("@googleapis/calendar").calendar_v3.Schema$Calendar;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
-      };
+      data: FormattedResponse<import("@googleapis/calendar").calendar_v3.Schema$Calendar>;
     }>;
     getCalendar: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -167,14 +154,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: import("@googleapis/calendar").calendar_v3.Schema$Calendar;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
-      };
+      data: FormattedResponse<import("@googleapis/calendar").calendar_v3.Schema$Calendar>;
     }>;
     deleteCalendar: import("@prismatic-io/spectral").ActionDefinition<{
       calendarId: {
@@ -194,13 +174,30 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: FormattedResponse<unknown>;
+    }>;
+    deleteCalendarPermanently: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      calendarId: {
+        comments: string;
+        label: string;
+        type: "string";
+        required: true;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+        dataSource: string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
-        data: void;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
+        success: boolean;
+        id: string;
+        message: string;
       };
     }>;
     listEvents: import("@prismatic-io/spectral").ActionDefinition<{
@@ -225,6 +222,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "boolean";
         required: false;
         comments: string;
+        default: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       maxResults: {
@@ -234,7 +232,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         comments: string;
         example: string;
-        clean: (value: unknown) => number;
+        clean: (value: unknown) => number | undefined;
       };
       pageToken: {
         label: string;
@@ -243,7 +241,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         comments: string;
         example: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
       syncToken: {
         label: string;
@@ -252,7 +250,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         comments: string;
         example: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
       maxAttendees: {
         label: string;
@@ -261,7 +259,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
-        clean: (value: unknown) => number;
+        clean: (value: unknown) => number | undefined;
       };
       orderBy: {
         label: string;
@@ -273,7 +271,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         placeholder: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
       q: {
         label: string;
@@ -282,7 +280,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
       showDeleted: {
         label: string;
@@ -314,7 +312,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
       timeMax: {
         label: string;
@@ -323,7 +321,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
       updatedMin: {
         label: string;
@@ -332,7 +330,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
       timeZone: {
         label: string;
@@ -341,19 +339,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: import("@googleapis/calendar").calendar_v3.Schema$Events;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
-      };
+      data: FormattedResponse<import("@googleapis/calendar").calendar_v3.Schema$Events>;
     }>;
     createEvent: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       calendarId: {
         label: string;
         type: "string";
@@ -371,6 +368,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown) => string | undefined;
       };
       description: {
         label: string;
@@ -379,6 +377,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown) => string | undefined;
       };
       timeZone: {
         label: string;
@@ -387,6 +386,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       startTime: {
         label: string;
@@ -395,6 +395,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       endTime: {
         label: string;
@@ -403,6 +404,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       eventLocation: {
         label: string;
@@ -411,15 +413,24 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown) => string | undefined;
       };
       attendees: {
         label: string;
         type: "code";
-        default: string;
         language: "json";
         required: false;
+        placeholder: string;
+        example: string;
         comments: string;
-        clean: (value: unknown) => import("@googleapis/calendar").calendar_v3.Schema$EventAttendee[];
+        clean: (value: unknown) => import("@googleapis/calendar").calendar_v3.Schema$EventAttendee[] | undefined;
+      };
+      useDefaultReminder: {
+        label: string;
+        type: "boolean";
+        required: true;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       remindMethod: {
         label: string;
@@ -431,12 +442,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         placeholder: string;
         comments: string;
-      };
-      useDefaultReminder: {
-        label: string;
-        type: "boolean";
-        required: true;
-        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       remindMinutes: {
         label: string;
@@ -445,6 +451,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       addConferenceEvent: {
         label: string;
@@ -453,12 +460,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         comments: string;
         clean: (value: unknown, defaultValue?: boolean) => boolean;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
       sendUpdates: {
         label: string;
@@ -473,14 +474,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: import("@googleapis/calendar").calendar_v3.Schema$Event;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
-      };
+      data: FormattedResponse<import("@googleapis/calendar").calendar_v3.Schema$Event>;
     }>;
     getEvent: import("@prismatic-io/spectral").ActionDefinition<{
       calendarId: {
@@ -501,6 +495,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       connection: {
         label: string;
@@ -509,16 +504,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: import("@googleapis/calendar").calendar_v3.Schema$Event;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
-      };
+      data: FormattedResponse<import("@googleapis/calendar").calendar_v3.Schema$Event>;
     }>;
     updateEvent: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
       calendarId: {
         label: string;
         type: "string";
@@ -537,22 +531,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
         example: string;
         comments: string;
-      };
-      summary: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
-      };
-      description: {
-        required: false;
-        label: string;
-        type: "string";
-        placeholder: string;
-        example: string;
-        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       timeZone: {
         label: string;
@@ -561,6 +540,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       startTime: {
         label: string;
@@ -569,6 +549,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       endTime: {
         label: string;
@@ -577,29 +558,51 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
-      eventLocation: {
-        required: false;
+      summary: {
+        required: boolean;
         label: string;
         type: "string";
         placeholder: string;
         example: string;
         comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      description: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      eventLocation: {
+        required: boolean;
+        label: string;
+        type: "string";
+        placeholder: string;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
       };
       attendees: {
         label: string;
         type: "code";
-        default: string;
         language: "json";
         required: false;
+        placeholder: string;
+        example: string;
         comments: string;
-        clean: (value: unknown) => import("@googleapis/calendar").calendar_v3.Schema$EventAttendee[];
+        clean: (value: unknown) => import("@googleapis/calendar").calendar_v3.Schema$EventAttendee[] | undefined;
       };
       useDefaultReminder: {
         label: string;
         type: "boolean";
         required: true;
         comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
       };
       remindMethod: {
         label: string;
@@ -611,6 +614,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         placeholder: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       remindMinutes: {
         label: string;
@@ -619,12 +623,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         example: string;
         comments: string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       sendUpdates: {
         comments: string;
@@ -639,14 +638,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: import("@googleapis/calendar").calendar_v3.Schema$Event;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
-      };
+      data: FormattedResponse<import("@googleapis/calendar").calendar_v3.Schema$Event>;
     }>;
     deleteEvent: import("@prismatic-io/spectral").ActionDefinition<{
       calendarId: {
@@ -667,6 +659,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         dataSource: string;
         example: string;
         comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       connection: {
         label: string;
@@ -687,14 +680,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: {
-        data: void;
-        status: number;
-        statusText: string;
-        headers: Headers;
-        request: GaxiosXMLHttpRequest;
-        config: void;
-      };
+      data: FormattedResponse<unknown>;
     }>;
     rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
       url: {
@@ -877,18 +863,18 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         type: "string";
         required: true;
-        example: string;
-        comments: string;
         shown: true;
+        comments: string;
+        example: string;
       };
       clientSecret: {
         label: string;
         placeholder: string;
         type: "password";
-        example: string;
-        comments: string;
         required: true;
         shown: true;
+        comments: string;
+        example: string;
       };
     };
   }, "oauth2">[];

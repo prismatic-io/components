@@ -14,5 +14,5 @@ export const pushNotificationWebhook = trigger({
   inputs: pushNotificationWebhookInputs,
   synchronousResponseSupport: "invalid",
   scheduleSupport: "invalid",
-  examplePayload: { ...pushNotificationWebhookExamplePayload },
+  examplePayload: pushNotificationWebhookExamplePayload,
 });

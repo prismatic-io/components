@@ -1,20 +1,26 @@
+import type { drive_v3 } from "@googleapis/drive";
+
+interface ListChangeFile {
+  kind?: string | null;
+  mimeType?: string | null;
+  id?: string | null;
+  name?: string | null;
+}
+
+interface ListChangeItem {
+  kind?: string | null;
+  removed?: boolean | null;
+  file?: ListChangeFile;
+  fileId?: string | null;
+  time?: string | null;
+  changeType?: "file" | "drive" | null;
+}
+
 export interface ListChangesResponse {
   kind?: string | null;
   newStartPageToken?: string | null;
   nextPageToken?: string | null;
-  changes?: {
-    kind?: string | null;
-    removed?: boolean | null;
-    file?: {
-      kind?: string | null;
-      mimeType?: string | null;
-      id?: string | null;
-      name?: string | null;
-    };
-    fileId?: string | null;
-    time?: string | null;
-    changeType?: "file" | "drive" | null;
-  }[];
+  changes?: ListChangeItem[];
 }
 
 export interface ResolvedListChangesPageToken {
@@ -37,4 +43,17 @@ export interface ChangesPaginationState extends Record<string, unknown> {
 export interface ChangesPollingState extends Record<string, unknown> {
   backfill?: BackfillCursor;
   backfillPageToken?: string;
+}
+
+export interface ChangesSource {
+  client: drive_v3.Drive;
+  driveId: string;
+}
+
+export interface PollRound {
+  data: ListChangesResponse | drive_v3.Schema$ChangeList;
+  noChanges: boolean;
+  cursor?: string;
+  pollingState?: ChangesPollingState;
+  nextState?: ChangesPaginationState;
 }

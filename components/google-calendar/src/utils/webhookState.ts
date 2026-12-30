@@ -1,0 +1,4 @@
+export const getBase64FromUrl = (url: string): string => {
+  const lastPathSegmentMatch = url.match(/\/([^/]+)$/);
+  return lastPathSegmentMatch ? lastPathSegmentMatch[1] : "";
+};

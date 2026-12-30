@@ -1,10 +1,11 @@
 import type { calendar_v3 } from "@googleapis/calendar";
-import type {
-  ActionContext,
-  PollingContext,
-  TriggerPayload,
+import {
+  type ActionContext,
+  type PollingContext,
+  type TriggerPayload,
+  util,
 } from "@prismatic-io/spectral";
-import { MAX_BATCHED_PAGE_SIZE } from "../constants";
+import { CREATED_THRESHOLD_MS, MAX_BATCHED_PAGE_SIZE } from "../constants";
 import type {
   CategorizedEventChanges,
   PollEventsCursor,
@@ -22,7 +23,9 @@ const classifyEvent = (
   if (!event.created || !event.updated) return "unknown";
   const createdTime = new Date(event.created).getTime();
   const updatedTime = new Date(event.updated).getTime();
-  return updatedTime - createdTime < 1000 ? "created" : "updated";
+  return updatedTime - createdTime < CREATED_THRESHOLD_MS
+    ? "created"
+    : "updated";
 };
 
 const processEvents = (
@@ -199,10 +202,12 @@ export const pollEventsTriggerPerform = async (
   let nextPaginationState: PollEventsCursor = null;
   if (!drained) {
     nextPaginationState = {
-      ...(syncToken ? { syncToken } : {}),
-      pageToken: nextPageToken as string,
+      pageToken: util.types.toString(nextPageToken),
       drainStartedAt: newLastPolledAt,
     };
+    if (syncToken) {
+      nextPaginationState.syncToken = syncToken;
+    }
   }
 
   const stateUpdate: PollEventsTriggerState = {

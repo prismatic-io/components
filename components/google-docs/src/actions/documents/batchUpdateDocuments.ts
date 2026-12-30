@@ -1,9 +1,10 @@
-import { action, util } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { getClient } from "../../client";
 import { batchUpdateDocumentsInputs } from "../../inputs";
 import { batchUpdateDocumentsExamplePayload } from "../../examplePayloads";
+import { batchUpdateDocumentsOutputSchema } from "../../outputSchemas";
 import type { docs_v1 } from "@googleapis/docs";
-import { handleErrors } from "@prismatic-io/spectral/http";
+import { serializeRequestError } from "../../utils";
 
 export const batchUpdateDocuments = action({
   display: {
@@ -11,6 +12,8 @@ export const batchUpdateDocuments = action({
     description: "Applies one or more updates to the document.",
   },
   examplePayload: batchUpdateDocumentsExamplePayload,
+  performSafety: "notAllowed",
+  examplePerform: async () => batchUpdateDocumentsExamplePayload,
   perform: async (
     context,
     {
@@ -23,31 +26,31 @@ export const batchUpdateDocuments = action({
   ) => {
     const googleDocsClient = getClient(googleConnection);
 
-    if (requests && !util.types.isJSON(requests)) {
-      throw new Error("Requests input must be a valid JSON.");
+    if (requests !== undefined && !Array.isArray(requests)) {
+      throw new Error("Requests input must be a valid JSON array.");
     }
 
-    const writeControl: docs_v1.Schema$WriteControl = {
-      requiredRevisionId: requiredRevisionId || null,
-      targetRevisionId: targetRevisionId || null,
-    };
+    const writeControl: docs_v1.Schema$WriteControl | undefined =
+      requiredRevisionId || targetRevisionId
+        ? { requiredRevisionId, targetRevisionId }
+        : undefined;
 
     try {
       const { data } = await googleDocsClient.documents.batchUpdate({
         documentId,
         requestBody: {
-          requests: requests
-            ? (JSON.parse(requests) as docs_v1.Schema$Request[])
-            : undefined,
+          requests,
           writeControl,
         },
       });
       return { data };
     } catch (error) {
-      const handled = handleErrors(error);
-      const serialized = util.types.toJSON(handled);
-      throw new Error(serialized);
+      throw new Error(serializeRequestError(error));
     }
   },
   inputs: batchUpdateDocumentsInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: batchUpdateDocumentsOutputSchema,
+  }),
 });

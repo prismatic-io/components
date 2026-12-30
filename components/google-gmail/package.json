@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-google-gmail",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -9,7 +9,7 @@
       "default": "./npm-dist/index.cjs"
     }
   },
-  "description": "Manage messages, labels, and drafts in Gmail.",
+  "description": "Manage messages and labels in Gmail.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -41,17 +41,18 @@
     "@prismatic-io/spectral": "^10.39.3"
   },
   "dependencies": {
-    "@googleapis/gmail": "0.3.4",
-    "@googleapis/pubsub": "^9.0.0",
-    "mailparser": "3.5.0",
-    "nodemailer": "6.7.8"
+    "@googleapis/gmail": "22.2.0",
+    "@googleapis/pubsub": "^15.1.2",
+    "mailparser": "3.15.5",
+    "nodemailer": "10.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
+    "@prismatic-io/spectral": "10.40.0",
     "@types/node": "^26.6.4",
+    "nock": "13.5.6",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
-    "vitest": "^5.0.4",
-    "@prismatic-io/spectral": "10.39.3"
+    "vitest": "^5.0.4"
   }
 }

@@ -1,5 +1,6 @@
 import { trigger } from "@prismatic-io/spectral";
-import { calendarChangeEventsPayload } from "../examplePayloads";
+import { LOG_MESSAGES_BRANCH, PUSH_NOTIFICATIONS_BRANCH } from "../constants";
+import { calendarChangeEventsExamplePayload } from "../examplePayloads";
 import {
   calendarChangeEventsCreate,
   calendarChangeEventsDelete,
@@ -18,8 +19,8 @@ export const calendarChangeEvents = trigger({
   synchronousResponseSupport: "invalid",
   scheduleSupport: "valid",
   allowsBranching: true,
-  staticBranchNames: ["Push Notifications", "Log Messages"],
-  examplePayload: calendarChangeEventsPayload,
+  staticBranchNames: [PUSH_NOTIFICATIONS_BRANCH, LOG_MESSAGES_BRANCH],
+  examplePayload: calendarChangeEventsExamplePayload,
   webhookLifecycleHandlers: {
     create: calendarChangeEventsCreate,
     delete: calendarChangeEventsDelete,

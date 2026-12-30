@@ -3,7 +3,7 @@
   <h1>@prismatic-io/components-google-gmail</h1>
 </div>
 
-Manage messages, labels, and drafts in Gmail. This package is Prismatic's Gmail connector as an npm package, for use in [code-native integrations](https://prismatic.io/docs/integrations/code-native/).
+Manage messages and labels in Gmail. This package is Prismatic's Gmail connector as an npm package, for use in [code-native integrations](https://prismatic.io/docs/integrations/code-native/).
 
 ## Using Gmail
 

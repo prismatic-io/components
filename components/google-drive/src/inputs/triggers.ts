@@ -1,5 +1,7 @@
 import { input } from "@prismatic-io/spectral";
-import { cleanArrayInput, lookBackDateClean } from "../util";
+import { cleanArrayInput, cleanItemListInput, lookBackDateClean } from "../util";
+import { connection } from "./common";
+import { ancestorName, consolidationStrategy, itemName } from "./driveActivity";
 
 export const triggerEvents = input({
   label: "Trigger Events",
@@ -33,3 +35,19 @@ export const lookBackDate = input({
 });
 
 export const pushNotificationWebhookInputs = {};
+
+export const driveActivityPollingTriggerInputs = {
+  connection,
+  lookBackDate,
+  triggerEvents,
+  itemName,
+  ancestorName: {
+    ...ancestorName,
+    comments:
+      "Return activities for this Drive or folder, plus all children and descendants. Accepts a single ID or a list of drive or folder IDs.",
+    clean: cleanItemListInput,
+  },
+  consolidationStrategy,
+};
+
+export const pollChangesTriggerInputs = { lookBackDate };

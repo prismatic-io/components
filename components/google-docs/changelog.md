@@ -1,5 +1,13 @@
 ## Changelog
 
+### 2026-12-30
+
+Updated the document actions:
+- Added output schemas to the **Batch Update Documents**, **Create Document**, and **Get Document** actions for improved field mapping during configuration
+- Added inline action calling support to the **Batch Update Documents**, **Create Document**, and **Get Document** actions for improved example output during configuration
+- Updated **Create Document** and **Batch Update Documents** error messages to leave out the request body, so document content no longer reaches execution logs
+- Updated **Get Document** to omit a blank **Suggestions View Mode**, and **Batch Update Documents** to omit blank **Required Revision ID** and **Target Revision ID** values, instead of sending empty values
+
 ### 2026-11-19
 
 Updated dependencies and refactored internal code:

@@ -1,6 +1,7 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createClient } from "../../client";
 import { listDrivesInputs } from "../../inputs";
+import { listDrivesOutputSchema } from "../../outputSchemas";
 import { fetchDrives } from "../../util/pagination";
 import { listDrivesExamplePayload } from "../../examplePayloads";
 
@@ -10,6 +11,10 @@ export const listDrives = action({
     description: "List all drives",
   },
   inputs: listDrivesInputs,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listDrivesOutputSchema,
+  }),
   performSafety: "notAllowed",
   perform: async (_context, params) => {
     const client = createClient(params.connection);

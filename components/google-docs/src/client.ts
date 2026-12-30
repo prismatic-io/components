@@ -1,10 +1,13 @@
-import { type Connection, ConnectionError } from "@prismatic-io/spectral";
+import { type Connection, ConnectionError, util } from "@prismatic-io/spectral";
 import { docs, auth } from "@googleapis/docs";
 import { googleDocsOauth2 } from "./connections";
 
 const validateConnection = (connection: Connection) => {
   if (connection.key !== googleDocsOauth2.key) {
-    throw new ConnectionError(connection, "Unknown Connection type provided.");
+    throw new ConnectionError(
+      connection,
+      `Unknown Connection type provided: ${connection.key}`,
+    );
   }
 
   if (!connection.token?.access_token) {
@@ -18,9 +21,9 @@ const validateConnection = (connection: Connection) => {
 export const getClient = (connection: Connection) => {
   validateConnection(connection);
 
-  const token = connection.token?.access_token;
+  const token = util.types.toString(connection.token?.access_token);
   const oauth2Client = new auth.OAuth2();
-  oauth2Client.setCredentials({ access_token: `${token}` });
+  oauth2Client.setCredentials({ access_token: token });
 
   return docs({
     version: "v1",
@@ -30,5 +33,5 @@ export const getClient = (connection: Connection) => {
 
 export const getToken = (connection: Connection) => {
   validateConnection(connection);
-  return connection.token?.access_token;
+  return util.types.toString(connection.token?.access_token);
 };

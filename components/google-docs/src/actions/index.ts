@@ -1,9 +1,7 @@
-import { batchUpdateDocuments, createDocument, getDocument } from "./documents";
-import { rawRequest } from "./misc";
+import documents from "./documents";
+import misc from "./misc";
 
 export default {
-  getDocument,
-  createDocument,
-  batchUpdateDocuments,
-  rawRequest,
+  ...documents,
+  ...misc,
 };

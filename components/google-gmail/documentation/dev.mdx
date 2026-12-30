@@ -1,10 +1,8 @@
-Documentation for the Node.js client used in this component can be found at https://googleapis.dev/nodejs/googleapis/latest/gmail/index.html
+Documentation for the Node.js client used in this component can be found in the [googleapis Gmail reference](https://googleapis.dev/nodejs/googleapis/latest/gmail/index.html).
 
 Most actions in this component have a **Gmail User ID** input.
-You can safely leave this input blank, and the default value, `me` will be used, indicating that the user who authenticated is the user whose Gmail account your integration will use.
+This input can be left blank, and the default value, `me` will be used, indicating that the user who authenticated is the user whose Gmail account the integration will use.
 
-:::tip[Use labels to organize messages]
 Gmail uses **labels** in place of folders to organize messages.
 Messages in a user's inbox have a label of `INBOX`.
-You can apply custom labels to a message (so, you can loop only over messages with a particular label, etc).
-:::
+Custom labels can be applied to a message (so, it is possible to loop only over messages with a particular label, etc).

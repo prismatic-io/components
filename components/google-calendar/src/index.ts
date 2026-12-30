@@ -11,7 +11,7 @@ export default component({
   documentationUrl: "https://prismatic.io/docs/components/google-calendar/",
   display: {
     label: "Google Calendar",
-    description: "Manage calendars and events in Google Calendar",
+    description: "Manage calendars and events in Google Calendar.",
     iconPath: "icon.png",
     category: "Application Connectors",
   },

@@ -71,4 +71,40 @@ describe("searchFolders", () => {
       invoke(searchFolders, { ...baseParams, searchQuery: "Campaign", fetchAll: false }),
     ).rejects.toThrow();
   });
+
+  test("sends the exact query when every optional input is omitted", async () => {
+    let sentQuery: Record<string, unknown> | undefined;
+    nock(DRIVE)
+      .get("/drive/v3/files")
+      .query((query) => {
+        sentQuery = query;
+        return true;
+      })
+      .reply(200, { kind: "drive#fileList", files: [{ id: "1", name: "One" }] });
+
+    await invoke(searchFolders, { ...baseParams, fetchAll: false });
+
+    expect(sentQuery).toEqual({
+      q: "mimeType='application/vnd.google-apps.folder'",
+      includeItemsFromAllDrives: "true",
+      supportsAllDrives: "true",
+    });
+  });
+
+  test("escapes a quote in searchQuery and sends reserved URL characters intact in q", async () => {
+    let sentQuery: Record<string, unknown> | undefined;
+    nock(DRIVE)
+      .get("/drive/v3/files")
+      .query((query) => {
+        sentQuery = query;
+        return true;
+      })
+      .reply(200, { kind: "drive#fileList", files: [{ id: "1", name: "One" }] });
+
+    await invoke(searchFolders, { ...baseParams, searchQuery: "O'Brien #1?", fetchAll: false });
+
+    expect(sentQuery?.q).toBe(
+      "mimeType='application/vnd.google-apps.folder' and name contains 'O\\'Brien #1?'",
+    );
+  });
 });

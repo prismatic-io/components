@@ -129,6 +129,7 @@ export const driveSchema = {
       type: "object",
       properties: {
         canAddChildren: { type: "boolean" },
+        canChangeDownloadRestriction: { type: "boolean" },
         canComment: { type: "boolean" },
         canCopy: { type: "boolean" },
         canDeleteDrive: { type: "boolean" },
@@ -410,8 +411,12 @@ export const fileListSchema = {
   additionalProperties: true,
 };
 
-export const emptyResponseSchema = {
+export const deleteResultSchema = {
   type: "object" as const,
-  properties: {},
-  required: [],
+  properties: {
+    success: { type: "boolean" },
+    id: { type: "string" },
+    message: { type: "string" },
+  },
+  required: ["success", "message"],
 };

@@ -1,5 +1,18 @@
 ## Changelog
 
+### 2026-12-30
+
+Updated the triggers, inputs and actions:
+- Added inline action calling support to 12 actions for improved example output during configuration
+- Added output schemas to 11 actions for improved field mapping during configuration
+- Fixed batched items from the **New and Updated Emails** trigger being tagged `created` for every change; deleted messages are now tagged `deleted`, and other changes, such as a label change or moving a message to the trash, are tagged `updated`
+- Updated the **New and Updated Emails** trigger to take its starting point from the mailbox profile, so it also starts on an empty mailbox
+- Updated the initial sync of the **New and Updated Emails** trigger to honor any label selected in **Label ID** and to include the parsed message on each seeded email when **Get Message Details** is on
+- Fixed the **Managed Push Notification Events** trigger reading mailbox history for the authenticated account instead of the configured **Gmail User ID**
+- Updated the **Managed Push Notification Events** trigger to remove the previous Pub/Sub topic and subscription when **Topic ID** or **Subscription ID** changes, once the new ones are in place
+- Fixed the **To**, **CC**, **BCC**, **Labels**, **Labels to Add**, and **Labels to Remove** inputs failing when given a single value instead of a list
+- Updated the component description to better summarize what the component does
+
 ### 2026-12-18
 
 Updated the documentation and updated input descriptions and examples

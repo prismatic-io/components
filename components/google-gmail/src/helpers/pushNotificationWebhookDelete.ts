@@ -1,22 +1,29 @@
 import { createPubSubClient } from "../client";
 import type {
+  ManagedWatchState,
   PushNotificationWebhookDeleteContext,
   PushNotificationWebhookDeleteParams,
 } from "../types";
-import { generatePrefixedHash, getBase64FromUrl } from "../utils";
+import { buildPubSubResourceNames, getBase64FromUrl } from "../util";
+import { deleteStalePubSubResources } from "./deleteStalePubSubResources";
 
 export const pushNotificationWebhookDelete = async (
-  { logger, webhookUrls, flow }: PushNotificationWebhookDeleteContext,
+  { logger, webhookUrls, flow, crossFlowState }: PushNotificationWebhookDeleteContext,
   { connection, projectId, topicId, subscriptionId }: PushNotificationWebhookDeleteParams,
 ) => {
   const pubSubClient = await createPubSubClient(connection);
 
   const integrationFlowName = flow.name;
   const encodedId = getBase64FromUrl(webhookUrls[integrationFlowName]);
-  const prefixedTopicId = generatePrefixedHash(topicId, encodedId);
-  const prefixedSubscriptionId = generatePrefixedHash(subscriptionId, encodedId);
+  const resourceNames = buildPubSubResourceNames(projectId, topicId, subscriptionId, encodedId);
+  const { topicName, subscriptionName } = resourceNames;
+  const stored = crossFlowState[encodedId] as ManagedWatchState | undefined;
 
-  const subscriptionName = `projects/${projectId}/subscriptions/${prefixedSubscriptionId}`;
+  await deleteStalePubSubResources(pubSubClient, logger, stored, resourceNames);
+  if (stored) {
+    crossFlowState[encodedId] = { historyId: stored.historyId };
+  }
+
   try {
     await pubSubClient.projects.subscriptions.delete({
       subscription: subscriptionName,
@@ -30,7 +37,6 @@ export const pushNotificationWebhookDelete = async (
     }
   }
 
-  const topicName = `projects/${projectId}/topics/${prefixedTopicId}`;
   try {
     await pubSubClient.projects.topics.delete({
       topic: topicName,

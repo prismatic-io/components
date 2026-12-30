@@ -117,11 +117,11 @@ export const moveFileInputs = {
 export const searchFilesInputs = {
   connection,
   driveId,
-  filters,
-  folderId: { ...folderId, label: "Parent Folder ID" },
-  fields,
   fetchAll,
   pagination,
+  folderId: { ...folderId, label: "Parent Folder ID" },
+  filters,
+  fields,
 };
 
 export const updateFileInputs = {

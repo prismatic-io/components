@@ -1,6 +1,7 @@
 import type { ActionContext } from "@prismatic-io/spectral";
 import { v4 as uuidv4 } from "uuid";
 import { createClient } from "../client";
+import { LAST_LIST_STATE_SUFFIX, SYNC_TOKEN_STATE_SUFFIX } from "../constants";
 import type { CalendarChangeEventsInputs, CalendarWatch } from "../types";
 import { getBase64FromUrl } from "../utils";
 import { listAllEvents } from "./listAllEvents";
@@ -40,8 +41,8 @@ export const calendarChangeEventsCreate = async (
 
   context.logger.info("Establishing initial sync token for incremental sync");
 
-  const syncStateKey = `${stateKey}_syncToken`;
-  const lastListExecutedAtStateKey = `${stateKey}_lastListExecutedAt`;
+  const syncStateKey = `${stateKey}${SYNC_TOKEN_STATE_SUFFIX}`;
+  const lastListExecutedAtStateKey = `${stateKey}${LAST_LIST_STATE_SUFFIX}`;
 
   try {
     const response = await listAllEvents({

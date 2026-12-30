@@ -18,12 +18,90 @@ The sync completes in one recurrence whether or not batching is on. Its search h
 
 **Batching**
 
-Batching is enabled per flow on this trigger: each history record is dispatched as its own execution, or grouped by the configured batch size. Batch size and batch concurrency can both be overridden per instance. Raising concurrency increases the request volume sent to Gmail.
+Batching is enabled per flow on this trigger: each changed record is dispatched as its own execution, or grouped by the configured batch size. Batch size and batch concurrency can both be overridden per instance. Raising concurrency increases the request volume sent to Gmail.
 
 To turn it on, select the flow's trigger, open the **Flow control** tab, and switch on **Enable Batching**. Under **Batch Size**, keep **Trigger default** or choose **Custom batch size**. **Batch Concurrency** is optional; leave it blank for no batch-level limit.
 
-With batching off, downstream steps read the full `results.body.data` object containing `history` and `historyId`. With batching on, each execution receives a single `{ changeType, record }` item representing one history entry. Any step reading the older shape must be updated before batching is enabled. Because batching is enabled per flow, the change is scoped to that flow.
+With batching off, downstream steps read the full `results.body.data` object containing `history` and `historyId`. With batching on, each execution receives a single `{ changeType, record }` item representing one history entry. The `changeType` is `created` for added messages, `deleted` for permanently deleted messages, and `updated` for every other change, such as a label change. Moving a message to the trash is a label change, so it arrives as `updated`. Any step reading the older shape must be updated before batching is enabled. Because batching is enabled per flow, the change is scoped to that flow.
 
 #### Returned Data
 
 The trigger returns the Gmail history response containing an array of history records and the latest `historyId`. Fields shown are representative. The full response object includes additional properties.
+
+<details>
+<summary>Example Payload</summary>
+
+```json
+{
+  "history": [
+    {
+      "id": "123456",
+      "messages": [
+        {
+          "id": "1234567890abcdef",
+          "threadId": "1234567890abcdef",
+          "message": {
+            "headers": {
+              "from": {
+                "value": [
+                  {
+                    "address": "example@email.com",
+                    "name": "Example User"
+                  }
+                ],
+                "text": "Example User <example@email.com>"
+              },
+              "subject": "Quarterly report",
+              "date": "2025-11-13T00:24:30.000Z"
+            },
+            "attachments": [],
+            "text": "example.com/overview.pdf\nhttps://example.com/\n"
+          }
+        }
+      ]
+    }
+  ],
+  "historyId": "123457"
+}
+```
+
+</details>
+
+With batching on, each history record is delivered as an item tagged with its change type.
+
+<details>
+<summary>Batched Item</summary>
+
+```json
+{
+  "changeType": "updated",
+  "record": {
+    "id": "123456",
+    "messages": [
+      {
+        "id": "1234567890abcdef",
+        "threadId": "1234567890abcdef",
+        "message": {
+          "headers": {
+            "from": {
+              "value": [
+                {
+                  "address": "example@email.com",
+                  "name": "Example User"
+                }
+              ],
+              "text": "Example User <example@email.com>"
+            },
+            "subject": "Quarterly report",
+            "date": "2025-11-13T00:24:30.000Z"
+          },
+          "attachments": [],
+          "text": "example.com/overview.pdf\nhttps://example.com/\n"
+        }
+      }
+    ]
+  }
+}
+```
+
+</details>

@@ -1,4 +1,4 @@
-import { listAllHistory, listAllMessages } from "../utils";
+import { listAllHistory, listAllMessages } from "../util";
 import { createClient } from "../client";
 import type { ActionContext, PollingContext, TriggerPayload } from "@prismatic-io/spectral";
 import type { PollChangesTriggerParams, PollChangesTriggerState } from "../types";
@@ -22,13 +22,33 @@ export const pollChangesTriggerPerform = async (
 
   if (isFirstPoll && lookBackDate) {
     const epoch = Math.floor(new Date(lookBackDate).getTime() / 1000);
-    const query = labelId ? `after:${epoch} label:${labelId}` : `after:${epoch}`;
-
-    const listResult = await listAllMessages(client, { userId, q: query }, true, getMessageDetails);
-
-    const messages = listResult.messages ?? [];
+    const labelIds = labelId ? [labelId] : undefined;
 
     const currentHistoryId = await getStartHistoryId(client, userId);
+
+    const listResult = await listAllMessages(
+      client,
+      { userId, q: `after:${epoch}`, labelIds },
+      true,
+      getMessageDetails,
+    );
+
+    const listedMessages = listResult.messages ?? [];
+    let messages: gmail_v1.Schema$Message[] = listedMessages;
+    if (getMessageDetails) {
+      const detailedMessages = await getMessagesDetails(
+        client,
+        listedMessages,
+        userId,
+        debug.enabled,
+        logger,
+      );
+      messages = listedMessages.map((message, index) => ({
+        ...message,
+        message: detailedMessages[index],
+      }));
+    }
+
     polling.setState({
       historyId: currentHistoryId,
       lastPolledAt: newLastPolledAt,

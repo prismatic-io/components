@@ -1,10 +1,7 @@
 import { util } from "@prismatic-io/spectral";
 import { LOOK_BACK_DATE_PATTERN } from "../constants";
-
-export interface GmailRecordChange {
-  changeType: "created";
-  record: unknown;
-}
+import type { gmail_v1 } from "@googleapis/gmail";
+import type { GmailChangeType, GmailPollChanges, GmailRecordChange } from "../types";
 
 export const lookBackDateClean = (value: unknown): string => {
   const str = util.types.toString(value).trim();
@@ -30,10 +27,20 @@ export const lookBackDateClean = (value: unknown): string => {
   return str;
 };
 
+const resolveChangeType = (record: gmail_v1.Schema$History): GmailChangeType => {
+  if (record.messagesDeleted?.length) {
+    return "deleted";
+  }
+  if (record.messagesAdded?.length) {
+    return "created";
+  }
+  return "updated";
+};
+
 export const resolveGmailRecordChanges = (
-  data: Record<string, unknown> | undefined,
+  data: GmailPollChanges | undefined,
 ): GmailRecordChange[] => {
   if (!data) return [];
-  const history = (data.history ?? []) as unknown[];
-  return history.map((record) => ({ changeType: "created" as const, record }));
+  const history = data.history ?? [];
+  return history.map((record) => ({ changeType: resolveChangeType(record), record }));
 };

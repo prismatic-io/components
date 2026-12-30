@@ -9,6 +9,7 @@ export const rawRequest = action({
     description: "Send raw HTTP request to Google Docs",
   },
   inputs: rawRequestInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, ...httpClientInputs }) => {
     const token = getToken(connection);
     try {

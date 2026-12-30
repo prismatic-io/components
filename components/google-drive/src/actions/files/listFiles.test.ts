@@ -78,4 +78,23 @@ describe("listFiles", () => {
 
     await expect(invoke(listFiles, { ...baseParams, fetchAll: false })).rejects.toThrow();
   });
+
+  test("sends only the default fields and shared-drive flags when every optional input is omitted", async () => {
+    let sentQuery: Record<string, unknown> | undefined;
+    nock(DRIVE)
+      .get("/drive/v3/files")
+      .query((query) => {
+        sentQuery = query;
+        return true;
+      })
+      .reply(200, { kind: "drive#fileList", files: [] });
+
+    await invoke(listFiles, { ...baseParams, fetchAll: false });
+
+    expect(sentQuery).toEqual({
+      fields: "*",
+      includeItemsFromAllDrives: "true",
+      supportsAllDrives: "true",
+    });
+  });
 });

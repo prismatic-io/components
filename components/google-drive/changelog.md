@@ -1,5 +1,14 @@
 ## Changelog
 
+### 2026-12-30
+
+Updated the component to return delete results, handle empty inputs and resume interrupted Drive Activity syncs:
+- Updated **Delete File**, **Delete Webhook**, and **Empty Trash** to return a record confirming the deletion instead of an empty response
+- Fixed **Get About** failing when **Fields** is left empty; it now returns all fields
+- Updated **Search Files** to send no search query when every search input is empty
+- Updated the **Drive Activity** polling trigger so a batched sync that stops part way resumes where it stopped on the next recurrence, and restarts its time window when Google no longer accepts the saved position
+- Added an output schema to the **List Drives** action for improved field mapping during configuration
+
 ### 2026-12-18
 
 Updated input descriptions and examples

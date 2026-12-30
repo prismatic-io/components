@@ -1,5 +1,5 @@
+import { randomUUID } from "node:crypto";
 import { action, outputSchema } from "@prismatic-io/spectral";
-import { v4 as uuid_v4 } from "uuid";
 import { createClient } from "../../client";
 import { SHARED_DRIVE_PARAMS, WEBHOOK_CHANNEL_TYPE } from "../../constants";
 import { createFileWebhookInputs } from "../../inputs";
@@ -22,7 +22,7 @@ export const createFileWebhook = action({
     const { data } = await client.files.watch({
       fileId: params.resourceId,
       requestBody: {
-        id: uuid_v4(),
+        id: randomUUID(),
         type: WEBHOOK_CHANNEL_TYPE,
         address: params.endpoint,
         expiration: params.expiration,

@@ -1,10 +1,10 @@
 This trigger receives real-time mailbox event notifications from Gmail using [push notifications](https://developers.google.com/workspace/gmail/api/guides/push). It automatically creates and manages a Cloud Pub/Sub subscription when the instance is deployed, and removes the subscription when the instance is deleted.
 
-For manual control over push notification subscriptions, see the [Push Notification Webhook](#pushnotificationwebhook) trigger.
+For manual control over push notification subscriptions, see the [Manual Push Notifications](#pushnotificationwebhook) trigger.
 
 #### How Gmail Push Notifications Work
 
-Gmail push notifications use [Google Cloud Pub/Sub](https://cloud.google.com/pubsub/docs) to deliver real-time updates when mailbox changes occur. Whenever a mailbox changes, the Gmail API publishes a notification to a configured Cloud Pub/Sub topic, which then pushes the notification to the webhook URL.
+Gmail push notifications use [Google Cloud Pub/Sub](https://docs.cloud.google.com/pubsub/docs) to deliver real-time updates when mailbox changes occur. Whenever a mailbox changes, the Gmail API publishes a notification to a configured Cloud Pub/Sub topic, which then pushes the notification to the webhook URL.
 
 The notification payload includes:
 
@@ -44,8 +44,52 @@ Design the integration flow with separate branches to handle each case appropria
 
 Configure the following inputs:
 
+<details>
+<summary>Inputs (6)</summary>
+
 - **Connection**: The Gmail OAuth or Service Account connection to use
 - **Project ID**: The Google Cloud project ID containing the Pub/Sub topic
 - **Topic ID**: The base name for the Pub/Sub topic (the trigger automatically prefixes this with a unique identifier)
+- **Subscription ID**: The ID of the Pub/Sub subscription the trigger creates
+- **Label ID**: Filter notifications to only specific labels (e.g., `"INBOX"`, `"SENT"`)
 - **Gmail User ID**: The user ID or email address to monitor. Defaults to `"me"` (the authenticated user)
-- **Label IDs**: Filter notifications to only specific labels (e.g., `"INBOX"`, `"SENT"`)
+
+</details>
+
+#### Returned Data
+
+Webhook notifications follow the **Push Notifications** branch, with the Pub/Sub message and its decoded data under `payload.body.data`. Fields shown are representative. The full response object includes additional properties.
+
+<details>
+<summary>Example Payload</summary>
+
+```json
+{
+  "response": {
+    "statusCode": 200,
+    "contentType": "text/plain"
+  },
+  "branch": "Push Notifications",
+  "payload": {
+    "body": {
+      "data": {
+        "message": {
+          "data": "eyJlbWFpbEFkZHJlc3MiOiJ1c2VyQGV4YW1wbGUuY29tIiwiaGlzdG9yeUlkIjoiMTIzNDU2Nzg5MCJ9",
+          "decodedData": {
+            "emailAddress": "user@example.com",
+            "historyId": "1234567890"
+          },
+          "messageId": "1234567890123456",
+          "message_id": "1234567890123456",
+          "publishTime": "2024-11-06T15:30:45.123Z",
+          "publish_time": "2024-11-06T15:30:45.123Z"
+        },
+        "subscription": "projects/example-project-123456/subscriptions/gmail-notifications-sub"
+      },
+      "contentType": "application/json"
+    }
+  }
+}
+```
+
+</details>

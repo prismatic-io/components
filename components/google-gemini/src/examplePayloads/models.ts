@@ -1,6 +1,6 @@
 import type { Model } from "@google/genai";
 
-export const getModelInfoExamplePayload = {
+export const getModelInfoExamplePayload: { data: Model } = {
   data: {
     name: "models/gemini-2.5-flash",
     displayName: "Gemini 2.5 Flash",
@@ -15,7 +15,7 @@ export const getModelInfoExamplePayload = {
       "createCachedContent",
       "batchGenerateContent",
     ],
-  } as Model,
+  },
 };
 
 export const listModelsExamplePayload = {

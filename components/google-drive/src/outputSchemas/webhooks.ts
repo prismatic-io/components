@@ -1,4 +1,4 @@
-import { emptyResponseSchema } from "./common";
+import { deleteResultSchema } from "./common";
 
 const channelSchema = {
   type: "object" as const,
@@ -21,4 +21,4 @@ export const createDriveWebhookOutputSchema = channelSchema;
 
 export const createFileWebhookOutputSchema = channelSchema;
 
-export const deleteWebhookOutputSchema = emptyResponseSchema;
+export const deleteWebhookOutputSchema = deleteResultSchema;

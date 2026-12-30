@@ -1,25 +1,28 @@
 import { TriggerPayload } from "@prismatic-io/spectral";
-import { drive_v3, driveactivity_v2 } from "googleapis";
+import { drive_v3 } from "@googleapis/drive";
+import { driveactivity_v2 } from "@googleapis/driveactivity";
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
+interface ListChangeFile {
+  kind?: string | null;
+  mimeType?: string | null;
+  id?: string | null;
+  name?: string | null;
+}
+interface ListChangeItem {
+  kind?: string | null;
+  removed?: boolean | null;
+  file?: ListChangeFile;
+  fileId?: string | null;
+  time?: string | null;
+  changeType?: "file" | "drive" | null;
+}
 interface ListChangesResponse {
   kind?: string | null;
   newStartPageToken?: string | null;
   nextPageToken?: string | null;
-  changes?: {
-    kind?: string | null;
-    removed?: boolean | null;
-    file?: {
-      kind?: string | null;
-      mimeType?: string | null;
-      id?: string | null;
-      name?: string | null;
-    };
-    fileId?: string | null;
-    time?: string | null;
-    changeType?: "file" | "drive" | null;
-  }[];
+  changes?: ListChangeItem[];
 }
 interface BackfillCursor extends Record<string, unknown> {
   modifiedAfter: string;
@@ -29,17 +32,22 @@ interface ChangesPaginationState extends Record<string, unknown> {
   pageToken: string;
   backfill?: BackfillCursor;
 }
+interface ChangesPollingState extends Record<string, unknown> {
+  backfill?: BackfillCursor;
+  backfillPageToken?: string;
+}
+interface PollRound {
+  data: ListChangesResponse | drive_v3.Schema$ChangeList;
+  noChanges: boolean;
+  cursor?: string;
+  pollingState?: ChangesPollingState;
+  nextState?: ChangesPaginationState;
+}
 interface ActivityPaginationState extends Record<string, unknown> {
   ancestorIndex: number;
   windowStart: string;
   cycleEnd: string;
   pageToken?: string;
-}
-interface PollRound {
-  data: ListChangesResponse | drive_v3.Schema$ChangeList;
-  cursor?: string;
-  nextState?: ChangesPaginationState;
-  noChanges: boolean;
 }
 interface PollResult {
   payload: Omit<TriggerPayload, "body" | "paginationState"> & {
@@ -113,7 +121,10 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
+      data: {
+        success: boolean;
+        message: string;
+      };
     }>;
     rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
       url: {
@@ -327,6 +338,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      endpoint: {
+        type: "string";
+        label: string;
+        comments: string;
+        required: true;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
       driveId: {
         comments: string;
         label: string;
@@ -337,22 +357,13 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         dataSource: string;
       };
-      endpoint: {
-        type: "string";
-        label: string;
-        comments: string;
-        required: true;
-        placeholder: string;
-        example: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
       expiration: {
         type: "string";
         label: string;
         required: false;
         placeholder: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -389,7 +400,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: false;
         placeholder: string;
         comments: string;
-        clean: (value: unknown) => string;
+        clean: (value: unknown) => string | undefined;
         example: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -421,7 +432,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
     }>;
     listChanges: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -577,35 +592,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         dataSource: string;
       };
-      searchQuery: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
-      folderId: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: false;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => string | undefined;
-        dataSource: string;
-      };
-      fields: {
-        label: string;
-        type: "string";
-        required: false;
-        default: string;
-        placeholder: string;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       fetchAll: {
         label: string;
         type: "boolean";
@@ -641,6 +627,35 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         };
       } & {
         type: "structuredObject";
+      };
+      folderId: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: false;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+        dataSource: string;
+      };
+      searchQuery: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      fields: {
+        label: string;
+        type: "string";
+        required: false;
+        default: string;
+        placeholder: string;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: unknown;
@@ -942,7 +957,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
+      data: {
+        success: boolean;
+        id: string;
+        message: string;
+      };
     }>;
     moveFile: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
@@ -991,61 +1010,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         dataSource: string;
       };
-      filters: {
-        label: string;
-        required: boolean;
-        comments: string;
-        inputs: {
-          searchQuery: {
-            label: string;
-            type: "string";
-            required: false;
-            placeholder: string;
-            comments: string;
-            example: string;
-            clean: (value: unknown) => string | undefined;
-          };
-          filesContainingSearchQuery: {
-            label: string;
-            type: "boolean";
-            required: false;
-            comments: string;
-            clean: (value: unknown, defaultValue?: boolean) => boolean;
-            default: string;
-          };
-          query: {
-            label: string;
-            type: "string";
-            required: false;
-            placeholder: string;
-            comments: string;
-            example: string;
-            clean: (value: unknown) => string | undefined;
-          };
-        };
-      } & {
-        type: "structuredObject";
-      };
-      folderId: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: false;
-        example: string;
-        comments: string;
-        clean: (value: unknown) => string | undefined;
-        dataSource: string;
-      };
-      fields: {
-        label: string;
-        type: "string";
-        required: false;
-        default: string;
-        placeholder: string;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string | undefined;
-      };
       fetchAll: {
         label: string;
         type: "boolean";
@@ -1081,6 +1045,61 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         };
       } & {
         type: "structuredObject";
+      };
+      folderId: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: false;
+        example: string;
+        comments: string;
+        clean: (value: unknown) => string | undefined;
+        dataSource: string;
+      };
+      filters: {
+        label: string;
+        required: boolean;
+        comments: string;
+        inputs: {
+          searchQuery: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            comments: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+          filesContainingSearchQuery: {
+            label: string;
+            type: "boolean";
+            required: false;
+            comments: string;
+            clean: (value: unknown, defaultValue?: boolean) => boolean;
+            default: string;
+          };
+          query: {
+            label: string;
+            type: "string";
+            required: false;
+            placeholder: string;
+            comments: string;
+            example: string;
+            clean: (value: unknown) => string | undefined;
+          };
+        };
+      } & {
+        type: "structuredObject";
+      };
+      fields: {
+        label: string;
+        type: "string";
+        required: false;
+        default: string;
+        placeholder: string;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: unknown;
@@ -1139,6 +1158,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     driveActivityPollingTrigger: import("@prismatic-io/spectral").PollingTriggerDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      lookBackDate: {
+        label: string;
+        placeholder: string;
+        type: "string";
+        required: false;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string;
+      };
       triggerEvents: {
         label: string;
         type: "string";
@@ -1164,7 +1198,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
       ancestorName: {
         comments: string;
-        clean: (value: any) => string[];
+        clean: (value: unknown) => (string | undefined)[];
         label: string;
         type: "string";
         required: false;
@@ -1183,21 +1217,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           label: string;
         }[];
         clean: (value: unknown) => string | undefined;
-      };
-      lookBackDate: {
-        label: string;
-        placeholder: string;
-        type: "string";
-        required: false;
-        comments: string;
-        example: string;
-        clean: (value: unknown) => string;
-      };
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, import("@prismatic-io/spectral").TriggerPayload<Record<string, unknown>>, boolean, ActivityResult, import("@prismatic-io/spectral").Inputs>;
   };

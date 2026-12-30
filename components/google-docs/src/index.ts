@@ -1,4 +1,5 @@
 import { component } from "@prismatic-io/spectral";
+import { handleErrors } from "@prismatic-io/spectral/http";
 import actions from "./actions";
 import connections from "./connections";
 
@@ -14,4 +15,7 @@ export default component({
   },
   actions,
   connections,
+  hooks: {
+    error: handleErrors,
+  },
 });

@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createGeminiClient } from "../../client";
 import { generateVideoExamplePayload as examplePayload } from "../../examplePayloads/generatedContent";
 import { generateVideoInputs } from "../../inputs/generatedContent";
+import { generateVideoOutputSchema } from "../../outputSchemas";
 
 export const generateVideo = action({
   display: {
@@ -10,6 +11,7 @@ export const generateVideo = action({
       "Generates a video using the Google Generative AI (Gemini) model.",
   },
   inputs: generateVideoInputs,
+  performSafety: "notAllowed",
   perform: async (
     context,
     {
@@ -30,7 +32,7 @@ export const generateVideo = action({
     const client = createGeminiClient(connection);
     const data = await client.models.generateVideos({
       model,
-      prompt,
+      source: { prompt },
       config: {
         fps,
         numberOfVideos,
@@ -46,5 +48,10 @@ export const generateVideo = action({
       data,
     };
   },
+  examplePerform: async () => examplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: generateVideoOutputSchema,
+  }),
   examplePayload,
 });

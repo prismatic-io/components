@@ -1,4 +1,4 @@
-import { emptyResponseSchema, fileListSchema, fileSchema } from "./common";
+import { deleteResultSchema, fileListSchema, fileSchema } from "./common";
 
 export const getFileMetadataOutputSchema = fileSchema;
 
@@ -20,9 +20,9 @@ export const searchFilesOutputSchema = fileListSchema;
 
 export const searchFoldersOutputSchema = fileListSchema;
 
-export const deleteFileOutputSchema = emptyResponseSchema;
+export const deleteFileOutputSchema = deleteResultSchema;
 
-export const emptyTrashOutputSchema = emptyResponseSchema;
+export const emptyTrashOutputSchema = deleteResultSchema;
 
 export const listExportTypesOutputSchema = {
   type: "array" as const,

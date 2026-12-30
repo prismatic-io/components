@@ -502,6 +502,25 @@ describe("pollChangesTrigger initial sync on deploy", () => {
     });
   });
 
+  test("does not report no changes when a resumed drain ends on an empty page", async () => {
+    nock(DRIVE)
+      .get("/drive/v3/files")
+      .query((query) => query.pageToken === "files-2")
+      .reply(200, { files: [] });
+
+    const { result } = await runDeploy({
+      lookBackDate: "2026-01-01T00:00:00.000Z",
+      paginationState: {
+        pageToken: "files-2",
+        backfill: { modifiedAfter: "2026-01-01T00:00:00.000Z", startPageToken: "100" },
+      },
+    });
+
+    expect(result.payload.body.data.changes).toEqual([]);
+    expect(result.payload.paginationState).toBeUndefined();
+    expect(result.polledNoChanges).toBe(false);
+  });
+
   test("resumes a drain without re-capturing the cursor", async () => {
     nock(DRIVE)
       .get("/drive/v3/files")
@@ -567,5 +586,85 @@ describe("pollChangesTrigger initial sync on deploy", () => {
     });
 
     expect(result.crossFlowState).toEqual({ [STATE_KEY]: "100" });
+  });
+});
+
+describe("pollChangesTrigger request shape", () => {
+  afterEach(() => nock.cleanAll());
+
+  test("asks for the start page token with the connection's token and the all-drives scope", async () => {
+    const scope = nock(DRIVE)
+      .get("/drive/v3/changes/startPageToken")
+      .query({ supportsAllDrives: "true", includeItemsFromAllDrives: "true" })
+      .matchHeader("authorization", "Bearer test-token")
+      .reply(200, { startPageToken: "100" });
+
+    const { result } = await runPoll();
+
+    expect(scope.isDone()).toBe(true);
+    expect(result.payload.body.data).toEqual({
+      kind: "drive#changeList",
+      newStartPageToken: "100",
+      changes: [],
+    });
+  });
+
+  test("reads changes from the stored cursor with the fixed page size, scoped to the shared drive", async () => {
+    const page = {
+      kind: "drive#changeList",
+      newStartPageToken: "150",
+      changes: [{ kind: "drive#change", fileId: "file-a", changeType: "file", removed: false }],
+    };
+    const scope = nock(DRIVE)
+      .get("/drive/v3/changes")
+      .query({
+        pageSize: "1000",
+        pageToken: "100",
+        driveId: "drive-1",
+        supportsAllDrives: "true",
+        includeItemsFromAllDrives: "true",
+        corpora: "drive",
+      })
+      .matchHeader("authorization", "Bearer test-token")
+      .reply(200, page);
+
+    const { result } = await runPoll({ storedToken: "100", driveId: "drive-1" });
+
+    expect(scope.isDone()).toBe(true);
+    expect(result.payload.body.data).toEqual(page);
+    expect(result.crossFlowState).toEqual({ [STATE_KEY]: "150" });
+  });
+
+  test("reads the look-back backfill from files.list with the documented filter, order and fields", async () => {
+    nock(DRIVE)
+      .get("/drive/v3/changes/startPageToken")
+      .query({ supportsAllDrives: "true", includeItemsFromAllDrives: "true" })
+      .reply(200, { startPageToken: "100" });
+    const backfill = nock(DRIVE)
+      .get("/drive/v3/files")
+      .query({
+        q: "modifiedTime > '2025-01-01T00:00:00.000Z' and trashed = false",
+        pageSize: "1000",
+        fields: "nextPageToken, files(id, name, mimeType, kind, modifiedTime)",
+        orderBy: "modifiedTime",
+        supportsAllDrives: "true",
+        includeItemsFromAllDrives: "true",
+      })
+      .matchHeader("authorization", "Bearer test-token")
+      .reply(200, { files: [] });
+
+    const { result } = await runPoll({ lookBackDate: "2025-01-01T00:00:00.000Z" });
+
+    expect(backfill.isDone()).toBe(true);
+    expect(result.crossFlowState).toEqual({ [STATE_KEY]: "100" });
+  });
+
+  test("rejects with the API's message when the change list is refused", async () => {
+    nock(DRIVE)
+      .get("/drive/v3/changes")
+      .query(true)
+      .reply(400, { error: { code: 400, message: "Invalid Value" } });
+
+    await expect(runPoll({ storedToken: "bad-token" })).rejects.toThrow("Invalid Value");
   });
 });

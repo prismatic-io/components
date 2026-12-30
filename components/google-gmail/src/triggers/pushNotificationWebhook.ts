@@ -1,6 +1,7 @@
 import { type TriggerPayload, trigger } from "@prismatic-io/spectral";
 
-import type { GmailNotificationBody } from "../interfaces";
+import type { GmailNotificationBody } from "../types";
+import { pushNotificationWebhookInputs } from "../inputs";
 import { pushNotificationWebhookExamplePayload } from "../examplePayloads";
 
 export const pushNotificationWebhook = trigger({
@@ -26,7 +27,7 @@ export const pushNotificationWebhook = trigger({
       response: { statusCode: 200, contentType: "text/plain" },
     });
   },
-  inputs: {},
+  inputs: pushNotificationWebhookInputs,
   synchronousResponseSupport: "invalid",
   scheduleSupport: "invalid",
   examplePayload: pushNotificationWebhookExamplePayload,

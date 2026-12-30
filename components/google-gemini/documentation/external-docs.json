@@ -1,10 +1,10 @@
 [
   {
     "label": "API Docs",
-    "href": "https://ai.google.dev/"
+    "href": "https://aistudio.google.com/docs"
   },
   {
     "label": "API Changelog",
-    "href": "https://ai.google.dev/gemini-api/docs/changelog"
+    "href": "https://aistudio.google.com/docs/changelog"
   }
 ]

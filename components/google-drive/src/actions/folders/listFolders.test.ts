@@ -86,4 +86,26 @@ describe("listFolders", () => {
 
     await expect(invoke(listFolders, { ...baseParams, fetchAll: false })).rejects.toThrow();
   });
+
+  test("keeps fields, pageSize and pageToken out of the query when every optional input is omitted", async () => {
+    let sentQuery: Record<string, unknown> | undefined;
+    nock(DRIVE)
+      .get("/drive/v3/files")
+      .query((query) => {
+        sentQuery = query;
+        return true;
+      })
+      .reply(200, { kind: "drive#fileList", files: [] });
+
+    await invoke(listFolders, { ...baseParams, fetchAll: false });
+
+    expect(sentQuery).toEqual({
+      q: "mimeType='application/vnd.google-apps.folder'",
+      includeItemsFromAllDrives: "true",
+      supportsAllDrives: "true",
+    });
+    expect(sentQuery).not.toHaveProperty("fields");
+    expect(sentQuery).not.toHaveProperty("pageSize");
+    expect(sentQuery).not.toHaveProperty("pageToken");
+  });
 });

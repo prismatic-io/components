@@ -30,6 +30,9 @@ export const cleanItemInput = (value: unknown): string | undefined => {
   return undefined;
 };
 
+export const cleanItemListInput = (value: unknown): (string | undefined)[] =>
+  (Array.isArray(value) ? value : [value]).map(cleanItemInput);
+
 const LOOK_BACK_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 export const lookBackDateClean = (value: unknown): string => {

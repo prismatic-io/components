@@ -366,16 +366,14 @@ describe("lookBackDateClean", () => {
     );
   });
 
-  test.each([
-    "2026-02-31",
-    "2026-13-01",
-    "2026-00-10",
-    "2025-02-29",
-  ])("rejects %p as a date that is not on the calendar", (value) => {
-    expect(() => lookBackDateClean(value)).toThrow(
-      "Look-back Date must be a date in YYYY-MM-DD format",
-    );
-  });
+  test.each(["2026-02-31", "2026-13-01", "2026-00-10", "2025-02-29"])(
+    "rejects %p as a date that is not on the calendar",
+    (value) => {
+      expect(() => lookBackDateClean(value)).toThrow(
+        "Look-back Date must be a date in YYYY-MM-DD format",
+      );
+    },
+  );
 
   test("accepts a leap day in a leap year", () => {
     expect(lookBackDateClean("2024-02-29")).toBe("2024-02-29T00:00:00.000Z");
@@ -388,16 +386,14 @@ describe("lookBackDateClean", () => {
     );
   });
 
-  test.each([
-    new Date("2026-01-15"),
-    1737000000000,
-    true,
-    ["2026-01-15"],
-  ])("rejects the non-string value %p", (value) => {
-    expect(() => lookBackDateClean(value)).toThrow(
-      "Look-back Date must be a date in YYYY-MM-DD format",
-    );
-  });
+  test.each([new Date("2026-01-15"), 1737000000000, true, ["2026-01-15"]])(
+    "rejects the non-string value %p",
+    (value) => {
+      expect(() => lookBackDateClean(value)).toThrow(
+        "Look-back Date must be a date in YYYY-MM-DD format",
+      );
+    },
+  );
 });
 
 describe("fetchBackfillPage", () => {

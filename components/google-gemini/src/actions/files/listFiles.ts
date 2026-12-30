@@ -1,7 +1,8 @@
-import { action } from "@prismatic-io/spectral";
+import { action, outputSchema } from "@prismatic-io/spectral";
 import { createGeminiClient } from "../../client";
 import { listFilesExamplePayload as examplePayload } from "../../examplePayloads/files";
 import { listFilesInputs } from "../../inputs/files";
+import { listFilesOutputSchema } from "../../outputSchemas";
 
 export const listFiles = action({
   display: {
@@ -9,6 +10,7 @@ export const listFiles = action({
     description: "Lists all files in the current project from Google Gemini.",
   },
   inputs: listFilesInputs,
+  performSafety: "notAllowed",
   perform: async (context, { connection, pagination, fetchAll }) => {
     const { pageSize, pageToken } = pagination;
     const client = createGeminiClient(connection);
@@ -41,5 +43,10 @@ export const listFiles = action({
       data: files,
     };
   },
+  examplePerform: async () => examplePayload,
+  outputSchema: outputSchema({
+    type: "actionOutput",
+    schema: listFilesOutputSchema,
+  }),
   examplePayload,
 });

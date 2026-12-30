@@ -45,7 +45,7 @@ describe("resolveGmailRecordChanges", () => {
     expect(resolveGmailRecordChanges({})).toEqual([]);
   });
 
-  test("maps each history entry as changeType created", () => {
+  test("tags a history entry that only names its messages as updated", () => {
     const data = {
       history: [
         { id: "h1", messages: [{ id: "m1" }] },
@@ -55,12 +55,28 @@ describe("resolveGmailRecordChanges", () => {
     const result = resolveGmailRecordChanges(data);
     expect(result).toHaveLength(2);
     expect(result[0]).toEqual({
-      changeType: "created",
+      changeType: "updated",
       record: { id: "h1", messages: [{ id: "m1" }] },
     });
     expect(result[1]).toEqual({
-      changeType: "created",
+      changeType: "updated",
       record: { id: "h2", messages: [{ id: "m2" }] },
     });
+  });
+});
+
+describe("resolveGmailRecordChanges change types", () => {
+  const message = { id: "m1", threadId: "t1" };
+
+  test.each([
+    ["created", { id: "1", messagesAdded: [{ message }] }],
+    ["deleted", { id: "2", messagesDeleted: [{ message }] }],
+    ["updated", { id: "3", labelsAdded: [{ message, labelIds: ["STARRED"] }] }],
+    ["updated", { id: "4", labelsRemoved: [{ message, labelIds: ["UNREAD"] }] }],
+    ["updated", { id: "5", messages: [message] }],
+    ["deleted", { id: "6", messagesAdded: [{ message }], messagesDeleted: [{ message }] }],
+    ["created", { id: "7", messagesAdded: [{ message }], labelsAdded: [{ message }] }],
+  ])("tags a record as %s", (changeType, record) => {
+    expect(resolveGmailRecordChanges({ history: [record] })).toEqual([{ changeType, record }]);
   });
 });

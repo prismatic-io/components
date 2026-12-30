@@ -40,4 +40,19 @@ describe("getAbout", () => {
 
     await expect(invoke(getAbout, { connection, fields: "*" })).rejects.toThrow();
   });
+
+  test("asks for all fields when fields is omitted", async () => {
+    let sentQuery: Record<string, unknown> | undefined;
+    nock(DRIVE)
+      .get("/drive/v3/about")
+      .query((query) => {
+        sentQuery = query;
+        return true;
+      })
+      .reply(200, { user: { displayName: "Jane Doe" } });
+
+    await invoke(getAbout, { connection, fields: undefined });
+
+    expect(sentQuery).toEqual({ fields: "*" });
+  });
 });

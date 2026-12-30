@@ -1,10 +1,12 @@
 import { createPubSubClient, createClient as createGmailClient } from "../client";
+import { ID_CONSTRAINTS_ERROR, ID_PATTERN } from "../constants";
 import type {
+  ManagedWatchState,
   PushNotificationWebhookCreateContext,
   PushNotificationWebhookCreateParams,
 } from "../types";
-import { generatePrefixedHash, getBase64FromUrl } from "../utils";
-import { createWatchFn } from "../watchUtils";
+import { buildPubSubResourceNames, createWatchFn, getBase64FromUrl } from "../util";
+import { deleteStalePubSubResources } from "./deleteStalePubSubResources";
 
 export const pushNotificationWebhookCreate = async (
   { logger, webhookUrls, flow, crossFlowState }: PushNotificationWebhookCreateContext,
@@ -17,17 +19,14 @@ export const pushNotificationWebhookCreate = async (
     labelIds,
   }: PushNotificationWebhookCreateParams,
 ) => {
-  const idRegex = /^(?!goog)[A-Za-z][A-Za-z0-9\-._~%+]{2,14}$/i;
-  const idError =
-    "must be between 3 and 15 characters long, start with a letter, and contain only the following characters: letters, numbers, dashes (-), periods (.), underscores (_), tildes (~), percents (%) or plus signs (+). Cannot start with 'goog'.";
-  if (!idRegex.test(topicId)) {
-    const errorMessage = `Topic ID ${idError}`;
+  if (!ID_PATTERN.test(topicId)) {
+    const errorMessage = `Topic ID ${ID_CONSTRAINTS_ERROR}`;
     logger.error(errorMessage);
     throw new Error(errorMessage);
   }
 
-  if (!idRegex.test(subscriptionId)) {
-    const errorMessage = `Subscription ID ${idError}`;
+  if (!ID_PATTERN.test(subscriptionId)) {
+    const errorMessage = `Subscription ID ${ID_CONSTRAINTS_ERROR}`;
     logger.error(errorMessage);
     throw new Error(errorMessage);
   }
@@ -38,8 +37,11 @@ export const pushNotificationWebhookCreate = async (
   const integrationFlowName = flow.name;
   const encodedId = getBase64FromUrl(webhookUrls[integrationFlowName]);
 
-  const prefixedTopicId = generatePrefixedHash(topicId, encodedId);
-  const topicName = `projects/${projectId}/topics/${prefixedTopicId}`;
+  const resourceNames = buildPubSubResourceNames(projectId, topicId, subscriptionId, encodedId);
+  const { topicName, subscriptionName } = resourceNames;
+
+  const previousState = crossFlowState[encodedId] as ManagedWatchState | undefined;
+
   try {
     const { data: topicData } = await pubSubClient.projects.topics.create({
       name: topicName,
@@ -70,11 +72,10 @@ export const pushNotificationWebhookCreate = async (
     }
   }
 
-  const prefixedSubscriptionId = generatePrefixedHash(subscriptionId, encodedId);
   const pushEndpoint = webhookUrls[integrationFlowName];
   try {
     const { data: subscriptionData } = await pubSubClient.projects.subscriptions.create({
-      name: `projects/${projectId}/subscriptions/${prefixedSubscriptionId}`,
+      name: subscriptionName,
       requestBody: {
         topic: topicName,
         pushConfig: {
@@ -85,9 +86,7 @@ export const pushNotificationWebhookCreate = async (
     logger.info(`Created subscription: ${subscriptionData.name}`);
   } catch (error) {
     if (typeof error === "object" && error !== null && "code" in error && error.code === 409) {
-      logger.warn(
-        `Skipping creation of subscription because ${prefixedSubscriptionId} already exists.`,
-      );
+      logger.warn(`Skipping creation of subscription because ${subscriptionName} already exists.`);
     } else {
       logger.error(error);
       throw error;
@@ -104,9 +103,13 @@ export const pushNotificationWebhookCreate = async (
 
     crossFlowState[encodedId] = {
       historyId: watchData.historyId,
+      topicName,
+      subscriptionName,
     };
   } catch (error) {
     logger.error(error);
     throw error;
   }
+
+  await deleteStalePubSubResources(pubSubClient, logger, previousState, resourceNames);
 };

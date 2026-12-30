@@ -1,5 +1,16 @@
 ## Changelog
 
+### 2026-12-30
+
+Updated **Generate Image** for Google's retirement of the Imagen models, with fixes and improvements across actions:
+- Updated **Generate Image** to use the Gemini image models, sending one request per image up to 4; it no longer returns prompt safety attributes, and Imagen-only **Extra Parameters** may be rejected by the model
+- Updated the **Language** input on **Generate Image** to **Language (Deprecated)**, since its value is no longer sent
+- Fixed **Generate Text** ignoring the **Safety Settings** input
+- Updated **Safety Settings** on **Generate Text** and **Send Message** to accept a single setting or a list, with a clear error for an invalid value
+- Fixed the **Resolution** input on **Generate Video** sending a value the API does not accept
+- Added inline action calling support across all actions for improved example output during configuration
+- Added output schemas across all actions for improved field mapping during configuration
+
 ### 2026-12-18
 
 Updated input descriptions and examples

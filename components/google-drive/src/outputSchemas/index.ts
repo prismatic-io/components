@@ -1,6 +1,7 @@
 export { getAboutOutputSchema, getCurrentUserOutputSchema } from "./about";
 export { listChangesOutputSchema } from "./changes";
 export { queryDriveActivityOutputSchema } from "./driveActivity";
+export { listDrivesOutputSchema } from "./drives";
 export {
   copyFileOutputSchema,
   createFileOutputSchema,

@@ -112,3 +112,38 @@ describe("createFile", () => {
     ).rejects.toThrow();
   });
 });
+
+describe("createFile upload request shape", () => {
+  afterEach(() => nock.cleanAll());
+
+  test("uploads the metadata and the content as one authorized multipart/related body", async () => {
+    let received = "";
+    const scope = nock(DRIVE)
+      .post("/upload/drive/v3/files", (body: string) => {
+        received = body;
+        return true;
+      })
+      .query({ uploadType: "multipart", supportsAllDrives: "true" })
+      .matchHeader("authorization", "Bearer test-token")
+      .matchHeader("content-type", /^multipart\/related; boundary=/)
+      .reply(200, { id: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms", name: "report.csv" });
+
+    const { result } = await invoke(createFile, {
+      connection,
+      folderId: "parent-folder",
+      fileContent: createFileInputs.fileContent.clean("name,value\na,1"),
+      fileName: "report.csv",
+      fields: undefined,
+    });
+
+    expect(scope.isDone()).toBe(true);
+    expect(received).toMatch(
+      /content-type: application\/json\r\n\r\n\{"name":"report.csv","parents":\["parent-folder"\],"mimeType":"text\/csv"\}\r\n/i,
+    );
+    expect(received).toMatch(/content-type: text\/csv\r\n\r\nname,value\na,1\r\n--/i);
+    expect(result.data).toEqual({
+      id: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
+      name: "report.csv",
+    });
+  });
+});

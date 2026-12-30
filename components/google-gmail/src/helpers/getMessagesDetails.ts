@@ -1,6 +1,6 @@
 import type { gmail_v1 } from "@googleapis/gmail";
 import type { ActionLogger } from "@prismatic-io/spectral";
-import { simpleParser } from "mailparser";
+import { parseMessage } from "./parseMessage";
 
 export const getMessagesDetails = async (
   client: gmail_v1.Gmail,
@@ -21,21 +21,7 @@ export const getMessagesDetails = async (
             format: "raw",
           });
 
-          const parsed = await simpleParser(Buffer.from(raw ?? "", "base64"), {
-            writableObjectMode: true,
-            autoDestroy: true,
-          });
-          const message = {
-            headers: Object.fromEntries(parsed.headers),
-            attachments: parsed.attachments.map(
-              (attachment: { contentType: string; content: Buffer }) => ({
-                contentType: attachment.contentType,
-                data: attachment.content,
-              }),
-            ),
-            text: parsed.text,
-            html: parsed.html,
-          };
+          const message = await parseMessage(raw);
 
           resolve(message);
         } catch (e) {

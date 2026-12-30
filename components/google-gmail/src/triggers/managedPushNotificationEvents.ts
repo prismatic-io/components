@@ -1,15 +1,20 @@
 import { type TriggerPayload, trigger, util } from "@prismatic-io/spectral";
-import { pushNotificationWebhookInputs } from "../inputs";
+import { managedPushNotificationEventsInputs } from "../inputs";
 import {
   getMessagesDetails,
   pushNotificationWebhookCreate,
   pushNotificationWebhookDelete,
 } from "../helpers";
-import type { GmailNotificationBody } from "../interfaces";
+import type { GmailNotificationBody, ManagedWatchState } from "../types";
 import { managedPushNotificationEventsExamplePayload } from "../examplePayloads";
 import { createClient } from "../client";
-import { createWatchFn, parseWatchExpiration } from "../watchUtils";
-import { generatePrefixedHash, getBase64FromUrl, listAllHistory } from "../utils";
+import {
+  buildPubSubResourceNames,
+  createWatchFn,
+  getBase64FromUrl,
+  listAllHistory,
+  parseWatchExpiration,
+} from "../util";
 
 export const managedPushNotificationEvents = trigger({
   display: {
@@ -17,7 +22,11 @@ export const managedPushNotificationEvents = trigger({
     description:
       "Receive mailbox event notifications from Gmail. Automatically creates and manages a Push Notifications subscription for mailbox events when the instance is deployed, and removes the subscription when the instance is deleted.",
   },
-  perform: async (context, payload, { connection, topicId, projectId, userId, labelIds }) => {
+  perform: async (
+    context,
+    payload,
+    { connection, topicId, subscriptionId, projectId, userId, labelIds },
+  ) => {
     const headers = util.types.lowerCaseHeaders(payload.headers);
     const invokeType = headers["prismatic-invoke-type"];
     if (invokeType === "Scheduled") {
@@ -25,8 +34,7 @@ export const managedPushNotificationEvents = trigger({
 
       const integrationFlowName = context.flow.name;
       const encodedId = getBase64FromUrl(context.webhookUrls[integrationFlowName]);
-      const prefixedTopicId = generatePrefixedHash(topicId, encodedId);
-      const topicName = `projects/${projectId}/topics/${prefixedTopicId}`;
+      const { topicName } = buildPubSubResourceNames(projectId, topicId, subscriptionId, encodedId);
 
       const client = await createClient(connection);
       context.logger.info(
@@ -45,9 +53,7 @@ export const managedPushNotificationEvents = trigger({
     }
     const integrationFlowName = context.flow.name;
     const encodedId = getBase64FromUrl(context.webhookUrls[integrationFlowName]);
-    const state = context.crossFlowState?.[encodedId] as unknown as {
-      historyId: string;
-    };
+    const state = context.crossFlowState?.[encodedId] as ManagedWatchState | undefined;
 
     const finalPayload: TriggerPayload = { ...payload };
     let message: GmailNotificationBody["message"];
@@ -65,7 +71,7 @@ export const managedPushNotificationEvents = trigger({
     const data = await listAllHistory(
       client,
       {
-        userId: "me",
+        userId,
         startHistoryId,
       },
       true,
@@ -86,6 +92,7 @@ export const managedPushNotificationEvents = trigger({
     }
 
     context.crossFlowState[encodedId] = {
+      ...state,
       historyId: data.historyId,
     };
 
@@ -100,7 +107,7 @@ export const managedPushNotificationEvents = trigger({
       response: { statusCode: 200, contentType: "text/plain" },
     };
   },
-  inputs: pushNotificationWebhookInputs,
+  inputs: managedPushNotificationEventsInputs,
   synchronousResponseSupport: "invalid",
   scheduleSupport: "valid",
   allowsBranching: true,

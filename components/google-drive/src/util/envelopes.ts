@@ -1,4 +1,4 @@
-import type { driveactivity_v2 } from "googleapis";
+import type { driveactivity_v2 } from "@googleapis/driveactivity";
 import type { ListChange, ListChangesResponse } from "../types";
 
 export const resolveListChangeItems = (data: ListChangesResponse | undefined): ListChange[] =>

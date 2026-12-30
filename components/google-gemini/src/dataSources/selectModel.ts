@@ -1,7 +1,7 @@
 import type { Element } from "@prismatic-io/spectral";
 import { dataSource, util } from "@prismatic-io/spectral";
 import { createGeminiClient } from "../client";
-import { selectModelExamplePayload as examplePayload } from "../examplePayloads/dataSources";
+import { selectModelExamplePayload } from "../examplePayloads/dataSources";
 import { selectModelInputs } from "../inputs/dataSources";
 import { listModelsFN } from "../util";
 
@@ -23,5 +23,5 @@ export const selectModel = dataSource({
     return { result };
   },
   dataSourceType: "picklist",
-  examplePayload,
+  examplePayload: selectModelExamplePayload,
 });
