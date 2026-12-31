@@ -1,11 +1,39 @@
 <div align="center">
-  <img src="https://prismatic.io/favicon-48x48.png" />
+  <img src="https://prismatic.io/favicon-48x48.png" alt="Prismatic" />
   <h1>Prismatic Components</h1>
 </div>
 
-Prismatic Components makes our pre-built third-party components (also called connectors) available publicly under an Apache 2.0 license.
+This repository contains the source code of [Prismatic](https://prismatic.io/docs/)'s built-in connectors for third-party apps and services. You can install them from npm in a code-native integration, fork one as the starting point for a custom connector, or read them as working examples.
 
-The intent behind making these available is that our customers can leverage these components as a baseline for their own custom components and refer to them as functional examples beyond [the official documentation](https://prismatic.io/docs).
+"Connector" and "component" mean the same thing here: the docs mostly say "connector", while CLI commands, package names, and this repository often say "component".
+
+## Use a connector in a code-native integration
+
+Connectors are published to npm as `@prismatic-io/components-<key>`. For example, to install the [Slack connector](https://prismatic.io/docs/components/slack/) in a code-native integration, run:
+
+```bash
+npm install @prismatic-io/components-slack
+```
+
+Each connector has its own directory in `components/`. A few packages aren't named after their directory, so check the `name` field in the connector's `package.json` before you install it.
+
+See [existing components in code-native](https://prismatic.io/docs/integrations/code-native/existing-components/) for how to configure connections and call actions, triggers, and data sources from TypeScript.
+
+## Build on a connector
+
+If a connector lacks something you need, copy its directory or fork this repository, then publish your version as a private connector. For the steps, see [fork a built-in connector](https://prismatic.io/docs/custom-connectors/fork-built-in-connector/).
+
+## Documentation
+
+- [Connector catalog](https://prismatic.io/docs/components/): the actions, triggers, data sources, and connections of every built-in connector
+- [Custom connectors](https://prismatic.io/docs/custom-connectors/): write, test, and publish your own
+- [Code-native integrations](https://prismatic.io/docs/integrations/code-native/): build integrations in TypeScript
+
+## Related repositories
+
+- [spectral](https://github.com/prismatic-io/spectral): the TypeScript SDK that these connectors are built with
+- [examples](https://github.com/prismatic-io/examples): example connectors and integrations
+- [agent-skills](https://github.com/prismatic-io/agent-skills): skills that help AI coding assistants build connectors and integrations
 
 ## Contribution Policy
 
@@ -21,39 +49,6 @@ As with any custom code running on the Prismatic platform, any modified version 
 
 If you would like to report a bug or make a feature request, please reach out to Prismatic customer support or your account manager.
 
-## What is Prismatic?
-
-Prismatic is the leading embedded iPaaS, enabling B2B SaaS teams to ship product integrations faster and with less dev time. The only embedded iPaaS that empowers both developers and non-developers with tools for the complete integration lifecycle, Prismatic includes low-code and code-native building options, deployment and management tooling, and self-serve customer tools.
-
-Prismatic's unparalleled versatility lets teams deliver any integration from simple to complex in one powerful platform. SaaS companies worldwide, from startups to Fortune 500s, trust Prismatic to help connect their products to the other products their customers use.
-
-With Prismatic, you can:
-
-- Build [integrations](https://prismatic.io/docs/integrations/) using our [intuitive low-code designer](https://prismatic.io/docs/integrations/low-code-integration-designer/) or [code-native](https://prismatic.io/docs/integrations/code-native/) approach in your preferred IDE
-- Leverage pre-built [connectors](https://prismatic.io/docs/components/) for common integration tasks, or develop custom connectors using our TypeScript SDK
-- Embed a native [integration marketplace](https://prismatic.io/docs/embed/) in your product for customer self-service
-- Configure and deploy customer-specific integration instances with powerful configuration tools
-- Support customers efficiently with comprehensive [logging, monitoring, and alerting](https://prismatic.io/docs/monitor-instances/)
-- Run integrations in a secure, scalable infrastructure designed for B2B SaaS
-- Customize the platform to fit your product, industry, and development workflows
-
-## Who uses Prismatic?
-
-Prismatic is built for B2B software companies that need to provide integrations to their customers. Whether you're a growing SaaS startup or an established enterprise, Prismatic's platform scales with your integration needs.
-
-Our platform is particularly powerful for teams serving specialized vertical markets. We provide the flexibility and tools to build exactly the integrations your customers need, regardless of the systems you're connecting to or how unique your integration requirements may be.
-
-## What kind of integrations can you build using Prismatic?
-
-Prismatic supports integrations of any complexity - from simple data syncs to sophisticated, industry-specific solutions. Teams use it to build integrations between any type of system, whether modern SaaS or legacy with standard or custom protocols. Here are some example use cases:
-
-- Connect your product with customers' ERPs, CRMs, and other business systems
-- Process data from multiple sources with customer-specific transformation requirements
-- Automate workflows with customizable triggers, actions, and schedules
-- Handle complex authentication flows and data mapping scenarios
-
-For information on the Prismatic platform, check out our [website](https://prismatic.io/) and [docs](https://prismatic.io/docs/).
-
 ## License
 
-This repository is Apache-2.0 licensed.
+This repository is [Apache-2.0 licensed](./LICENSE).
