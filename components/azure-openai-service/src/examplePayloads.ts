@@ -65,6 +65,26 @@ export const summarizeTextExamplePayload: { data: unknown } = {
   ],
 };
 
+export const rawRequestExamplePayload: { data: unknown } = {
+  data: {
+    object: "list",
+    data: [
+      {
+        id: "gpt-4o-mini",
+        object: "model",
+        created: 1721172741,
+        owned_by: "system",
+      },
+      {
+        id: "gpt-4o",
+        object: "model",
+        created: 1715367049,
+        owned_by: "system",
+      },
+    ],
+  },
+};
+
 export const createImageExamplePayload: { data: unknown } = {
   data: [
     {

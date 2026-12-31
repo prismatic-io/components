@@ -13,7 +13,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
-    "isolatedModules": false,
+    "isolatedModules": true,
     "strictNullChecks": false,
     "noImplicitAny": false,
     "types": [

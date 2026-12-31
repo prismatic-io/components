@@ -1,29 +1,15 @@
-import { action, util } from "@prismatic-io/spectral";
-import {
-  inputs as httpClientInputs,
-  sendRawRequest,
-} from "@prismatic-io/spectral/http";
-import { connectionInput } from "../inputs";
-
-const { debugRequest: _, ...httpInputsWithoutDebug } = httpClientInputs;
+import { action, PerformSafety, util } from "@prismatic-io/spectral";
+import { sendRawRequest } from "@prismatic-io/spectral/http";
+import { rawRequestExamplePayload } from "../../examplePayloads";
+import { rawRequestInputs } from "../../inputs";
 
 const rawRequest = action({
   display: {
     label: "Raw Request",
     description:
-      "Send a raw HTTP request to the Azure OpenAI Service or OpenAI API",
+      "Sends a raw HTTP request to the Azure OpenAI Service or OpenAI API.",
   },
-  inputs: {
-    connection: connectionInput,
-    ...httpInputsWithoutDebug,
-    url: {
-      ...httpClientInputs.url,
-      comments:
-        "Input the path only (/v1/images/generations). The base URL is already included (https://api.openai.com). For example, to connect to https://api.openai.com/v1/images/generations, only /v1/images/generations is entered in this field.",
-      example: "/v1/images/generations",
-      default: "/v1/models",
-    },
-  },
+  inputs: rawRequestInputs,
   perform: async (context, { connection, ...httpClientInputs }) => {
     let baseUrl = "https://api.openai.com";
     const {
@@ -50,6 +36,8 @@ const rawRequest = action({
       throw new Error("An error occurred while sending the request");
     }
   },
+  examplePayload: rawRequestExamplePayload,
+  performSafety: PerformSafety.NOT_ALLOWED,
 });
 
 export default { rawRequest };

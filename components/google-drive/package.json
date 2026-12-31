@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-google-drive",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -37,7 +37,7 @@
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.3"
+    "@prismatic-io/spectral": "^10.40.0"
   },
   "dependencies": {
     "@googleapis/drive": "28.0.0",

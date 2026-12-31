@@ -6,6 +6,13 @@ import { copyFile } from "./copyFile";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
+const noFileListFilters = {
+  filterFolderId: undefined,
+  includeSubfolders: false,
+  newestOnly: false,
+  pageSize: undefined,
+};
+
 describe("copyFile", () => {
   afterEach(() => nock.cleanAll());
 
@@ -17,6 +24,7 @@ describe("copyFile", () => {
 
     const { result } = await invoke(copyFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileName: "Q3 Revenue Report (copy).xlsx",
       folderId: "1xYz2AbC3DeF4GhI5JkL6MnO7PqR8StU",
@@ -39,6 +47,7 @@ describe("copyFile", () => {
 
     const { result } = await invoke(copyFile, {
       connection,
+      ...noFileListFilters,
       fileId: "source-file",
       fileName: "copy.xlsx",
       folderId: "target-folder",
@@ -55,6 +64,7 @@ describe("copyFile", () => {
 
     const { result } = await invoke(copyFile, {
       connection,
+      ...noFileListFilters,
       fileId: "source-file",
       fileName: undefined,
       folderId: undefined,
@@ -72,6 +82,7 @@ describe("copyFile", () => {
     await expect(
       invoke(copyFile, {
         connection,
+        ...noFileListFilters,
         fileId: "missing-file",
         fileName: "copy.xlsx",
         folderId: "target-folder",

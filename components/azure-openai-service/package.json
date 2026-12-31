@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-azure-openai-service",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -31,22 +31,23 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write .",
     "format": "biome format --write .",
-    "test": "echo 'no tests'",
+    "test": "vitest run",
     "prepare": "npm run build",
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.40.0"
   },
   "dependencies": {
-    "openai": "^6.45.0"
+    "openai": "^7.77.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
-    "@types/node": "^25.4.0",
+    "@biomejs/biome": "2.6.5",
+    "@prismatic-io/spectral": "^10.40.0",
+    "@types/node": "^26.6.12",
+    "nock": "^15.0.7",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
-    "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1"
+    "vitest": "4.1.9"
   }
 }

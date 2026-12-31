@@ -1,14 +1,8 @@
 import { ImageGenerateParams } from "openai/resources";
-
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region src/types.d.ts
 type ImageSize = ImageGenerateParams["size"];
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "azure-openai-service";
   public: true;
@@ -23,64 +17,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     error: (error: unknown) => unknown;
   };
   actions: {
-    createCompletions: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      model: {
-        label: string;
-        type: "string";
-        required: true;
-        example: string;
-        default: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-        dataSource: string;
-        comments: string;
-      };
-      messages: {
-        default: string;
-        label: string;
-        type: "code";
-        language: "json";
-        required: true;
-        comments: string;
-        clean: (value: unknown) => object;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
-    }>;
-    summarizeText: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
-      model: {
-        label: string;
-        type: "string";
-        required: true;
-        example: string;
-        default: string;
-        placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-        dataSource: string;
-        comments: string;
-      };
-      textToSummarize: {
-        label: string;
-        type: "string";
-        required: true;
-        example: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
-    }>;
     rawRequest: import("@prismatic-io/spectral").ActionDefinition<{
       url: {
         comments: string;
@@ -272,6 +208,66 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: unknown;
     }>;
+    summarizeText: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      model: {
+        label: string;
+        type: "string";
+        required: true;
+        example: string;
+        default: "gpt-4o-mini";
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+        dataSource: string;
+        comments: string;
+      };
+      textToSummarize: {
+        label: string;
+        type: "string";
+        required: true;
+        comments: string;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: unknown;
+    }>;
+    createCompletions: import("@prismatic-io/spectral").ActionDefinition<{
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
+      model: {
+        label: string;
+        type: "string";
+        required: true;
+        example: string;
+        default: "gpt-4o-mini";
+        placeholder: string;
+        clean: (value: unknown, defaultValue?: string) => string;
+        dataSource: string;
+        comments: string;
+      };
+      messages: {
+        default: string;
+        label: string;
+        type: "code";
+        language: "json";
+        required: true;
+        comments: string;
+        clean: (value: unknown) => object;
+      };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: unknown;
+    }>;
     createChatCompletion: import("@prismatic-io/spectral").ActionDefinition<{
       connection: {
         label: string;
@@ -284,7 +280,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         example: string;
-        default: string;
+        default: "gpt-4o-mini";
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
         dataSource: string;

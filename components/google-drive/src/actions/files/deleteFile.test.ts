@@ -6,6 +6,13 @@ import { deleteFile } from "./deleteFile";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
+const noFileListFilters = {
+  filterFolderId: undefined,
+  includeSubfolders: false,
+  newestOnly: false,
+  pageSize: undefined,
+};
+
 describe("deleteFile", () => {
   afterEach(() => nock.cleanAll());
 
@@ -17,6 +24,7 @@ describe("deleteFile", () => {
 
     const { result } = await invoke(deleteFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1a2b3c4d5e6f7g8h9i0j",
       fields: undefined,
     });
@@ -39,7 +47,12 @@ describe("deleteFile", () => {
       });
 
     await expect(
-      invoke(deleteFile, { connection, fileId: "1a2b3c4d5e6f7g8h9i0j", fields: undefined }),
+      invoke(deleteFile, {
+        connection,
+        ...noFileListFilters,
+        fileId: "1a2b3c4d5e6f7g8h9i0j",
+        fields: undefined,
+      }),
     ).rejects.toThrow();
   });
 });

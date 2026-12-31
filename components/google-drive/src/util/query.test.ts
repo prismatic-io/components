@@ -1,5 +1,5 @@
 import { MY_DRIVE } from "../constants";
-import { escapeDriveQueryValue, getParentsField, isMyDrive } from "./query";
+import { buildFileListQuery, escapeDriveQueryValue, getParentsField, isMyDrive } from "./query";
 
 describe("isMyDrive", () => {
   test("recognizes only the My Drive sentinel", () => {
@@ -52,5 +52,33 @@ describe("escapeDriveQueryValue", () => {
     expect(escaped).toBe(`${BACKSLASH}${QUOTE} or name contains ${BACKSLASH}${QUOTE}`);
     expect(escaped.includes(`${BACKSLASH}${QUOTE}`)).toBe(true);
     expect(escaped.split(QUOTE).length - 1).toBe(2);
+  });
+});
+
+describe("buildFileListQuery", () => {
+  test("sends a lone Query unchanged", () => {
+    expect(buildFileListQuery("name contains 'a' or name contains 'b'", undefined)).toBe(
+      "name contains 'a' or name contains 'b'",
+    );
+  });
+
+  test("returns no query when nothing narrows the list", () => {
+    expect(buildFileListQuery(undefined, undefined)).toBeUndefined();
+  });
+
+  test("brackets the Query when joined with a folder", () => {
+    expect(buildFileListQuery("name contains 'a' or trashed = true", ["f1"])).toBe(
+      "(name contains 'a' or trashed = true) and 'f1' in parents",
+    );
+  });
+
+  test("joins several folders with or", () => {
+    expect(buildFileListQuery(undefined, ["f1", "f2"])).toBe(
+      "('f1' in parents or 'f2' in parents)",
+    );
+  });
+
+  test("escapes quotes and backslashes in folder IDs", () => {
+    expect(buildFileListQuery(undefined, ["a'b\\c"])).toBe("'a\\'b\\\\c' in parents");
   });
 });

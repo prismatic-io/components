@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-31
+
+Added output schemas to the **Create Chat Completion**, **Create Multiple Chat Completions**, **Create Image** and **Summarize Text** actions for improved field mapping during configuration
+
 ### 2026-12-18
 
 Updated input descriptions and examples

@@ -44,3 +44,22 @@ export const BACKFILL_FILE_FIELDS = "nextPageToken, files(id, name, mimeType, ki
 export const ACTIVITY_SYNC_HANDOFF_KEY_PREFIX = "google-drive-activity-sync-handoff";
 
 export const INITIAL_SYNC_COMPLETED_KEY_PREFIX = "google-drive-initial-sync-completed";
+
+export const NEWEST_FILES_DEFAULT = 100;
+
+export const DATA_SOURCE_TIME_BUDGET_MS = 20_000;
+
+export const DRIVE_FANOUT_CONCURRENCY = 5;
+
+export const PICKER_PAGE_SIZE = 1000;
+
+export const PICKER_FILE_FIELDS = "nextPageToken,files(id,name)";
+export const PICKER_DRIVE_FIELDS = "nextPageToken,drives(id,name)";
+
+export const PICKER_FILE_FIELDS_WITH_MODIFIED = "nextPageToken,files(id,name,modifiedTime)";
+
+export const FOLDER_TREE_FIELDS = "nextPageToken,files(id)";
+
+export const FOLDERS_PER_QUERY = 40;
+
+export const FOLDER_TREE_CONCURRENCY = 5;

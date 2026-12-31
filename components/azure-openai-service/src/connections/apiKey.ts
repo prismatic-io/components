@@ -1,10 +1,11 @@
 import { connection } from "@prismatic-io/spectral";
+import { DEFAULT_API_VERSION } from "../constants";
 
 export const apiKey = connection({
   key: "apiKey",
   display: {
     label: "API Key",
-    description: "Connect using an OpenAI or Azure OpenAI API key",
+    description: "Authenticate using an OpenAI or Azure OpenAI API key.",
   },
   inputs: {
     apiKey: {
@@ -41,12 +42,10 @@ export const apiKey = connection({
       type: "string",
       required: false,
       shown: true,
-      placeholder: "2025-01-01-preview",
+      placeholder: DEFAULT_API_VERSION,
       comments:
         "The Azure OpenAI API version to use. Only applies when using Azure OpenAI Service (not direct OpenAI).",
-      default: "2025-01-01-preview",
+      default: DEFAULT_API_VERSION,
     },
   },
 });
-
-export default [apiKey];

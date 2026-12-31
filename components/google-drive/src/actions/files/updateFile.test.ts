@@ -7,6 +7,13 @@ import { updateFile } from "./updateFile";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
+const noFileListFilters = {
+  filterFolderId: undefined,
+  includeSubfolders: false,
+  newestOnly: false,
+  pageSize: undefined,
+};
+
 describe("updateFile", () => {
   afterEach(() => nock.cleanAll());
 
@@ -27,6 +34,7 @@ describe("updateFile", () => {
 
     const { result } = await invoke(updateFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
       fileName: "report.csv",
@@ -48,6 +56,7 @@ describe("updateFile", () => {
 
     const { result } = await invoke(updateFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
       fileName: "report.csv",
@@ -68,6 +77,7 @@ describe("updateFile", () => {
 
     const { result } = await invoke(updateFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
       fileName: undefined,
@@ -94,6 +104,7 @@ describe("updateFile", () => {
 
       const { result } = await invoke(updateFile, {
         connection,
+        ...noFileListFilters,
         fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
         fileContent: updateFileInputs.fileContent.clean(fileContent),
         fileName: "renamed.csv",
@@ -112,6 +123,7 @@ describe("updateFile", () => {
 
     const { result } = await invoke(updateFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileContent: updateFileInputs.fileContent.clean(Buffer.alloc(0)),
       fileName: undefined,
@@ -132,6 +144,7 @@ describe("updateFile", () => {
 
     const { result } = await invoke(updateFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileContent: undefined,
       fileName: "report.pdf",
@@ -149,6 +162,7 @@ describe("updateFile", () => {
 
     const { result } = await invoke(updateFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileContent: undefined,
       fileName: undefined,
@@ -167,6 +181,7 @@ describe("updateFile", () => {
     await expect(
       invoke(updateFile, {
         connection,
+        ...noFileListFilters,
         fileId: "missing-file",
         fileContent: updateFileInputs.fileContent.clean("name,value\na,2"),
         fileName: "report.csv",
@@ -196,6 +211,7 @@ describe("updateFile upload request shape", () => {
 
     const { result } = await invoke(updateFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms",
       fileContent: updateFileInputs.fileContent.clean("name,value\na,1"),
       fileName: "report.csv",

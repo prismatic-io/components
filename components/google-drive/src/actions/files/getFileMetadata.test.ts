@@ -6,6 +6,13 @@ import { getFileMetadata } from "./getFileMetadata";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
+const noFileListFilters = {
+  filterFolderId: undefined,
+  includeSubfolders: false,
+  newestOnly: false,
+  pageSize: undefined,
+};
+
 describe("getFileMetadata", () => {
   afterEach(() => nock.cleanAll());
 
@@ -23,6 +30,7 @@ describe("getFileMetadata", () => {
 
     const { result } = await invoke(getFileMetadata, {
       connection,
+      ...noFileListFilters,
       fileId: "1t_RTuXpBgBEEC1TfZILWJJSBr2gilSFTyhDO_6RwSBs",
       metadataFields: "id,name,mimeType,thumbnailLink",
     });
@@ -45,6 +53,7 @@ describe("getFileMetadata", () => {
     await expect(
       invoke(getFileMetadata, {
         connection,
+        ...noFileListFilters,
         fileId: "missing-file",
         metadataFields: "id,name",
       }),

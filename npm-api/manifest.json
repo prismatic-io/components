@@ -175,9 +175,9 @@
   },
   "azure-openai-service": {
     "name": "@prismatic-io/components-azure-openai-service",
-    "version": "0.1.2",
-    "build": "008eac6631210a4635a3ad7752399851d53936d2b3125dfa483c727a99b7d0f1",
-    "spectral": "^10.39.1"
+    "version": "0.2.0",
+    "build": "9f6e662137d74d63641763bd49dd4a32056b39d3bacb2ce920d9b1fb0bfa9fcc",
+    "spectral": "^10.40.0"
   },
   "azure-service-bus": {
     "name": "@prismatic-io/components-azureservicebus",
@@ -423,9 +423,9 @@
   },
   "google-drive": {
     "name": "@prismatic-io/components-google-drive",
-    "version": "0.3.0",
-    "build": "4ef0a6ef984e42c9b0c8da32d08edca9ab1a6969da47189b59872291ae06e243",
-    "spectral": "^10.39.3"
+    "version": "0.4.0",
+    "build": "c4faf36e56d6f6e4f3add0b7081a54bfc2a60845be60935b2ca77253bb436656",
+    "spectral": "^10.40.0"
   },
   "google-gemini": {
     "name": "@prismatic-io/components-google-gemini",

@@ -12,3 +12,9 @@ export const disambiguateElements = (elements: Element[]): Element[] => {
       : element,
   );
 };
+
+export const byLabel = (a: Element, b: Element): number =>
+  a.label.localeCompare(b.label, undefined, { sensitivity: "base" });
+
+export const byName = (a: { name?: string | null }, b: { name?: string | null }): number =>
+  (a.name ?? "") < (b.name ?? "") ? -1 : 1;

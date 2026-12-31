@@ -6,6 +6,13 @@ import { moveFile } from "./moveFile";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
+const noFileListFilters = {
+  filterFolderId: undefined,
+  includeSubfolders: false,
+  newestOnly: false,
+  pageSize: undefined,
+};
+
 describe("moveFile", () => {
   afterEach(() => nock.cleanAll());
 
@@ -25,6 +32,7 @@ describe("moveFile", () => {
 
     const { result } = await invoke(moveFile, {
       connection,
+      ...noFileListFilters,
       fileId: "1a2b3c4d5e6f7g8h9i0j",
       folderId: "1xYz2AbC3DeF4GhI5JkL",
     });
@@ -48,6 +56,7 @@ describe("moveFile", () => {
 
     const { result } = await invoke(moveFile, {
       connection,
+      ...noFileListFilters,
       fileId: "shared-file",
       folderId: "new-parent",
     });
@@ -67,6 +76,7 @@ describe("moveFile", () => {
 
     const { result } = await invoke(moveFile, {
       connection,
+      ...noFileListFilters,
       fileId: "orphan-file",
       folderId: "new-parent",
     });
@@ -83,6 +93,7 @@ describe("moveFile", () => {
     await expect(
       invoke(moveFile, {
         connection,
+        ...noFileListFilters,
         fileId: "1a2b3c4d5e6f7g8h9i0j",
         folderId: "1xYz2AbC3DeF4GhI5JkL",
       }),

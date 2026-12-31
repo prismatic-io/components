@@ -1,5 +1,14 @@
 ## Changelog
 
+### 2026-12-31
+
+Updated the file and folder dropdowns for large Drives, with related changes:
+- Fixed the **File ID** dropdown (**List Files** data source) showing no files on a large Drive; it now lists files alphabetically and, when the full list takes longer than about 20 seconds, shows the most recently modified files that loaded
+- Added **Folder ID**, **Include Subfolders**, and **Newest Files Only** filters to the **List Files** data source, and the matching **File List Folder ID**, **File List Includes Subfolders**, **File List Newest Files Only**, and **File List Page Size** inputs to the **Copy File**, **Delete File**, **Get File**, **Get File Metadata**, **List File's Export Types**, **Move File**, and **Update File** actions to narrow their **File ID** dropdown
+- Updated **Page Size** on the **List Files** data source to set how many of the newest files load with **Newest Files Only**; it previously had no effect
+- Updated the **List Folders** and **Select Drive** data sources to request only the fields a dropdown shows and, on a very large Drive, to stop at about 20 seconds with the items loaded so far
+- Updated the **List Files** and **List Folders** data source descriptions to accurately reflect what they do
+
 ### 2026-12-30
 
 Updated the component to return delete results, handle empty inputs and resume interrupted Drive Activity syncs:

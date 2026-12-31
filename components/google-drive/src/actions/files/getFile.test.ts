@@ -6,6 +6,13 @@ import { getFile } from "./getFile";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
+const noFileListFilters = {
+  filterFolderId: undefined,
+  includeSubfolders: false,
+  newestOnly: false,
+  pageSize: undefined,
+};
+
 describe("getFile", () => {
   afterEach(() => nock.cleanAll());
 
@@ -16,7 +23,12 @@ describe("getFile", () => {
       .reply(200, { mimeType: "text/plain", size: "5", name: "a.txt" });
     nock(DRIVE).get("/drive/v3/files/abc").query(true).reply(200, "hello");
 
-    const { result } = await invoke(getFile, { connection, fileId: "abc", exportType: undefined });
+    const { result } = await invoke(getFile, {
+      connection,
+      ...noFileListFilters,
+      fileId: "abc",
+      exportType: undefined,
+    });
 
     expect(result.contentType).toBe("text/plain");
     expect(Buffer.from(result.data as Uint8Array).toString()).toBe("hello");
@@ -34,6 +46,7 @@ describe("getFile", () => {
 
     const { result } = await invoke(getFile, {
       connection,
+      ...noFileListFilters,
       fileId: "shared-file",
       exportType: undefined,
     });
@@ -49,6 +62,7 @@ describe("getFile", () => {
 
     const { result } = await invoke(getFile, {
       connection,
+      ...noFileListFilters,
       fileId: "empty",
       exportType: undefined,
     });
@@ -64,7 +78,12 @@ describe("getFile", () => {
       .reply(200, { mimeType: "application/vnd.google-apps.folder", name: "My Folder" });
 
     await expect(
-      invoke(getFile, { connection, fileId: "folder-id", exportType: undefined }),
+      invoke(getFile, {
+        connection,
+        ...noFileListFilters,
+        fileId: "folder-id",
+        exportType: undefined,
+      }),
     ).rejects.toThrow("Cannot download a folder.");
   });
 
@@ -81,7 +100,12 @@ describe("getFile", () => {
       });
 
     await expect(
-      invoke(getFile, { connection, fileId: "doc-id", exportType: undefined }),
+      invoke(getFile, {
+        connection,
+        ...noFileListFilters,
+        fileId: "doc-id",
+        exportType: undefined,
+      }),
     ).rejects.toThrow("Export Type must be specified to export this file.");
   });
 
@@ -100,6 +124,7 @@ describe("getFile", () => {
 
     const { result } = await invoke(getFile, {
       connection,
+      ...noFileListFilters,
       fileId: "doc-id",
       exportType: "application/pdf",
     });
@@ -115,7 +140,12 @@ describe("getFile", () => {
       .reply(404, { error: { message: "File not found" } });
 
     await expect(
-      invoke(getFile, { connection, fileId: "missing-file", exportType: undefined }),
+      invoke(getFile, {
+        connection,
+        ...noFileListFilters,
+        fileId: "missing-file",
+        exportType: undefined,
+      }),
     ).rejects.toThrow();
   });
 });
@@ -139,7 +169,12 @@ describe("getFile request shape and stream handling", () => {
       .matchHeader("range", "bytes=0-7")
       .reply(206, BINARY_BYTES, { "Content-Type": "application/octet-stream" });
 
-    const { result } = await invoke(getFile, { connection, fileId: "abc", exportType: undefined });
+    const { result } = await invoke(getFile, {
+      connection,
+      ...noFileListFilters,
+      fileId: "abc",
+      exportType: undefined,
+    });
 
     expect(download.isDone()).toBe(true);
     expect(Buffer.isBuffer(result.data)).toBe(true);
@@ -160,6 +195,7 @@ describe("getFile request shape and stream handling", () => {
 
     const { result } = await invoke(getFile, {
       connection,
+      ...noFileListFilters,
       fileId: "json-file",
       exportType: undefined,
     });
@@ -190,7 +226,12 @@ describe("getFile request shape and stream handling", () => {
       .matchHeader("range", `bytes=${CHUNK_SIZE}-${CHUNK_SIZE + 2}`)
       .reply(206, content.subarray(CHUNK_SIZE));
 
-    const { result } = await invoke(getFile, { connection, fileId: "big", exportType: undefined });
+    const { result } = await invoke(getFile, {
+      connection,
+      ...noFileListFilters,
+      fileId: "big",
+      exportType: undefined,
+    });
 
     expect(firstChunk.isDone()).toBe(true);
     expect(lastChunk.isDone()).toBe(true);
@@ -216,6 +257,7 @@ describe("getFile request shape and stream handling", () => {
 
     const { result } = await invoke(getFile, {
       connection,
+      ...noFileListFilters,
       fileId: "doc-id",
       exportType: "application/pdf",
     });
@@ -240,7 +282,12 @@ describe("getFile request shape and stream handling", () => {
       });
 
     await expect(
-      invoke(getFile, { connection, fileId: "missing-file", exportType: undefined }),
+      invoke(getFile, {
+        connection,
+        ...noFileListFilters,
+        fileId: "missing-file",
+        exportType: undefined,
+      }),
     ).rejects.toThrow("File not found: missing-file.");
   });
 
@@ -255,7 +302,7 @@ describe("getFile request shape and stream handling", () => {
       .reply(403, { error: { code: 403, message: "The download quota was exceeded." } });
 
     await expect(
-      invoke(getFile, { connection, fileId: "abc", exportType: undefined }),
+      invoke(getFile, { connection, ...noFileListFilters, fileId: "abc", exportType: undefined }),
     ).rejects.toThrow();
   });
 });

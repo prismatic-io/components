@@ -61,7 +61,7 @@ export const pushNotificationWebhookExamplePayload: { payload: TriggerPayload } 
       name: "Test Flow Name",
       stableId: "testStableFlowId",
     },
-    startedAt: "yyyy-mm-dd",
+    startedAt: "2024-01-15T00:00:00.000Z",
     globalDebug: false,
   },
 };

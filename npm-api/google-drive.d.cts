@@ -661,12 +661,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: unknown;
     }>;
     getFile: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
       fileId: {
         label: string;
         placeholder: string;
@@ -686,17 +680,52 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         clean: (value: unknown) => string | undefined;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
-      contentType: string;
-    }>;
-    getFileMetadata: import("@prismatic-io/spectral").ActionDefinition<{
+      filterFolderId: {
+        label: string;
+        comments: string;
+        dataSource: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
       connection: {
         label: string;
         type: "connection";
         required: true;
         comments: string;
       };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: unknown;
+      contentType: string;
+    }>;
+    getFileMetadata: import("@prismatic-io/spectral").ActionDefinition<{
       fileId: {
         label: string;
         placeholder: string;
@@ -715,6 +744,47 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
         clean: (value: unknown, defaultValue?: string) => string;
+      };
+      filterFolderId: {
+        label: string;
+        comments: string;
+        dataSource: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: import("@googleapis/drive").drive_v3.Schema$File;
@@ -843,12 +913,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: unknown;
     }>;
     copyFile: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
       fileId: {
         label: string;
         placeholder: string;
@@ -878,16 +942,51 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown) => string | undefined;
         dataSource: string;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
-    }>;
-    updateFile: import("@prismatic-io/spectral").ActionDefinition<{
+      filterFolderId: {
+        label: string;
+        comments: string;
+        dataSource: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
       connection: {
         label: string;
         type: "connection";
         required: true;
         comments: string;
       };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: unknown;
+    }>;
+    updateFile: import("@prismatic-io/spectral").ActionDefinition<{
       fileId: {
         label: string;
         placeholder: string;
@@ -926,16 +1025,51 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         clean: (value: unknown) => string | undefined;
       };
-    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
-      data: unknown;
-    }>;
-    deleteFile: import("@prismatic-io/spectral").ActionDefinition<{
+      filterFolderId: {
+        label: string;
+        comments: string;
+        dataSource: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
       connection: {
         label: string;
         type: "connection";
         required: true;
         comments: string;
       };
+    }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
+      data: unknown;
+    }>;
+    deleteFile: import("@prismatic-io/spectral").ActionDefinition<{
       fileId: {
         label: string;
         placeholder: string;
@@ -956,6 +1090,47 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         clean: (value: unknown) => string | undefined;
       };
+      filterFolderId: {
+        label: string;
+        comments: string;
+        dataSource: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
+      };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
         success: boolean;
@@ -964,12 +1139,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }>;
     moveFile: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
       fileId: {
         label: string;
         placeholder: string;
@@ -989,6 +1158,47 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         comments: string;
         dataSource: string;
+      };
+      filterFolderId: {
+        label: string;
+        comments: string;
+        dataSource: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: unknown;
@@ -1105,12 +1315,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       data: unknown;
     }>;
     listExportTypes: import("@prismatic-io/spectral").ActionDefinition<{
-      connection: {
-        label: string;
-        type: "connection";
-        required: true;
-        comments: string;
-      };
       fileId: {
         label: string;
         placeholder: string;
@@ -1120,6 +1324,47 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         clean: (value: unknown, defaultValue?: string) => string;
         comments: string;
         dataSource: string;
+      };
+      filterFolderId: {
+        label: string;
+        comments: string;
+        dataSource: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        comments: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        comments: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
+      connection: {
+        label: string;
+        type: "connection";
+        required: true;
+        comments: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: string[];
@@ -1301,6 +1546,40 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
     selectFiles: import("@prismatic-io/spectral").DataSourceDefinition<{
+      filterFolderId: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => string | undefined;
+      };
+      includeSubfolders: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      newestOnly: {
+        label: string;
+        type: "boolean";
+        required: false;
+        default: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: boolean) => boolean;
+      };
+      pageSize: {
+        label: string;
+        type: "string";
+        required: false;
+        placeholder: string;
+        comments: string;
+        example: string;
+        clean: (value: unknown) => number | undefined;
+      };
       connection: {
         label: string;
         type: "connection";
@@ -1324,16 +1603,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         clean: (value: unknown) => string | undefined;
-      };
-      pageSize: {
-        label: string;
-        type: "string";
-        required: false;
-        placeholder: string;
-        comments: string;
-        example: string;
-        default: string;
-        clean: (value: unknown) => number | undefined;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
   };

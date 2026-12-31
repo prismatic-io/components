@@ -1,4 +1,5 @@
 import { MY_DRIVE } from "./constants";
+import { fileListFilterActionInputs, fileListFilterInputs } from "./inputs/fileListFilters";
 import {
   ancestorName,
   consolidationStrategy,
@@ -208,5 +209,34 @@ describe("lookBackDate", () => {
   test("normalizes a date and rejects one that is not on the calendar", () => {
     expect(lookBackDate.clean("2026-01-15")).toBe("2026-01-15T00:00:00.000Z");
     expect(() => lookBackDate.clean("2026-02-31")).toThrow("Look-back Date");
+  });
+});
+
+describe("File ID dropdown filter inputs", () => {
+  const { filterFolderId, includeSubfolders, newestOnly, pageSize } = fileListFilterInputs;
+
+  test("Folder ID keeps a value and turns an empty one into undefined", () => {
+    expect(filterFolderId.clean("folder1")).toBe("folder1");
+    expect(filterFolderId.clean("")).toBeUndefined();
+    expect(filterFolderId.clean(undefined)).toBeUndefined();
+  });
+
+  test("Include Subfolders and Newest Files Only read booleans", () => {
+    expect(includeSubfolders.clean("true")).toBe(true);
+    expect(includeSubfolders.clean(undefined)).toBe(false);
+    expect(newestOnly.clean("true")).toBe(true);
+    expect(newestOnly.clean(undefined)).toBe(false);
+  });
+
+  test("Page Size reads an integer and turns an empty one into undefined", () => {
+    expect(pageSize.clean("100")).toBe(100);
+    expect(pageSize.clean("")).toBeUndefined();
+    expect(pageSize.clean(undefined)).toBeUndefined();
+    expect(() => pageSize.clean("not a number")).toThrow();
+  });
+
+  test("the action copies keep the same keys and clean functions", () => {
+    expect(Object.keys(fileListFilterActionInputs)).toEqual(Object.keys(fileListFilterInputs));
+    expect(fileListFilterActionInputs.pageSize.clean).toBe(pageSize.clean);
   });
 });

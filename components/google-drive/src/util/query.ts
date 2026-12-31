@@ -65,3 +65,15 @@ export const buildSearchFilesQuery = ({
   ]
     .filter((part) => util.types.isString(part) && part !== "")
     .join(" and ");
+
+export const buildFileListQuery = (
+  userQuery: string | undefined,
+  parentIds: string[] | undefined,
+): string | undefined => {
+  if (!parentIds?.length) {
+    return userQuery;
+  }
+  const parents = parentIds.map((id) => `'${escapeDriveQueryValue(id)}' in parents`).join(" or ");
+  const folderCondition = parentIds.length > 1 ? `(${parents})` : parents;
+  return userQuery ? `(${userQuery}) and ${folderCondition}` : folderCondition;
+};

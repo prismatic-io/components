@@ -6,6 +6,13 @@ import { listExportTypes } from "./listExportTypes";
 const connection = createConnection(connectionDefinition, {}, { access_token: "test-token" });
 const DRIVE = "https://www.googleapis.com";
 
+const noFileListFilters = {
+  filterFolderId: undefined,
+  includeSubfolders: false,
+  newestOnly: false,
+  pageSize: undefined,
+};
+
 describe("listExportTypes", () => {
   afterEach(() => nock.cleanAll());
 
@@ -22,7 +29,11 @@ describe("listExportTypes", () => {
         },
       });
 
-    const { result } = await invoke(listExportTypes, { connection, fileId: "abc" });
+    const { result } = await invoke(listExportTypes, {
+      connection,
+      ...noFileListFilters,
+      fileId: "abc",
+    });
 
     expect(result.data).toEqual([
       "application/x-vnd.oasis.opendocument.spreadsheet",
@@ -37,7 +48,11 @@ describe("listExportTypes", () => {
       .query({ fields: "*", supportsAllDrives: "true" })
       .reply(200, { exportLinks: { "application/pdf": "https://example.com/pdf" } });
 
-    const { result } = await invoke(listExportTypes, { connection, fileId: "shared-doc" });
+    const { result } = await invoke(listExportTypes, {
+      connection,
+      ...noFileListFilters,
+      fileId: "shared-doc",
+    });
 
     expect(result.data).toEqual(["application/pdf"]);
   });
@@ -47,6 +62,7 @@ describe("listExportTypes", () => {
 
     const { result, loggerMock } = await invoke(listExportTypes, {
       connection,
+      ...noFileListFilters,
       fileId: "binary-file",
     });
 
@@ -60,6 +76,8 @@ describe("listExportTypes", () => {
       .query(true)
       .reply(404, { error: { message: "File not found" } });
 
-    await expect(invoke(listExportTypes, { connection, fileId: "missing-file" })).rejects.toThrow();
+    await expect(
+      invoke(listExportTypes, { connection, ...noFileListFilters, fileId: "missing-file" }),
+    ).rejects.toThrow();
   });
 });

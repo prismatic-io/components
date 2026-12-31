@@ -23,7 +23,7 @@ const LIST_CHANGES_EXAMPLE_PAYLOAD = {
 
 export const pollChangesTriggerExamplePayload: PollResult = {
   crossFlowState: {
-    "google-drive-list-changes-page-token:exampleStableFlowId:exampleStepId": "testCursor",
+    "google-drive-list-changes-page-token:exampleStableFlowId:exampleStepId": "247040",
   },
   payload: {
     ...pushNotificationWebhookExamplePayload.payload,

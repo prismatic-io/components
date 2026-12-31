@@ -14,7 +14,7 @@
     "isolatedModules": true,
     "strictNullChecks": true,
     "noImplicitAny": false,
-    "types": ["node"]
+    "types": ["node", "vitest/globals"]
   },
   "include": ["src", ".spectral/*"]
 }

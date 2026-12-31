@@ -10,6 +10,7 @@ import {
   query,
   searchQuery,
 } from "./common";
+import { fileListFilterActionInputs } from "./fileListFilters";
 
 export const fileId = input({
   label: "File ID",
@@ -81,7 +82,13 @@ export const filters = structuredObjectInput({
   inputs: { searchQuery, filesContainingSearchQuery, query },
 });
 
-export const copyFileInputs = { connection, fileId, fileName, folderId };
+export const copyFileInputs = {
+  connection,
+  ...fileListFilterActionInputs,
+  fileId,
+  fileName,
+  folderId,
+};
 
 export const createFileInputs = {
   connection,
@@ -91,13 +98,18 @@ export const createFileInputs = {
   fields,
 };
 
-export const deleteFileInputs = { connection, fileId, fields };
+export const deleteFileInputs = { connection, ...fileListFilterActionInputs, fileId, fields };
 
-export const getFileInputs = { connection, fileId, exportType };
+export const getFileInputs = { connection, ...fileListFilterActionInputs, fileId, exportType };
 
-export const getFileMetadataInputs = { connection, fileId, metadataFields };
+export const getFileMetadataInputs = {
+  connection,
+  ...fileListFilterActionInputs,
+  fileId,
+  metadataFields,
+};
 
-export const listExportTypesInputs = { connection, fileId };
+export const listExportTypesInputs = { connection, ...fileListFilterActionInputs, fileId };
 
 export const listFilesInputs = {
   connection,
@@ -110,6 +122,7 @@ export const listFilesInputs = {
 
 export const moveFileInputs = {
   connection,
+  ...fileListFilterActionInputs,
   fileId,
   folderId: { ...folderId, required: true, clean: util.types.toString },
 };
@@ -126,6 +139,7 @@ export const searchFilesInputs = {
 
 export const updateFileInputs = {
   connection,
+  ...fileListFilterActionInputs,
   fileId,
   fileContent: {
     ...fileContent,
