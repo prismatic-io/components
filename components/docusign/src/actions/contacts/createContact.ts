@@ -7,7 +7,7 @@ import { createContactExamplePayload } from "../../examplePayloads";
 export const createContact = action({
   display: {
     label: "Create Contact",
-    description: "This method adds multiple contacts into a contacts list.",
+    description: "Adds multiple contacts into a contacts list.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, jsonInput }) => {

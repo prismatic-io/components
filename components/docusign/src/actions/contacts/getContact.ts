@@ -7,8 +7,7 @@ import { getContactExamplePayload } from "../../examplePayloads";
 export const getContact = action({
   display: {
     label: "Get Contact",
-    description:
-      "This method returns one or more contacts associated with a DocuSign account.",
+    description: "Returns one or more contacts associated with the account.",
   },
   performSafety: "safe",
   perform: async (context, { connection, contactId, cloudProvider }) => {

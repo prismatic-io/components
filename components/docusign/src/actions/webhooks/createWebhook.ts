@@ -8,7 +8,7 @@ import { createWebhookExamplePayload } from "../../examplePayloads";
 export const createWebhook = action({
   display: {
     label: "Create Webhook",
-    description: "Create a new webhook (Account Level).",
+    description: "Creates a new webhook (Account Level).",
   },
   performSafety: "notAllowed",
   perform: async (

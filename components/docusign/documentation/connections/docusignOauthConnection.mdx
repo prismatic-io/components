@@ -34,36 +34,33 @@ After configuring the connection, save the integration to authenticate with Docu
 
 #### Going Live
 
-DocuSign requires apps created in the developer environment to complete a Go-Live review before they can access real production accounts. This process verifies the integration is production-ready and meets DocuSign's requirements for handling legally binding signature workflows.
+DocuSign requires apps created in the developer environment to complete a Go-Live process before they can access real production accounts. This promotes the integration key to production so it can make API calls against paid accounts.
 
-DocuSign apps pass through two states before they are ready for deployment.
-
-**Developer environment (before Go-Live):** Users can authenticate and the OAuth flow completes normally, but the integration connects to `account-d.docusign.com`. Only demo accounts and test documents are accessible. No real production DocuSign accounts or live documents can be reached. This is the expected state during development and testing.
+**Developer environment (before Go-Live):** The integration connects to `account-d.docusign.com`. Only demo accounts and test documents are accessible. No real production DocuSign accounts or live documents can be reached.
 
 **Production (after Go-Live):** The integration connects to `account.docusign.com`. Users authenticate with their real DocuSign credentials and live documents and accounts are fully accessible.
 
-**Complete the Go-Live process before deploying to end users.** DocuSign apps created in the developer account connect to the demo environment (`account-d.docusign.com`). Until Go-Live is approved, the integration cannot access real production DocuSign accounts.
+#### Go-Live Prerequisites
 
-#### Go-Live Requirements
-
-- The app must make at least 20 API calls in the demo environment to demonstrate functional testing before Go-Live is available
+- OAuth 2.0 authentication configured for the app
+- A paid production account where you have administrator or developer access
 
 #### Go-Live Process
 
 1. Log in to the [DocuSign Developer Account](https://appdemo.docusign.com/)
 2. Navigate to **My Apps & Keys** and select the application
-3. Click **Go Live** to submit the application for production access
-4. DocuSign reviews the application. Reviews typically complete within 3 business days
-5. Once approved, the application is promoted to the production environment
+3. Under **Actions**, select **Select Go-Live account**
+4. Log in to and select a paid production account
+5. DocuSign either promotes the key automatically or sends it to review. If review is required, the status shows **Pending approval** and an email is sent when the app is approved
+
+After promotion, the integration key is duplicated into production. Secrets and redirect URIs are not copied automatically and must be added in the production environment to match the developer settings.
 
 #### Production Endpoints
 
-After Go-Live approval, update the integration to connect to production endpoints:
+After Go-Live, update the integration to connect to production endpoints:
 
 - **Authorize URL**: select **Production Environment** (`https://account.docusign.com/oauth/auth`)
 - **Token URL**: select **Production Environment** (`https://account.docusign.com/oauth/token`)
 - **Use Live Environment**: enabled
-
-The demo environment uses `account-d.docusign.com`. Ensure URLs are updated to production endpoints after Go-Live.
 
 For detailed Go-Live requirements, refer to the [DocuSign Go-Live documentation](https://developers.docusign.com/docs/esign-rest-api/go-live/).

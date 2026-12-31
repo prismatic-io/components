@@ -7,7 +7,7 @@ import { updateTemplateDocumentExamplePayload } from "../../examplePayloads";
 export const updateTemplateDocument = action({
   display: {
     label: "Update Template Document",
-    description: "This method updates an existing template document.",
+    description: "Updates an existing template document.",
   },
   performSafety: "notAllowed",
   perform: async (

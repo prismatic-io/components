@@ -197,6 +197,11 @@ export const listEnvelopeDocumentsExamplePayload = {
   },
 };
 
+export const getEnvelopeDocumentExamplePayload = {
+  data: "%PDF-1.4 (binary content)",
+  contentType: "application/pdf",
+};
+
 export const updateEnvelopeDocumentExamplePayload = {
   data: {
     documentId: "1",

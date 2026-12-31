@@ -7,7 +7,7 @@ import { updateWebhookExamplePayload } from "../../examplePayloads";
 export const updateWebhook = action({
   display: {
     label: "Update Webhook",
-    description: "Update an existing webhook.",
+    description: "Updates an existing webhook.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, jsonInput }) => {

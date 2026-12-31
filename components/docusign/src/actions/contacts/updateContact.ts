@@ -7,8 +7,7 @@ import { updateContactExamplePayload } from "../../examplePayloads";
 export const updateContact = action({
   display: {
     label: "Update Contact",
-    description:
-      "This method updates one or more contacts associated with an account.",
+    description: "Updates one or more contacts associated with an account.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, jsonInput }) => {

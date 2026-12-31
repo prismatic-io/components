@@ -7,7 +7,7 @@ import { deleteBulkSendListExamplePayload } from "../../examplePayloads";
 export const deleteBulkSendList = action({
   display: {
     label: "Delete Bulk Send List",
-    description: "This method deletes a bulk send list.",
+    description: "Deletes a bulk send list.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, bulkSendListId }) => {

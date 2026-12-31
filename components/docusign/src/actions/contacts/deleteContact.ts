@@ -7,7 +7,7 @@ import { deleteContactExamplePayload } from "../../examplePayloads";
 export const deleteContact = action({
   display: {
     label: "Delete Contact",
-    description: "This method deletes a contact associated with an account.",
+    description: "Deletes a contact associated with an account.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, contactId }) => {

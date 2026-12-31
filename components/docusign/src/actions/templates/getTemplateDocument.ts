@@ -1,5 +1,6 @@
 import { action } from "@prismatic-io/spectral";
 import { getDocuSignClient } from "../../client";
+import { getTemplateDocumentExamplePayload } from "../../examplePayloads";
 import { getTemplateDocumentInputs } from "../../inputs";
 
 export const getTemplateDocument = action({
@@ -31,4 +32,5 @@ export const getTemplateDocument = action({
     return { data };
   },
   inputs: getTemplateDocumentInputs,
+  examplePayload: getTemplateDocumentExamplePayload,
 });

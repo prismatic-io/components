@@ -7,7 +7,7 @@ import { deleteWebhookExamplePayload } from "../../examplePayloads";
 export const deleteWebhook = action({
   display: {
     label: "Delete Webhook",
-    description: "Delete a single webhook.",
+    description: "Deletes a single webhook.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, connectId }) => {

@@ -1,3 +1,4 @@
+import type { HttpClient } from "@prismatic-io/spectral/http";
 import { paginateResults } from "./pagination";
 import type { Mock } from "vitest";
 
@@ -22,7 +23,7 @@ describe("paginateResults", () => {
       getMock.mockResolvedValueOnce({ data: response });
 
       const result = await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/templates",
         fetchAll: false,
         itemsKey: "envelopeTemplates",
@@ -36,7 +37,7 @@ describe("paginateResults", () => {
       getMock.mockResolvedValueOnce({ data: { folders: [] } });
 
       await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/folders",
         fetchAll: false,
         count: "25",
@@ -53,7 +54,7 @@ describe("paginateResults", () => {
       getMock.mockResolvedValueOnce({ data: { folders: [] } });
 
       await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/folders",
         params: { include: "normal_folders", user_filter: "owned_by_me" },
         fetchAll: false,
@@ -73,7 +74,7 @@ describe("paginateResults", () => {
       getMock.mockResolvedValueOnce({ data: { templates: [] } });
 
       await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/templates",
         fetchAll: false,
         itemsKey: "envelopeTemplates",
@@ -108,7 +109,7 @@ describe("paginateResults", () => {
         });
 
       const result = await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/templates",
         fetchAll: true,
         count: "2",
@@ -134,7 +135,7 @@ describe("paginateResults", () => {
       });
 
       const result = await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/folders",
         fetchAll: true,
         itemsKey: "folders",
@@ -154,7 +155,7 @@ describe("paginateResults", () => {
       });
 
       const result = await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/templates",
         fetchAll: true,
         itemsKey: "envelopeTemplates",
@@ -177,7 +178,7 @@ describe("paginateResults", () => {
       });
 
       const result = await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/templates",
         fetchAll: true,
         itemsKey: "envelopeTemplates",
@@ -205,7 +206,7 @@ describe("paginateResults", () => {
         });
 
       await paginateResults({
-        client: createMockClient(getMock) as any,
+        client: createMockClient(getMock) as unknown as HttpClient,
         endpoint: "/folders",
         params: { include: "normal_folders", user_filter: "all" },
         fetchAll: true,

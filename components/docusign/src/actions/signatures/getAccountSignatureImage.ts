@@ -1,5 +1,6 @@
 import { action } from "@prismatic-io/spectral";
 import { getDocuSignClient } from "../../client";
+import { getAccountSignatureImageExamplePayload } from "../../examplePayloads";
 import { getAccountSignatureImageInputs } from "../../inputs";
 
 export const getAccountSignatureImage = action({
@@ -20,4 +21,5 @@ export const getAccountSignatureImage = action({
     return { data };
   },
   inputs: getAccountSignatureImageInputs,
+  examplePayload: getAccountSignatureImageExamplePayload,
 });

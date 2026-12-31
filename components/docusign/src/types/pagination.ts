@@ -12,9 +12,9 @@ export interface DocuSignListResponse {
 export interface PaginateOptions {
   client: HttpClient;
   endpoint: string;
-  params?: Record<string, unknown>;
   fetchAll: boolean;
+  itemsKey: string;
+  params?: Record<string, unknown>;
   count?: string;
   startPosition?: string;
-  itemsKey: string;
 }

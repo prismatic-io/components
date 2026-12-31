@@ -8,7 +8,7 @@ import { listWebhooksExamplePayload } from "../../examplePayloads";
 export const listWebhooks = action({
   display: {
     label: "List Webhooks",
-    description: "Retrieve all webhooks.",
+    description: "Retrieves all webhooks.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection }) => {

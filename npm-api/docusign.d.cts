@@ -1,9 +1,6 @@
-//#region node_modules/axios/index.d.ts
 type UppercaseMethod = 'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH' | 'PURGE' | 'LINK' | 'UNLINK' | 'QUERY';
 type Method = (UppercaseMethod | Lowercase<UppercaseMethod>) & {};
 type ResponseType = 'arraybuffer' | 'blob' | 'document' | 'json' | 'text' | 'stream' | 'formdata';
-//#endregion
-//#region npm-dist/.entry.d.ts
 declare const _default: import("@prismatic-io/spectral").CallableComponent<{
   key: "docusign";
   public: true;
@@ -189,8 +186,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         collection: "valuelist";
         model: {
-          label: string;
-          value: string;
+          label: "envelope-sent" | "envelope-delivered" | "envelope-completed" | "envelope-declined" | "envelope-voided" | "recipient-sent" | "recipient-delivered" | "recipient-completed" | "recipient-declined" | "envelope-created" | "envelope-resent" | "envelope-corrected" | "envelope-purge" | "envelope-deleted" | "envelope-discard" | "recipient-autoresponded" | "recipient-authenticationfailed" | "recipient-resent" | "recipient-delegate" | "recipient-reassign" | "recipient-finish-later" | "template-created" | "template-modified" | "template-deleted" | "click-agreed" | "click-declined" | "sms-opt-in" | "sms-opt-out" | "identity-verification-completed" | "identity-verification-pending";
+          value: "envelope-sent" | "envelope-delivered" | "envelope-completed" | "envelope-declined" | "envelope-voided" | "recipient-sent" | "recipient-delivered" | "recipient-completed" | "recipient-declined" | "envelope-created" | "envelope-resent" | "envelope-corrected" | "envelope-purge" | "envelope-deleted" | "envelope-discard" | "recipient-autoresponded" | "recipient-authenticationfailed" | "recipient-resent" | "recipient-delegate" | "recipient-reassign" | "recipient-finish-later" | "template-created" | "template-modified" | "template-deleted" | "click-agreed" | "click-declined" | "sms-opt-in" | "sms-opt-out" | "identity-verification-completed" | "identity-verification-pending";
         }[];
         comments: string;
         placeholder: string;
@@ -1246,6 +1243,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         comments: string;
       };
+      bulkSendListId: {
+        label: string;
+        type: "string";
+        comments: string;
+        example: string;
+        placeholder: string;
+        required: true;
+        clean: (value: unknown, defaultValue?: string) => string;
+      };
       jsonInput: {
         default: string;
         comments: string;
@@ -1255,15 +1261,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         placeholder: string;
         required: false;
         clean: (json: unknown) => any;
-      };
-      bulkSendListId: {
-        label: string;
-        type: "string";
-        comments: string;
-        example: string;
-        placeholder: string;
-        required: true;
-        clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -1540,6 +1537,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "string";
         comments: string;
+        example: string;
         placeholder: string;
         required: false;
         clean: (value: unknown) => string | undefined;
@@ -1859,6 +1857,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: false;
         comments: string;
+        example: string;
         placeholder: string;
         clean: (value: unknown) => string | undefined;
       };
@@ -1867,6 +1866,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: false;
         comments: string;
+        example: string;
         placeholder: string;
         clean: (value: unknown) => string | undefined;
       };
@@ -1874,6 +1874,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         type: "string";
         comments: string;
+        example: string;
         placeholder: string;
         required: false;
         clean: (value: unknown) => string | undefined;
@@ -1977,8 +1978,8 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         collection: "valuelist";
         model: {
-          label: string;
-          value: string;
+          label: "envelope-sent" | "envelope-delivered" | "envelope-completed" | "envelope-declined" | "envelope-voided" | "recipient-sent" | "recipient-delivered" | "recipient-completed" | "recipient-declined" | "envelope-created" | "envelope-resent" | "envelope-corrected" | "envelope-purge" | "envelope-deleted" | "envelope-discard" | "recipient-autoresponded" | "recipient-authenticationfailed" | "recipient-resent" | "recipient-delegate" | "recipient-reassign" | "recipient-finish-later" | "template-created" | "template-modified" | "template-deleted" | "click-agreed" | "click-declined" | "sms-opt-in" | "sms-opt-out" | "identity-verification-completed" | "identity-verification-pending";
+          value: "envelope-sent" | "envelope-delivered" | "envelope-completed" | "envelope-declined" | "envelope-voided" | "recipient-sent" | "recipient-delivered" | "recipient-completed" | "recipient-declined" | "envelope-created" | "envelope-resent" | "envelope-corrected" | "envelope-purge" | "envelope-deleted" | "envelope-discard" | "recipient-autoresponded" | "recipient-authenticationfailed" | "recipient-resent" | "recipient-delegate" | "recipient-reassign" | "recipient-finish-later" | "template-created" | "template-modified" | "template-deleted" | "click-agreed" | "click-declined" | "sms-opt-in" | "sms-opt-out" | "identity-verification-completed" | "identity-verification-pending";
         }[];
         comments: string;
         placeholder: string;
@@ -2072,27 +2073,27 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         label: string;
         placeholder: string;
         type: "string";
+        required: true;
+        shown: true;
+        comments: string;
         default: string;
         model: {
           label: string;
           value: string;
         }[];
-        required: true;
-        shown: true;
-        comments: string;
       };
       tokenUrl: {
         label: string;
         placeholder: string;
         type: "string";
+        required: true;
+        shown: true;
+        comments: string;
         default: string;
         model: {
           label: string;
           value: string;
         }[];
-        required: true;
-        shown: true;
-        comments: string;
       };
       scopes: {
         label: string;
@@ -2100,6 +2101,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "string";
         required: true;
         shown: false;
+        comments: string;
         default: string;
       };
       clientId: {
@@ -2109,6 +2111,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         shown: true;
         comments: string;
+        example: string;
       };
       clientSecret: {
         label: string;
@@ -2117,20 +2120,24 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         shown: true;
         comments: string;
+        example: string;
       };
       headers: {
         label: string;
+        placeholder: string;
         type: "string";
-        collection: "keyvaluelist";
         required: false;
         shown: true;
         comments: string;
+        collection: "keyvaluelist";
       };
       useLiveEnvironment: {
         label: string;
-        comments: string;
+        placeholder: string;
         type: "boolean";
         required: false;
+        shown: true;
+        comments: string;
         default: string;
       };
     };

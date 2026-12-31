@@ -7,8 +7,7 @@ import { deleteTemplateDocumentExamplePayload } from "../../examplePayloads";
 export const deleteTemplateDocument = action({
   display: {
     label: "Delete Template Document",
-    description:
-      "This method deletes one or more documents from an existing template.",
+    description: "Deletes one or more documents from an existing template.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, templateId, documentIds }) => {

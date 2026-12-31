@@ -1,16 +1,6 @@
-import { input, structuredObjectInput, util } from "@prismatic-io/spectral";
+import { input, structuredObjectInput } from "@prismatic-io/spectral";
 import { cleanString } from "../util";
-import { connection } from "./common";
-
-export const accountId = input({
-  label: "Account ID",
-  type: "string",
-  required: true,
-  comments: "The external account number (int) or account ID GUID.",
-  example: "23233123",
-  placeholder: "Enter Account ID",
-  clean: util.types.toString,
-});
+import { accountId, connection } from "./common";
 
 const accountName = input({
   label: "Account Name",
@@ -46,7 +36,8 @@ const email = input({
   label: "Email",
   type: "string",
   required: false,
-  comments: "The user's email address.",
+  comments:
+    "The email address for the initial user, used for account notifications and login.",
   example: "john.doe@example.com",
   placeholder: "Enter email address",
   clean: cleanString,
@@ -105,7 +96,7 @@ const userName = input({
 const jobTitle = input({
   label: "Job Title",
   type: "string",
-  comments: "The user's job title.",
+  comments: "The user's role or position within the organization.",
   example: "Software Engineer",
   placeholder: "Enter job title",
   required: false,
@@ -154,7 +145,7 @@ const city = input({
 });
 
 const state = input({
-  label: "State",
+  label: "State/Province",
   type: "string",
   comments:
     "The state or province associated with the address. Maximum length: 40 characters.",
@@ -165,7 +156,7 @@ const state = input({
 });
 
 const postalCode = input({
-  label: "Postal Code",
+  label: "Zip/Postal Code",
   type: "string",
   comments:
     "The postal code associated with the address. Maximum length: 20 characters.",
@@ -211,6 +202,7 @@ const planId = input({
   type: "string",
   required: false,
   comments: "DocuSign's ID for the account plan.",
+  example: "a3f4b5c6-6d7e-8f9a-0b1c-2d3e4f5a6b7c",
   placeholder: "Enter Plan ID",
   clean: cleanString,
 });
@@ -230,6 +222,7 @@ const referralCode = input({
   type: "string",
   required: false,
   comments: "The referral code to apply to the new account.",
+  example: "PARTNER2024",
   placeholder: "Enter referral code",
   clean: cleanString,
 });
@@ -238,6 +231,7 @@ const referrerName = input({
   label: "Referrer Name",
   type: "string",
   comments: "The name of the person or partner who referred the new account.",
+  example: "Jane Smith",
   placeholder: "Enter referrer name",
   required: false,
   clean: cleanString,

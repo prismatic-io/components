@@ -248,6 +248,11 @@ export const updateTemplateDocumentExamplePayload = {
   },
 };
 
+export const getTemplateDocumentExamplePayload = {
+  data: "%PDF-1.4 (binary content)",
+  contentType: "application/pdf",
+};
+
 export const deleteTemplateDocumentExamplePayload = {
   data: {
     templateId: "6a2e8c4f-1d3b-4f7a-9e5c-0b8d2a6f4c13",

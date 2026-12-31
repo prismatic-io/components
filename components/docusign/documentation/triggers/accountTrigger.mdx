@@ -7,7 +7,7 @@ When this trigger is used in a flow:
 - **On Instance Deploy**: The trigger automatically creates a Connect webhook configuration in the DocuSign account pointing to the instance's unique webhook URL. If a webhook with the same URL already exists, an error is thrown to prevent duplication.
 - **On Instance Deletion**: The trigger automatically removes the Connect webhook configuration from the DocuSign account.
 
-This trigger uses HMAC signature verification to ensure that incoming webhook requests are genuine and originate from DocuSign. When DocuSign sends a webhook notification, it includes one or more `X-DocuSign-Signature-N` headers (for example `X-DocuSign-Signature-1`), each containing an HMAC hash of the payload. The trigger accepts the request when any of these signatures matches the hash computed with the **Connect Key** configured in the trigger inputs. If the signature is invalid or missing, the webhook request is rejected.
+This trigger uses HMAC-SHA256 signature verification to ensure that incoming webhook requests are genuine and originate from DocuSign. When DocuSign sends a webhook notification, it includes one or more `X-DocuSign-Signature-N` headers (for example `X-DocuSign-Signature-1`), each containing a Base64-encoded HMAC-SHA256 hash of the payload. The trigger accepts the request when any of these signatures matches the hash computed with the **Connect Key** configured in the trigger inputs. If the signature is invalid or missing, the webhook request is rejected.
 
 For details on generating an HMAC key, refer to the [DocuSign HMAC setup guide](https://developers.docusign.com/platform/webhooks/connect/setting-up-hmac/).
 

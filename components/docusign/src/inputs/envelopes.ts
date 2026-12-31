@@ -1,18 +1,17 @@
 import { input, util } from "@prismatic-io/spectral";
-import { cleanString, getDocumentIds } from "../util";
+import { cleanString } from "../util";
 import { envelopeJson } from "../json/envelopeJson";
-import { connection, jsonInput } from "./common";
-import { include } from "./folders";
-
-export const envelopeId = input({
-  label: "Envelope ID",
-  type: "string",
-  required: true,
-  comments: "The envelope's GUID.",
-  example: "d6f6a764-1021-43df-b8db-06c5477dd28a",
-  placeholder: "Enter Envelope ID",
-  clean: util.types.toString,
-});
+import {
+  connection,
+  documentId,
+  documentIds,
+  encrypt,
+  envelopeId,
+  include,
+  jsonInput,
+  recipientId,
+  showChanges,
+} from "./common";
 
 const documentsByUserid = input({
   label: "Documents By User ID",
@@ -43,17 +42,6 @@ const includeTabs = input({
   clean: util.types.toBool,
 });
 
-export const recipientId = input({
-  label: "Recipient ID",
-  type: "string",
-  required: false,
-  comments:
-    "Allows the sender to retrieve the documents as one of the recipients that they control. The documents_by_userid parameter must be set to false for this to work.",
-  example: "3842784d-ef49-43e0-8c9c-714812a90ddd",
-  placeholder: "Enter Recipient ID",
-  clean: cleanString,
-});
-
 const sharedUserId = input({
   label: "Shared User ID",
   type: "string",
@@ -63,16 +51,6 @@ const sharedUserId = input({
   example: "3842784d-ef49-43e0-8c9c-714812a90ddd",
   placeholder: "Enter Shared User ID",
   clean: cleanString,
-});
-
-export const documentId = input({
-  label: "Document ID",
-  type: "string",
-  required: true,
-  comments: "The unique identifier for the document.",
-  example: "1",
-  placeholder: "Enter Document ID",
-  clean: util.types.toString,
 });
 
 const certificate = input({
@@ -85,16 +63,6 @@ const certificate = input({
   clean: util.types.toBool,
 });
 
-export const encrypt = input({
-  label: "Encrypt",
-  type: "boolean",
-  required: false,
-  default: "false",
-  comments:
-    "When true, the PDF bytes returned in the response are encrypted for all key managers configured on the DocuSign account.",
-  clean: util.types.toBool,
-});
-
 const language = input({
   label: "Language",
   type: "string",
@@ -104,16 +72,6 @@ const language = input({
   example: "en",
   placeholder: "Enter language code",
   clean: cleanString,
-});
-
-export const showChanges = input({
-  label: "Show Changes",
-  type: "boolean",
-  required: false,
-  default: "false",
-  comments:
-    "When true, any changed fields in the returned PDF are highlighted in yellow and optional signatures or initials are outlined in red. The account must have the Highlight Data Changes feature enabled.",
-  clean: util.types.toBool,
 });
 
 const watermark = input({
@@ -138,22 +96,11 @@ const documentName = input({
 });
 
 const pdfBuffer = input({
-  label: "PDF data",
+  label: "PDF Data",
   placeholder: "PDF data",
   type: "data",
   required: true,
   comments: "This must refer to a buffer containing the raw bytes of a PDF.",
-});
-
-export const documentIds = input({
-  label: "Document IDs",
-  type: "string",
-  collection: "valuelist",
-  required: true,
-  example: '["1", "2", "3"]',
-  placeholder: "Enter document IDs",
-  comments: "A list of document IDs to delete.",
-  clean: getDocumentIds,
 });
 
 const advancedUpdate = input({

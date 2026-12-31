@@ -2,8 +2,15 @@ import { input, util } from "@prismatic-io/spectral";
 import { cleanString } from "../util";
 import { templateJson } from "../json/templateJson";
 import { templateDocument } from "../json/templateDocument";
-import { connection, fetchAll, jsonInput } from "./common";
-import { documentId, documentIds, encrypt, showChanges } from "./envelopes";
+import {
+  connection,
+  documentId,
+  documentIds,
+  encrypt,
+  fetchAll,
+  jsonInput,
+  showChanges,
+} from "./common";
 
 const templateId = input({
   label: "Template ID",
@@ -19,7 +26,7 @@ const fileType = input({
   label: "File Type",
   type: "string",
   required: false,
-  comments: "The type of file to retrieve.",
+  comments: "The format of the returned document, such as pdf or combined_pdf.",
   placeholder: "Enter file type",
   clean: cleanString,
 });

@@ -31,4 +31,4 @@ export const WEBHOOK_EVENTS = [
   "sms-opt-out",
   "identity-verification-completed",
   "identity-verification-pending",
-];
+] as const;

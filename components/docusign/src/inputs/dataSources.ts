@@ -1,12 +1,12 @@
-import { connection } from "./common";
 import {
+  connection,
   count,
   include,
   includeItems,
   startPosition,
   subFolderDepth,
   userFilter,
-} from "./folders";
+} from "./common";
 
 export const foldersInputs = {
   connection,

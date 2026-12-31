@@ -7,7 +7,7 @@ import { getWebhookExamplePayload } from "../../examplePayloads";
 export const getWebhook = action({
   display: {
     label: "Get Webhook",
-    description: "Retrieve a single webhook.",
+    description: "Retrieves a single webhook.",
   },
   performSafety: "safe",
   perform: async (context, { connection, connectId }) => {

@@ -7,10 +7,10 @@ import { templatesExamplePayload } from "../examplePayloads";
 export const templates = dataSource({
   display: {
     label: "Select Template",
-    description: "A picklist of templates in the DocuSign account.",
+    description: "Provides a list of templates in the DocuSign account.",
   },
   inputs: templatesInputs,
-  perform: async (context, { connection }) => {
+  perform: async (_context, { connection }) => {
     const client = await getDocuSignClient(connection);
     const data = await getTemplates(client);
 

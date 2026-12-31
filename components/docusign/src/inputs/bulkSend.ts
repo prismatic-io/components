@@ -59,11 +59,11 @@ export const getBulkSendListsInputs = {
 
 export const updateBulkSendListInputs = {
   connection,
+  bulkSendListId,
   jsonInput: {
     ...jsonInput,
     default: JSON.stringify(bulkSendListJson, null, 2),
     comments:
       "For extra fields, see the [Update Bulk Send List API reference](https://developers.docusign.com/docs/esign-rest-api/reference/bulkenvelopes/bulksend/updatebulksendlist/).",
   },
-  bulkSendListId,
 };

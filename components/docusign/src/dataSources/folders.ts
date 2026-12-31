@@ -8,11 +8,11 @@ import { foldersExamplePayload } from "../examplePayloads";
 export const folders = dataSource({
   display: {
     label: "Select Folder",
-    description: "A picklist of folders in the DocuSign account.",
+    description: "Provides a list of folders in the DocuSign account.",
   },
   inputs: foldersInputs,
   perform: async (
-    context,
+    _context,
     {
       connection,
       count,

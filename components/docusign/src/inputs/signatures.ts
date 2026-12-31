@@ -1,9 +1,13 @@
 import { input, util } from "@prismatic-io/spectral";
 import { cleanString, jsonCheck } from "../util";
 import { accountSignatureJson } from "../json/accountSignatureJson";
-import { accountId } from "./accounts";
-import { connection, jsonInput } from "./common";
-import { envelopeId, recipientId } from "./envelopes";
+import {
+  accountId,
+  connection,
+  envelopeId,
+  jsonInput,
+  recipientId,
+} from "./common";
 
 const signatureId = input({
   label: "Signature ID",
@@ -126,6 +130,7 @@ const phoneticName = input({
   label: "Phonetic Name",
   type: "string",
   comments: "The phonetic spelling of the signatureName.",
+  example: "John Doe",
   placeholder: "Enter phonetic name",
   required: false,
   clean: cleanString,
@@ -189,7 +194,7 @@ const signatureType = input({
   label: "Signature Type",
   type: "string",
   comments:
-    "The type of signature. Check this link for more information: https://support.docusign.com/s/document-item?language=en_US&bundleId=xcm1643837555908&topicId=url1578456563691.html",
+    "The type of signature. See [signature types](https://support.docusign.com/s/document-item?language=en_US&bundleId=xcm1643837555908&topicId=url1578456563691.html) for details.",
   example: "Electronic Signature",
   placeholder: "Enter signature type",
   required: false,

@@ -1,8 +1,6 @@
 import { input, util } from "@prismatic-io/spectral";
-import { toStringArray } from "../util";
-import { WEBHOOK_EVENTS } from "../constants";
 import { webhookJson } from "../json/webhookJson";
-import { connection, jsonInput } from "./common";
+import { connection, jsonInput, webhookEvents } from "./common";
 
 const connectId = input({
   label: "Connect ID",
@@ -44,27 +42,6 @@ const includeHMAC = input({
   comments:
     "When true, the HMAC hash is included in the message along with the API request.",
   clean: util.types.toBool,
-});
-
-export const webhookEvents = input({
-  label: "Webhook Event",
-  type: "string",
-  collection: "valuelist",
-  model: WEBHOOK_EVENTS.map((event) => ({ label: event, value: event })),
-  comments: "The list of event types to subscribe to.",
-  placeholder: "Select webhook events",
-  required: true,
-  clean: toStringArray,
-});
-
-export const connectKey = input({
-  label: "Connect Key",
-  type: "string",
-  required: true,
-  comments:
-    "This key is used to create the HMAC hash that DocuSign will send along with the message. See [setting up HMAC](https://developers.docusign.com/platform/webhooks/connect/setting-up-hmac/) for how to generate a key.",
-  placeholder: "Enter Connect key",
-  clean: util.types.toString,
 });
 
 export const createWebhookInputs = {

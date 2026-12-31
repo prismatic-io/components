@@ -11,7 +11,7 @@ import { accountTriggerExamplePayload } from "../examplePayloads";
 
 export const accountTrigger = trigger({
   display: {
-    label: "Account Level Trigger",
+    label: "Account Level",
     description:
       "Manages DocuSign Connect webhook subscriptions for your instance. On instance deploy, this trigger creates a Connect configuration for the selected events. On instance deletion, it removes the configuration.",
   },
@@ -45,7 +45,7 @@ export const accountTrigger = trigger({
       if (webhookExists) {
         throw new Error("Webhook already exists.");
       }
-      const webhookName = context.flow.name + " Webhook";
+      const webhookName = `${context.flow.name} Webhook`;
       await createWebhook(
         client,
         urlToPublishTo,

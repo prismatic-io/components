@@ -8,7 +8,7 @@ export const getBulkSendLists = action({
   display: {
     label: "Get Bulk Send Lists",
     description:
-      "This method returns a list of bulk send lists belonging to the current user, as well as basic information about each list.",
+      "Returns a list of bulk send lists belonging to the current user, as well as basic information about each list.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection }) => {

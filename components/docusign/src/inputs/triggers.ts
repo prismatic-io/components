@@ -1,4 +1,3 @@
-import { connection } from "./common";
-import { connectKey, webhookEvents } from "./webhooks";
+import { connectKey, connection, webhookEvents } from "./common";
 
 export const accountTriggerInputs = { connectKey, connection, webhookEvents };

@@ -8,7 +8,7 @@ import { deleteAllInstancedWebhooks as deleteAllInstancedWebhooksFn } from "../.
 export const deleteAllInstancedWebhooks = action({
   display: {
     label: "Delete All Instanced Webhooks",
-    description: "Delete all webhooks that point to a flow in this instance.",
+    description: "Deletes all webhooks that point to a flow in this instance.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection }) => {

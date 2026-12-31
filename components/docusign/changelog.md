@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-31
+
+Added automatic retry with exponential backoff for rate-limited API responses
+
 ### 2026-12-18
 
 Updated input descriptions and examples

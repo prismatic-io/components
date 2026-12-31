@@ -1,5 +1,5 @@
 import type { HttpClient } from "@prismatic-io/spectral/http";
-import crypto from "crypto";
+import crypto from "node:crypto";
 
 export const getWebhooks = async (client: HttpClient) => {
   const { data } = await client.get(`/connect`);

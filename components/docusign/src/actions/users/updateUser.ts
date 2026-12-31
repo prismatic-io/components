@@ -7,8 +7,7 @@ import { updateUserExamplePayload } from "../../examplePayloads";
 export const updateUser = action({
   display: {
     label: "Update User",
-    description:
-      "To update user information for a specific user, submit a Users object with updated field values in the request body of this operation.",
+    description: "Updates user information for a specific user.",
   },
   performSafety: "notAllowed",
   perform: async (context, { connection, jsonInput, userId }) => {

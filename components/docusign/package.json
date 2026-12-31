@@ -1,6 +1,6 @@
 {
   "name": "@prismatic-io/components-docusign",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "main": "./npm-dist/index.cjs",
   "types": "./npm-dist/index.d.cts",
   "exports": {
@@ -36,16 +36,16 @@
     "publish:platform": "npm run build && prism components:publish"
   },
   "peerDependencies": {
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.40.0"
   },
   "dependencies": {},
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
+    "@biomejs/biome": "2.6.5",
     "@types/node": "^26.6.4",
     "nock": "15.0.5",
     "tsdown": "0.23.7",
     "typescript": "6.0.3",
     "vitest": "4.1.9",
-    "@prismatic-io/spectral": "^10.39.1"
+    "@prismatic-io/spectral": "^10.40.0"
   }
 }

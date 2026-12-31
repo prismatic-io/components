@@ -61,6 +61,16 @@ export const deleteAccountSignatureExamplePayload = {
   data: "",
 };
 
+export const getAccountSignatureImageExamplePayload = {
+  data: "(binary image content)",
+  contentType: "image/gif",
+};
+
+export const getRecipientSignatureImageExamplePayload = {
+  data: "(binary image content)",
+  contentType: "image/gif",
+};
+
 export const getRecipientSignatureExamplePayload = {
   data: {
     signatureId: "3e8a1c5f-7d2b-4e9a-b6c4-0f5d3a8e1b72",
