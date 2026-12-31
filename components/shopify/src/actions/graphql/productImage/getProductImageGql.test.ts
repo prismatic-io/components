@@ -2,6 +2,7 @@ import { createConnection, invoke } from "@prismatic-io/spectral/testing";
 import nock from "nock";
 import { adminApiAccessToken } from "../../../connections";
 import { getProductImageGqlExamplePayload } from "../../../examplePayloads";
+import { getProductImageInputs } from "../../../inputsGql";
 import { getProductImageGql } from "./getProductImageGql";
 
 const BASE = "https://test-store.myshopify.com";
@@ -64,17 +65,16 @@ describe("Get Product Image", () => {
     expect(result.data).toEqual({ image: null });
   });
 
-  test("puts an image ID with search syntax into the media query unescaped", async () => {
-    const { sent, scope } = captureVariables({ data: { product: { media: { nodes: [] } } } });
+  test("rejects an Image ID with search syntax before it reaches the media query", () => {
+    expect(() => getProductImageInputs.imageId.clean('1 OR alt:"x" status:READY')).toThrow(
+      "Image ID must be a numeric ID or a Shopify GID, such as 108828309 or gid://shopify/MediaImage/108828309.",
+    );
+  });
 
-    await invoke(getProductImageGql, {
-      shopifyConnection,
-      productId: PRODUCT_ID,
-      imageId: '1 OR alt:"x" status:READY',
-    });
-
-    expect(scope.isDone()).toBe(true);
-    expect(sent.variables?.query).toBe('id:1 OR alt:"x" status:READY');
+  test("reduces a media image GID to its numeric ID for the media query", () => {
+    expect(getProductImageInputs.imageId.clean("gid://shopify/MediaImage/916933471")).toBe(
+      "916933471",
+    );
   });
 
   test("fails with a type error when the product does not exist", async () => {

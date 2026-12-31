@@ -21,7 +21,7 @@ const webhookFormat = input({
     { label: "XML", value: "XML" },
   ],
   default: "JSON",
-  comments: "Provide a string value for the format the webhook returns.",
+  comments: "The payload format Shopify uses when it posts events to the callback URL.",
   clean: util.types.toString,
 });
 

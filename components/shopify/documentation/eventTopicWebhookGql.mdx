@@ -3,7 +3,7 @@
 The Event Topic Webhook trigger manages [Shopify webhook subscriptions](https://shopify.dev/docs/api/admin-graphql/latest/mutations/webhookSubscriptionCreate) for an instance. Unlike manual webhook configuration, this trigger handles the entire webhook lifecycle automatically using the Shopify GraphQL API.
 
 When the trigger is used in a flow:
-- **On Instance Deploy**: The trigger automatically creates webhook subscriptions in the Shopify store for the selected event topics (customer creation, order updates, product changes, etc.). The webhook callback URL is set to the instance's unique webhook URL.
+- **On Instance Deploy**: The trigger automatically creates webhook subscriptions in the Shopify store for the selected event topics (customer creation, order updates, product changes, etc.). The webhook callback URL is set to the instance's unique webhook URL. Redeploying the instance keeps the subscriptions for topics that are still selected, adds any newly selected topics, and removes every other subscription that points to the flow's webhook URL, including one created outside the trigger.
 - **On Instance Deletion**: The trigger automatically removes webhook subscriptions from the Shopify store that match the instance's webhook URL. This ensures no orphaned webhook configurations remain after instance cleanup.
 
 #### Configuration Requirements
@@ -11,7 +11,7 @@ When the trigger is used in a flow:
 This trigger requires:
 - **Connection**: A Shopify connection with appropriate API access permissions
 - **Secret Key**: The Shopify app's client secret for HMAC signature verification, viewable from **App settings** in the [Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard)
-- **Webhook Topics**: One or more event types to subscribe to (see **Event Types** below)
+- **Webhook Topic**: One or more event types to subscribe to (see **Event Types** below)
 
 #### Signature Verification
 

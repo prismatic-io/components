@@ -1,4 +1,11 @@
-import { customerMapper, paginationMapper, productImageMapper, webhookMapper } from "./mappers";
+import type { FulfillmentOrder } from "../types";
+import {
+  customerMapper,
+  fulfillmentOrderMapper,
+  paginationMapper,
+  productImageMapper,
+  webhookMapper,
+} from "./mappers";
 
 describe("customerMapper", () => {
   const gqlCustomer = {
@@ -202,5 +209,30 @@ describe("productImageMapper", () => {
     expect(result.width).toBe(null);
     expect(result.height).toBe(null);
     expect(result.src).toBeUndefined();
+  });
+});
+describe("fulfillmentOrderMapper", () => {
+  const fulfillmentOrder = {
+    id: "gid://shopify/FulfillmentOrder/22300471623833",
+    orderId: "gid://shopify/Order/19079342981273",
+    requestStatus: "UNSUBMITTED",
+    status: "OPEN",
+    supportedActions: [{ action: "CREATE_FULFILLMENT" }],
+    destination: null,
+    lineItems: { nodes: [] },
+    merchantRequests: { nodes: [] },
+    internationalDuties: null,
+    fulfillAt: null,
+    fulfillBy: null,
+    fulfillmentHolds: [],
+    createdAt: "2026-12-18T00:00:00Z",
+    updatedAt: "2026-12-18T00:00:00Z",
+  } as unknown as FulfillmentOrder;
+
+  test("maps an order with no shipping address to a null destination", () => {
+    const result = fulfillmentOrderMapper(fulfillmentOrder);
+
+    expect(result.id).toBe(22300471623833);
+    expect(result.destination).toBeNull();
   });
 });

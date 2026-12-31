@@ -15,7 +15,7 @@ const shopifyConnection = createConnection(adminApiAccessToken, {
 
 const inputs = {
   shopifyConnection,
-  webhookTopic: ["carts/create"],
+  webhookTopic: "carts/create",
   postUrl: POST_URL,
   webhookFormat: "json",
 };

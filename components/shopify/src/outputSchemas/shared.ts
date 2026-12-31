@@ -9,7 +9,7 @@ export const pageInfoSchema = {
 export const userErrorSchema = {
   type: "object" as const,
   properties: {
-    field: { type: "array" as const, items: { type: "string" as const } },
+    field: { type: ["array", "null"], items: { type: "string" as const } },
     message: { type: "string" as const },
   },
 };

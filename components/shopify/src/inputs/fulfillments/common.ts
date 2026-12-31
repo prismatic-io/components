@@ -1,5 +1,6 @@
-import { input, util } from "@prismatic-io/spectral";
+import { input } from "@prismatic-io/spectral";
 import { LIST_FULFILLMENT_ORDERS_DATASOURCE_REFERENCE } from "../../constants";
+import { cleanFulfillmentOrderId } from "../../util";
 
 export const fulfillmentOrderId = input({
   label: "Fulfillment Order ID",
@@ -8,6 +9,6 @@ export const fulfillmentOrderId = input({
   comments: "The unique identifier for the fulfillment order.",
   example: "1046000820",
   placeholder: "Enter fulfillment order ID",
-  clean: util.types.toString,
+  clean: cleanFulfillmentOrderId,
   dataSource: LIST_FULFILLMENT_ORDERS_DATASOURCE_REFERENCE,
 });

@@ -31,7 +31,7 @@ const inventoryItemSchema = {
 export const getInventoryItemsGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    inventoryItem: inventoryItemSchema,
+    inventoryItem: { ...inventoryItemSchema, type: ["object", "null"] },
   },
 };
 

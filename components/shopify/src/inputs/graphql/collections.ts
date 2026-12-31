@@ -1,15 +1,16 @@
-import { input, util } from "@prismatic-io/spectral";
+import { input } from "@prismatic-io/spectral";
 import { LIST_COLLECTIONS_DATASOURCE_REFERENCE } from "../../constants";
+import { cleanCollectionId } from "../../util";
 import { getAlldata, pagination, shopifyConnection } from "./common";
 
 const collectionId = input({
   label: "Collection ID",
   type: "string",
   required: true,
-  example: "gid://shopify/Collection/841564295",
+  example: "841564295 or gid://shopify/Collection/841564295",
   placeholder: "Enter collection ID",
   comments: "The unique identifier for the collection.",
-  clean: util.types.toString,
+  clean: cleanCollectionId,
   dataSource: LIST_COLLECTIONS_DATASOURCE_REFERENCE,
 });
 

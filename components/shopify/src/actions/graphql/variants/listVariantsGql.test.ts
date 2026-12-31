@@ -4,6 +4,7 @@ import nock from "nock";
 import { adminApiAccessToken } from "../../../connections";
 import { MAX_LIMIT } from "../../../constants";
 import { listVariantsGqlExamplePayload } from "../../../examplePayloads";
+import { listVariantsInputs } from "../../../inputsGql";
 import { listVariantsGql } from "./listVariantsGql";
 
 const BASE = "https://test-store.myshopify.com";
@@ -91,18 +92,14 @@ describe("List Variants", () => {
     expect(result.data.productVariants).toEqual([...productVariants, ...productVariants]);
   });
 
-  test("interpolates the product ID into the search query without escaping it", async () => {
-    const { sent, scope } = capturePages([page(false, null)]);
+  test("rejects a Product ID with search syntax before it reaches the search query", () => {
+    expect(() => listVariantsInputs.productId.clean('1 OR title:"x"')).toThrow(
+      "Product ID must be a numeric ID or a Shopify GID, such as 108828309 or gid://shopify/Product/108828309.",
+    );
+  });
 
-    await invoke(listVariantsGql, {
-      shopifyConnection,
-      productId: `1 OR title:"x"`,
-      getAlldata: false,
-      pagination: { limit: 10, endCursor: undefined },
-    });
-
-    expect(scope.isDone()).toBe(true);
-    expect(sent[0].query).toBe(`product_id:1 OR title:"x"`);
+  test("reduces a product GID to its numeric ID for the search query", () => {
+    expect(listVariantsInputs.productId.clean("gid://shopify/Product/108828309")).toBe("108828309");
   });
 
   test("fails on a GraphQL error", async () => {

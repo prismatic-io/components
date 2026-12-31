@@ -1,4 +1,4 @@
-To authenticate with Oracle Fusion Cloud HCM using Basic Authentication, an integration user account with REST API access is required. This connection type is suitable for development and testing. For production use, OAuth 2.0 Client Credentials is recommended.
+To authenticate with Oracle Fusion Cloud HCM using Basic Authentication, an integration user account with REST API access is required. Oracle documents Basic Authentication over SSL for the HCM REST API.
 
 #### Prerequisites
 
@@ -22,7 +22,3 @@ To authenticate with Oracle Fusion Cloud HCM using Basic Authentication, an inte
 - For **Server URL**, enter the Oracle HCM Cloud instance URL (e.g., `https://acme.fa.us2.oraclecloud.com`)
 - For **Username**, enter the Oracle HCM Cloud username of the integration user
 - For **Password**, enter the password for the integration user account
-
-:::warning[Security Note]
-Basic Authentication transmits credentials with every request. Use Basic Authentication only for development or testing. For production, configure the **OAuth 2.0 Client Credentials** connection instead.
-:::

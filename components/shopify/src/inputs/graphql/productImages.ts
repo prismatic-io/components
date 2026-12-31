@@ -1,4 +1,5 @@
 import { input, util } from "@prismatic-io/spectral";
+import { cleanImageIdForSearch } from "../../util";
 import { getAlldata, pagination, productId, shopifyConnection } from "./common";
 
 export const imageURL = input({
@@ -63,6 +64,8 @@ export const getProductImageInputs = {
   imageId: input({
     ...imageId,
     example: "916933471",
-    comments: "Provide a unique ID of a product image. Use only the ID number.",
+    comments:
+      "Provide a unique ID of a product image, as its ID number or its Shopify GID (gid://shopify/MediaImage/916933471).",
+    clean: cleanImageIdForSearch,
   }),
 };

@@ -1,7 +1,7 @@
 import { dataSource, util } from "@prismatic-io/spectral";
 import listFulfillmentsQuery from "../actions/graphql/queries/fulfillments/ListFulfillmentsDataSource.gql";
 import { getShopifyGraphQlClient } from "../client";
-import { MAX_FULFILLMENTS_PER_ORDER, SHOPIFY_GID_PREFIX } from "../constants";
+import { MAX_FULFILLMENTS_PER_ORDER } from "../constants";
 import { selectFulfillmentsExamplePayload } from "../examplePayloads/dataSources";
 import { selectFulfillmentsInputs } from "../inputs";
 import type { DataSourceRecord } from "../types";
@@ -17,7 +17,7 @@ export const selectFulfillments = dataSource({
     const data: { order: { fulfillments: DataSourceRecord[] } } = await client.request(
       listFulfillmentsQuery,
       {
-        orderId: `${SHOPIFY_GID_PREFIX}Order/${orderId}`,
+        orderId,
         first: MAX_FULFILLMENTS_PER_ORDER,
       },
     );

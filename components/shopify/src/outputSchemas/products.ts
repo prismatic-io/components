@@ -113,7 +113,7 @@ export const countProductsGqlOutputSchema = {
 export const deleteProductGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    deletedProductId: { type: "string" as const },
+    deletedProductId: { type: ["string", "null"] },
     userErrors: userErrorsArraySchema,
   },
 };
@@ -150,7 +150,7 @@ export const updateProductGqlOutputSchema = {
   type: "object" as const,
   properties: {
     product: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         id: { type: "string" as const },
         title: { type: "string" as const },

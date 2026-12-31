@@ -2,6 +2,7 @@ import { createConnection, invoke } from "@prismatic-io/spectral/testing";
 import nock from "nock";
 import { adminApiAccessToken } from "../../../connections";
 import { getCollectionGqlExamplePayload } from "../../../examplePayloads";
+import { getCollectionInputs } from "../../../inputsGql";
 import { getCollectionGql } from "./getCollectionGql";
 
 const BASE = "https://test-store.myshopify.com";
@@ -40,6 +41,11 @@ describe("Get Collection", () => {
     expect(scope.isDone()).toBe(true);
     expect(sent.variables).toEqual({ id: COLLECTION_ID });
     expect(result.data).toEqual(getCollectionGqlExamplePayload.data);
+  });
+
+  test("Collection ID turns a collection number into a GID and keeps a GID as it is", () => {
+    expect(getCollectionInputs.collectionId.clean("841564295")).toBe(COLLECTION_ID);
+    expect(getCollectionInputs.collectionId.clean(COLLECTION_ID)).toBe(COLLECTION_ID);
   });
 
   test("surfaces an HTTP error", async () => {

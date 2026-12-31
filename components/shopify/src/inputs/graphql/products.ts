@@ -49,7 +49,8 @@ const productStatus = input({
     { label: "Draft", value: "DRAFT" },
     { label: "Archived", value: "ARCHIVED" },
   ],
-  comments: "Specify the status of the product.",
+  comments:
+    "Whether the product is ready to sell (Active), still being prepared (Draft), or no longer sold (Archived). Draft and archived products are hidden from customers.",
   clean: util.types.toString,
 });
 

@@ -1,3 +1,4 @@
+import { cleanOrderId } from "../util";
 import { connectionInput, orderId, productId } from "./common";
 
 export const selectCollectionsInputs = {
@@ -16,6 +17,8 @@ export const selectFulfillmentOrdersInputs = {
   shopifyConnection: connectionInput,
   orderId: {
     ...orderId,
+    example: "450789469 or gid://shopify/Order/450789469",
+    clean: cleanOrderId,
     dataSource: undefined,
   },
 };
@@ -28,6 +31,8 @@ export const selectFulfillmentsInputs = {
   shopifyConnection: connectionInput,
   orderId: {
     ...orderId,
+    example: "450789469 or gid://shopify/Order/450789469",
+    clean: cleanOrderId,
     dataSource: undefined,
   },
 };

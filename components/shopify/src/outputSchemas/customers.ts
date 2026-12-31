@@ -94,11 +94,11 @@ const gqlCustomerSchema = {
   type: "object" as const,
   properties: {
     id: { type: "string" as const },
-    email: { type: "string" as const },
+    email: { type: ["string", "null"] },
     createdAt: { type: "string" as const },
     updatedAt: { type: "string" as const },
-    firstName: { type: "string" as const },
-    lastName: { type: "string" as const },
+    firstName: { type: ["string", "null"] },
+    lastName: { type: ["string", "null"] },
     state: { type: "string" as const },
     lastOrder: { type: ["object", "null"] },
     note: { type: ["string", "null"] },
@@ -131,7 +131,7 @@ const gqlCustomerSchema = {
     },
     taxExemptions: { type: "array" as const, items: { type: "string" as const } },
     emailMarketingConsent: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         marketingState: { type: "string" as const },
         marketingOptInLevel: { type: ["string", "null"] },
@@ -148,7 +148,7 @@ const gqlCustomerSchema = {
       },
     },
     defaultAddress: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         id: { type: "string" as const },
         firstName: { type: ["string", "null"] },
@@ -218,7 +218,7 @@ export const countCustomersGqlOutputSchema = countSchema;
 export const createAccountActivationURLGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    accountActivationUrl: { type: "string" as const },
+    accountActivationUrl: { type: ["string", "null"] },
     userErrors: userErrorsArraySchema,
   },
 };
@@ -232,6 +232,6 @@ export const updateCustomerGqlOutputSchema = {
   type: "object" as const,
   properties: {
     userErrors: userErrorsArraySchema,
-    customer: gqlCustomerSchema,
+    customer: { ...gqlCustomerSchema, type: ["object", "null"] },
   },
 };

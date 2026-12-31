@@ -4,8 +4,6 @@ import { DEFAULT_GRAPHQL_PAGE_LIMIT, SHOPIFY_GID_PREFIX } from "../constants";
 export const cleanStringInput = (value: unknown): string | undefined =>
   value ? util.types.toString(value) : undefined;
 
-export const toArray = (value: unknown): unknown[] => (Array.isArray(value) ? value : [value]);
-
 export const cleanCodeInput = (value: unknown): object => (value ? util.types.toObject(value) : {});
 
 export const cleanKeyValueListInput = (value: unknown): Record<string, unknown> => {
@@ -95,6 +93,14 @@ export const cleanOrderId = (value: unknown): string => {
   return `${SHOPIFY_GID_PREFIX}Order/${input}`;
 };
 
+export const cleanCollectionId = (value: unknown): string => {
+  const input = util.types.toString(value);
+  if (input.startsWith(`${SHOPIFY_GID_PREFIX}Collection/`)) {
+    return input;
+  }
+  return `${SHOPIFY_GID_PREFIX}Collection/${input}`;
+};
+
 export const cleanFulfillmentId = (value: unknown): string => {
   const input = util.types.toString(value);
   if (input.startsWith(`${SHOPIFY_GID_PREFIX}Fulfillment/`)) {
@@ -119,13 +125,28 @@ export const cleanDraftOrderId = (value: unknown): string => {
   return `${SHOPIFY_GID_PREFIX}DraftOrder/${input}`;
 };
 
-export const cleanProductIdForVariant = (value: unknown): string => {
-  const input = util.types.toString(value);
-  if (input.startsWith(`${SHOPIFY_GID_PREFIX}Product/`)) {
-    return util.types.toString(getNumericId(input));
+export const toNumericShopifyId = (value: unknown, label: string, gidType: string): string => {
+  const input = util.types.toString(value).trim();
+  if (/^\d+$/.test(input)) {
+    return input;
   }
-  return input;
+  const gidPrefix = `${SHOPIFY_GID_PREFIX}${gidType}/`;
+  if (input.startsWith(gidPrefix)) {
+    const match = input.slice(gidPrefix.length).match(/^(\d+)$/);
+    if (match) {
+      return match[1];
+    }
+  }
+  throw new Error(
+    `${label} must be a numeric ID or a Shopify GID, such as 108828309 or ${SHOPIFY_GID_PREFIX}${gidType}/108828309. Received: ${input}`,
+  );
 };
+
+export const cleanProductIdForVariant = (value: unknown): string =>
+  toNumericShopifyId(util.types.toString(value), "Product ID", "Product");
+
+export const cleanImageIdForSearch = (value: unknown): string =>
+  toNumericShopifyId(util.types.toString(value), "Image ID", "MediaImage");
 
 export const cleanPageLimit = (value: unknown): number =>
   util.types.toNumber(value, DEFAULT_GRAPHQL_PAGE_LIMIT);

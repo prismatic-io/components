@@ -27,6 +27,7 @@ const sku = input({
   example: "97802837847",
   placeholder: "Enter SKU",
   comments: "The SKU (stock keeping unit) of the inventory item.",
+  clean: cleanStringInput,
 });
 
 const tracked = input({

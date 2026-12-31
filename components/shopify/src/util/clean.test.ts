@@ -6,7 +6,7 @@ import {
   cleanOptionalValueListInput,
   cleanPageLimit,
   cleanValueListInput,
-  toArray,
+  toNumericShopifyId,
 } from ".";
 
 describe("cleanCodeInputEmptyObject", () => {
@@ -162,23 +162,6 @@ describe("cleanOptionalValueListInput", () => {
   });
 });
 
-describe("toArray (Webhook Topic)", () => {
-  test("passes an array through unchanged", () => {
-    expect(toArray(["orders/create"])).toEqual(["orders/create"]);
-  });
-
-  test("wraps a single value in an array", () => {
-    expect(toArray("orders/create")).toEqual(["orders/create"]);
-  });
-
-  test.each([
-    ["undefined", undefined],
-    ["null", null],
-  ])("wraps %s in a one-element array", (_, value) => {
-    expect(toArray(value)).toEqual([value]);
-  });
-});
-
 describe("cleanPageLimit (Limit on the GraphQL list actions)", () => {
   test("a blank limit becomes the default page size, not zero records", () => {
     expect(cleanPageLimit("")).toBe(50);
@@ -188,5 +171,38 @@ describe("cleanPageLimit (Limit on the GraphQL list actions)", () => {
   test("a typed limit is kept as a number", () => {
     expect(cleanPageLimit("20")).toBe(20);
     expect(cleanPageLimit(250)).toBe(250);
+  });
+});
+
+describe("toNumericShopifyId", () => {
+  test.each([
+    ["a numeric ID", "108828309"],
+    ["a numeric ID with surrounding spaces", "  108828309 "],
+    ["a number", 108828309],
+    ["a product GID", "gid://shopify/Product/108828309"],
+  ])("returns the numeric ID for %s", (_, value) => {
+    expect(toNumericShopifyId(value, "Product ID", "Product")).toBe("108828309");
+  });
+
+  test("returns the numeric ID for a GID of the type the input names", () => {
+    expect(toNumericShopifyId("gid://shopify/MediaImage/108828309", "Image ID", "MediaImage")).toBe(
+      "108828309",
+    );
+  });
+
+  test.each([
+    ["a GID of another type", "gid://shopify/Order/108828309"],
+    ["a legacy product image GID", "gid://shopify/ProductImage/108828309"],
+    ["search syntax", '1 OR title:"x"'],
+    ["another search field", "nosuchfield:1"],
+    ["a word", "abc"],
+    ["an empty value", ""],
+    ["a GID with no number", "gid://shopify/Product/"],
+    ["a GID with a query string", "gid://shopify/Product/1?x=1"],
+    ["a non-Shopify GID", "gid://other/Product/1"],
+  ])("rejects %s, naming the input and the GID type", (_, value) => {
+    expect(() => toNumericShopifyId(value, "Image ID", "MediaImage")).toThrow(
+      "Image ID must be a numeric ID or a Shopify GID, such as 108828309 or gid://shopify/MediaImage/108828309.",
+    );
   });
 });

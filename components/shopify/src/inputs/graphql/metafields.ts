@@ -105,17 +105,12 @@ export const setMetafieldInputs = {
 
 export const deleteMetafieldInputs = {
   shopifyConnection,
-  key: input({
-    ...key,
-    comments: "Provide the key of the metafield to delete.",
-  }),
-  ownerId: input({
-    ...ownerId,
-    comments: "Provide the owner ID of the metafield to delete.",
-  }),
+  key,
+  ownerId,
   namespace: input({
     ...namespace,
-    comments: "Provide the namespace of the metafield to delete.",
+    comments:
+      "The container that groups related metafields, used with Key to identify the metafield to delete.",
     required: true,
     clean: util.types.toString,
   }),

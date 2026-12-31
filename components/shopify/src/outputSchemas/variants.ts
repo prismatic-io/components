@@ -6,7 +6,7 @@ export const createVariantGqlOutputSchema = {
   type: "object" as const,
   properties: {
     productVariants: {
-      type: "array" as const,
+      type: ["array", "null"],
       items: {
         type: "object" as const,
         properties: {
@@ -47,7 +47,7 @@ export const getVariantGqlOutputSchema = {
   type: "object" as const,
   properties: {
     productVariant: {
-      type: "object" as const,
+      type: ["object", "null"],
       properties: {
         id: { type: "string" as const },
         title: { type: "string" as const },

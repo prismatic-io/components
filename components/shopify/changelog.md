@@ -1,5 +1,18 @@
 ## Changelog
 
+### 2026-12-31
+
+Fixed ID handling in several actions and data sources, and fixed how the **Event Topic Subscription** trigger manages its subscriptions:
+
+- Fixed **Get Collection** and **Delete Collection** failing when **Collection ID** is a numeric ID, including any collection picked from the dropdown; both now accept a numeric ID or a Shopify GID
+- Fixed **Get Fulfillment Order** failing when **Fulfillment Order ID** is a Shopify GID, and the **Select Fulfillment** and **Select Fulfillment Order** data sources failing when **Order ID** is a Shopify GID
+- Fixed **Get Fulfillment Order** and **List Fulfillment Orders** failing with "Cannot read properties of null (reading 'id')" when a fulfillment order has no shipping address
+- Fixed **Event Topic Subscription** failing on a redeploy when a selected topic was already subscribed, and still receiving events for topics removed from **Webhook Topic**. Each deploy now subscribes only the missing topics and removes any other subscription that points to the flow's webhook URL, including one created outside the trigger
+- Updated **Event Topic Subscription** to fail the deploy with an error when **Webhook Topic** is empty; previously it deployed without subscribing to any topic
+- Fixed **List Variants**, **Get Product Image** and the **Select Variant** data source using the ID entered as free search text, which could return unrelated variants or a different image. **Product ID** and **Image ID** now accept only a numeric ID or a matching Shopify GID, and any other value fails with an error
+- Updated **Update Inventory Item** to leave **SKU** out of the update when it is blank, instead of sending an empty SKU to Shopify
+- Updated the output schemas of **Get Order**, **List Orders**, **Get Draft Order**, **Update Customer** and several other actions to match the values those actions return, including fields that can be empty
+
 ### 2026-12-28
 
 Fixed several actions that failed against the Shopify API, and updated the polling triggers to read more records per recurrence without batching:

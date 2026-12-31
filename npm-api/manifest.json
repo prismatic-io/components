@@ -711,8 +711,8 @@
   },
   "oracle-fusion-cloud-hcm": {
     "name": "@prismatic-io/components-oracle-fusion-cloud-hcm",
-    "version": "0.3.3",
-    "build": "a49131089c9c1177bf2efd26ce9d0a6e8e9813bf7bed0a63af500245194b965a",
+    "version": "0.3.4",
+    "build": "a71a7936e4fdaa98211361b0c2a184d8983126e1d7dafc57008910d38c9cc1e8",
     "spectral": "^10.39.1"
   },
   "oracledb": {
@@ -909,8 +909,8 @@
   },
   "shopify": {
     "name": "@prismatic-io/components-shopify",
-    "version": "0.4.1",
-    "build": "51a32b6b029ded0a87a788c121c0af7cb21077436d0e80455830cc659930784a",
+    "version": "0.5.0",
+    "build": "b71c520e80164406d8a1fb2018e6f63f1911b3090acafff975e040f46631b233",
     "spectral": "^10.39.2"
   },
   "slack": {

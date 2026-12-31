@@ -34,7 +34,7 @@ export const createProductImageGqlOutputSchema = {
   type: "object" as const,
   properties: {
     media: {
-      type: "array" as const,
+      type: ["array", "null"],
       items: {
         type: "object" as const,
         properties: {
@@ -52,8 +52,8 @@ export const createProductImageGqlOutputSchema = {
 export const deleteProductImageGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    deletedMediaIds: { type: "array" as const, items: { type: "string" as const } },
-    deletedProductImageIds: { type: "array" as const, items: { type: "string" as const } },
+    deletedMediaIds: { type: ["array", "null"], items: { type: "string" as const } },
+    deletedProductImageIds: { type: ["array", "null"], items: { type: "string" as const } },
     mediaUserErrors: userErrorsArraySchema,
   },
 };
@@ -76,7 +76,7 @@ export const getProductImageGqlOutputSchema = {
               properties: {
                 altText: { type: ["string", "null"] },
                 height: { type: ["number", "null"] },
-                id: { type: "string" as const },
+                id: { type: ["string", "null"] },
                 originalSrc: { type: "string" as const },
                 url: { type: "string" as const },
                 width: { type: ["number", "null"] },

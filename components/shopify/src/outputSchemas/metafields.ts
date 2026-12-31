@@ -26,7 +26,7 @@ export const listMetafieldsGqlOutputSchema = {
 export const setMetafieldGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    metafields: { type: "array" as const, items: metafieldSchema },
+    metafields: { type: ["array", "null"], items: metafieldSchema },
     userErrors: userErrorsArraySchema,
   },
 };
@@ -35,9 +35,9 @@ export const deleteMetafieldGqlOutputSchema = {
   type: "object" as const,
   properties: {
     deletedMetafields: {
-      type: "array" as const,
+      type: ["array", "null"],
       items: {
-        type: "object" as const,
+        type: ["object", "null"],
         properties: {
           key: { type: "string" as const },
           namespace: { type: "string" as const },

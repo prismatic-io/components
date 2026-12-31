@@ -60,7 +60,7 @@ describe("Update Inventory Item", () => {
     await invoke(updateInventoryItemsGql, {
       shopifyConnection,
       itemId: ITEM_ID,
-      sku: undefined,
+      sku: updateInventoryItemsInputs.sku.clean(""),
       cost: updateInventoryItemsInputs.cost.clean(""),
       tracked: updateInventoryItemsInputs.tracked.clean(undefined),
     });

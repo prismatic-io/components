@@ -78,7 +78,7 @@ export const currency = input({
     "The three-letter ISO 4217 currency code (e.g. USD, EUR) for the customer's transactions.",
   placeholder: "Enter currency code",
   example: "USD",
-  clean: util.types.toString,
+  clean: cleanStringInput,
 });
 
 export const addressList = input({

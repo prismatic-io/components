@@ -942,8 +942,8 @@ const exampleFulfillmentOrder = {
 const exampleFulfillmentOrderMapRest = {
   id: 1234567890123,
   order_id: 1234567890123,
-  request_status: "UNSUBMITTED",
-  status: "OPEN",
+  request_status: "unsubmitted",
+  status: "open",
   supported_actions: ["HOLD", "SPLIT"],
   destination: {
     id: 1234567890123,

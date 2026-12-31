@@ -37,9 +37,9 @@ const gqlOrderSchema = {
     currentTotalPriceSet: moneyBagSchema,
     currentTotalTaxSet: moneyBagSchema,
     customerLocale: { type: ["string", "null"] },
-    discountCodes: { type: "array" as const, items: { type: "object" } },
+    discountCodes: { type: "array" as const, items: { type: "string" as const } },
     dutiesIncluded: { type: "boolean" as const },
-    email: { type: "string" as const },
+    email: { type: ["string", "null"] },
     estimatedTaxes: { type: "boolean" as const },
     displayFinancialStatus: { type: ["string", "null"] },
     displayFulfillmentStatus: { type: ["string", "null"] },
@@ -110,7 +110,7 @@ export const cancelOrderGqlOutputSchema = {
 export const closeOrderGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    order: gqlOrderSchema,
+    order: { ...gqlOrderSchema, type: ["object", "null"] },
     userErrors: userErrorsArraySchema,
   },
 };
@@ -122,7 +122,7 @@ export const createOrderGqlOutputSchema = closeOrderGqlOutputSchema;
 export const deleteOrderGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    deletedId: { type: "string" as const },
+    deletedId: { type: ["string", "null"] },
     userErrors: userErrorsArraySchema,
   },
 };
@@ -130,7 +130,7 @@ export const deleteOrderGqlOutputSchema = {
 export const getOrderGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    order: gqlOrderSchema,
+    order: { ...gqlOrderSchema, type: ["object", "null"] },
   },
 };
 

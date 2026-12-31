@@ -5,7 +5,7 @@ import { MAX_LIMIT } from "../constants";
 import { selectVariantsExamplePayload } from "../examplePayloads/dataSources";
 import { selectVariantsInputs } from "../inputs";
 import type { DataSourceRecord } from "../types";
-import { fetchData, getNumericId } from "../util";
+import { fetchData, getNumericId, toNumericShopifyId } from "../util";
 
 export const selectVariants = dataSource({
   display: {
@@ -15,7 +15,7 @@ export const selectVariants = dataSource({
   inputs: selectVariantsInputs,
   perform: async (context, { shopifyConnection, productId }) => {
     const client = getShopifyGraphQlClient(shopifyConnection, undefined, false, context.logger);
-    const numericProductId = productId.startsWith("gid://") ? getNumericId(productId) : productId;
+    const numericProductId = toNumericShopifyId(productId, "Product ID", "Product");
 
     const { productVariants } = (await fetchData<DataSourceRecord & { displayName?: string }>(
       client,

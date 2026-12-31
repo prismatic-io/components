@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-31
+
+Updated the **OAuth 2.0 Client Credentials** connection guidance to note that Oracle documents this grant only for Spectra services
+
 ### 2026-12-18
 
 Updated input descriptions and examples

@@ -406,21 +406,21 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       key: {
-        comments: string;
         label: string;
         type: "string";
         required: true;
         example: string;
         placeholder: string;
+        comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       ownerId: {
-        comments: string;
         label: string;
         type: "string";
         required: true;
         example: string;
         placeholder: string;
+        comments: string;
         clean: (value: unknown, defaultValue?: string) => string;
       };
       namespace: {
@@ -498,7 +498,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
         comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string;
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -530,7 +530,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
         comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string;
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -1107,11 +1107,11 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
       imageId: {
         example: string;
         comments: string;
+        clean: (value: unknown) => string;
         label: string;
         type: "string";
         required: true;
         placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: {
@@ -1627,6 +1627,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         example: string;
         placeholder: string;
         comments: string;
+        clean: (value: unknown) => string | undefined;
       };
       cost: {
         label: string;
@@ -2214,7 +2215,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
           value: string;
         }[];
         comments: string;
-        clean: (value: unknown) => unknown[];
+        clean: (value: unknown, defaultValue?: string) => string;
       };
       postUrl: {
         label: string;
@@ -2535,7 +2536,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
             required: false;
             placeholder: string;
             example: string;
-            clean: (value: unknown, defaultValue?: string) => string;
+            clean: (value: unknown) => string | undefined;
           };
           taxExempt: {
             label: string;
@@ -2958,15 +2959,6 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         required: true;
         clean: (value: unknown) => string;
       };
-      apiVersion: {
-        label: string;
-        type: "string";
-        required: true;
-        default: string;
-        placeholder: string;
-        comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
-      };
       returnHeaders: {
         label: string;
         type: "boolean";
@@ -3104,6 +3096,15 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         type: "connection";
         required: true;
         comments: string;
+      };
+      apiVersion: {
+        label: string;
+        type: "string";
+        required: true;
+        default: string;
+        placeholder: string;
+        comments: string;
+        clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
       data: any;
@@ -3255,7 +3256,7 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
         example: string;
         placeholder: string;
-        clean: (value: unknown, defaultValue?: string) => string;
+        clean: (value: unknown) => string;
         dataSource: string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, boolean, {
@@ -3745,14 +3746,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       orderId: {
+        example: string;
+        clean: (value: unknown) => string;
         dataSource: any;
         label: string;
         type: "string";
         required: true;
-        example: string;
         placeholder: string;
         comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
     listFulfillmentServices: import("@prismatic-io/spectral").DataSourceDefinition<{
@@ -3771,14 +3772,14 @@ declare const _default: import("@prismatic-io/spectral").CallableComponent<{
         comments: string;
       };
       orderId: {
+        example: string;
+        clean: (value: unknown) => string;
         dataSource: any;
         label: string;
         type: "string";
         required: true;
-        example: string;
         placeholder: string;
         comments: string;
-        clean: (value: unknown, defaultValue?: string) => string;
       };
     }, import("@prismatic-io/spectral").ConfigVarResultCollection, "picklist">;
     listInventoryItems: import("@prismatic-io/spectral").DataSourceDefinition<{

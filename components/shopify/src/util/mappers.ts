@@ -520,7 +520,7 @@ export const fulfillmentOrderMapper = (
   const fulfillmentOrderId = fulfillmentOrder.id ? getNumericId(fulfillmentOrder.id) : null;
   const orderId = fulfillmentOrder.orderId ? getNumericId(fulfillmentOrder.orderId) : null;
 
-  const destinationId = fulfillmentOrder.destination.id
+  const destinationId = fulfillmentOrder.destination?.id
     ? getNumericId(fulfillmentOrder.destination.id)
     : null;
   return {

@@ -63,11 +63,11 @@ const gqlDraftOrderSchema = {
               taxable: { type: "boolean" as const },
               isGiftCard: { type: "boolean" as const },
               fulfillmentService: {
-                type: "object" as const,
+                type: ["object", "null"],
                 properties: { type: { type: "string" as const } },
               },
               weight: {
-                type: "object" as const,
+                type: ["object", "null"],
                 properties: {
                   unit: { type: "string" as const },
                   value: { type: "number" as const },
@@ -83,8 +83,8 @@ const gqlDraftOrderSchema = {
         },
       },
     },
-    shippingAddress: gqlAddressSchema,
-    billingAddress: gqlAddressSchema,
+    shippingAddress: { ...gqlAddressSchema, type: ["object", "null"] },
+    billingAddress: { ...gqlAddressSchema, type: ["object", "null"] },
     invoiceUrl: { type: ["string", "null"] },
     appliedDiscount: { type: ["object", "null"] },
     order: { type: ["object", "null"], properties: { id: { type: "string" as const } } },
@@ -135,7 +135,7 @@ const restDraftOrderSchema = {
 export const completeDraftOrderGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    draftOrder: gqlDraftOrderSchema,
+    draftOrder: { ...gqlDraftOrderSchema, type: ["object", "null"] },
     userErrors: userErrorsArraySchema,
   },
 };
@@ -151,7 +151,7 @@ export const createDraftOrderGqlOutputSchema = {
 export const deleteDraftOrderGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    deletedId: { type: "string" as const },
+    deletedId: { type: ["string", "null"] },
     userErrors: userErrorsArraySchema,
   },
 };
@@ -159,7 +159,7 @@ export const deleteDraftOrderGqlOutputSchema = {
 export const getDraftOrderGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    draftOrder: gqlDraftOrderSchema,
+    draftOrder: { ...gqlDraftOrderSchema, type: ["object", "null"] },
   },
 };
 

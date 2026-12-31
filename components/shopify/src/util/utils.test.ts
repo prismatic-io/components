@@ -84,6 +84,12 @@ describe("cleanProductIdForVariant", () => {
   test("passes through a bare numeric string", () => {
     expect(cleanProductIdForVariant("789")).toBe("789");
   });
+
+  test("rejects a value that is not a product ID", () => {
+    expect(() => cleanProductIdForVariant('1 OR title:"x"')).toThrow(
+      "Product ID must be a numeric ID or a Shopify GID",
+    );
+  });
 });
 
 describe("validateMetafieldType", () => {

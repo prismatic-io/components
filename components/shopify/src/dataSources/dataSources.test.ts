@@ -2,6 +2,7 @@ import { createConnection, invokeDataSource } from "@prismatic-io/spectral/testi
 import nock from "nock";
 import { adminApiAccessToken } from "../connections";
 import { MAX_FULFILLMENTS_PER_ORDER, MAX_LIMIT } from "../constants";
+import { selectFulfillmentOrdersInputs, selectFulfillmentsInputs } from "../inputs";
 import { selectCollections } from "./selectCollections";
 import { selectCustomers } from "./selectCustomers";
 import { selectDraftOrders } from "./selectDraftOrders";
@@ -91,7 +92,7 @@ describe("data sources paged with fetchData", () => {
     {
       name: "Select Fulfillment Order",
       run: (params: object) => invokeDataSource(selectFulfillmentOrders, params as never),
-      params: { orderId: "450789469" },
+      params: { orderId: selectFulfillmentOrdersInputs.orderId.clean("450789469") },
       reply: (nodes: unknown[]) => ({ order: { fulfillmentOrders: page(nodes) } }),
       nodes: [{ id: "gid://shopify/FulfillmentOrder/41" }],
       variables: { orderId: "gid://shopify/Order/450789469", first: MAX_LIMIT },
@@ -196,6 +197,20 @@ describe("data sources paged with fetchData", () => {
     },
   );
 
+  test("Select Variant rejects a Product ID with search syntax without calling Shopify", async () => {
+    await expect(
+      invokeDataSource(selectVariants, { shopifyConnection, productId: '1 OR title:"x"' }),
+    ).rejects.toThrow("Product ID must be a numeric ID or a Shopify GID");
+  });
+
+  test("Select Variant puts a numeric Product ID into the search query", async () => {
+    const { sent } = replyOnce({ productVariants: page([]) });
+
+    await invokeDataSource(selectVariants, { shopifyConnection, productId: " 108828309 " });
+
+    expect(sent.variables).toEqual({ query: "product_id:108828309", first: MAX_LIMIT });
+  });
+
   test("Select Product Image keeps a product GID as is", async () => {
     const { sent } = replyOnce({ product: { media: page([]) } });
 
@@ -280,6 +295,18 @@ describe("Select Fulfillment Service", () => {
   });
 });
 
+describe("Order ID on the fulfillment data sources", () => {
+  test.each([
+    ["Select Fulfillment", selectFulfillmentsInputs],
+    ["Select Fulfillment Order", selectFulfillmentOrdersInputs],
+  ])("%s turns an order number into a GID and keeps a GID as it is", (_, inputs) => {
+    expect(inputs.orderId.clean("450789469")).toBe("gid://shopify/Order/450789469");
+    expect(inputs.orderId.clean("gid://shopify/Order/450789469")).toBe(
+      "gid://shopify/Order/450789469",
+    );
+  });
+});
+
 describe("Select Fulfillment", () => {
   test("returns { key, label } elements for the order's fulfillments", async () => {
     const { sent, scope } = replyOnce({
@@ -288,7 +315,7 @@ describe("Select Fulfillment", () => {
 
     const output = await invokeDataSource(selectFulfillments, {
       shopifyConnection,
-      orderId: "450789469",
+      orderId: selectFulfillmentsInputs.orderId.clean("450789469"),
     });
 
     expect(scope.isDone()).toBe(true);
@@ -304,7 +331,7 @@ describe("Select Fulfillment", () => {
 
     const output = await invokeDataSource(selectFulfillments, {
       shopifyConnection,
-      orderId: "450789469",
+      orderId: selectFulfillmentsInputs.orderId.clean("450789469"),
     });
 
     expect(output).toEqual({ result: [] });

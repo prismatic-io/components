@@ -35,7 +35,7 @@ export const listCollectionsGqlOutputSchema = {
 export const getCollectionGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    collection: collectionSchema,
+    collection: { ...collectionSchema, type: ["object", "null"] },
   },
 };
 
@@ -44,7 +44,7 @@ export const countCollectionsGqlOutputSchema = countSchema;
 export const deleteCollectionGqlOutputSchema = {
   type: "object" as const,
   properties: {
-    deletedCollectionId: { type: "string" as const },
+    deletedCollectionId: { type: ["string", "null"] },
     userErrors: userErrorsArraySchema,
   },
 };

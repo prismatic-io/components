@@ -99,4 +99,22 @@ describe("Create Customer request", () => {
     expect(sent.input).not.toHaveProperty("currency");
     expect(sent.input).not.toHaveProperty("loyalty");
   });
+
+  test("fails with the message of each user error", async () => {
+    const scope = nock(BASE)
+      .post(PATH)
+      .reply(200, {
+        data: {
+          customerCreate: {
+            customer: null,
+            userErrors: [{ field: ["email"], message: "Email has already been taken" }],
+          },
+        },
+      });
+
+    await expect(invoke(createCustomer, baseInputs as never)).rejects.toThrow(
+      "Email has already been taken",
+    );
+    expect(scope.isDone()).toBe(true);
+  });
 });

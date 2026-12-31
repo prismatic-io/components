@@ -40,7 +40,7 @@ const gqlFulfillmentSchema = {
     status: { type: "string" as const },
     createdAt: { type: "string" as const },
     updatedAt: { type: "string" as const },
-    service: { type: "object" as const, properties: { type: { type: "string" as const } } },
+    service: { type: ["object", "null"], properties: { type: { type: "string" as const } } },
     trackingInfo: {
       type: "array" as const,
       items: {
@@ -52,7 +52,7 @@ const gqlFulfillmentSchema = {
         },
       },
     },
-    location: { type: "object" as const, properties: { id: { type: "string" as const } } },
+    location: { type: ["object", "null"], properties: { id: { type: "string" as const } } },
     originAddress: {
       type: ["object", "null"],
       properties: {
@@ -88,9 +88,9 @@ const restFulfillmentSchema = {
     origin_address: { type: ["object", "null"] },
     line_items: { type: "array" as const, items: { type: "object" } },
     tracking_number: { type: ["string", "null"] },
-    tracking_numbers: { type: "array" as const, items: { type: "string" as const } },
+    tracking_numbers: { type: "array" as const, items: { type: ["string", "null"] } },
     tracking_url: { type: ["string", "null"] },
-    tracking_urls: { type: "array" as const, items: { type: "string" as const } },
+    tracking_urls: { type: "array" as const, items: { type: ["string", "null"] } },
     name: { type: "string" as const },
     admin_graphql_api_id: { type: "string" as const },
   },

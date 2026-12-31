@@ -5,7 +5,7 @@ export const oauth2ClientCredentialsConnection = oauth2Connection({
   display: {
     label: "OAuth 2.0 Client Credentials",
     description:
-      "Authenticate using OAuth 2.0 Client Credentials via Oracle Identity Domains. Recommended for production use.",
+      "Authenticate using OAuth 2.0 Client Credentials via Oracle Identity Domains. Oracle documents this grant only for Spectra services.",
   },
   oauth2Type: OAuth2Type.ClientCredentials,
   inputs: {
@@ -42,7 +42,7 @@ export const oauth2ClientCredentialsConnection = oauth2Connection({
       shown: true,
       default: "urn:opc:idm:__myscopes__",
       comments:
-        "The OAuth 2.0 scopes. The default grants access to all Oracle HCM REST API resources.",
+        "The OAuth 2.0 scopes. Enter the scope configured on the confidential application. The default requests Identity Domain scopes.",
       placeholder: "Enter scopes",
       example: "urn:opc:idm:__myscopes__",
     }),

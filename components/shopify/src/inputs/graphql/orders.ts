@@ -17,7 +17,7 @@ const reason = input({
   required: true,
   example: "CUSTOMER",
   placeholder: "Select reason",
-  comments: "The reason for the cancellation.",
+  comments: "Why the order is canceled. Shopify records this reason on the order.",
   model: [
     {
       label: "Customer",

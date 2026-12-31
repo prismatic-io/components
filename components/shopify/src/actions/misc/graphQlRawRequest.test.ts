@@ -48,4 +48,23 @@ describe("Raw Request (GraphQL)", () => {
     expect(sent.variables).toEqual({ id: "gid://shopify/Product/1", first: "1" });
     expect(result).toEqual({ data });
   });
+
+  test("fails with the GraphQL error message when Shopify rejects the query", async () => {
+    const scope = nock(BASE)
+      .post("/admin/api/2025-01/graphql.json")
+      .reply(200, {
+        errors: [{ message: "Field \x27nope\x27 doesn\x27t exist on type \x27QueryRoot\x27" }],
+      });
+
+    await expect(
+      invoke(graphQlRawRequest, {
+        connection,
+        apiVersion: "2025-01",
+        query: "{ nope }",
+        variables: {},
+        variablesObject: {},
+      }),
+    ).rejects.toThrow("doesn\x27t exist on type");
+    expect(scope.isDone()).toBe(true);
+  });
 });

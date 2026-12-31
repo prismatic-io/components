@@ -184,7 +184,8 @@ export const callbackUrl = input({
   required: true,
   example: "https://example.com",
   placeholder: "Enter callback URL",
-  comments: "The callback URL that the fulfillment service has registered for request.",
+  comments:
+    "The URL Shopify sends fulfillment and inventory requests to for this fulfillment service.",
   clean: util.types.toString,
 });
 

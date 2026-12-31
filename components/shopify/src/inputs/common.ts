@@ -11,7 +11,6 @@ import {
   cleanKeyValueListInput,
   cleanStringInput,
   cleanValueListInput,
-  toArray,
 } from "../util";
 import shopifyEvents from "../webhook_events.json";
 
@@ -156,7 +155,7 @@ export const webhookTopic = input({
   })),
   comments:
     "The event topic for the webhook. See [Shopify webhook topics](https://shopify.dev/docs/api/webhooks/latest) for all available topics.",
-  clean: toArray,
+  clean: util.types.toString,
 });
 
 const query = input({
